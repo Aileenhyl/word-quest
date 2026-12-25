@@ -390,6 +390,52 @@
   .entry-meta .scene-learned{ margin-left:auto; }
   .entry-arrow{ flex:none; font-size:24px; color:#b7bfda; font-weight:900; }
 
+  /* ---------- 自定义生词本：反馈卡片加词按钮 / 选本弹窗 / 多本页面 ---------- */
+  .fb{ position:relative; }
+  .fb .fb-title{ padding-right:104px; }
+  .fb-book-btn{ position:absolute; top:10px; right:10px; display:inline-flex; align-items:center; gap:4px; border:1.5px solid #d9c9ff; background:#fff; color:#5a4bd6; font-weight:900; font-size:12.5px; padding:6px 11px; border-radius:999px; cursor:pointer; box-shadow:0 3px 8px rgba(35,41,70,0.08); transition:all .15s ease; z-index:2; white-space:nowrap; }
+  .fb-book-btn:hover{ transform:translateY(-1px); border-color:#8b7cf6; }
+  .fb-book-btn.on{ background:#22c55e; border-color:#22c55e; color:#fff; }
+  .fb-book-btn.on:hover{ border-color:#22c55e; }
+
+  .picker-tip{ font-size:12px; color:#8a6d1a; background:#fff7e0; border-radius:10px; padding:8px 10px; font-weight:700; line-height:1.55; margin-bottom:8px; }
+  .picker-list{ display:grid; gap:8px; margin:12px 0; max-height:40vh; overflow:auto; }
+  .picker-row{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:#f7f8fd; border:2px solid #e9edf9; border-radius:14px; padding:10px 12px; cursor:pointer; transition:all .13s ease; font-family:inherit; }
+  .picker-row:hover{ border-color:#8b7cf6; background:#f3f1ff; }
+  .picker-row.in{ border-color:#22c55e; background:#e9fbef; }
+  .pk-book{ font-size:20px; flex:none; }
+  .pk-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .pk-name{ font-weight:900; font-size:15px; color:#232946; word-break:break-all; }
+  .pk-count{ font-size:12px; color:#8b93b5; font-weight:700; }
+  .pk-act{ font-size:13px; font-weight:900; color:#5a4bd6; flex:none; }
+  .picker-row.in .pk-act{ color:#15803d; }
+  .pk-def, .pk-sys{ font-style:normal; font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:999px; margin-left:4px; vertical-align:middle; }
+  .pk-def{ background:#fff1cc; color:#9a6700; }
+  .pk-sys{ background:#eef1fa; color:#5a6488; }
+  .picker-new{ display:flex; gap:8px; margin-bottom:10px; }
+  .text-input{ flex:1; min-width:0; border:2px solid #e3e8f6; border-radius:12px; padding:10px 12px; font-size:14px; font-weight:700; color:#232946; outline:none; font-family:inherit; background:#f9faff; }
+  .text-input:focus{ border-color:#8b7cf6; background:#fff; }
+  .text-input::placeholder{ color:#a4acc9; font-weight:600; }
+
+  .book-tabs{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin-bottom:4px; -webkit-overflow-scrolling:touch; }
+  .book-tab{ flex:none; display:inline-flex; align-items:center; gap:6px; border:2px solid #e6eaf7; background:#fff; border-radius:999px; padding:8px 14px; font-weight:900; font-size:13.5px; color:#3a4368; cursor:pointer; transition:all .15s ease; font-family:inherit; }
+  .book-tab:hover{ border-color:var(--c,#8b7cf6); }
+  .book-tab.active{ background:var(--c,#6c5ce7); border-color:var(--c,#6c5ce7); color:#fff; box-shadow:0 6px 14px rgba(35,41,70,0.15); }
+  .book-tab .bt-def{ font-size:10.5px; font-weight:800; background:#fff1cc; color:#9a6700; padding:1px 6px; border-radius:999px; }
+  .book-tab.active .bt-def{ background:rgba(255,255,255,0.28); color:#fff; }
+  .book-tab .bt-count{ font-size:11.5px; font-weight:800; background:rgba(35,41,70,0.08); padding:1px 7px; border-radius:999px; }
+  .book-tab.active .bt-count{ background:rgba(255,255,255,0.28); }
+  .book-cur{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:#fff; border-radius:18px; padding:14px 18px; box-shadow:0 4px 14px rgba(35,41,70,0.05); margin-bottom:14px; border-left:6px solid var(--c,#6c5ce7); }
+  .bc-main{ min-width:0; flex:1; }
+  .bc-name{ font-size:18px; font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap; word-break:break-all; }
+  .bc-badge{ font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .bc-badge.def{ background:#fff1cc; color:#9a6700; }
+  .bc-badge.sys{ background:#eef1fa; color:#5a6488; }
+  .bc-note{ font-size:12.5px; color:#6b7495; font-weight:600; margin-top:4px; line-height:1.55; }
+  .bc-note b{ color:#232946; }
+  .bc-actions{ display:flex; gap:6px; flex-wrap:wrap; }
+  .danger-btn:hover{ border-color:#fca5a5 !important; color:#b91c1c !important; background:#fff5f5 !important; }
+
   /* ---------- 响应式 ---------- */
   @media (max-width:760px){
     .stats-grid{ grid-template-columns:repeat(2,1fr); }
@@ -451,6 +497,10 @@
     .rb-title{ font-size:16px; }
     .rb-desc{ display:none; }
     .rb-go{ padding:8px 11px; font-size:12.5px; }
+    .fb-book-btn{ padding:5px 9px; font-size:11.5px; top:8px; right:8px; }
+    .fb .fb-title{ padding-right:92px; }
+    .book-cur{ padding:12px 14px; }
+    .picker-new{ flex-direction:column; }
   }
 </style>
 </head>
@@ -1482,8 +1532,14 @@
   /* =====================================================================
    *  存档
    * ===================================================================== */
+  const SYS_BOOK_ID = 'book-main';
+  const SYS_BOOK_NAME = '我的生词本';
   function defaultSave() {
-    return { progress: {}, book: [], words: {}, stats: { answered: 0, correct: 0, streak: 0, lastDay: '' } };
+    return {
+      progress: {}, words: {}, stats: { answered: 0, correct: 0, streak: 0, lastDay: '' },
+      books: [{ id: SYS_BOOK_ID, name: SYS_BOOK_NAME, system: true, words: [] }],
+      defaultBookId: null,
+    };
   }
   function loadSave() {
     const base = defaultSave();
@@ -1492,28 +1548,88 @@
       if (!raw) return base;
       const d = JSON.parse(raw);
       if (!d || typeof d !== 'object') return base;
+      const cleanWords = arr => (Array.isArray(arr) ? arr.filter(b => b && WORD_BY_EN[b.en]).map(b => ({ en: b.en, addedAt: b.addedAt || Date.now(), right: b.right | 0, wrong: b.wrong | 0 })) : []);
+      // 生词本：多本结构；兼容旧版单生词本存档 { book: [...] }
+      let books = [];
+      if (Array.isArray(d.books)) {
+        const usedIds = new Set();
+        d.books.forEach((b, i) => {
+          if (!b || typeof b !== 'object') return;
+          let id = (typeof b.id === 'string' && b.id) ? b.id : ('book-' + i);
+          while (usedIds.has(id)) id += 'x';
+          usedIds.add(id);
+          let name = (typeof b.name === 'string' && b.name.trim()) ? b.name.trim().slice(0, 20) : (i === 0 ? SYS_BOOK_NAME : '生词本 ' + (i + 1));
+          // 同名去重
+          const baseName = name; let k = 2;
+          while (books.some(x => x.name === name)) { name = baseName + ' ' + k; k++; }
+          books.push({ id, name, system: !!b.system || i === 0, words: cleanWords(b.words) });
+        });
+      }
+      if (!books.length) {
+        books = [{ id: SYS_BOOK_ID, name: SYS_BOOK_NAME, system: true, words: cleanWords(d.book) }];
+      }
+      const defaultBookId = (typeof d.defaultBookId === 'string' && books.some(b => b.id === d.defaultBookId)) ? d.defaultBookId : null;
       return {
         progress: (d.progress && typeof d.progress === 'object') ? d.progress : {},
-        book: Array.isArray(d.book) ? d.book.filter(b => b && WORD_BY_EN[b.en]).map(b => ({ en: b.en, addedAt: b.addedAt || Date.now(), right: b.right | 0, wrong: b.wrong | 0 })) : [],
         words: (d.words && typeof d.words === 'object') ? d.words : {},
         stats: Object.assign({ answered: 0, correct: 0, streak: 0, lastDay: '' }, d.stats || {}),
+        books, defaultBookId,
       };
     } catch (e) { return base; }
   }
   let save = loadSave();
   function persist() { try { storeSet(KEY_SAVE, JSON.stringify(save)); } catch (e) { /* ignore */ } }
 
-  function inBook(en) { return save.book.some(b => b.en === en); }
-  function addBook(en) {
-    if (inBook(en) || !WORD_BY_EN[en]) return false;
-    save.book.unshift({ en, addedAt: Date.now(), right: 0, wrong: 0 });
+  /* ---------- 生词本（多本） ---------- */
+  function getBookById(id) { return save.books.find(b => b.id === id) || null; }
+  function totalBookWords() { return save.books.reduce((a, b) => a + b.words.length, 0); }
+  function isInBook(book, en) { return !!book && book.words.some(x => x.en === en); }
+  function booksContaining(en) { return save.books.filter(b => isInBook(b, en)); }
+  // 当前生效的「自动加入」生词本：用户设置的默认生词本；未设置时如果只有一本，就用第一本（系统默认生词本）；否则返回 null（添加时让用户手动选择）
+  function effectiveDefaultBook() {
+    if (save.defaultBookId) {
+      const b = getBookById(save.defaultBookId);
+      if (b) return b;
+    }
+    if (save.books.length === 1) return save.books[0];
+    return null;
+  }
+  function addToBook(book, en) {
+    if (!book || !WORD_BY_EN[en] || isInBook(book, en)) return false;
+    book.words.unshift({ en, addedAt: Date.now(), right: 0, wrong: 0 });
     persist();
     return true;
   }
-  function removeBook(en) {
-    const i = save.book.findIndex(b => b.en === en);
-    if (i >= 0) { save.book.splice(i, 1); persist(); return true; }
+  function removeFromBook(book, en) {
+    if (!book) return false;
+    const i = book.words.findIndex(x => x.en === en);
+    if (i >= 0) { book.words.splice(i, 1); persist(); return true; }
     return false;
+  }
+  function createBook(name) {
+    const nm = String(name || '').trim().slice(0, 20);
+    if (!nm) return null;
+    if (save.books.some(b => b.name === nm)) return null;
+    let id = 'book-' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+    while (getBookById(id)) id += 'x';
+    const b = { id, name: nm, system: false, words: [] };
+    save.books.push(b);
+    persist();
+    return b;
+  }
+  // 列表/弹窗里单词「已收藏」的显示状态：有默认本看默认本；没有默认本看是否在任意一本里
+  function isWordMarked(en) {
+    const def = effectiveDefaultBook();
+    if (def) return isInBook(def, en);
+    return save.books.some(b => isInBook(b, en));
+  }
+  const BOOK_COLORS = ['#6c5ce7', '#ec4899', '#0ea5e9', '#f59e0b', '#22c55e', '#8b5cf6', '#ef4444', '#14b8a6'];
+  function bookColor(b) { const i = save.books.indexOf(b); return BOOK_COLORS[Math.max(0, i) % BOOK_COLORS.length]; }
+  // 单词详情弹窗里「加入生词本」按钮的文案（返回原始文本：入 innerHTML 时调用方需 escapeHtml，textContent 直接用）
+  function bookBtnLabel(on) {
+    const def = effectiveDefaultBook();
+    if (!on) return '📒 加入生词本';
+    return def ? ('✓ 已在生词本「' + def.name + '」（点击移出）') : '✓ 已在生词本（点击管理）';
   }
   function activeStreak() {
     const t = todayStr(), y = yesterdayStr();
@@ -1798,8 +1914,9 @@
   function openWordModal(en) {
     const w = WORD_BY_EN[en];
     if (!w) return;
+    state.pickerWord = null;
     const sc = sceneOf(w);
-    const on = inBook(en);
+    const on = isWordMarked(en);
     $('modal-card').innerHTML = `
       <button type="button" class="modal-x" data-act="modal-close" aria-label="关闭">✕</button>
       <div class="mw-top">
@@ -1817,12 +1934,12 @@
         <div class="mw-label">词义延伸</div>
         <div class="ext-list">${extHtml(w)}</div>
       </div>
-      <button type="button" class="btn full ${on ? 'ghost' : ''}" data-act="word-book" data-book-en="${w.en}" data-book-text="1">${on ? '✓ 已在生词本（点击移出）' : '📒 加入生词本'}</button>
+      <button type="button" class="btn full ${on ? 'ghost' : ''}" data-act="word-book" data-book-en="${w.en}" data-book-text="1">${escapeHtml(bookBtnLabel(on))}</button>
     `;
     $('modal').classList.add('show');
     speak(w.en);
   }
-  function closeModal() { $('modal').classList.remove('show'); }
+  function closeModal() { state.pickerWord = null; $('modal').classList.remove('show'); }
 
   function extHtml(w) {
     return w.ext.map(([type, text]) => `<div class="ext-item"><span class="ext-type" data-t="${type}">${type}</span><span>${text}</span></div>`).join('');
@@ -1839,7 +1956,7 @@
    * 带 q:1 的句子是填空题：第一个花括号是空格，其余花括号只是高亮。
    */
   function escapeHtml(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function parseTokens(text) {
     const parts = [];
@@ -1874,7 +1991,7 @@
   /* =====================================================================
    *  路由 / 页面切换
    * ===================================================================== */
-  const state = { page: 'home' };
+  const state = { page: 'home', bookViewId: null, pickerWord: null };
 
   function go(page) {
     closeModal();
@@ -1887,7 +2004,7 @@
   }
   function updateNav() {
     const el = $('nav-book-count');
-    const n = save.book.length;
+    const n = totalBookWords();
     el.textContent = n;
     el.classList.toggle('empty', n === 0);
   }
@@ -1951,7 +2068,7 @@
       <div class="hero">
         <div class="hero-text">
           <h1>嗨，今天想从哪里开始？👋</h1>
-          <p>生活场景 + 雅思词库，演对话、闯关卡记单词，答错的词会自动收进生词本。</p>
+          <p>生活场景 + 雅思词库，演对话、闯关卡记单词，遇到想记的词一键收进生词本。</p>
         </div>
         <div class="hero-progress">
           <div class="hp-row"><span>${lv.name}</span><b>${mastered} / ${total}</b></div>
@@ -1962,7 +2079,7 @@
       <div class="stats-grid">
         <div class="stat-card"><div class="stat-ico">📖</div><div><div class="stat-num">${learned}</div><div class="stat-label">已学单词</div></div></div>
         <div class="stat-card"><div class="stat-ico">🏆</div><div><div class="stat-num">${mastered}</div><div class="stat-label">已掌握（答对≥2次）</div></div></div>
-        <div class="stat-card clickable" data-act="nav-book"><div class="stat-ico">📒</div><div><div class="stat-num">${save.book.length}</div><div class="stat-label">生词本</div></div></div>
+        <div class="stat-card clickable" data-act="nav-book"><div class="stat-ico">📒</div><div><div class="stat-num">${totalBookWords()}</div><div class="stat-label">生词本</div></div></div>
         <div class="stat-card"><div class="stat-ico">🔥</div><div><div class="stat-num">${activeStreak()} <small>天</small></div><div class="stat-label">连续打卡 · 正确率 ${acc}%</div></div></div>
       </div>
       ${randomBanner}
@@ -2032,14 +2149,14 @@
    *  场景页
    * ===================================================================== */
   function wordRowHtml(w) {
-    const on = inBook(w.en);
+    const on = isWordMarked(w.en);
     return `<div class="word-row">
       <div class="word-main" data-act="word-open" data-en="${w.en}">
         <div class="word-en">${w.en}<span class="word-ph">${w.ph}</span></div>
         <div class="word-cn">${w.cn}</div>
       </div>
       <button type="button" class="mini-btn" data-act="word-speak" data-en="${w.en}" title="听发音">🔊</button>
-      <button type="button" class="mini-btn book-btn ${on ? 'on' : ''}" data-act="word-book" data-book-en="${w.en}" title="${on ? '已在生词本，点击移出' : '加入生词本'}">📒</button>
+      <button type="button" class="mini-btn book-btn ${on ? 'on' : ''}" data-act="word-book" data-book-en="${w.en}" title="${on ? '已在生词本' : '加入生词本'}">📒</button>
     </div>`;
   }
 
@@ -2201,17 +2318,34 @@
   }
 
   /* =====================================================================
-   *  生词本
+   *  生词本（多本：新建/重命名/删除/设为默认/选择加入）
    * ===================================================================== */
   function renderBookPage() {
-    const list = save.book;
+    if (!getBookById(state.bookViewId)) {
+      const first = effectiveDefaultBook() || save.books[0];
+      state.bookViewId = first.id;
+    }
+    const cur = getBookById(state.bookViewId);
+    const curColor = bookColor(cur);
+    const def = effectiveDefaultBook();
+    const explicitDef = save.defaultBookId ? getBookById(save.defaultBookId) : null;
+    const tabsHtml = save.books.map(b => {
+      const isCur = b.id === cur.id;
+      const isDef = def && def.id === b.id;
+      return `<button type="button" class="book-tab ${isCur ? 'active' : ''}" data-act="book-select" data-id="${b.id}" style="--c:${bookColor(b)}">
+        <span class="bt-name">📚 ${escapeHtml(b.name)}</span>
+        ${isDef ? '<span class="bt-def">默认</span>' : ''}
+        <span class="bt-count">${b.words.length}</span>
+      </button>`;
+    }).join('');
+    const list = cur.words;
     let items;
     if (!list.length) {
       items = `<div class="empty">
-        <div class="empty-emoji">🎉</div>
-        <p>生词本空空的，太棒了！</p>
-        <p class="empty-sub">闯关时答错的单词会自动收进这里；在复习中连续答对 2 次，单词就会自动移出生词本。</p>
-        <button type="button" class="btn" data-act="nav-home">去闯关</button>
+        <div class="empty-emoji">📭</div>
+        <p>「${escapeHtml(cur.name)}」里还没有单词</p>
+        <p class="empty-sub">对话或闯关答完题后，点反馈卡片右上角的「＋ 生词本」自己决定是否收藏；也可以在任意词表里点 📒 收藏。</p>
+        <button type="button" class="btn" data-act="nav-home">去学习</button>
       </div>`;
     } else {
       items = `<div class="book-list">${list.map(b => {
@@ -2230,46 +2364,150 @@
           </div>
           <div class="bi-actions">
             <button type="button" class="mini-btn" data-act="word-speak" data-en="${w.en}" title="听发音">🔊</button>
-            <button type="button" class="mini-btn danger" data-act="book-remove" data-en="${w.en}" title="移出生词本">🗑</button>
+            <button type="button" class="mini-btn danger" data-act="book-remove" data-en="${w.en}" title="从当前生词本移出">🗑</button>
           </div>
         </div>`;
       }).join('')}</div>`;
     }
+    let defNote;
+    if (explicitDef) {
+      defNote = `默认生词本：<b>${escapeHtml(def.name)}</b> · 加词时会自动放进这一本`;
+    } else if (save.books.length === 1) {
+      defNote = `还没有设置默认生词本：目前只有这一本系统生词本，新收藏的单词都会放进这里`;
+    } else {
+      defNote = `还没有设置默认生词本：加词时会让你手动选择放进哪一本；也可以把常用的那本「设为默认」`;
+    }
+    const isCurExplicitDef = explicitDef && explicitDef.id === cur.id;
     $('page-book').innerHTML = `
       <button type="button" class="back-btn" data-act="nav-home">← 返回首页</button>
       <div class="book-head">
         <div>
-          <h1>📒 生词本<span class="count">${list.length} 个词</span></h1>
-          <p>答错的词会自动加入；在复习中<strong>连续答对 2 次</strong>会自动移出。点击单词可查看例句和词义延伸。</p>
+          <h1>📒 生词本<span class="count">${save.books.length} 本 · 共 ${totalBookWords()} 个词</span></h1>
+          <p>做题反馈卡片右上角可点「＋ 生词本」自己决定是否收藏（答错不会自动加入）；复习中<strong>连续答对 2 次</strong>自动移出当前生词本。点击单词可看词义延伸。</p>
         </div>
         <div class="book-btns">
-          <button type="button" class="btn" data-act="book-review" ${list.length ? '' : 'disabled'}>开始复习 🚀</button>
-          ${list.length ? '<button type="button" class="btn ghost" data-act="book-clear">清空</button>' : ''}
+          <button type="button" class="btn ghost" data-act="book-new">＋ 新建生词本</button>
+          <button type="button" class="btn" data-act="book-review" ${list.length ? '' : 'disabled'}>复习当前本 🚀</button>
+        </div>
+      </div>
+      <div class="book-tabs">${tabsHtml}</div>
+      <div class="book-cur" style="--c:${curColor}">
+        <div class="bc-main">
+          <div class="bc-name">📚 ${escapeHtml(cur.name)}
+            ${def && def.id === cur.id ? '<span class="bc-badge def">默认生词本</span>' : ''}
+            ${cur.system ? '<span class="bc-badge sys">系统</span>' : ''}
+          </div>
+          <div class="bc-note">${defNote}</div>
+        </div>
+        <div class="bc-actions">
+          <button type="button" class="btn small ghost" data-act="book-default" data-id="${cur.id}">${isCurExplicitDef ? '取消默认' : '设为默认'}</button>
+          <button type="button" class="btn small ghost" data-act="book-rename" data-id="${cur.id}">重命名</button>
+          ${cur.system ? '' : `<button type="button" class="btn small ghost danger-btn" data-act="book-delete" data-id="${cur.id}">删除</button>`}
+          ${list.length ? '<button type="button" class="btn small ghost danger-btn" data-act="book-clear">清空</button>' : ''}
         </div>
       </div>
       ${items}
     `;
   }
 
-  function toggleBook(en) {
-    if (!WORD_BY_EN[en]) return;
-    let added;
-    if (inBook(en)) { removeBook(en); added = false; toast('已移出生词本'); }
-    else { addBook(en); added = true; toast('已加入生词本 📒'); }
-    updateBookButtons(en, added);
+  function refreshAfterBookMetaChange() {
+    updateNav();
+    if (state.page === 'book') renderBookPage();
+    else if (state.page === 'home') renderHome();
+    if ($('modal').classList.contains('show') && state.pickerWord) renderPickerModal(state.pickerWord);
+  }
+  function refreshAfterWordBookChange(en) {
+    updateBookButtons(en, isWordMarked(en));
     updateNav();
     if (state.page === 'book') renderBookPage();
     else if (state.page === 'home') renderHome();
   }
+
+  // 统一入口：点 📒 / 详情弹窗按钮 / 反馈卡片右上角「＋生词本」
+  function toggleBook(en) {
+    if (!WORD_BY_EN[en]) return;
+    const def = effectiveDefaultBook();
+    if (!def) { openBookPicker(en); return; }        // 未设默认生词本且有多本 → 手动选择加入哪本
+    if (isInBook(def, en)) {
+      removeFromBook(def, en);
+      toast('已从「' + def.name + '」移出');
+    } else {
+      addToBook(def, en);
+      toast('已加入「' + def.name + '」📒');
+    }
+    refreshAfterWordBookChange(en);
+  }
+
   function updateBookButtons(en, on) {
+    const def = effectiveDefaultBook();
     document.querySelectorAll('[data-book-en="' + en + '"]').forEach(btn => {
-      btn.classList.toggle('on', on);
-      if (btn.dataset.bookText) btn.textContent = on ? '✓ 已在生词本（点击移出）' : '📒 加入生词本';
-      else {
-        btn.classList.toggle('ghost', false);
-        btn.title = on ? '已在生词本，点击移出' : '加入生词本';
+      if (btn.classList.contains('fb-book-btn')) {
+        btn.classList.toggle('on', on);
+        btn.textContent = on ? '✓ 已加入' : '＋ 生词本';
+        btn.title = on ? ('已加入生词本，点击' + (def ? '移出' : '管理')) : '加入生词本';
+      } else if (btn.dataset.bookText) {
+        btn.classList.toggle('on', on);
+        btn.classList.toggle('ghost', on);
+        btn.textContent = bookBtnLabel(on);
+      } else {
+        btn.classList.toggle('on', on);
+        btn.title = on ? ('已在生词本，点击' + (def ? '移出' : '管理')) : '加入生词本';
       }
     });
+  }
+
+  /* ---------- 弹窗：选择加入哪本生词本（未设置默认生词本时） ---------- */
+  function openBookPicker(en) {
+    if (!WORD_BY_EN[en]) return;
+    state.pickerWord = en;
+    renderPickerModal(en);
+  }
+  function renderPickerModal(en) {
+    const w = WORD_BY_EN[en];
+    if (!w) return;
+    const explicitDef = save.defaultBookId ? getBookById(save.defaultBookId) : null;
+    const rows = save.books.map(b => {
+      const inIt = isInBook(b, en);
+      return `<button type="button" class="picker-row ${inIt ? 'in' : ''}" data-act="picker-toggle" data-book="${b.id}" data-en="${en}">
+        <span class="pk-book">📚</span>
+        <span class="pk-info">
+          <span class="pk-name">${escapeHtml(b.name)}${explicitDef && explicitDef.id === b.id ? '<em class="pk-def">默认</em>' : ''}${b.system ? '<em class="pk-sys">系统</em>' : ''}</span>
+          <span class="pk-count">${b.words.length} 个词</span>
+        </span>
+        <span class="pk-act">${inIt ? '✓ 已加入' : '＋ 加入'}</span>
+      </button>`;
+    }).join('');
+    $('modal-card').innerHTML = `
+      <button type="button" class="modal-x" data-act="modal-close" aria-label="关闭">✕</button>
+      <div class="mw-top"><div class="mw-word" style="font-size:24px">加入生词本</div></div>
+      <div class="mw-ph">选择把 <b>${w.en}</b>（${escapeHtml(w.cn)}）加入哪本生词本：</div>
+      ${explicitDef ? '' : '<div class="picker-tip">你还没有设置默认生词本，所以需要手动选择；在生词本页面把常用的那本「设为默认」后，以后加词就会自动放进去。</div>'}
+      <div class="picker-list">${rows}</div>
+      <div class="picker-new">
+        <input type="text" id="picker-new-name" class="text-input" placeholder="新建一本并加入，如：易错词" maxlength="20" />
+        <button type="button" class="btn small" data-act="picker-new-add" data-en="${en}">新建并加入</button>
+      </div>
+      <button type="button" class="btn ghost full" data-act="modal-close">完成</button>
+    `;
+    $('modal').classList.add('show');
+  }
+
+  /* ---------- 弹窗：新建 / 重命名生词本 ---------- */
+  function openBookNameModal(mode, bookId) {
+    const b = (mode === 'rename') ? getBookById(bookId) : null;
+    state.pickerWord = null;
+    $('modal-card').innerHTML = `
+      <button type="button" class="modal-x" data-act="modal-close" aria-label="关闭">✕</button>
+      <div class="mw-top"><div class="mw-word" style="font-size:24px">${mode === 'rename' ? '重命名生词本' : '新建生词本'}</div></div>
+      <div class="mw-block">
+        <div class="mw-label">生词本名称（最多 20 字）</div>
+        <input type="text" id="book-name-input" class="text-input" maxlength="20" placeholder="例如：雅思高频词、易错词、阅读生词…" value="${b ? escapeHtml(b.name) : ''}" />
+      </div>
+      <button type="button" class="btn full" data-act="book-name-save" data-mode="${mode}" data-id="${bookId || ''}">${mode === 'rename' ? '保存' : '创建'}</button>
+      ${mode === 'create' ? '<div class="picker-tip" style="margin-top:10px;margin-bottom:0">创建后可以在生词本页面把它「设为默认」，以后加词就会自动放进这一本。</div>' : ''}
+    `;
+    $('modal').classList.add('show');
+    setTimeout(() => { const inp = document.getElementById('book-name-input'); if (inp) { inp.focus(); inp.select(); } }, 60);
   }
 
   /* =====================================================================
@@ -2326,7 +2564,7 @@
    * ===================================================================== */
   const PRAISE = ['太棒了！', '答对啦！', '漂亮！', '完全正确！', '真厉害！'];
   const quiz = {
-    mode: '', sceneId: null, title: '', color: '#6c5ce7',
+    mode: '', sceneId: null, reviewBookId: null, title: '', color: '#6c5ce7',
     questions: [], idx: 0, score: 0, combo: 0, maxCombo: 0,
     correct: 0, wrong: 0, wrongWords: [], mastered: [],
     startTime: 0, elapsed: 0, stars: 0, acc: 0,
@@ -2363,11 +2601,15 @@
   }
 
   function startReview() {
-    const items = save.book.slice()
+    const book = getBookById(state.bookViewId) || effectiveDefaultBook() || save.books[0];
+    if (!book || !book.words.length) { toast('这本生词本是空的～'); return; }
+    state.bookViewId = book.id;
+    quiz.reviewBookId = book.id;
+    const items = book.words.slice()
       .sort((a, b) => (a.right || 0) - (b.right || 0) || (a.addedAt || 0) - (b.addedAt || 0))
       .slice(0, 12);
     const words = shuffle(items.map(b => WORD_BY_EN[b.en]).filter(Boolean));
-    if (!words.length) { toast('生词本是空的～'); return; }
+    if (!words.length) { toast('这本生词本是空的～'); return; }
     startPlay({ mode: 'review', words });
   }
 
@@ -2524,7 +2766,14 @@
     const isLast = quiz.idx >= quiz.questions.length - 1;
     const btnAct = act || 'play-continue';
     const btnLabel = label || (isLast ? '查看结果 🏁' : '继续 →');
+    // 反馈卡片右上角：自己决定是否加入生词本（复习模式不显示）
+    const showBook = quiz.mode !== 'review';
+    const marked = showBook ? isWordMarked(w.en) : false;
+    const bookBtn = showBook
+      ? `<button type="button" class="fb-book-btn ${marked ? 'on' : ''}" data-act="fb-book" data-book-en="${w.en}" title="${marked ? '已在生词本，点击' + (effectiveDefaultBook() ? '移出' : '管理') : '加入生词本'}">${marked ? '✓ 已加入' : '＋ 生词本'}</button>`
+      : '';
     return `<div class="fb ${fb.ok ? 'ok' : 'bad'}">
+      ${bookBtn}
       <div class="fb-head">
         <div class="fb-title">
           <span>${fb.ok ? '✅ ' + fb.praise : (fb.chosen === -1 ? '⏰ 时间到！' : '❌ 答错了')}</span>
@@ -2687,17 +2936,18 @@
     const ws = save.words[w.en] || (save.words[w.en] = { r: 0, w: 0 });
     if (ok) ws.r++; else ws.w++;
 
-    // 生词本
+    // 生词本：答错不再自动加入，由用户在反馈卡片右上角「＋ 生词本」自己决定
     let note = '';
     if (quiz.mode === 'review') {
-      const b = save.book.find(x => x.en === w.en);
+      const rbook = getBookById(quiz.reviewBookId) || effectiveDefaultBook() || save.books[0];
+      const b = rbook ? rbook.words.find(x => x.en === w.en) : null;
       if (b) {
         if (ok) {
           b.right = (b.right || 0) + 1;
           if (b.right >= 2) {
-            removeBook(w.en);
+            removeFromBook(rbook, w.en);
             quiz.mastered.push(w);
-            note = '🎉 连续答对 2 次，已掌握并移出生词本！';
+            note = '🎉 连续答对 2 次，已掌握并移出生词本「' + escapeHtml(rbook.name) + '」！';
           } else {
             note = `📒 生词本进度 ${b.right}/2，再答对 ${2 - b.right} 次即可移出`;
           }
@@ -2708,10 +2958,7 @@
         }
       }
     } else if (ok) {
-      if (inBook(w.en)) note = '📒 这个词还在你的生词本里，继续巩固吧';
-    } else {
-      const added = addBook(w.en);
-      note = added ? '📒 已自动加入生词本' : '📒 已在生词本中';
+      if (isWordMarked(w.en)) note = '📒 这个词在你的生词本里，继续巩固吧';
     }
     persist();
     updateNav();
@@ -2766,8 +3013,8 @@
       : isStory ? (quiz.wrong === 0 ? '完美对话！' : '对话完成！')
       : (quiz.wrong === 0 ? '完美通关！' : '闯关完成！');
     const subtitle = isStory
-      ? (quiz.wrong === 0 ? `全部 ${total} 个填空都答对了，这段对话你完全掌握啦！` : `答对 ${quiz.correct} / ${total} 个填空，错词已经自动收进生词本啦。`)
-      : (quiz.wrong === 0 ? '全部答对，你就是单词小达人！' : `答对 ${quiz.correct} / ${total} 题，错词已经自动收进生词本啦。`);
+      ? (quiz.wrong === 0 ? `全部 ${total} 个填空都答对了，这段对话你完全掌握啦！` : `答对 ${quiz.correct} / ${total} 个填空，错词回顾在下方，想记的词在答题时点右上角「＋ 生词本」收藏。`)
+      : (quiz.wrong === 0 ? '全部答对，你就是单词小达人！' : `答对 ${quiz.correct} / ${total} 题，错词回顾在下方，想记的词在答题时点右上角「＋ 生词本」收藏。`);
 
     const masteredHtml = quiz.mastered.length
       ? `<div class="res-mastered">🎓 已掌握并移出生词本：${quiz.mastered.map(w => w.en).join('、')}</div>` : '';
@@ -3034,11 +3281,9 @@
     if (ok) ws.r++; else ws.w++;
     let note = '';
     if (ok) {
-      if (inBook(w.en)) note = '📒 这个词还在你的生词本里，继续巩固吧';
-    } else {
-      const added = addBook(w.en);
-      note = added ? '📒 已自动加入生词本' : '📒 已在生词本中';
+      if (isWordMarked(w.en)) note = '📒 这个词在你的生词本里，继续巩固吧';
     }
+    // 答错不再自动加入生词本：用户可点反馈卡片右上角「＋ 生词本」自己决定
     persist();
     updateNav();
     let pickText = '';
@@ -3141,6 +3386,7 @@
         if (w) speak(w.en);
         break;
       }
+      case 'fb-book':
       case 'word-book':
         toggleBook(el.dataset.bookEn || el.dataset.en); break;
       case 'modal-close':
@@ -3171,22 +3417,103 @@
         startPlay({ mode: 'scene', sceneId: quiz.sceneId }); break;
       case 'book-review':
         startReview(); break;
-      case 'book-clear':
-        if (save.book.length && window.confirm('确定清空生词本吗？')) {
-          save.book = [];
+      case 'book-select':
+        if (getBookById(el.dataset.id)) { state.bookViewId = el.dataset.id; renderBookPage(); }
+        break;
+      case 'book-default': {
+        const b = getBookById(el.dataset.id);
+        if (!b) break;
+        if (save.defaultBookId === b.id) { save.defaultBookId = null; toast('已取消默认生词本'); }
+        else { save.defaultBookId = b.id; toast('已把「' + b.name + '」设为默认生词本'); }
+        persist();
+        refreshAfterBookMetaChange();
+        break;
+      }
+      case 'book-new':
+        openBookNameModal('create'); break;
+      case 'book-rename':
+        if (getBookById(el.dataset.id)) openBookNameModal('rename', el.dataset.id);
+        break;
+      case 'book-name-save': {
+        const inp = document.getElementById('book-name-input');
+        const name = inp ? inp.value.trim().slice(0, 20) : '';
+        if (!name) { toast('请先输入生词本名称'); break; }
+        if (el.dataset.mode === 'rename') {
+          const b = getBookById(el.dataset.id);
+          if (!b) break;
+          if (save.books.some(x => x.id !== b.id && x.name === name)) { toast('已有同名生词本，换个名字吧'); break; }
+          b.name = name;
+          persist();
+          closeModal();
+          toast('已重命名为「' + name + '」');
+          refreshAfterBookMetaChange();
+        } else {
+          if (save.books.some(x => x.name === name)) { toast('已有同名生词本，换个名字吧'); break; }
+          const b = createBook(name);
+          if (!b) { toast('创建失败，换个名字试试'); break; }
+          state.bookViewId = b.id;
+          closeModal();
+          toast('已新建生词本「' + name + '」');
+          refreshAfterBookMetaChange();
+        }
+        break;
+      }
+      case 'book-delete': {
+        const b = getBookById(el.dataset.id);
+        if (!b || b.system) break;
+        if (!window.confirm('确定删除生词本「' + b.name + '」吗？里面的 ' + b.words.length + ' 个单词也会一起删除。')) break;
+        save.books = save.books.filter(x => x.id !== b.id);
+        if (save.defaultBookId === b.id) save.defaultBookId = null;
+        if (state.bookViewId === b.id) state.bookViewId = null;
+        persist();
+        toast('已删除「' + b.name + '」');
+        refreshAfterBookMetaChange();
+        break;
+      }
+      case 'book-clear': {
+        const b = getBookById(state.bookViewId);
+        if (b && b.words.length && window.confirm('确定清空生词本「' + b.name + '」里的 ' + b.words.length + ' 个单词吗？')) {
+          b.words = [];
           persist();
           renderBookPage();
           updateNav();
-          toast('生词本已清空');
+          toast('已清空「' + b.name + '」');
         }
         break;
-      case 'book-remove':
-        if (removeBook(el.dataset.en)) {
-          toast('已移出生词本');
+      }
+      case 'book-remove': {
+        const b = getBookById(state.bookViewId);
+        if (removeFromBook(b, el.dataset.en)) {
+          toast('已从「' + b.name + '」移出');
           renderBookPage();
           updateNav();
         }
         break;
+      }
+      case 'picker-toggle': {
+        const b = getBookById(el.dataset.book);
+        const en = el.dataset.en;
+        if (!b || !WORD_BY_EN[en]) break;
+        if (isInBook(b, en)) { removeFromBook(b, en); toast('已从「' + b.name + '」移出'); }
+        else { addToBook(b, en); toast('已加入「' + b.name + '」📒'); }
+        refreshAfterWordBookChange(en);
+        refreshAfterBookMetaChange();
+        break;
+      }
+      case 'picker-new-add': {
+        const en = el.dataset.en;
+        const inp = document.getElementById('picker-new-name');
+        const name = inp ? inp.value.trim().slice(0, 20) : '';
+        if (!name) { toast('请先输入生词本名称'); break; }
+        if (save.books.some(x => x.name === name)) { toast('已有同名生词本，换个名字吧'); break; }
+        const b = createBook(name);
+        if (!b) { toast('创建失败，换个名字试试'); break; }
+        addToBook(b, en);
+        toast('已新建「' + name + '」并加入 📒');
+        refreshAfterWordBookChange(en);
+        refreshAfterBookMetaChange();
+        break;
+      }
       case 'reset-all':
         if (window.confirm('确定重置全部学习数据吗？\n进度、生词本和统计数据都会被清空，且无法恢复。')) {
           save = defaultSave();
@@ -3217,8 +3544,15 @@
   }
 
   window.addEventListener('keydown', e => {
+    // 输入框里正常打字，不触发游戏快捷键；弹窗打开时只响应 Esc
+    const tgtTag = (e.target && e.target.tagName) || '';
+    if (tgtTag === 'INPUT' || tgtTag === 'TEXTAREA') return;
+    if ($('modal').classList.contains('show')) {
+      if (e.key === 'Escape') closeModal();
+      return;
+    }
     if (state.page === 'story') {
-      if (!$('modal').classList.contains('show')) storyKey(e);
+      storyKey(e);
       return;
     }
     if (state.page !== 'play') {
