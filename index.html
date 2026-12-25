@@ -7594,6 +7594,62 @@
   const audioPool = new Map();          // url -> 已预加载/播放过的 Audio（同一 URL 复用，不重复请求）
   const AUDIO_POOL_MAX = 200;
 
+  /* 整段下载再播放：欧路朗读接口支持 CORS，把整句 mp3 一次下载成 Blob 在本地播放，
+     避免“边下边播”在弱网/代理下播到一半断流停住（<audio> 流式加载中途卡死时不会触发 error，原重试逻辑够不着） */
+  const blobAudio = new Map();          // url -> { status:'loading'|'ok'|'err', blobUrl, promise, at }
+  const blobEls = new Map();            // url -> Blob 版 Audio（播放时复用，避免重复解码）
+  const BLOB_EL_MAX = 40;
+  function canFetchBlob(url) { return /^https:\/\/api\.frdic\.com\//i.test(url); }
+  function fetchBlobAudio(url) {
+    if (!canFetchBlob(url)) return Promise.resolve(null);
+    const c = blobAudio.get(url);
+    if (c && c.status === 'ok') return Promise.resolve(c.blobUrl);
+    if (c && c.status === 'loading') return c.promise;
+    if (c && c.status === 'err' && Date.now() - c.at < 20000) return Promise.resolve(null);
+    const entry = { status: 'loading', blobUrl: null, promise: null, at: Date.now() };
+    entry.promise = fetch(url, { referrerPolicy: 'no-referrer' })
+      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.blob(); })
+      .then(blob => {
+        if (!blob || blob.size < 256) throw new Error('empty audio');
+        const bu = URL.createObjectURL(blob);
+        blobAudio.delete(url); blobAudio.set(url, { status: 'ok', blobUrl: bu, promise: null, at: Date.now() });
+        if (blobAudio.size > AUDIO_POOL_MAX) {
+          for (const [k, v] of blobAudio) {
+            if (blobAudio.size <= AUDIO_POOL_MAX) break;
+            if (k === url) continue;
+            if (v.blobUrl) { try { URL.revokeObjectURL(v.blobUrl); } catch (e) { /* ignore */ } }
+            blobAudio.delete(k);
+          }
+        }
+        return bu;
+      })
+      .catch(() => { blobAudio.delete(url); blobAudio.set(url, { status: 'err', blobUrl: null, promise: null, at: Date.now() }); return null; });
+    blobAudio.set(url, entry);
+    return entry.promise;
+  }
+  function getBlobAudio(url, blobUrl) {
+    let a = blobEls.get(url);
+    if (a && a.error) { blobEls.delete(url); a.onended = null; a.onerror = null; a = null; }
+    if (!a) {
+      a = new Audio();
+      a.preload = 'auto';
+      a.src = blobUrl;
+      a._wqUrl = url;
+      blobEls.set(url, a);
+      if (blobEls.size > BLOB_EL_MAX) {
+        for (const [k, v] of blobEls) {
+          if (blobEls.size <= BLOB_EL_MAX) break;
+          if (v === currentAudio) continue;
+          blobEls.delete(k); v.onended = v.onerror = null;
+          try { v.pause(); } catch (e) { /* ignore */ }
+        }
+      }
+    } else {
+      blobEls.delete(url); blobEls.set(url, a);
+    }
+    return a;
+  }
+
   function audioUrlsFor(text) {
     const s = String(text || '').trim();
     if (!s) return null;
@@ -7614,6 +7670,7 @@
       a.preload = 'auto';
       try { a.referrerPolicy = 'no-referrer'; } catch (e) { /* ignore */ }
       a.src = url;
+      a._wqUrl = url;
       audioPool.set(url, a);
       if (audioPool.size > AUDIO_POOL_MAX) {           // 超出上限时淘汰最早的（保留正在播的）
         for (const [k, v] of audioPool) {
@@ -7649,6 +7706,15 @@
     const urls = audioUrlsFor(text);
     if (!urls) return;
     const url = urls[0];
+    if (canFetchBlob(url)) {                        // 整句：预先整段下载成 Blob
+      const c = blobAudio.get(url);
+      if (c && (c.status === 'ok' || c.status === 'loading')) return;
+      if (c && c.status === 'err' && Date.now() - c.at < 20000) return;
+      if (preloadQueue.indexOf(url) >= 0) return;
+      preloadQueue.push(url);
+      pumpPreload();
+      return;
+    }
     const existing = audioPool.get(url);
     if (existing && !existing.error && existing.readyState >= 2) return;   // 已缓冲好
     if (preloadQueue.indexOf(url) >= 0) return;                            // 已在队列里
@@ -7659,6 +7725,21 @@
   function pumpPreload() {
     while (preloadActive < PRELOAD_CONCURRENCY && preloadQueue.length) {
       const url = preloadQueue.shift();
+      if (canFetchBlob(url)) {
+        const c0 = blobAudio.get(url);
+        if (c0 && c0.status === 'ok') continue;
+        preloadActive++;
+        let done = false;
+        const finish = () => {
+          if (done) return; done = true;
+          clearTimeout(timer);
+          preloadActive = Math.max(0, preloadActive - 1);
+          pumpPreload();
+        };
+        const timer = setTimeout(finish, 6000);     // 超时先让出并发位；下载仍在后台完成并进缓存
+        fetchBlobAudio(url).then(finish, finish);
+        continue;
+      }
       const a0 = audioPool.get(url);
       if (a0 && !a0.error && a0.readyState >= 2) continue;
       preloadActive++;
@@ -7681,11 +7762,28 @@
 
   function stopSpeak() {
     speakSeq++;
+    stopStallWatch();
     if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
     try { if (TTS_OK) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     try {
       if (currentAudio) { currentAudio.onended = null; currentAudio.onerror = null; currentAudio.pause(); }
     } catch (e) { /* ignore */ }
+  }
+
+  /* 流式播放看门狗（用于不能整段下载的单词发音）：播放中若进度长时间不动（中途断流且无 error 事件），
+     判定为卡死 → 回调 onFail 走重试/兜底，而不是悄悄停住 */
+  let stallTimer = null;
+  function stopStallWatch() { if (stallTimer) { clearInterval(stallTimer); stallTimer = null; } }
+  function startStallWatch(a, seq, onFail) {
+    stopStallWatch();
+    let lastT = -1, lastMove = Date.now(), started = false;
+    stallTimer = setInterval(() => {
+      if (seq !== speakSeq || currentAudio !== a || a.ended || a.error) { stopStallWatch(); return; }
+      if (!started) { if (!a.paused) { started = true; lastT = a.currentTime; lastMove = Date.now(); } else { lastMove = Date.now(); } return; }
+      if (a.paused) { lastMove = Date.now(); return; }             // 被暂停（用户操作/切句）：不算卡住
+      if (a.currentTime > lastT + 0.02) { lastT = a.currentTime; lastMove = Date.now(); return; }
+      if (Date.now() - lastMove > 2200) { stopStallWatch(); onFail(); }
+    }, 400);
   }
 
   let speakUserStamp = 0;          // 用户主动触发朗读的计数（自动朗读的定时器据此判断是否该让位）
@@ -7716,6 +7814,9 @@
   }
 
   // 用 speechSynthesis 朗读；1.5 秒内没开始发声或报错则调用 onFail
+  // 注意：utterance 必须保留全局引用（部分 Chrome/Edge 版本会在 GC 后把正在读的句子掐断），
+  // 并且用看门狗检测“没触发 onend 就悄悄停了”（读一半突然停）→ 回退到在线整句音频把整句读完
+  let ttsKeepAlive = [];
   function speakTTS(str, voice, seq, onFail) {
     if (!TTS_OK) return false;
     try {
@@ -7724,20 +7825,46 @@
       u.rate = 0.9;
       u.pitch = 1;
       if (voice) u.voice = voice;
-      let started = false, done = false;
-      const clearT = () => { if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; } };
+      let started = false, done = false, startedAt = 0, silentTicks = 0, watch = null, keep = null;
+      const clearAll = () => {
+        if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
+        if (watch) { clearInterval(watch); watch = null; }
+        if (keep) { clearInterval(keep); keep = null; }
+      };
       const fail = () => {
         if (done) return;
-        done = true; clearT();
-        if (seq === speakSeq) onFail();
+        done = true; clearAll();
+        if (seq === speakSeq) {
+          try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+          onFail();
+        }
       };
-      u.onstart = () => { started = true; clearT(); };
-      u.onend = () => { done = true; clearT(); };
+      u.onstart = () => {
+        started = true; startedAt = Date.now();
+        if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
+        watch = setInterval(() => {
+          if (done || seq !== speakSeq) { clearAll(); return; }
+          let speaking = false, pending = false, paused = false;
+          try { speaking = window.speechSynthesis.speaking; pending = window.speechSynthesis.pending; paused = window.speechSynthesis.paused; } catch (e) { /* ignore */ }
+          if (paused) { silentTicks = 0; return; }
+          if (!speaking && !pending) {
+            silentTicks++;
+            if (silentTicks >= 3 && Date.now() - startedAt > 300) fail();   // 没走 onend 就停了 → 回退在线音频重读整句
+          } else silentTicks = 0;
+        }, 450);
+        // 长句保活：Chrome 桌面端约 15 秒会截断长语音，定期 pause/resume 可续上（短句不会触发）
+        keep = setInterval(() => {
+          if (done || seq !== speakSeq) { clearAll(); return; }
+          try { if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) { window.speechSynthesis.pause(); window.speechSynthesis.resume(); } } catch (e) { /* ignore */ }
+        }, 10000);
+      };
+      u.onend = () => { if (done) return; done = true; clearAll(); };
       u.onerror = fail;
+      ttsKeepAlive.push(u); if (ttsKeepAlive.length > 6) ttsKeepAlive.shift();
       window.speechSynthesis.speak(u);
       ttsTimer = setTimeout(() => {
         if (!started && !done && seq === speakSeq) {
-          done = true; ttsTimer = null;
+          done = true; clearAll();
           try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
           onFail();
         }
@@ -7748,6 +7875,32 @@
 
   function playAudioUrl(url, seq, onFail) {
     try {
+      // ① 欧路整句：先整段下载成 Blob 再播（本地播放不会中途断流）
+      if (canFetchBlob(url)) {
+        stopStallWatch();
+        fetchBlobAudio(url).then(bu => {
+          if (seq !== speakSeq) return;
+          if (!bu) { onFail(); return; }
+          try {
+            const a = getBlobAudio(url, bu);
+            if (currentAudio && currentAudio !== a) {
+              currentAudio.onended = null; currentAudio.onerror = null;
+              currentAudio.pause();
+            }
+            currentAudio = a;
+            a.onended = null;
+            let settled = false;
+            const fail = () => { if (settled) return; settled = true; if (seq === speakSeq) onFail(); };
+            a.onerror = fail;
+            try { if (a.currentTime > 0) a.currentTime = 0; } catch (e) { /* ignore */ }
+            if (!a.paused) a.pause();
+            const p = a.play();
+            if (p && typeof p.catch === 'function') p.catch(fail);
+          } catch (e) { if (seq === speakSeq) onFail(); }
+        });
+        return true;
+      }
+      // ② 其它（有道单词等）：流式播放 + 卡住看门狗
       const a = getPooledAudio(url);
       if (currentAudio && currentAudio !== a) {
         currentAudio.onended = null; currentAudio.onerror = null;
@@ -7756,10 +7909,12 @@
       currentAudio = a;
       a.onended = null; a.onerror = null;
       let settled = false;
-      const fail = () => { if (settled) return; settled = true; if (seq === speakSeq) onFail(); };
+      const fail = () => { if (settled) return; settled = true; stopStallWatch(); if (seq === speakSeq) onFail(); };
       a.onerror = fail;
+      a.onended = () => { if (currentAudio === a) stopStallWatch(); };
       try { if (a.readyState > 0 && a.currentTime > 0) a.currentTime = 0; } catch (e) { /* ignore */ }
       if (!a.paused) a.pause();
+      startStallWatch(a, seq, fail);
       const p = a.play();
       if (p && typeof p.catch === 'function') p.catch(fail);
       return true;
