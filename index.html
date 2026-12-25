@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
 <title>词游世界 · 场景背单词小游戏</title>
+<link rel="preconnect" href="https://api.frdic.com" />
+<link rel="preconnect" href="https://dict.youdao.com" />
 <style>
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; padding:0; }
@@ -1552,15 +1554,94 @@
   }
 
   let speakSeq = 0;
-  let speakAudio = null;
   let ttsTimer = null;
+  let currentAudio = null;
+  const audioPool = new Map();          // url -> 已预加载/播放过的 Audio（同一 URL 复用，不重复请求）
+  const AUDIO_POOL_MAX = 140;
+
+  function audioUrlsFor(text) {
+    const s = String(text || '').trim();
+    if (!s) return null;
+    const singleWord = /^[A-Za-z][A-Za-z'-]*$/.test(s);
+    const shortPhrase = !singleWord && /^[A-Za-z][A-Za-z' -]*$/.test(s) && s.length <= 24;
+    const youdaoUrl = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(s) + '&type=1';
+    const eudicUrl = 'https://api.frdic.com/api/v2/speech/speakweb?langid=en&voicename=English_(US)&txt=' + encodeURIComponent(s);
+    if (singleWord) return [youdaoUrl, eudicUrl];
+    if (shortPhrase) return [eudicUrl, youdaoUrl];
+    return [eudicUrl];
+  }
+
+  function getPooledAudio(url) {
+    let a = audioPool.get(url);
+    if (a && a.error) { audioPool.delete(url); a.onended = null; a.onerror = null; a = null; }
+    if (!a) {
+      a = new Audio();
+      a.preload = 'auto';
+      try { a.referrerPolicy = 'no-referrer'; } catch (e) { /* ignore */ }
+      a.src = url;
+      audioPool.set(url, a);
+      if (audioPool.size > AUDIO_POOL_MAX) {           // 超出上限时淘汰最早的（保留正在播的）
+        for (const [k, v] of audioPool) {
+          if (audioPool.size <= AUDIO_POOL_MAX) break;
+          if (v === currentAudio) continue;
+          audioPool.delete(k); v.onended = v.onerror = null;
+          try { v.pause(); } catch (e) { /* ignore */ }
+        }
+      }
+    }
+    return a;
+  }
+
+  /* 预加载队列：并发太多时欧路接口会把后面的请求排队（实测 >6 并发就变慢），
+     所以限制并发数为 4，并按顺序（先对话句子、后单词）提前把音频缓冲好 */
+  const PRELOAD_CONCURRENCY = 4;
+  const preloadQueue = [];
+  let preloadActive = 0;
+
+  function resetPreloadQueue() { preloadQueue.length = 0; }
+
+  function preloadSpeak(text) {
+    if (audio.muted || !text) return;
+    if (pickLocalEnVoice()) return;                 // 有本地英文语音时无需预加载
+    const urls = audioUrlsFor(text);
+    if (!urls) return;
+    const url = urls[0];
+    const existing = audioPool.get(url);
+    if (existing && !existing.error && existing.readyState >= 2) return;   // 已缓冲好
+    if (preloadQueue.indexOf(url) >= 0) return;                            // 已在队列里
+    preloadQueue.push(url);
+    pumpPreload();
+  }
+
+  function pumpPreload() {
+    while (preloadActive < PRELOAD_CONCURRENCY && preloadQueue.length) {
+      const url = preloadQueue.shift();
+      const a0 = audioPool.get(url);
+      if (a0 && !a0.error && a0.readyState >= 2) continue;
+      preloadActive++;
+      const a = getPooledAudio(url);
+      let done = false;
+      const finish = () => {
+        if (done) return; done = true;
+        a.removeEventListener('loadeddata', finish);
+        a.removeEventListener('error', finish);
+        clearTimeout(timer);
+        preloadActive = Math.max(0, preloadActive - 1);
+        pumpPreload();
+      };
+      const timer = setTimeout(finish, 5000);
+      a.addEventListener('loadeddata', finish);
+      a.addEventListener('error', finish);
+      if (a.readyState >= 2 || a.error) finish();
+    }
+  }
 
   function stopSpeak() {
     speakSeq++;
     if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
     try { if (TTS_OK) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     try {
-      if (speakAudio) { speakAudio.onended = null; speakAudio.onerror = null; speakAudio.pause(); }
+      if (currentAudio) { currentAudio.onended = null; currentAudio.onerror = null; currentAudio.pause(); }
     } catch (e) { /* ignore */ }
   }
 
@@ -1573,7 +1654,7 @@
     // ① 本地英文语音
     const localVoice = pickLocalEnVoice();
     if (localVoice && speakTTS(str, localVoice, seq, () => playOnline(str, seq))) return;
-    // ② 在线发音
+    // ② 在线发音（优先使用预加载好的 Audio）
     playOnline(str, seq);
   }
 
@@ -1610,15 +1691,18 @@
 
   function playAudioUrl(url, seq, onFail) {
     try {
-      if (!speakAudio) speakAudio = new Audio();
-      const a = speakAudio;
-      try { a.referrerPolicy = 'no-referrer'; } catch (e) { /* ignore */ }
+      const a = getPooledAudio(url);
+      if (currentAudio && currentAudio !== a) {
+        currentAudio.onended = null; currentAudio.onerror = null;
+        currentAudio.pause();
+      }
+      currentAudio = a;
       a.onended = null; a.onerror = null;
-      a.pause();
       let settled = false;
       const fail = () => { if (settled) return; settled = true; if (seq === speakSeq) onFail(); };
       a.onerror = fail;
-      a.src = url;
+      try { if (a.readyState > 0 && a.currentTime > 0) a.currentTime = 0; } catch (e) { /* ignore */ }
+      if (!a.paused) a.pause();
       const p = a.play();
       if (p && typeof p.catch === 'function') p.catch(fail);
       return true;
@@ -1627,25 +1711,18 @@
 
   function playOnline(str, seq) {
     if (seq !== speakSeq) return;
-    const singleWord = /^[A-Za-z][A-Za-z'-]*$/.test(str);                                  // 纯单词，如 luggage
-    const shortPhrase = !singleWord && /^[A-Za-z][A-Za-z' -]*$/.test(str) && str.length <= 24;
-    const youdaoUrl = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(str) + '&type=1';
-    const eudicUrl = 'https://api.frdic.com/api/v2/speech/speakweb?langid=en&voicename=English_(US)&txt=' + encodeURIComponent(str);
+    const urls = audioUrlsFor(str);
+    if (!urls) return;
     // 最终兜底：系统语音合成（远程语音可用时）
     const ttsFallback = () => {
       const v = pickAnyEnVoice();
       if (v) speakTTS(str, v, seq, () => {});
     };
-    if (singleWord) {
-      // 单词：有道词典发音最全（234/234 实测可用），失败再用欧路
-      playAudioUrl(youdaoUrl, seq, () => playAudioUrl(eudicUrl, seq, ttsFallback));
-    } else if (shortPhrase) {
-      // 短短语：欧路 → 有道 → 语音合成
-      playAudioUrl(eudicUrl, seq, () => playAudioUrl(youdaoUrl, seq, ttsFallback));
-    } else {
-      // 整句：欧路朗读接口（全部对话句 248/248 实测可用）→ 语音合成兜底
-      playAudioUrl(eudicUrl, seq, ttsFallback);
-    }
+    const tryAt = (i) => {
+      if (i >= urls.length) { ttsFallback(); return; }
+      playAudioUrl(urls[i], seq, () => tryAt(i + 1));
+    };
+    tryAt(0);
   }
 
   function updateSoundBtn() {
@@ -2174,6 +2251,11 @@
     quiz.idx = 0; quiz.score = 0; quiz.combo = 0; quiz.maxCombo = 0;
     quiz.correct = 0; quiz.wrong = 0; quiz.wrongWords = []; quiz.mastered = [];
     quiz.startTime = Date.now(); quiz.elapsed = 0; quiz.fb = null; quiz.stars = 0; quiz.acc = 0;
+    // 预加载本关单词发音：听力 / 看词选义题自动朗读、点 🔊 都能立刻出声
+    resetPreloadQueue();
+    if (!pickLocalEnVoice()) {
+      words.forEach(w => preloadSpeak(w.en));
+    }
     go('play');
     renderQuestion();
   }
@@ -2190,6 +2272,7 @@
   function exitPlay() {
     stopTimer();
     stopSpeak();
+    resetPreloadQueue();
     quiz.phase = 'idle';
     if (quiz.mode === 'scene') {
       const u = SCENE_BY_ID[quiz.sceneId];
@@ -2259,7 +2342,7 @@
     if (q.type === 'listen' || q.type === 'en2cn') {
       setTimeout(() => {
         if (state.page === 'play' && quiz.phase === 'asking' && quiz.questions[quiz.idx] === q) speak(q.word.en);
-      }, 350);
+      }, 120);
     }
   }
 
@@ -2553,6 +2636,7 @@
   /* ---------- 结算 ---------- */
   function finishQuiz() {
     stopTimer();
+    resetPreloadQueue();
     const total = quiz.questions.length;
     const acc = total ? quiz.correct / total : 0;
     const stars = quiz.wrong <= Math.floor(total * 0.1) ? 3 : (acc >= 0.65 ? 2 : 1);
@@ -2667,6 +2751,12 @@
       const tok = parseTokens(l.en).find(p => p.t === 'tok');
       return { word: WORD_BY_EN[tok.en], type: 'story' };
     });
+    // 预加载本段对话所有句子 + 本章单词的在线发音（并发上限 4，按句子顺序排队）：点「继续」即可秒播
+    resetPreloadQueue();
+    if (!pickLocalEnVoice()) {
+      story.lines.forEach(l => preloadSpeak(plainLine(l.en)));
+      (scene.words || []).forEach(w => preloadSpeak(w.en));
+    }
     go('story');
     storyAdvance();
   }
@@ -2674,6 +2764,7 @@
   function storyExit() {
     stopTimer();
     stopSpeak();
+    resetPreloadQueue();
     dlg.phase = 'idle';
     const u = SCENE_BY_ID[dlg.sceneId];
     if (u && u.isIelts) { renderSubPage(u.subId); go('sub'); return; }
@@ -2796,7 +2887,7 @@
       const text = plainLine(line.en);
       setTimeout(() => {
         if (state.page === 'story' && dlg.revealed === lineIdx + 1 && dlg.phase === 'read') speak(text);
-      }, 220);
+      }, 70);
       scrollStoryToEnd();
     }
   }
@@ -2855,12 +2946,13 @@
     renderStoryPage();
     scrollStoryToEnd();
     const lineText = plainLine(q.line.en);
-    setTimeout(() => { if (state.page === 'story' && dlg.phase === 'feedback') speak(lineText); }, 250);
+    setTimeout(() => { if (state.page === 'story' && dlg.phase === 'feedback') speak(lineText); }, 100);
   }
 
   function finishStory() {
     stopTimer();
     stopSpeak();
+    resetPreloadQueue();
     dlg.phase = 'done';
     const total = quiz.questions.length;
     const acc = total ? quiz.correct / total : 0;
