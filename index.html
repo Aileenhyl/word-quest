@@ -1453,7 +1453,7 @@
   /* ---------- 英文朗读 ----------
    * 策略：① 有本地英文语音（离线可用：macOS / iOS / Android / 装了英文语音包的 Windows）→ speechSynthesis
    *       ② 没有本地英文语音，或语音合成失败 / 1.5 秒没出声 → 在线发音：
-   *          百度翻译 TTS（整句、单词都行，国内直连）→ 有道词典发音（单词）→ 系统语音兜底
+   *          欧路词典朗读接口（单词、整句都行，国内直连）→ 有道词典发音（单词/短语）→ 系统语音兜底
    * 这样在国内默认浏览器（没有英文语音甚至没有 speechSynthesis）里也能正常出声。
    */
   const TTS_OK = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
@@ -1554,29 +1554,6 @@
     } catch (e) { return false; }
   }
 
-  function playChunks(chunks, seq, onAllFailed) {
-    if (seq !== speakSeq) return;
-    try {
-      if (!speakAudio) speakAudio = new Audio();
-      const a = speakAudio;
-      try { a.referrerPolicy = 'no-referrer'; } catch (e) { /* ignore */ }
-      a.onended = null; a.onerror = null;
-      a.pause();
-      let idx = 0, failed = false;
-      const onErr = () => { if (failed) return; failed = true; a.onerror = null; a.onended = null; if (seq === speakSeq) onAllFailed(); };
-      const playNext = () => {
-        if (seq !== speakSeq || idx >= chunks.length) return;
-        const text = chunks[idx++];
-        a.src = 'https://fanyi.baidu.com/gettts?lan=en&text=' + encodeURIComponent(text) + '&spd=3&source=web';
-        a.onerror = onErr;
-        a.onended = () => { a.onerror = null; playNext(); };
-        const p = a.play();
-        if (p && typeof p.catch === 'function') p.catch(onErr);
-      };
-      playNext();
-    } catch (e) { onAllFailed(); }
-  }
-
   function playOnline(str, seq) {
     if (seq !== speakSeq) return;
     const isWord = /^[A-Za-z][A-Za-z' -]*$/.test(str) && str.length <= 24;
@@ -1585,22 +1562,13 @@
       const v = pickAnyEnVoice();
       if (v) speakTTS(str, v, seq, () => {});
     };
-    // 单词兜底：有道词典发音
+    // 单词 / 短语兜底：有道词典发音（对长句不支持，所以只用于短文本）
     const youdao = () => {
       if (isWord) playAudioUrl('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(str) + '&type=1', seq, ttsFallback);
       else ttsFallback();
     };
-    // 首选：百度翻译 TTS（整句可读；长句按 120 字符切段）
-    const chunks = [];
-    let rest = str;
-    while (rest.length > 120) {
-      let cut = rest.lastIndexOf(' ', 120);
-      if (cut < 40) cut = 120;
-      chunks.push(rest.slice(0, cut).trim());
-      rest = rest.slice(cut).trim();
-    }
-    if (rest) chunks.push(rest);
-    playChunks(chunks, seq, youdao);
+    // 首选：欧路词典朗读接口（单词和整句都支持，实测浏览器直接可播）
+    playAudioUrl('https://api.frdic.com/api/v2/speech/speakweb?langid=en&voicename=English_(US)&txt=' + encodeURIComponent(str), seq, youdao);
   }
 
   function updateSoundBtn() {
