@@ -338,6 +338,32 @@
   .dlg-dock .fb{ margin-top:0; box-shadow:0 16px 40px rgba(35,41,70,0.2); }
   .dlg-dock .btn.big{ box-shadow:0 10px 24px rgba(108,92,231,0.4), inset 0 1px 0 rgba(255,255,255,0.25); }
 
+  /* ---------- 雅思词库（大类 → 小类 → 章节） ---------- */
+  .soon-tag{ display:inline-block; font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; background:#eef1fa; color:#8b93b5; vertical-align:middle; margin-left:2px; }
+  .bank-card.soon, .sub-card.soon{ opacity:.74; border-style:dashed; }
+  .bank-card.soon::before, .sub-card.soon::before{ opacity:.45; }
+  .bank-sub{ font-weight:800; color:#5a6488; }
+  .ielts-title{ margin-top:32px; }
+  .chapter-list{ display:grid; gap:10px; }
+  .chapter-row{ display:flex; align-items:center; gap:12px; background:#fff; border-radius:18px; padding:12px 14px; box-shadow:0 4px 14px rgba(35,41,70,0.05); }
+  .ch-no{ width:36px; height:36px; flex:none; border-radius:12px; display:grid; place-items:center; font-weight:900; font-size:15px; color:#fff; background:linear-gradient(135deg,var(--c,#8b5cf6),#6c5ce7); }
+  .ch-main{ flex:1; min-width:0; }
+  .ch-title{ font-size:16px; font-weight:900; }
+  .ch-meta{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px; font-size:12.5px; font-weight:800; color:#5a6488; }
+  .ch-meta .stars .st{ font-size:13px; }
+  .ch-learned{ color:#8b93b5; }
+  .ch-btns{ display:flex; gap:8px; flex:none; }
+  .ch-btn{ padding:9px 12px !important; font-size:13.5px !important; border-radius:12px !important; }
+  .ch-words-list{ display:grid; gap:10px; }
+  .ch-words{ background:#fff; border-radius:18px; box-shadow:0 4px 14px rgba(35,41,70,0.05); overflow:hidden; }
+  .ch-words > summary{ cursor:pointer; padding:14px 18px; font-weight:900; font-size:15px; list-style:none; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .ch-words > summary::-webkit-details-marker{ display:none; }
+  .ch-words > summary::before{ content:'▸'; color:#8b7cf6; font-weight:900; transition:transform .15s; }
+  .ch-words[open] > summary::before{ transform:rotate(90deg); }
+  .ch-words-no{ font-size:12px; font-weight:800; background:#eef0ff; color:#5a4bd6; padding:2px 8px; border-radius:999px; }
+  .ch-words-count{ margin-left:auto; font-size:12px; color:#8b93b5; font-weight:700; }
+  .ch-words .word-list{ padding:0 12px 12px; }
+
   /* ---------- 响应式 ---------- */
   @media (max-width:760px){
     .stats-grid{ grid-template-columns:repeat(2,1fr); }
@@ -383,6 +409,11 @@
     .story-head{ padding:10px 12px; }
     .sb-btns{ width:100%; }
     .sb-btns .btn{ flex:1; }
+    .chapter-row{ flex-wrap:wrap; padding:12px; }
+    .ch-btns{ width:100%; }
+    .ch-btns .ch-btn{ flex:1; }
+    .ch-no{ width:32px; height:32px; font-size:14px; }
+    .ielts-title{ margin-top:26px; }
   }
 </style>
 </head>
@@ -404,6 +435,8 @@
   <section class="page" id="page-scene"></section>
   <section class="page" id="page-play"></section>
   <section class="page" id="page-story"></section>
+  <section class="page" id="page-bank"></section>
+  <section class="page" id="page-sub"></section>
   <section class="page" id="page-result"></section>
   <section class="page" id="page-book"></section>
 </main>
@@ -411,6 +444,7 @@
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="modal-card" id="modal-card"></div></div>
 
+<script src="ielts-data.js"></script>
 <script>
 (() => {
   'use strict';
@@ -1367,7 +1401,44 @@
   });
   const WORD_BY_EN = {};
   ALL_WORDS.forEach(w => { WORD_BY_EN[w.en] = w; });
-  function sceneOf(w) { return SCENE_BY_ID[w.sceneId]; }
+  const LIFE_WORD_COUNT = ALL_WORDS.length;
+
+  /* ---------- 雅思词库（数据在 ielts-data.js）----------
+   * 大类 bank → 小类 sub → 章节 chapter（= 15 词 + 1 段对话 + 1 章闯关）
+   * 每个章节注册成一个「虚拟场景」放进 SCENE_BY_ID，直接复用现有的闯关 / 对话引擎。
+   */
+  const IELTS_BANKS = (window.IELTS_BANKS && Array.isArray(window.IELTS_BANKS)) ? window.IELTS_BANKS : [];
+  const IELTS_BANK_BY_ID = {};
+  const IELTS_SUB_BY_ID = {};
+  let IELTS_BUILT_CHAPTERS = 0;
+  IELTS_BANKS.forEach(bank => {
+    IELTS_BANK_BY_ID[bank.id] = bank;
+    bank.subs.forEach(sub => {
+      IELTS_SUB_BY_ID[sub.id] = { sub, bank };
+      sub.chapters.forEach((ch, i) => {
+        const unitId = 'ielts-' + bank.id + '-' + sub.id + '-' + String(i + 1).padStart(2, '0');
+        ch.id = unitId; ch.no = i + 1;
+        const unit = {
+          id: unitId, name: sub.name + ' · ' + ch.title, en: ch.en, emoji: sub.emoji, color: sub.color,
+          desc: ch.title, words: ch.words, story: ch.story,
+          isIelts: true, bankId: bank.id, subId: sub.id, chapterNo: i + 1,
+        };
+        ch.unit = unit;
+        SCENE_BY_ID[unitId] = unit;
+        IELTS_BUILT_CHAPTERS++;
+        ch.words.forEach(w => {
+          w.sceneId = unitId;
+          if (!WORD_BY_EN[w.en]) { WORD_BY_EN[w.en] = w; ALL_WORDS.push(w); }
+        });
+      });
+    });
+  });
+  function findSub(subId) { return IELTS_SUB_BY_ID[subId] || null; }
+  function sceneOf(w) {
+    const u = SCENE_BY_ID[w.sceneId];
+    if (u && u.isIelts) return { emoji: u.emoji, name: '雅思 · ' + IELTS_SUB_BY_ID[u.subId].sub.name, color: u.color };
+    return u;
+  }
 
   /* =====================================================================
    *  存档
@@ -1739,11 +1810,31 @@
       </div>
     </button>`;
 
+    const ieltsSubTotal = IELTS_BANKS.reduce((a, b) => a + b.subs.length, 0);
+    const ieltsWordTotal = total - LIFE_WORD_COUNT;
+    const bankCards = IELTS_BANKS.map(b => {
+      const chTotal = b.subs.reduce((a, s) => a + s.chapters.length, 0);
+      const words = b.subs.flatMap(s => s.chapters.flatMap(c => c.words));
+      const learnedN = words.filter(w => save.words[w.en]).length;
+      const ready = chTotal > 0;
+      return `<button type="button" class="scene-card bank-card ${ready ? '' : 'soon'}" data-act="bank-open" data-id="${b.id}" style="--c:${b.color}">
+        <div class="scene-emoji" style="background:${b.color}1c">${b.emoji}</div>
+        <div class="scene-info">
+          <div class="scene-name">${b.name} <span class="scene-en">${b.en}</span>${ready ? '' : ' <span class="soon-tag">制作中</span>'}</div>
+          <div class="scene-desc">${b.desc}</div>
+          <div class="scene-meta">
+            <span class="bank-sub">${b.subs.length} 个小类${ready ? ' · ' + chTotal + ' 章 · ' + words.length + ' 词' : ''}</span>
+            <span class="scene-learned">${ready ? '已学 ' + learnedN + '/' + words.length : '敬请期待'}</span>
+          </div>
+        </div>
+      </button>`;
+    }).join('');
+
     $('page-home').innerHTML = `
       <div class="hero">
         <div class="hero-text">
           <h1>嗨，今天想逛哪个场景？👋</h1>
-          <p>在生活场景里演对话、闯关卡记单词，答错的词会自动收进生词本。</p>
+          <p>生活场景 + 雅思词库，演对话、闯关卡记单词，答错的词会自动收进生词本。</p>
         </div>
         <div class="hero-progress">
           <div class="hp-row"><span>${lv.name}</span><b>${mastered} / ${total}</b></div>
@@ -1757,8 +1848,10 @@
         <div class="stat-card clickable" data-act="nav-book"><div class="stat-ico">📒</div><div><div class="stat-num">${save.book.length}</div><div class="stat-label">生词本</div></div></div>
         <div class="stat-card"><div class="stat-ico">🔥</div><div><div class="stat-num">${activeStreak()} <small>天</small></div><div class="stat-label">连续打卡 · 正确率 ${acc}%</div></div></div>
       </div>
-      <div class="section-title"><h2>🗺️ 场景闯关</h2><span>${SCENES.length} 个场景 · ${total} 个单词 · ${SCENES.filter(s => s.story).length} 段情景对话</span></div>
+      <div class="section-title"><h2>🗣️ 生活场景</h2><span>${SCENES.length} 个场景 · ${LIFE_WORD_COUNT} 个单词 · ${SCENES.filter(s => s.story).length} 段情景对话</span></div>
       <div class="scene-grid">${randomCard}${sceneCards}</div>
+      <div class="section-title ielts-title"><h2>🎓 雅思词库</h2><span>${IELTS_BANKS.length} 大类 · ${ieltsSubTotal} 小类（目标 3500 词）· 已上线 ${IELTS_BUILT_CHAPTERS} 章 / ${ieltsWordTotal} 词</span></div>
+      <div class="scene-grid">${bankCards}</div>
       <div class="home-foot"><button type="button" class="link-btn" data-act="reset-all">🗑 重置全部学习数据</button></div>
     `;
   }
@@ -1804,6 +1897,127 @@
       </div>
       <div class="section-title"><h2>📖 场景词表</h2><span>共 ${s.words.length} 个单词 · 点单词看词义延伸 · 点 🔊 听发音 · 点 📒 收藏</span></div>
       <div class="word-list">${s.words.map(wordRowHtml).join('')}</div>
+    `;
+  }
+
+  /* =====================================================================
+   *  雅思词库：大类页 → 小类页（章节列表 + 词表）
+   * ===================================================================== */
+  function renderBankPage(bankId) {
+    const bank = IELTS_BANK_BY_ID[bankId];
+    if (!bank) { renderHome(); go('home'); return; }
+    state.bankId = bankId;
+    const words = bank.subs.flatMap(s => s.chapters.flatMap(c => c.words));
+    const learnedN = words.filter(w => save.words[w.en]).length;
+    const chTotal = bank.subs.reduce((a, s) => a + s.chapters.length, 0);
+    const subCards = bank.subs.map(sub => {
+      const chCount = sub.chapters.length;
+      const subWords = sub.chapters.flatMap(c => c.words);
+      const subLearned = subWords.filter(w => save.words[w.en]).length;
+      const ready = chCount > 0;
+      let starsGot = 0;
+      sub.chapters.forEach(c => { const p = save.progress[c.id] || {}; starsGot += (p.storyStars || 0) + (p.stars || 0); });
+      return `<button type="button" class="scene-card sub-card ${ready ? '' : 'soon'}" data-act="sub-open" data-id="${sub.id}" style="--c:${sub.color || bank.color}">
+        <div class="scene-emoji" style="background:${(sub.color || bank.color)}1c">${sub.emoji}</div>
+        <div class="scene-info">
+          <div class="scene-name">${sub.name} <span class="scene-en">${sub.en || ''}</span>${ready ? '' : ' <span class="soon-tag">制作中</span>'}</div>
+          <div class="scene-desc">${sub.desc || bank.desc}</div>
+          <div class="scene-meta">
+            ${ready
+              ? `<span class="bank-sub">💬 ${chCount} 章 · 📖 ${subWords.length} 词 · ⭐ ${starsGot}/${chCount * 6}</span><span class="scene-learned">已学 ${subLearned}/${subWords.length}</span>`
+              : '<span class="scene-learned">敬请期待</span>'}
+          </div>
+        </div>
+      </button>`;
+    }).join('');
+    $('page-bank').innerHTML = `
+      <button type="button" class="back-btn" data-act="nav-home">← 返回首页</button>
+      <div class="scene-banner" style="--c:${bank.color}">
+        <div class="sb-emoji" style="background:${bank.color}1c">${bank.emoji}</div>
+        <div class="sb-info">
+          <h1>${bank.name}<span class="sb-en">${bank.en} · 雅思词库</span></h1>
+          <p>${bank.desc}</p>
+          <div class="sb-meta">
+            <span>🎯 小类 <b>${bank.subs.length}</b></span>
+            <span>💬 对话 <b>${chTotal}</b> 章</span>
+            <span>📖 单词 <b>${words.length}</b></span>
+            <span>已学 <b>${learnedN}/${words.length}</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="section-title"><h2>📚 小类话题</h2><span>选一个小类，里面是按章节编排的情景对话 + 单词闯关</span></div>
+      <div class="scene-grid">${subCards}</div>
+    `;
+  }
+
+  function renderSubPage(subId) {
+    const found = findSub(subId);
+    if (!found) { renderHome(); go('home'); return; }
+    const { bank, sub } = found;
+    state.bankId = bank.id; state.subId = sub.id;
+    const allWords = sub.chapters.flatMap(c => c.words);
+    const learnedN = allWords.filter(w => save.words[w.en]).length;
+    const chCount = sub.chapters.length;
+    const color = sub.color || bank.color;
+    // 「继续学习」：优先找第一个对话没拿满 3★ 的章节；全部对话满分后，找第一个闯关没满 3★ 的章节
+    let nextIdx = 0, nextAct = 'story-start', nextLabel = '继续学习';
+    let foundStory = -1, foundQuiz = -1;
+    for (let i = 0; i < chCount; i++) {
+      const p = save.progress[sub.chapters[i].id] || {};
+      if (foundStory < 0 && (p.storyStars || 0) < 3) foundStory = i;
+      if (foundQuiz < 0 && (p.stars || 0) < 3) foundQuiz = i;
+    }
+    if (foundStory >= 0) { nextIdx = foundStory; nextAct = 'story-start'; nextLabel = '继续学习'; }
+    else if (foundQuiz >= 0) { nextIdx = foundQuiz; nextAct = 'scene-start'; nextLabel = '继续闯关'; }
+    else { nextIdx = 0; nextAct = 'story-start'; nextLabel = '再学一遍'; }
+    const chapterRows = sub.chapters.map((ch, i) => {
+      const p = save.progress[ch.id] || {};
+      const learned = ch.words.filter(w => save.words[w.en]).length;
+      return `<div class="chapter-row" style="--c:${color}">
+        <div class="ch-no">${i + 1}</div>
+        <div class="ch-main">
+          <div class="ch-title">${ch.title} <span class="scene-en">${ch.en}</span></div>
+          <div class="ch-meta">
+            <span class="stars" title="情景对话">💬 ${starHtml(p.storyStars || 0)}</span>
+            <span class="stars" title="单词闯关">🎯 ${starHtml(p.stars || 0)}</span>
+            <span class="ch-learned">已学 ${learned}/15</span>
+          </div>
+        </div>
+        <div class="ch-btns">
+          <button type="button" class="btn small ch-btn" data-act="story-start" data-id="${ch.id}" style="background:linear-gradient(135deg,${color},${color}cc);box-shadow:0 4px 12px ${color}44">💬 对话</button>
+          <button type="button" class="btn small ghost ch-btn" data-act="scene-start" data-id="${ch.id}">🎯 闯关</button>
+        </div>
+      </div>`;
+    }).join('');
+    const wordGroups = sub.chapters.map((ch, i) => `<details class="ch-words">
+      <summary><span class="ch-words-no">第 ${i + 1} 章</span> ${ch.title} <span class="scene-en">${ch.en}</span><span class="ch-words-count">15 词</span></summary>
+      <div class="word-list">${ch.words.map(wordRowHtml).join('')}</div>
+    </details>`).join('');
+    const emptyNote = `<div class="empty">
+        <div class="empty-emoji">🚧</div>
+        <p>这个小类正在制作中，敬请期待！</p>
+        <p class="empty-sub">试做样片已上线：青春校园 → 校园学习（12 章 · 180 词）。觉得风格 OK 的话，我会把其余小类和大类按批次补齐。</p>
+        <button type="button" class="btn" data-act="sub-open" data-id="study">先去看看「校园学习」</button>
+      </div>`;
+    $('page-sub').innerHTML = `
+      <button type="button" class="back-btn" data-act="bank-open" data-id="${bank.id}">← 返回「${bank.name}」</button>
+      <div class="scene-banner" style="--c:${color}">
+        <div class="sb-emoji" style="background:${color}1c">${sub.emoji}</div>
+        <div class="sb-info">
+          <h1>${sub.name}<span class="sb-en">${sub.en}</span></h1>
+          <p>${sub.desc || bank.desc}</p>
+          <div class="sb-meta">
+            <span>💬 共 <b>${chCount}</b> 章</span>
+            <span>📖 共 <b>${allWords.length}</b> 词</span>
+            <span>已学 <b>${learnedN}/${allWords.length}</b></span>
+          </div>
+        </div>
+        ${chCount ? `<button type="button" class="btn big" data-act="${nextAct}" data-id="${sub.chapters[nextIdx].id}" style="background:linear-gradient(135deg,${color},${color}cc);box-shadow:0 8px 20px ${color}55">▶ ${nextLabel} · 第 ${nextIdx + 1} 章</button>` : ''}
+      </div>
+      ${chCount ? `<div class="section-title"><h2>💬 章节列表</h2><span>每章 = 一段情景对话（约 6 个填空）+ 一章单词闯关</span></div>
+      <div class="chapter-list">${chapterRows}</div>
+      <div class="section-title"><h2>📖 小类词表</h2><span>按章节分组 · 点单词看词义延伸 · 点 🔊 听发音 · 点 📒 收藏</span></div>
+      <div class="ch-words-list">${wordGroups}</div>` : emptyNote}
     `;
   }
 
@@ -1977,7 +2191,11 @@
     stopTimer();
     stopSpeak();
     quiz.phase = 'idle';
-    if (quiz.mode === 'scene') { renderScene(quiz.sceneId); go('scene'); }
+    if (quiz.mode === 'scene') {
+      const u = SCENE_BY_ID[quiz.sceneId];
+      if (u && u.isIelts) { renderSubPage(u.subId); go('sub'); }
+      else { renderScene(quiz.sceneId); go('scene'); }
+    }
     else if (quiz.mode === 'review') { renderBookPage(); go('book'); }
     else { renderHome(); go('home'); }
   }
@@ -2383,6 +2601,10 @@
         </div>`
       : `<div class="res-perfect">🌟 没有错词，太厉害了！</div>`;
 
+    const resUnit = (quiz.mode === 'story' || quiz.mode === 'scene') ? SCENE_BY_ID[quiz.sceneId] : null;
+    const resIsIelts = !!(resUnit && resUnit.isIelts);
+    const backAct = resIsIelts ? 'unit-back' : 'scene-open';
+    const backLabel = resIsIelts ? '返回章节' : '返回场景';
     let btns;
     if (quiz.mode === 'review') {
       btns = `<button type="button" class="btn" data-act="book-review">再复习一轮 🔁</button>
@@ -2390,10 +2612,10 @@
     } else if (quiz.mode === 'story') {
       btns = `<button type="button" class="btn" data-act="story-start" data-id="${quiz.sceneId}">再演一遍 💬</button>
               <button type="button" class="btn" data-act="scene-start" data-id="${quiz.sceneId}">🎯 单词闯关</button>
-              <button type="button" class="btn ghost" data-act="scene-open" data-id="${quiz.sceneId}">返回场景</button>`;
+              <button type="button" class="btn ghost" data-act="${backAct}" data-id="${quiz.sceneId}">${backLabel}</button>`;
     } else if (quiz.mode === 'scene') {
       btns = `<button type="button" class="btn" data-act="result-again">再玩一次 🔁</button>
-              <button type="button" class="btn ghost" data-act="scene-open" data-id="${quiz.sceneId}">返回场景</button>`;
+              <button type="button" class="btn ghost" data-act="${backAct}" data-id="${quiz.sceneId}">${backLabel}</button>`;
     } else {
       btns = `<button type="button" class="btn" data-act="random-start">再来一局 🎲</button>
               <button type="button" class="btn ghost" data-act="nav-home">返回首页</button>`;
@@ -2453,6 +2675,8 @@
     stopTimer();
     stopSpeak();
     dlg.phase = 'idle';
+    const u = SCENE_BY_ID[dlg.sceneId];
+    if (u && u.isIelts) { renderSubPage(u.subId); go('sub'); return; }
     renderScene(dlg.sceneId);
     go('scene');
   }
@@ -2682,6 +2906,17 @@
         toggleSound(); break;
       case 'scene-open':
         renderScene(el.dataset.id); go('scene'); break;
+      case 'bank-open':
+        renderBankPage(el.dataset.id); go('bank'); break;
+      case 'sub-open':
+        renderSubPage(el.dataset.id); go('sub'); break;
+      case 'unit-back': {
+        const u = SCENE_BY_ID[quiz.sceneId];
+        if (u && u.isIelts) { renderSubPage(u.subId); go('sub'); }
+        else if (u) { renderScene(u.id); go('scene'); }
+        else { renderHome(); go('home'); }
+        break;
+      }
       case 'scene-start':
         startPlay({ mode: 'scene', sceneId: el.dataset.id }); break;
       case 'story-start':
@@ -2837,8 +3072,17 @@
     const h = (location.hash || '').replace(/^#/, '');
     if (!h) return false;
     if (h === 'book') { renderBookPage(); go('book'); return true; }
-    let m = h.match(/^scene=([\w-]+)$/);
-    if (m && SCENE_BY_ID[m[1]]) { renderScene(m[1]); go('scene'); return true; }
+    let m = h.match(/^bank=([\w-]+)$/);
+    if (m && IELTS_BANK_BY_ID[m[1]]) { renderBankPage(m[1]); go('bank'); return true; }
+    m = h.match(/^sub=([\w-]+)$/);
+    if (m && findSub(m[1])) { renderSubPage(m[1]); go('sub'); return true; }
+    m = h.match(/^scene=([\w-]+)$/);
+    if (m && SCENE_BY_ID[m[1]]) {
+      const u = SCENE_BY_ID[m[1]];
+      if (u.isIelts) { renderSubPage(u.subId); go('sub'); }
+      else { renderScene(m[1]); go('scene'); }
+      return true;
+    }
     m = h.match(/^play=([\w-]+)$/);
     if (m && SCENE_BY_ID[m[1]]) { startPlay({ mode: 'scene', sceneId: m[1] }); return true; }
     m = h.match(/^story=([\w-]+)$/);
@@ -2847,7 +3091,7 @@
   }
 
   // 调试句柄（自动化测试用，不影响游戏逻辑）
-  window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg };
+  window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg, banks: () => IELTS_BANKS };
 
   updateSoundBtn();
   updateNav();
