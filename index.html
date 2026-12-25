@@ -1450,6 +1450,12 @@
   const sfxWrong = () => { beep(220, 150, 0.22, 'sawtooth', 0.06); };
   const sfxFanfare = () => { [523, 659, 784, 1046, 1318].forEach((f, i) => beep(f, f, 0.16, 'triangle', 0.1, i * 0.09)); };
 
+  /* ---------- 英文朗读 ----------
+   * 策略：① 有本地英文语音（离线可用：macOS / iOS / Android / 装了英文语音包的 Windows）→ speechSynthesis
+   *       ② 没有本地英文语音，或语音合成失败 / 1.5 秒没出声 → 在线发音：
+   *          百度翻译 TTS（整句、单词都行，国内直连）→ 有道词典发音（单词）→ 系统语音兜底
+   * 这样在国内默认浏览器（没有英文语音甚至没有 speechSynthesis）里也能正常出声。
+   */
   const TTS_OK = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
   let voices = [];
   function loadVoices() { try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
@@ -1457,21 +1463,146 @@
     loadVoices();
     try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) { /* ignore */ }
   }
-  function speak(text) {
-    if (audio.muted || !TTS_OK) return;
+  function pickLocalEnVoice() {
+    if (!voices.length && TTS_OK) loadVoices();
+    const en = voices.filter(x => /^en([-_]|$)/i.test(x.lang || ''));
+    return en.find(x => x.localService && /^en[-_]US/i.test(x.lang))
+      || en.find(x => x.localService)
+      || null;
+  }
+  function pickAnyEnVoice() {
+    if (!voices.length && TTS_OK) loadVoices();
+    const en = voices.filter(x => /^en([-_]|$)/i.test(x.lang || ''));
+    return en.find(x => /^en[-_]US/i.test(x.lang) && !/online|natural/i.test(x.name))
+      || en.find(x => /^en[-_]US/i.test(x.lang))
+      || en.find(x => !/online|natural/i.test(x.name))
+      || en[0]
+      || null;
+  }
+
+  let speakSeq = 0;
+  let speakAudio = null;
+  let ttsTimer = null;
+
+  function stopSpeak() {
+    speakSeq++;
+    if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
+    try { if (TTS_OK) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
     try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = 0.9;
-      u.pitch = 1;
-      const v = voices.find(x => /^en[-_]US/i.test(x.lang) && /google|natural|online|samantha|aria|jenny|zira/i.test(x.name))
-        || voices.find(x => /^en[-_]US/i.test(x.lang))
-        || voices.find(x => /^en/i.test(x.lang));
-      if (v) u.voice = v;
-      window.speechSynthesis.speak(u);
+      if (speakAudio) { speakAudio.onended = null; speakAudio.onerror = null; speakAudio.pause(); }
     } catch (e) { /* ignore */ }
   }
+
+  function speak(text) {
+    if (audio.muted || !text) return;
+    stopSpeak();
+    const seq = speakSeq;
+    const str = String(text).trim();
+    if (!str) return;
+    // ① 本地英文语音
+    const localVoice = pickLocalEnVoice();
+    if (localVoice && speakTTS(str, localVoice, seq, () => playOnline(str, seq))) return;
+    // ② 在线发音
+    playOnline(str, seq);
+  }
+
+  // 用 speechSynthesis 朗读；1.5 秒内没开始发声或报错则调用 onFail
+  function speakTTS(str, voice, seq, onFail) {
+    if (!TTS_OK) return false;
+    try {
+      const u = new SpeechSynthesisUtterance(str);
+      u.lang = (voice && voice.lang) || 'en-US';
+      u.rate = 0.9;
+      u.pitch = 1;
+      if (voice) u.voice = voice;
+      let started = false, done = false;
+      const clearT = () => { if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; } };
+      const fail = () => {
+        if (done) return;
+        done = true; clearT();
+        if (seq === speakSeq) onFail();
+      };
+      u.onstart = () => { started = true; clearT(); };
+      u.onend = () => { done = true; clearT(); };
+      u.onerror = fail;
+      window.speechSynthesis.speak(u);
+      ttsTimer = setTimeout(() => {
+        if (!started && !done && seq === speakSeq) {
+          done = true; ttsTimer = null;
+          try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+          onFail();
+        }
+      }, 1500);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function playAudioUrl(url, seq, onFail) {
+    try {
+      if (!speakAudio) speakAudio = new Audio();
+      const a = speakAudio;
+      try { a.referrerPolicy = 'no-referrer'; } catch (e) { /* ignore */ }
+      a.onended = null; a.onerror = null;
+      a.pause();
+      let settled = false;
+      const fail = () => { if (settled) return; settled = true; if (seq === speakSeq) onFail(); };
+      a.onerror = fail;
+      a.src = url;
+      const p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(fail);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function playChunks(chunks, seq, onAllFailed) {
+    if (seq !== speakSeq) return;
+    try {
+      if (!speakAudio) speakAudio = new Audio();
+      const a = speakAudio;
+      try { a.referrerPolicy = 'no-referrer'; } catch (e) { /* ignore */ }
+      a.onended = null; a.onerror = null;
+      a.pause();
+      let idx = 0, failed = false;
+      const onErr = () => { if (failed) return; failed = true; a.onerror = null; a.onended = null; if (seq === speakSeq) onAllFailed(); };
+      const playNext = () => {
+        if (seq !== speakSeq || idx >= chunks.length) return;
+        const text = chunks[idx++];
+        a.src = 'https://fanyi.baidu.com/gettts?lan=en&text=' + encodeURIComponent(text) + '&spd=3&source=web';
+        a.onerror = onErr;
+        a.onended = () => { a.onerror = null; playNext(); };
+        const p = a.play();
+        if (p && typeof p.catch === 'function') p.catch(onErr);
+      };
+      playNext();
+    } catch (e) { onAllFailed(); }
+  }
+
+  function playOnline(str, seq) {
+    if (seq !== speakSeq) return;
+    const isWord = /^[A-Za-z][A-Za-z' -]*$/.test(str) && str.length <= 24;
+    // 最终兜底：系统语音合成（远程语音可用时）
+    const ttsFallback = () => {
+      const v = pickAnyEnVoice();
+      if (v) speakTTS(str, v, seq, () => {});
+    };
+    // 单词兜底：有道词典发音
+    const youdao = () => {
+      if (isWord) playAudioUrl('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(str) + '&type=1', seq, ttsFallback);
+      else ttsFallback();
+    };
+    // 首选：百度翻译 TTS（整句可读；长句按 120 字符切段）
+    const chunks = [];
+    let rest = str;
+    while (rest.length > 120) {
+      let cut = rest.lastIndexOf(' ', 120);
+      if (cut < 40) cut = 120;
+      chunks.push(rest.slice(0, cut).trim());
+      rest = rest.slice(cut).trim();
+    }
+    if (rest) chunks.push(rest);
+    playChunks(chunks, seq, youdao);
+  }
+
   function updateSoundBtn() {
     const b = $('btn-sound');
     if (!b) return;
@@ -1482,7 +1613,7 @@
     audio.muted = !audio.muted;
     storeSet(KEY_SOUND, audio.muted ? '1' : '0');
     updateSoundBtn();
-    if (audio.muted && TTS_OK) { try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+    if (audio.muted) stopSpeak();
     toast(audio.muted ? '音效与发音已关闭 🔇' : '音效与发音已开启 🔊');
   }
 
@@ -1953,12 +2084,9 @@
       </div>`;
     }
     if (q.type === 'listen') {
-      let sub;
-      if (TTS_OK) sub = '听发音，选出正确的意思';
-      else sub = `当前浏览器不支持语音，请根据音标选出意思：<span class="ph">${w.ph}</span>`;
       return `<div class="q-prompt">
         <button type="button" class="listen-btn" data-act="listen-replay">🔊 点击${fb ? '再' : ''}听一遍</button>
-        <div class="prompt-sub">${sub}</div>
+        <div class="prompt-sub">听发音，选出正确的意思</div>
       </div>`;
     }
     // spell
