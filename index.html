@@ -1969,6 +1969,7 @@
 
   function exitPlay() {
     stopTimer();
+    stopSpeak();
     quiz.phase = 'idle';
     if (quiz.mode === 'scene') { renderScene(quiz.sceneId); go('scene'); }
     else if (quiz.mode === 'review') { renderBookPage(); go('book'); }
@@ -2023,6 +2024,7 @@
 
   /* ---------- 题目渲染 ---------- */
   function renderQuestion() {
+    stopSpeak();
     quiz.phase = 'asking';
     quiz.fb = null;
     const q = quiz.questions[quiz.idx];
@@ -2443,6 +2445,7 @@
 
   function storyExit() {
     stopTimer();
+    stopSpeak();
     dlg.phase = 'idle';
     renderScene(dlg.sceneId);
     go('scene');
@@ -2544,6 +2547,7 @@
     const lineIdx = dlg.revealed;
     dlg.revealed++;
     if (line.q) {
+      stopSpeak(); // 出现填空时先停下上一句朗读，避免干扰
       const parts = parseTokens(line.en);
       const blankTok = parts.find(p => p.t === 'tok');
       const word = WORD_BY_EN[blankTok.en];
@@ -2626,6 +2630,7 @@
 
   function finishStory() {
     stopTimer();
+    stopSpeak();
     dlg.phase = 'done';
     const total = quiz.questions.length;
     const acc = total ? quiz.correct / total : 0;
