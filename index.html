@@ -2144,10 +2144,10 @@
     if (foundStory >= 0) { nextIdx = foundStory; nextAct = 'story-start'; nextLabel = '继续学习'; }
     else if (foundQuiz >= 0) { nextIdx = foundQuiz; nextAct = 'scene-start'; nextLabel = '继续闯关'; }
     else { nextIdx = 0; nextAct = 'story-start'; nextLabel = '再学一遍'; }
-    // 提前预取「继续学习」章节和第一章的第一句对话音频：点进对话立即播放
+    // 提前预取对话第一句音频：优先「继续学习」章节，再补齐其余章节（手机上没有悬停，也能点哪章都快）
     if (chCount) {
       preloadStoryFirstLine(sub.chapters[nextIdx].id);
-      if (nextIdx !== 0) preloadStoryFirstLine(sub.chapters[0].id);
+      sub.chapters.forEach(ch => { if (ch !== sub.chapters[nextIdx]) preloadStoryFirstLine(ch.id); });
     }
     const chapterRows = sub.chapters.map((ch, i) => {
       const p = save.progress[ch.id] || {};
