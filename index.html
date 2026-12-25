@@ -1806,17 +1806,31 @@
     } catch (e) { /* ignore */ }
   }
 
+  let speakUserStamp = 0;          // 用户主动触发朗读的计数（自动朗读的定时器据此判断是否该让位）
+  let lastSpeakText = '';          // 最近一次朗读的文本
+  let lastSpeakAt = -1e9;
+
   function speak(text) {
     if (audio.muted || !text) return;
-    stopSpeak();
-    const seq = speakSeq;
     const str = String(text).trim();
     if (!str) return;
+    const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    // 同一句已在播放中时，短时间内重复请求不重头再来（避免自动朗读与手动点击互相打断造成“卡一下”）
+    if (str === lastSpeakText && now - lastSpeakAt < 1500 && currentAudio && !currentAudio.paused && currentAudio.readyState >= 2) return;
+    lastSpeakText = str; lastSpeakAt = now;
+    stopSpeak();
+    const seq = speakSeq;
     // ① 本地英文语音
     const localVoice = pickLocalEnVoice();
     if (localVoice && speakTTS(str, localVoice, seq, () => playOnline(str, seq))) return;
     // ② 在线发音（优先使用预加载好的 Audio）
     playOnline(str, seq);
+  }
+
+  // 用户主动触发（点气泡重听、点 🔊、点高亮词查释义等）：会打断自动朗读并让排队中的自动朗读让位
+  function speakUser(text) {
+    speakUserStamp++;
+    speak(text);
   }
 
   // 用 speechSynthesis 朗读；1.5 秒内没开始发声或报错则调用 onFail
@@ -1879,11 +1893,23 @@
       const v = pickAnyEnVoice();
       if (v) speakTTS(str, v, seq, () => {});
     };
-    const tryAt = (i) => {
-      if (i >= urls.length) { ttsFallback(); return; }
-      playAudioUrl(urls[i], seq, () => tryAt(i + 1));
+    let retried = false;
+    const attempt = (i) => {
+      if (seq !== speakSeq) return;
+      if (i >= urls.length) {
+        if (!retried) {
+          // 偶发网络错误 / 超时：稍等 120ms，换一个绕过缓存的地址重试一次，再失败才回退到系统语音
+          retried = true;
+          const bust = urls[0] + (urls[0].indexOf('?') >= 0 ? '&' : '?') + '_r=' + Date.now();
+          setTimeout(() => { if (seq === speakSeq) playAudioUrl(bust, seq, () => attempt(0)); }, 120);
+          return;
+        }
+        ttsFallback();
+        return;
+      }
+      playAudioUrl(urls[i], seq, () => attempt(i + 1));
     };
-    tryAt(0);
+    attempt(0);
   }
 
   function updateSoundBtn() {
@@ -1911,10 +1937,11 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
   }
-  function openWordModal(en) {
+  function openWordModal(en, resumeText) {
     const w = WORD_BY_EN[en];
     if (!w) return;
     state.pickerWord = null;
+    state.resumeSpeak = resumeText || null;     // 仅对话里的高亮词会带：关掉释义卡后接着读当前这句
     const sc = sceneOf(w);
     const on = isWordMarked(en);
     $('modal-card').innerHTML = `
@@ -1937,9 +1964,27 @@
       <button type="button" class="btn full ${on ? 'ghost' : ''}" data-act="word-book" data-book-en="${w.en}" data-book-text="1">${escapeHtml(bookBtnLabel(on))}</button>
     `;
     $('modal').classList.add('show');
-    speak(w.en);
+    speakUser(w.en);
   }
-  function closeModal() { state.pickerWord = null; $('modal').classList.remove('show'); }
+  function closeModal() {
+    state.pickerWord = null;
+    $('modal').classList.remove('show');
+    // 在对话里点高亮词打开的释义卡：关闭后把当前这句接着读一遍，避免朗读“停住”
+    const resume = state.resumeSpeak;
+    state.resumeSpeak = null;
+    if (resume && state.page === 'story' && (dlg.phase === 'read' || dlg.phase === 'feedback')) {
+      setTimeout(() => {
+        if (state.page === 'story' && !$('modal').classList.contains('show') && (dlg.phase === 'read' || dlg.phase === 'feedback')) speak(resume);
+      }, 60);
+    }
+  }
+  // 当前对话里“应该接着读”的那一句（阅读中=最后显示的句子；反馈中=刚答完的句子；填空作答中不读以免剧透）
+  function currentStoryLineText() {
+    if (state.page !== 'story' || !dlg.lines || !dlg.lines.length) return null;
+    if (dlg.phase === 'read' && dlg.revealed > 0) return plainLine(dlg.lines[dlg.revealed - 1].en);
+    if (dlg.phase === 'feedback' && dlg.q) return plainLine(dlg.q.line.en);
+    return null;
+  }
 
   function extHtml(w) {
     return w.ext.map(([type, text]) => `<div class="ext-item"><span class="ext-type" data-t="${type}">${type}</span><span>${text}</span></div>`).join('');
@@ -1991,7 +2036,7 @@
   /* =====================================================================
    *  路由 / 页面切换
    * ===================================================================== */
-  const state = { page: 'home', bookViewId: null, pickerWord: null };
+  const state = { page: 'home', bookViewId: null, pickerWord: null, resumeSpeak: null };
 
   function go(page) {
     closeModal();
@@ -2680,8 +2725,9 @@
     const secs = q.type === 'spell' ? 40 : (q.type === 'listen' ? 20 : 25);
     startTimer(secs);
     if (q.type === 'listen' || q.type === 'en2cn') {
+      const us = speakUserStamp;
       setTimeout(() => {
-        if (state.page === 'play' && quiz.phase === 'asking' && quiz.questions[quiz.idx] === q) speak(q.word.en);
+        if (us === speakUserStamp && state.page === 'play' && quiz.phase === 'asking' && quiz.questions[quiz.idx] === q) speak(q.word.en);
       }, 120);
     }
   }
@@ -3210,8 +3256,9 @@
       dlg.q = null; dlg.fb = null;
       renderStoryPage();
       const text = plainLine(line.en);
+      const us = speakUserStamp;      // 若在这 40ms 内用户手动点过朗读（如点气泡/🔊），自动朗读让位，不打断
       setTimeout(() => {
-        if (state.page === 'story' && dlg.revealed === lineIdx + 1 && dlg.phase === 'read') speak(text);
+        if (us === speakUserStamp && state.page === 'story' && dlg.revealed === lineIdx + 1 && dlg.phase === 'read') speak(text);
       }, 40);
       scrollStoryToEnd();
     }
@@ -3269,7 +3316,8 @@
     renderStoryPage();
     scrollStoryToEnd();
     const lineText = plainLine(q.line.en);
-    setTimeout(() => { if (state.page === 'story' && dlg.phase === 'feedback') speak(lineText); }, 100);
+    const us = speakUserStamp;        // 用户若已手动点了 🔊 或点气泡，就让位
+    setTimeout(() => { if (us === speakUserStamp && state.page === 'story' && dlg.phase === 'feedback') speak(lineText); }, 100);
   }
 
   function finishStory() {
@@ -3350,16 +3398,17 @@
         const li = +el.dataset.i;
         const line = dlg.lines[li];
         const blocked = dlg.phase === 'ask' && dlg.q && dlg.q.lineIdx === li; // 填空未答完不剧透
-        if (line && !blocked) speak(plainLine(line.en));
+        if (line && !blocked) speakUser(plainLine(line.en));
         break;
       }
       case 'dlg-word':
-        openWordModal(el.dataset.en); break;
+        // 对话里点高亮词：读单词 + 弹释义卡；关掉卡片后接着把当前这句读完
+        openWordModal(el.dataset.en, currentStoryLineText()); break;
       case 'word-open':
         openWordModal(el.dataset.en); break;
       case 'word-speak': {
         const w = WORD_BY_EN[el.dataset.en];
-        if (w) speak(w.en);
+        if (w) speakUser(w.en);
         break;
       }
       case 'fb-book':
@@ -3383,8 +3432,13 @@
         spellClear(); break;
       case 'spell-listen':
       case 'listen-replay': {
+        if (state.page === 'story') {
+          // 对话反馈卡片里的 🔊：读“当前这一题”的单词（之前误用了 quiz.idx，导致总读成第一题/别的词）
+          if (dlg.q && dlg.q.word) speakUser(dlg.q.word.en);
+          break;
+        }
         const q = quiz.questions[quiz.idx];
-        if (q) speak(q.word.en);
+        if (q) speakUser(q.word.en);
         break;
       }
       case 'play-continue':
