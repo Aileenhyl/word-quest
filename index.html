@@ -366,6 +366,30 @@
   .ch-words-count{ margin-left:auto; font-size:12px; color:#8b93b5; font-weight:700; }
   .ch-words .word-list{ padding:0 12px 12px; }
 
+  /* ---------- 首页入口：随机挑战 & 一级大类卡片 ---------- */
+  .random-banner{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; border:none; border-radius:22px; padding:16px 20px; margin:2px 0 16px; color:#fff; background:linear-gradient(120deg,#6c5ce7 0%,#8b5cf6 45%,#ec4899 100%); box-shadow:0 12px 28px rgba(108,92,231,0.3); transition:transform .16s ease, box-shadow .16s ease; position:relative; overflow:hidden; }
+  .random-banner:hover{ transform:translateY(-3px); box-shadow:0 16px 32px rgba(108,92,231,0.38); }
+  .random-banner:active{ transform:scale(0.985); }
+  .rb-emoji{ width:54px; height:54px; flex:none; border-radius:16px; background:rgba(255,255,255,0.2); display:grid; place-items:center; font-size:28px; }
+  .rb-info{ flex:1; min-width:0; }
+  .rb-title{ font-size:18px; font-weight:900; letter-spacing:.5px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .rb-title small{ font-size:11px; font-weight:700; opacity:.8; letter-spacing:1.5px; }
+  .rb-desc{ font-size:12.5px; font-weight:600; opacity:.92; margin-top:3px; line-height:1.45; }
+  .rb-go{ flex:none; background:#fff; color:#5a4bd6; font-weight:900; font-size:13.5px; padding:9px 14px; border-radius:999px; white-space:nowrap; }
+  .entry-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .entry-card{ position:relative; display:flex; align-items:center; gap:16px; text-align:left; border:1.5px solid rgba(35,41,70,0.06); border-radius:24px; padding:20px 18px 20px 24px; background:#fff; color:inherit; box-shadow:0 8px 22px rgba(35,41,70,0.07); transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; overflow:hidden; }
+  .entry-card::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--c,#6c5ce7); }
+  .entry-card:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(35,41,70,0.13); border-color:var(--c); }
+  .entry-card:active{ transform:scale(0.985); }
+  .entry-emoji{ width:66px; height:66px; flex:none; border-radius:20px; display:grid; place-items:center; font-size:34px; }
+  .entry-info{ flex:1; min-width:0; }
+  .entry-name{ font-size:19px; font-weight:900; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .entry-en{ font-size:12px; font-weight:700; color:#8b93b5; letter-spacing:.5px; }
+  .entry-desc{ font-size:13px; color:#6b7495; font-weight:600; margin:5px 0 10px; line-height:1.5; }
+  .entry-meta{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12.5px; font-weight:800; color:#5a6488; }
+  .entry-meta .scene-learned{ margin-left:auto; }
+  .entry-arrow{ flex:none; font-size:24px; color:#b7bfda; font-weight:900; }
+
   /* ---------- 响应式 ---------- */
   @media (max-width:760px){
     .stats-grid{ grid-template-columns:repeat(2,1fr); }
@@ -416,6 +440,17 @@
     .ch-btns .ch-btn{ flex:1; }
     .ch-no{ width:32px; height:32px; font-size:14px; }
     .ielts-title{ margin-top:26px; }
+    .entry-grid{ grid-template-columns:1fr; gap:12px; }
+    .entry-card{ padding:16px 12px 16px 18px; border-radius:20px; gap:12px; }
+    .entry-emoji{ width:54px; height:54px; font-size:28px; border-radius:16px; }
+    .entry-name{ font-size:17px; }
+    .entry-desc{ margin:4px 0 8px; font-size:12.5px; }
+    .entry-arrow{ display:none; }
+    .random-banner{ padding:13px 14px; border-radius:18px; gap:10px; margin-bottom:12px; }
+    .rb-emoji{ width:44px; height:44px; font-size:23px; border-radius:13px; }
+    .rb-title{ font-size:16px; }
+    .rb-desc{ display:none; }
+    .rb-go{ padding:8px 11px; font-size:12.5px; }
   }
 </style>
 </head>
@@ -434,6 +469,8 @@
 
 <main id="app">
   <section class="page" id="page-home"></section>
+  <section class="page" id="page-life"></section>
+  <section class="page" id="page-banks"></section>
   <section class="page" id="page-scene"></section>
   <section class="page" id="page-play"></section>
   <section class="page" id="page-story"></section>
@@ -1557,7 +1594,7 @@
   let ttsTimer = null;
   let currentAudio = null;
   const audioPool = new Map();          // url -> 已预加载/播放过的 Audio（同一 URL 复用，不重复请求）
-  const AUDIO_POOL_MAX = 140;
+  const AUDIO_POOL_MAX = 200;
 
   function audioUrlsFor(text) {
     const s = String(text || '').trim();
@@ -1588,8 +1625,16 @@
           try { v.pause(); } catch (e) { /* ignore */ }
         }
       }
+    } else {
+      audioPool.delete(url); audioPool.set(url, a);   // 刷新为最近使用，避免被淘汰
     }
     return a;
+  }
+
+  // 预取某个场景/章节对话的第一句（在列表页 / 悬停按钮时调用）
+  function preloadStoryFirstLine(unitId) {
+    const u = SCENE_BY_ID[unitId];
+    if (u && u.story && u.story.lines && u.story.lines.length) preloadSpeak(plainLine(u.story.lines[0].en));
   }
 
   /* 预加载队列：并发太多时欧路接口会把后面的请求排队（实测 >6 并发就变慢），
@@ -1859,6 +1904,77 @@
     const pct = total ? Math.round(mastered / total * 100) : 0;
     const lv = levelInfo(mastered);
 
+    const lifeLearned = SCENES.reduce((a, s) => a + s.words.filter(w => save.words[w.en]).length, 0);
+    const ieltsSubTotal = IELTS_BANKS.reduce((a, b) => a + b.subs.length, 0);
+    const ieltsWordList = IELTS_BANKS.flatMap(b => b.subs.flatMap(s => s.chapters.flatMap(c => c.words)));
+    const ieltsWordTotal = ieltsWordList.length;
+    const ieltsLearned = ieltsWordList.filter(w => save.words[w.en]).length;
+    const ieltsChTotal = IELTS_BANKS.reduce((a, b) => a + b.subs.reduce((x, s) => x + s.chapters.length, 0), 0);
+
+    const randomBanner = `<button type="button" class="random-banner" data-act="random-start">
+      <div class="rb-emoji">🎲</div>
+      <div class="rb-info">
+        <div class="rb-title">随机挑战 <small>RANDOM CHALLENGE</small></div>
+        <div class="rb-desc">从全部 ${total} 个单词里随机抽 10 个，检验你的真实水平</div>
+      </div>
+      <div class="rb-go">开始 →</div>
+    </button>`;
+
+    const entries = `<div class="entry-grid">
+      <button type="button" class="entry-card" data-act="life-open" style="--c:#6c5ce7">
+        <div class="entry-emoji" style="background:#6c5ce71c">🗣️</div>
+        <div class="entry-info">
+          <div class="entry-name">生活场景 <span class="entry-en">Daily Life Scenes</span></div>
+          <div class="entry-desc">${SCENES.length} 个贴近日常的情境：逛超市、做饭下厨、旅游出行、美妆化妆……演对话、闯关卡</div>
+          <div class="entry-meta">
+            <span class="bank-sub">${SCENES.length} 个场景 · ${SCENES.filter(s => s.story).length} 段情景对话 · ${LIFE_WORD_COUNT} 个单词</span>
+            <span class="scene-learned">已学 ${lifeLearned}/${LIFE_WORD_COUNT}</span>
+          </div>
+        </div>
+        <div class="entry-arrow">›</div>
+      </button>
+      <button type="button" class="entry-card" data-act="banks-open" style="--c:#f59e0b">
+        <div class="entry-emoji" style="background:#f59e0b1c">🎓</div>
+        <div class="entry-info">
+          <div class="entry-name">雅思词库 <span class="entry-en">IELTS Vocabulary</span></div>
+          <div class="entry-desc">${IELTS_BANKS.length} 大类 · ${ieltsSubTotal} 小类规划（目标 3500 词），按话题逐章学雅思核心词</div>
+          <div class="entry-meta">
+            <span class="bank-sub">已上线 ${ieltsChTotal} 章 · ${ieltsWordTotal} 个单词</span>
+            <span class="scene-learned">已学 ${ieltsLearned}/${ieltsWordTotal}</span>
+          </div>
+        </div>
+        <div class="entry-arrow">›</div>
+      </button>
+    </div>`;
+
+    $('page-home').innerHTML = `
+      <div class="hero">
+        <div class="hero-text">
+          <h1>嗨，今天想从哪里开始？👋</h1>
+          <p>生活场景 + 雅思词库，演对话、闯关卡记单词，答错的词会自动收进生词本。</p>
+        </div>
+        <div class="hero-progress">
+          <div class="hp-row"><span>${lv.name}</span><b>${mastered} / ${total}</b></div>
+          <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div class="hp-sub">${lv.next ? '再掌握 ' + lv.remain + ' 个单词升级为「' + lv.next.name + '」' : '已是最高称号，太强了！'}</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-ico">📖</div><div><div class="stat-num">${learned}</div><div class="stat-label">已学单词</div></div></div>
+        <div class="stat-card"><div class="stat-ico">🏆</div><div><div class="stat-num">${mastered}</div><div class="stat-label">已掌握（答对≥2次）</div></div></div>
+        <div class="stat-card clickable" data-act="nav-book"><div class="stat-ico">📒</div><div><div class="stat-num">${save.book.length}</div><div class="stat-label">生词本</div></div></div>
+        <div class="stat-card"><div class="stat-ico">🔥</div><div><div class="stat-num">${activeStreak()} <small>天</small></div><div class="stat-label">连续打卡 · 正确率 ${acc}%</div></div></div>
+      </div>
+      ${randomBanner}
+      ${entries}
+      <div class="home-foot"><button type="button" class="link-btn" data-act="reset-all">🗑 重置全部学习数据</button></div>
+    `;
+  }
+
+  /* =====================================================================
+   *  一级大类页：🗣️ 生活场景（16 个场景）
+   * ===================================================================== */
+  function renderLifePage() {
     const sceneCards = SCENES.map(s => {
       const p = save.progress[s.id] || {};
       const learnedN = s.words.filter(w => save.words[w.en]).length;
@@ -1875,20 +1991,19 @@
         </div>
       </button>`;
     }).join('');
+    $('page-life').innerHTML = `
+      <button type="button" class="back-btn" data-act="nav-home">← 返回首页</button>
+      <div class="section-title"><h2>🗣️ 生活场景</h2><span>${SCENES.length} 个场景 · ${LIFE_WORD_COUNT} 个单词 · ${SCENES.filter(s => s.story).length} 段情景对话</span></div>
+      <div class="scene-grid">${sceneCards}</div>
+    `;
+  }
 
-    const randomCard = `<button type="button" class="scene-card random" data-act="random-start" style="--c:#8b5cf6">
-      <div class="scene-emoji" style="background:#8b5cf61c">🎲</div>
-      <div class="scene-info">
-        <div class="scene-name">随机挑战 <span class="scene-en">Random Challenge</span></div>
-        <div class="scene-desc">从全部 ${total} 个单词里随机抽 10 个，检验你的真实水平</div>
-        <div class="scene-meta">
-          <span class="stars">📝 10 题混合题型</span>
-        </div>
-      </div>
-    </button>`;
-
+  /* =====================================================================
+   *  一级大类页：🎓 雅思词库（6 大类）
+   * ===================================================================== */
+  function renderBanksPage() {
     const ieltsSubTotal = IELTS_BANKS.reduce((a, b) => a + b.subs.length, 0);
-    const ieltsWordTotal = total - LIFE_WORD_COUNT;
+    const ieltsWordTotal = IELTS_BANKS.reduce((a, b) => a + b.subs.reduce((x, s) => x + s.chapters.reduce((y, c) => y + c.words.length, 0), 0), 0);
     const bankCards = IELTS_BANKS.map(b => {
       const chTotal = b.subs.reduce((a, s) => a + s.chapters.length, 0);
       const words = b.subs.flatMap(s => s.chapters.flatMap(c => c.words));
@@ -1906,30 +2021,10 @@
         </div>
       </button>`;
     }).join('');
-
-    $('page-home').innerHTML = `
-      <div class="hero">
-        <div class="hero-text">
-          <h1>嗨，今天想逛哪个场景？👋</h1>
-          <p>生活场景 + 雅思词库，演对话、闯关卡记单词，答错的词会自动收进生词本。</p>
-        </div>
-        <div class="hero-progress">
-          <div class="hp-row"><span>${lv.name}</span><b>${mastered} / ${total}</b></div>
-          <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
-          <div class="hp-sub">${lv.next ? '再掌握 ' + lv.remain + ' 个单词升级为「' + lv.next.name + '」' : '已是最高称号，太强了！'}</div>
-        </div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-ico">📖</div><div><div class="stat-num">${learned}</div><div class="stat-label">已学单词</div></div></div>
-        <div class="stat-card"><div class="stat-ico">🏆</div><div><div class="stat-num">${mastered}</div><div class="stat-label">已掌握（答对≥2次）</div></div></div>
-        <div class="stat-card clickable" data-act="nav-book"><div class="stat-ico">📒</div><div><div class="stat-num">${save.book.length}</div><div class="stat-label">生词本</div></div></div>
-        <div class="stat-card"><div class="stat-ico">🔥</div><div><div class="stat-num">${activeStreak()} <small>天</small></div><div class="stat-label">连续打卡 · 正确率 ${acc}%</div></div></div>
-      </div>
-      <div class="section-title"><h2>🗣️ 生活场景</h2><span>${SCENES.length} 个场景 · ${LIFE_WORD_COUNT} 个单词 · ${SCENES.filter(s => s.story).length} 段情景对话</span></div>
-      <div class="scene-grid">${randomCard}${sceneCards}</div>
-      <div class="section-title ielts-title"><h2>🎓 雅思词库</h2><span>${IELTS_BANKS.length} 大类 · ${ieltsSubTotal} 小类（目标 3500 词）· 已上线 ${IELTS_BUILT_CHAPTERS} 章 / ${ieltsWordTotal} 词</span></div>
+    $('page-banks').innerHTML = `
+      <button type="button" class="back-btn" data-act="nav-home">← 返回首页</button>
+      <div class="section-title"><h2>🎓 雅思词库</h2><span>${IELTS_BANKS.length} 大类 · ${ieltsSubTotal} 小类（目标 3500 词）· 已上线 ${ieltsWordTotal} 词</span></div>
       <div class="scene-grid">${bankCards}</div>
-      <div class="home-foot"><button type="button" class="link-btn" data-act="reset-all">🗑 重置全部学习数据</button></div>
     `;
   }
 
@@ -1954,7 +2049,7 @@
     const p = save.progress[id] || {};
     const learnedN = s.words.filter(w => save.words[w.en]).length;
     $('page-scene').innerHTML = `
-      <button type="button" class="back-btn" data-act="nav-home">← 返回首页</button>
+      <button type="button" class="back-btn" data-act="life-open">← 返回生活场景</button>
       <div class="scene-banner" style="--c:${s.color}">
         <div class="sb-emoji" style="background:${s.color}1c">${s.emoji}</div>
         <div class="sb-info">
@@ -1975,6 +2070,8 @@
       <div class="section-title"><h2>📖 场景词表</h2><span>共 ${s.words.length} 个单词 · 点单词看词义延伸 · 点 🔊 听发音 · 点 📒 收藏</span></div>
       <div class="word-list">${s.words.map(wordRowHtml).join('')}</div>
     `;
+    // 提前预取本场景对话的第一句：点「情景对话」立即出声
+    preloadStoryFirstLine(s.id);
   }
 
   /* =====================================================================
@@ -2047,6 +2144,11 @@
     if (foundStory >= 0) { nextIdx = foundStory; nextAct = 'story-start'; nextLabel = '继续学习'; }
     else if (foundQuiz >= 0) { nextIdx = foundQuiz; nextAct = 'scene-start'; nextLabel = '继续闯关'; }
     else { nextIdx = 0; nextAct = 'story-start'; nextLabel = '再学一遍'; }
+    // 提前预取「继续学习」章节和第一章的第一句对话音频：点进对话立即播放
+    if (chCount) {
+      preloadStoryFirstLine(sub.chapters[nextIdx].id);
+      if (nextIdx !== 0) preloadStoryFirstLine(sub.chapters[0].id);
+    }
     const chapterRows = sub.chapters.map((ch, i) => {
       const p = save.progress[ch.id] || {};
       const learned = ch.words.filter(w => save.words[w.en]).length;
@@ -2887,7 +2989,7 @@
       const text = plainLine(line.en);
       setTimeout(() => {
         if (state.page === 'story' && dlg.revealed === lineIdx + 1 && dlg.phase === 'read') speak(text);
-      }, 70);
+      }, 40);
       scrollStoryToEnd();
     }
   }
@@ -2998,6 +3100,10 @@
         toggleSound(); break;
       case 'scene-open':
         renderScene(el.dataset.id); go('scene'); break;
+      case 'life-open':
+        renderLifePage(); go('life'); break;
+      case 'banks-open':
+        renderBanksPage(); go('banks'); break;
       case 'bank-open':
         renderBankPage(el.dataset.id); go('bank'); break;
       case 'sub-open':
@@ -3145,6 +3251,16 @@
     }
   });
 
+  // 鼠标悬停 / 手指按下「对话」或「🔊」按钮时，立刻预取对应音频，点下去就出声
+  function prefetchFromTarget(e) {
+    const el = e.target instanceof Element ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    if (el.dataset.act === 'story-start' && el.dataset.id) preloadStoryFirstLine(el.dataset.id);
+    else if (el.dataset.act === 'word-speak' && el.dataset.en) preloadSpeak(el.dataset.en);
+  }
+  document.addEventListener('pointerdown', prefetchFromTarget, true);
+  document.addEventListener('pointerover', prefetchFromTarget, { passive: true });
+
   // 切到后台时暂停计时，回来继续
   document.addEventListener('visibilitychange', () => {
     if (!isAsking()) return;
@@ -3164,6 +3280,8 @@
     const h = (location.hash || '').replace(/^#/, '');
     if (!h) return false;
     if (h === 'book') { renderBookPage(); go('book'); return true; }
+    if (h === 'life') { renderLifePage(); go('life'); return true; }
+    if (h === 'banks') { renderBanksPage(); go('banks'); return true; }
     let m = h.match(/^bank=([\w-]+)$/);
     if (m && IELTS_BANK_BY_ID[m[1]]) { renderBankPage(m[1]); go('bank'); return true; }
     m = h.match(/^sub=([\w-]+)$/);
