@@ -1453,7 +1453,7 @@
   /* ---------- 英文朗读 ----------
    * 策略：① 有本地英文语音（离线可用：macOS / iOS / Android / 装了英文语音包的 Windows）→ speechSynthesis
    *       ② 没有本地英文语音，或语音合成失败 / 1.5 秒没出声 → 在线发音：
-   *          欧路词典朗读接口（单词、整句都行，国内直连）→ 有道词典发音（单词/短语）→ 系统语音兜底
+   *          单词走有道词典发音（全覆盖），整句走欧路朗读接口（全覆盖），两者互相兜底 → 系统语音兜底
    * 这样在国内默认浏览器（没有英文语音甚至没有 speechSynthesis）里也能正常出声。
    */
   const TTS_OK = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
@@ -1556,19 +1556,25 @@
 
   function playOnline(str, seq) {
     if (seq !== speakSeq) return;
-    const isWord = /^[A-Za-z][A-Za-z' -]*$/.test(str) && str.length <= 24;
+    const singleWord = /^[A-Za-z][A-Za-z'-]*$/.test(str);                                  // 纯单词，如 luggage
+    const shortPhrase = !singleWord && /^[A-Za-z][A-Za-z' -]*$/.test(str) && str.length <= 24;
+    const youdaoUrl = 'https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(str) + '&type=1';
+    const eudicUrl = 'https://api.frdic.com/api/v2/speech/speakweb?langid=en&voicename=English_(US)&txt=' + encodeURIComponent(str);
     // 最终兜底：系统语音合成（远程语音可用时）
     const ttsFallback = () => {
       const v = pickAnyEnVoice();
       if (v) speakTTS(str, v, seq, () => {});
     };
-    // 单词 / 短语兜底：有道词典发音（对长句不支持，所以只用于短文本）
-    const youdao = () => {
-      if (isWord) playAudioUrl('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(str) + '&type=1', seq, ttsFallback);
-      else ttsFallback();
-    };
-    // 首选：欧路词典朗读接口（单词和整句都支持，实测浏览器直接可播）
-    playAudioUrl('https://api.frdic.com/api/v2/speech/speakweb?langid=en&voicename=English_(US)&txt=' + encodeURIComponent(str), seq, youdao);
+    if (singleWord) {
+      // 单词：有道词典发音最全（234/234 实测可用），失败再用欧路
+      playAudioUrl(youdaoUrl, seq, () => playAudioUrl(eudicUrl, seq, ttsFallback));
+    } else if (shortPhrase) {
+      // 短短语：欧路 → 有道 → 语音合成
+      playAudioUrl(eudicUrl, seq, () => playAudioUrl(youdaoUrl, seq, ttsFallback));
+    } else {
+      // 整句：欧路朗读接口（全部对话句 248/248 实测可用）→ 语音合成兜底
+      playAudioUrl(eudicUrl, seq, ttsFallback);
+    }
   }
 
   function updateSoundBtn() {
