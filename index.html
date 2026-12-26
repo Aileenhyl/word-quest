@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V1.3</title>
+<title>词游世界 · WordQuest V1.4</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 <style>
@@ -747,6 +747,253 @@
   @media(max-width:345px){#nav-home span{display:none}}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+  /* V1.4 打卡日历与逐日答题密度 */
+  .cal14-root{--cal14-ink:#252c4a;--cal14-sub:#596383;--cal14-violet:#5946c9;color:var(--cal14-ink);font-size:14px;font-variant-numeric:tabular-nums}
+  .cal14-pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px}
+  .cal14-box{min-width:0;background:white;border-radius:21px;padding:22px;box-shadow:0 5px 18px #2923530a}
+  .cal14-head,.cal14-guide,.cal14-guide span,.cal14-key,.cal14-key span,.cal14-nav{display:flex;align-items:center}
+  .cal14-head{justify-content:space-between;gap:10px}
+  .cal14-root h2,.cal14-root h3{margin:0;font-size:19px;line-height:1.4;font-weight:850}
+  .cal14-root h3{font-size:17px}
+  .cal14-root button{font:inherit;color:inherit;border:0;border-radius:11px;background:none;touch-action:manipulation}
+  .cal14-root button:focus-visible{outline:3px solid #e68322;outline-offset:2px;z-index:2}
+  .cal14-root button:disabled{cursor:default}
+  .cal14-root .cal14-today,.cal14-nav button{display:grid;place-items:center;height:37px;background:#f2f1fe;color:var(--cal14-violet);font-weight:750}
+  .cal14-root .cal14-today{margin-left:auto;padding:0 13px}
+  .cal14-nav{gap:5px}
+  .cal14-nav button{width:37px}
+  .cal14-nav button:disabled{background:#f6f7fc;color:#acaec5}
+  .cal14-nav svg{width:17px}
+  .cal14-nav button:last-child svg{transform:rotate(180deg)}
+  .cal14-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:15px}
+  .cal14-days>span{text-align:center;color:var(--cal14-sub);font-weight:650;padding:2px 0 6px}
+  .cal14-days .cal14-day{height:46px;font-weight:650;padding:0;background:#f6f7fb;position:relative;font-size:15px}
+  .cal14-day:disabled{background:transparent;color:#abaec2}
+  .cal14-days .cal14-done{background:#eeeaff;color:#4a36b9;font-weight:800}
+  .cal14-days .cal14-target{background:#fff3d7;color:#80420b}
+  .cal14-day[aria-current]{box-shadow:inset 0 0 0 2px #7967e6}
+  .cal14-day[aria-pressed="true"]{background:#5946c9;color:white}
+  .cal14-day[aria-current][aria-pressed="true"]{box-shadow:inset 0 0 0 2px #5946c9,inset 0 0 0 3px #fff}
+  .cal14-day svg{position:absolute;right:4px;bottom:4px;width:13px;height:13px}
+  .cal14-target svg{color:#d67e14}
+  .cal14-target[aria-pressed="true"] svg{color:#ffe1a1}
+  .cal14-guide,.cal14-key{margin-top:16px;gap:8px 17px;flex-wrap:wrap;font-size:13px;color:var(--cal14-sub)}
+  .cal14-guide{justify-content:center}
+  .cal14-guide span,.cal14-key span{gap:5px;white-space:nowrap}
+  .cal14-guide svg,.cal14-guide i{width:15px;height:15px;color:var(--cal14-violet)}
+  .cal14-guide span:nth-child(2) svg{color:#d67e14}
+  .cal14-guide i{width:13px;height:13px;border-radius:4px;border:2px solid #7967e6}
+  .cal14-record{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .cal14-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:20px 10px;color:#faf9ff;font-weight:650;font-size:13px;background:radial-gradient(circle at 96% 180%,#ffaf7899 0%,transparent 58%),linear-gradient(120deg,#5846c8,#7762df)}
+  .cal14-totals div+div{border-left:1px solid #ffffff38}
+  .cal14-totals strong{display:block;color:white;font-weight:850;font-size:26px;margin-bottom:4px;line-height:1.25}
+  .cal14-totals strong:after{content:' 天';font-size:13px}
+  .cal14-detail{padding:20px 22px;display:flex;flex:1;flex-direction:column}
+  .cal14-badge{padding:4px 9px;border-radius:9px;font-size:13px;background:#f3f5fb;color:#596383;font-weight:700;white-space:nowrap}
+  .cal14-yes{background:#e3f7ef;color:#146b52}
+  .cal14-metrics{display:grid;flex:1;margin:12px 0;gap:6px}
+  .cal14-metrics div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 0}
+  .cal14-metrics dt{color:var(--cal14-sub);font-weight:600}
+  .cal14-metrics dd{margin:0;font-weight:750;font-size:16px}
+  .cal14-root p{margin:0;font-size:14px;color:var(--cal14-sub);line-height:1.6}
+  .cal14-detail p{padding-top:12px;border-top:1px solid #edeef6}
+  .cal14-year{margin-top:16px}
+  .cal14-year p{margin:10px 0 14px}
+  .cal14-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  .cal14-months .cal14-month{display:flex;flex-direction:column;gap:7px;align-items:flex-start;padding:10px;font-size:13px;font-weight:720;line-height:1.25}
+  .cal14-months .cal14-month[aria-pressed="true"]{background:#f6f4ff;color:var(--cal14-violet);box-shadow:inset 0 0 0 1px #aca1f1}
+  .cal14-month:disabled{color:#8b92af}
+  .cal14-dots{display:grid;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .cal14-dots i,.cal14-key i{border-radius:3px;display:inline-block}
+  .cal14-dots i{aspect-ratio:1}
+  .cal14-key i{width:12px;height:12px}
+  .cal14-h0{background:#eceff7}
+  .cal14-h1{background:#d2c8ff}
+  .cal14-h2{background:#a08df7}
+  .cal14-h3{background:#7053e2}
+  .cal14-h4{background:#382179}
+  .cal14-h5{background:#edac53}
+  .cal14-future{background:#fafafe;box-shadow:inset 0 0 0 1px #f1f3f8}
+  @media(hover:hover){.cal14-root button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #9783ec}}
+  @media(max-width:840px){.cal14-box{padding:16px}.cal14-record{padding:0}.cal14-detail{padding:16px}.cal14-days{gap:4px}.cal14-day svg{right:2px;bottom:2px;width:11px;height:11px}}
+  @media(max-width:720px){
+    .cal14-pair{grid-template-columns:1fr;gap:12px}
+    .cal14-days .cal14-day{height:43px}
+    .cal14-days .cal14-done{padding-bottom:5px}
+    .cal14-day svg{bottom:1px;right:3px}
+    .cal14-guide,.cal14-key{font-size:12.5px;gap:7px 12px}
+    .cal14-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 18px}
+    .cal14-metrics dd{font-size:14px}
+    .cal14-metrics div:last-child{grid-column:1/-1}
+    .cal14-totals{padding:14px 4px}
+    .cal14-totals strong{font-size:22px}
+    .cal14-year{margin-top:12px}
+    .cal14-months{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .cal14-months .cal14-month{padding:7px}
+    .cal14-root h2{font-size:17px}
+    .cal14-head{gap:6px}
+    .cal14-dots{gap:2px}
+    .cal14-dots i{border-radius:2px}
+  }
+  @media(max-width:500px){.cal14-months{grid-template-columns:repeat(3,minmax(0,1fr))}.cal14-nav button{width:34px}.cal14-root .cal14-today{padding:0 9px}}
+  @media(max-width:370px){.cal14-box{padding:13px 10px}.cal14-record{padding:0}.cal14-detail{padding:13px 10px}.cal14-root h2{font-size:15px}.cal14-metrics{gap:3px 9px;font-size:13px}.cal14-months .cal14-month{padding:6px}.cal14-root .cal14-today{padding:0 7px}.cal14-days{gap:3px}.cal14-key{column-gap:10px}}
+
+  /* V1.4 学习记录 */
+  #page-records,#page-backup{font-variant-numeric:tabular-nums}
+  .r14-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:4px;background:white;border-radius:17px;box-shadow:0 5px 18px #2923530a;padding:5px;margin-bottom:20px}
+  #page-home .wq-figures{border-radius:18px 18px 0 0;box-shadow:none}
+  #page-home .r14-links{border-radius:0 0 18px 18px;border-top:1px solid #eceef6;margin-bottom:0}
+  .r14-links button,#page-home .r14-links button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:750;letter-spacing:.2px;min-height:45px;color:#414965;border:none;background:transparent;border-radius:12px;padding:4px 0}
+  .r14-links svg{color:#6550cd;flex:none}
+  .r14-links button[aria-current],.r14-links button:hover,#page-home .r14-links button:hover{background:#efedff;color:#503bb5}
+  .r14-top,.r14-between,.r14-plan,.r14-chart-tools,.r14-stat{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .r14-top,.r14-cal-title{margin:20px 0 15px}
+  .r14-top h1,.r14-cal-title{font-size:25px;font-weight:850}
+  .r14-top h1,.r14-card h2{margin:0}
+  .r14-top p,.r14-small,.r14-plan p,.r14-usedays,.r14-method{color:#5e6789;font-size:13px;line-height:1.65;margin:4px 0 0}
+  .r14-top p,.r14-plan p,.r14-method{font-size:14px}
+  .r14-tabs,.r14-metrics{display:flex;gap:2px;padding:4px;background:#e9ebf7;border-radius:13px}
+  .r14-tabs button,.r14-metrics button,.r14-text{border:0;background:none;color:#525c7d;border-radius:10px;padding:9px 14px;font-size:14px;line-height:1.3;font-weight:750}
+  .r14-tabs button[aria-pressed=true],.r14-metrics button[aria-pressed=true]{color:#5741c7;background:#fff;box-shadow:0 2px 5px #28244f14}
+  #page-records button:focus-visible,#page-backup button:focus-visible{outline:3px solid #ef913c;outline-offset:1px}
+  .r14-summary{display:grid;grid-template-columns:repeat(4,1fr);background:radial-gradient(ellipse 30% 275% at 101% 164%,#cc7eae 0%,#a177d669 59%,transparent 60%),linear-gradient(114deg,#5443bf,#7357d4);color:#fff;border-radius:21px;box-shadow:0 5px 15px #503aa714;padding:23px 0}
+  .r14-summary>div{padding:0 8px;text-align:center;font-size:14px;line-height:1.45}
+  .r14-summary>div+div{border-left:1px solid #ffffff40}
+  .r14-summary b{display:block;font-size:clamp(17px,2vw,23px);font-weight:800;margin-top:3px}
+  .r14-usedays:not(:empty){margin:9px 4px 0}
+  .r14-pair{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:16px;margin:16px 0}
+  .r14-equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r14-card,.r14-plan{background:white;border-radius:21px;box-shadow:0 5px 18px #2923530a;min-width:0}
+  .r14-pad,.r14-plan{padding:21px 22px}
+  .r14-card h2{font-size:18px;font-weight:830}
+  .r14-chart-tools{margin:12px 0 0;gap:5px}
+  .r14-chart-tools .r14-small{margin:0}
+  .r14-metrics{background:#f0f2fa}
+  .r14-metrics button{font-size:13px;padding:8px 11px}
+  .r14-scroll{overflow-x:auto;scrollbar-width:thin}
+  .r14-bars{display:flex;background:repeating-linear-gradient(to top,#dde2f2 0 1px,transparent 1px 36px) 0 0/100% 109px no-repeat;margin:31px 0 5px}
+  .r14-span30{min-width:515px}
+  #wq-calendar{scroll-margin-top:74px}
+  .r14-col{flex:1;display:flex;flex-direction:column;align-items:stretch;padding:0;min-width:0;border:0;background:none;color:#667090}
+  .r14-barbox{display:flex;align-items:flex-end;justify-content:center;height:109px}
+  .r14-bar{display:block;position:relative;width:55%;max-width:32px;min-height:3px;background:#b2a5ed;border-radius:7px 7px 1px 1px}
+  .r14-col[aria-pressed=true] .r14-bar,.r14-col:hover .r14-bar{background:linear-gradient(#8b74ed,#5a45c6)}
+  .r14-col[aria-pressed=true]{color:#5541bd;font-weight:800}
+  .r14-bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;color:#4b4485;padding:0 0 4px;white-space:nowrap}
+  .r14-x{font-size:12px;line-height:31px;min-height:31px;display:block;white-space:nowrap;text-align:center}
+  .r14-span30 .r14-x{font-size:11px}
+  .r14-span30{padding:0 7px}
+  .r14-span30 .r14-col{align-items:center}
+  .r14-span30 .r14-barbox{width:100%}
+  .r14-day{display:flex;flex-wrap:wrap;gap:4px 12px;border-radius:13px;padding:11px 13px;font-size:13px;line-height:1.6;background:#f5f4ff;color:#4b467e}
+  .r14-day strong,.r14-text{color:#5742c1}
+  .r14-stat{margin:24px 0 9px;font-size:14px;font-weight:700}
+  .r14-stat small{margin-left:auto;color:#626b86;font-size:12px;font-weight:500}
+  .r14-stat b{width:40px;text-align:right}
+  .r14-track,.r14-level{display:flex;background:#eff1f7;height:9px;border-radius:10px;overflow:hidden}
+  .r14-track i{background:#745dda;border-radius:inherit}
+  .r14-track+p{margin-top:23px}
+  .r14-split-title{font-size:21px;font-weight:850;margin:28px 0 12px}
+  .r14-plan>div{flex:1 1 220px}
+  .r14-level{height:16px;margin:18px 0}
+  .r14-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px}
+  .r14-key div{display:flex;align-items:center;gap:7px;font-size:13px;color:#515a7c}
+  .r14-key i{width:10px;height:10px;border-radius:50%}
+  .r14-key b{margin-left:auto;color:#232946}
+  .r14-due{display:flex;border-top:1px solid #eceef7;margin-top:20px;padding-top:14px;font-size:14px}
+  .r14-text{padding:6px 0}
+  .r14-chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+  .r14-chips button,.r14-areas button{color:#313857;font-size:15px;font-weight:750;border:0;border-radius:12px;padding:10px 13px;background:#f5f6fc;overflow-wrap:anywhere}
+  .r14-chips span{color:#a6455a;font-size:12px}
+  .r14-blank{margin:35px 0;text-align:center;font-size:14px;color:#61698b}
+  .r14-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:16px}
+  .r14-areas button{text-align:left;padding:14px}
+  .r14-areas span{display:block;font-size:13px;color:#626b86;font-weight:500;margin-top:6px}
+  .r14-areas .r14-track{display:flex;height:6px;background:#e2e4ef;margin-top:10px}
+  .r14-areas button:hover,.r14-chips button:hover,.r14-text:hover{background:#eeeaff}
+  .r14-method{margin-top:20px;padding:0 5px}
+  .r14-method summary{font-weight:750;color:#5641bf;cursor:pointer}
+  @media(max-width:790px){
+    .r14-span30{min-width:740px}
+    .r14-pair{grid-template-columns:minmax(0,1fr);gap:13px;margin:13px 0}
+    .r14-pad,.r14-plan{padding:17px 15px}
+    .r14-summary{grid-template-columns:repeat(2,1fr);gap:17px 0;padding:18px 0}
+    .r14-summary>div:nth-child(3){border:0}
+    .r14-summary b{font-size:19px}
+    .r14-top h1,.r14-cal-title{font-size:22px}
+    .r14-top p{font-size:13px}
+    .r14-card h2{font-size:17px}
+    .r14-links{margin-bottom:15px}
+    .r14-links button,#page-home .r14-links button{font-size:13px;gap:5px}
+    .r14-links svg{width:18px}
+    .r14-tabs button{padding:9px;font-size:13px}
+    .r14-areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .r14-areas button{padding:12px 10px;font-size:14px}
+    .r14-areas span{font-size:12px}
+    .r14-key{column-gap:16px}
+  }
+  @media(max-width:520px){
+    .r14-metrics{width:100%}
+    .r14-metrics button{padding:9px 2px;flex:1}
+    .r14-chart-tools .r14-small{display:none}
+    .r14-top{gap:7px}
+    .r14-top h1,.r14-cal-title{font-size:21px}
+    .r14-top p{font-size:12px}
+    .r14-key div{font-size:12px;gap:4px}
+    .r14-bar b,.r14-x{font-size:11px}
+    .r14-areas{gap:7px}
+    .r14-day{gap:3px 10px}
+  }
+  @media(max-width:365px){
+    .r14-links button,#page-home .r14-links button{font-size:12px;gap:3px}
+    .r14-links svg{width:16px}
+    .r14-key{grid-template-columns:1fr}
+    .r14-summary b{font-size:16px}
+    .r14-top{align-items:flex-start}
+    .r14-areas{grid-template-columns:1fr}
+  }
+
+
+  /* V1.4 手机答题：保留同一个按钮，例句和词义延伸仍可滚动阅读 */
+  .wq-forward{display:contents}
+  @media (max-width:760px), (max-width:1024px) and (pointer:coarse), (max-width:1024px) and (max-height:510px) {
+    /* transform 会让 fixed 按钮相对卡片而非屏幕定位 */
+    #page-play.active,#page-story.active,.page.active .fb{animation:none}
+    .q-card.has-feedback{overflow:visible}
+    .q-card.has-feedback + .kbd-hint{display:none}
+    #page-story .dlg-dock.has-feedback{position:static;bottom:auto;z-index:auto}
+    #page-story .dlg-dock.read-next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+    .has-feedback{margin-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+    .has-feedback .fb{padding:13px;overflow-wrap:anywhere}
+    .has-feedback .fb-word{gap:5px;font-size:20px}
+    .has-feedback .fb-word>*{max-width:100%}
+    .has-feedback .fb-word .ph{font-size:15px}
+    .has-feedback .fb-note:empty{display:none}
+    .has-feedback .fb-head:first-child .fb-title{padding-right:0}
+    .page.active .wq-forward{
+      position:fixed;z-index:45;bottom:var(--wq-inset,0px);left:0;right:0;
+      display:block;max-width:688px;margin:auto;padding:10px 14px;
+      padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+      padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));
+      background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(35,41,70,.11)
+    }
+    .wq-forward .btn{margin:0;min-height:48px;touch-action:manipulation}
+    body:has(.page.active .wq-forward) .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:94vw;white-space:normal}
+  }
+  @media(max-width:1024px) and (max-height:510px){
+    .has-feedback .fb{padding:9px 12px}
+    .has-feedback .fb-word{margin-top:3px}
+    .has-feedback .fb-cn{margin-top:0}
+    .page.active .wq-forward{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+    .wq-forward .btn{padding:8px;min-height:44px}
+  }
+
+  #page-backup .wq-panel .btn,#page-settings .backup-link{margin-top:14px}
+  #page-backup .backup-check{margin-top:16px;padding:16px;border-radius:16px;background:#f4f2ff}
+  #backup-preview:not(:empty){margin-top:14px;line-height:1.6;font-size:14px;color:#4c4285}
+  #backup-preview .btn{padding:12px 20px}
+  #backup-download:empty{display:none}
+  #page-backup .backup-check strong{font-size:15px}
 </style>
 </head>
 <body>
@@ -776,6 +1023,8 @@
   <section class="page" id="page-book"></section>
   <section class="page" id="page-mistakes"></section>
   <section class="page" id="page-settings"></section>
+  <section class="page" id="page-records"></section>
+  <section class="page" id="page-backup"></section>
 </main>
 
 <div class="toast" role="status" id="toast"></div>
@@ -7680,6 +7929,106 @@
   const PLAN_TITLES = {daily:'今日新词',due:'到期复习',errors:'错词专练',stubborn:'顽固生词',retry:'本局错词重练'};
   const ERROR_NAMES = {en2cn:'英选中',cn2en:'中选英',listen:'听音辨义',spell:'字母拼写',story:'对话填空',context:'语境选择',write:'自主拼写',dictation:'听写'};
   const NEW_SETTINGS = () => ({goal:20, difficulty:'auto', untimed:false, scope:'life'});
+  /* V1.4 每日汇总使用设备本地日期，保存时只记录计数，不另存答题文本。 */
+  function emptyDay14(goal=0){
+    return {a:0,c:0,n:0,r:0,sec:0,goal,types:{}};
+  }
+  function validDayKey14(key) {
+    if(typeof key!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(key))return false;
+    return dateStr(new Date(key+'T12:00:00'))===key;
+  }
+  function initHistory14(base,data){
+    const history=base.history={};
+    if(data.history && typeof data.history==='object' && !Array.isArray(data.history)){
+      for(const [key,day] of Object.entries(data.history)){
+        if(!validDayKey14(key)||!day||typeof day!=='object')continue;
+        const validInt=n=>Number.isSafeInteger(n)&&n>=0;
+        if(!['a','c','n','r','sec','goal'].every(k=>validInt(day[k]))||day.c>day.a||day.goal>100)continue;
+        const copy=history[key]=emptyDay14();
+        for(const k of ['a','c','n','r','sec','goal'])copy[k]=day[k];
+        if(day.legacy===true)copy.legacy=true;
+        for(const [type,count] of Object.entries(day.types||{})){
+          if(Object.hasOwn(ERROR_NAMES,type) && validInt(count?.a) && validInt(count?.c) && count.c<=count.a)
+            copy.types[type]={a:count.a,c:count.c};
+        }
+      }
+      if(data.version>=14)return;
+    }
+    // 旧版没有逐日答题明细。只使用有依据的活动日期、新词首答日和末次到期复习日。
+    const legacy=key=>{
+      if(!validDayKey14(key)||key>todayStr())return null;
+      return history[key] || (history[key]={...emptyDay14(),legacy:true});
+    };
+    if(validDayKey14(base.stats.lastDay)){
+      const d=new Date(base.stats.lastDay+'T12:00:00');
+      const streak=clamp(base.stats.streak|0,1,Math.max(1,Math.min(36525,base.stats.answered|0)));
+      for(let i=0;i<streak;i++){legacy(dateStr(d)); d.setDate(d.getDate()-1);}
+    }
+    for(const m of Object.values(base.words)){
+      const first=legacy(m.firstDay), review=legacy(m.reviewDay);
+      if(first)first.n++;
+      if(review)review.r++;
+      for(const at of [m.lastAt,m.err?.at]){
+        if(Number.isFinite(at)&&at>0)legacy(dateStr(new Date(at)));
+      }
+    }
+    if(Object.keys(history).length)base.migrated=true;
+  }
+  function dayStats14(k){
+    return save.history[k]||(save.history[k]=emptyDay14(save.preferences.goal));
+  }
+  function logAnswer14(q,ok,first,review,today){
+    const day=dayStats14(today);
+    day.goal=save.preferences.goal;
+    const kind=q.type==='story'&&q.kind&&q.kind!=='choice'?q.kind:q.type;
+    const bucket=day.types[kind]||(day.types[kind]={a:0,c:0});
+    day.a++;bucket.a++;
+    if(ok){day.c++;bucket.c++;}
+    if(first)day.n++;
+    if(review)day.r++;
+  }
+
+  // 只累计对话和练习页的前台时长。空闲 90 秒后暂停，日界线按本地午夜切分。
+  const clock14={start:null,until:0,carry:0,date:'',dirty:false};
+  function accountTime14(now=Date.now()){
+    let cursor=clock14.start;
+    if(cursor===null)return;
+    const end=Math.min(now,clock14.until);
+    while(cursor<end){
+      const d=new Date(cursor), day=dateStr(d);
+      const cut=Math.min(end,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime());
+      if(cut<=cursor)break;
+      const span=cut-cursor+(clock14.date===day?clock14.carry:0);
+      const sec=Math.floor(span/1000);
+      if(sec){dayStats14(day).sec+=sec;clock14.dirty=true;}
+      clock14.date=day;clock14.carry=span%1000;cursor=cut;
+    }
+    clock14.start=null;
+    if(now<clock14.until && !document.hidden && (state.page==='play'||state.page==='story')) clock14.start=now;
+  }
+  function active14(){
+    if(document.hidden||!['play','story'].includes(state.page))return;
+    const now=Date.now();
+    accountTime14(now);
+    clock14.start=now;clock14.until=now+90000;
+  }
+  function stopClock14(){
+    accountTime14();clock14.start=null;
+    if(clock14.dirty)persist();
+  }
+  for(const evt of ['pointerdown','keydown','input','touchmove','wheel'])window.addEventListener(evt,active14,{passive:true,capture:true});
+  document.addEventListener('visibilitychange',()=>document.hidden?stopClock14():active14());
+  window.addEventListener('pagehide',stopClock14);
+  window.addEventListener('pageshow',active14);
+  window.addEventListener('blur',stopClock14);
+  window.addEventListener('focus',active14);
+  setInterval(()=>{
+    if(clock14.start===null)return;
+    accountTime14();
+    if(clock14.dirty)checkpoint();
+  },15000);
+
+
   function learningSave(base, data = {}) {
     const p=data.preferences || {};
     base.preferences=NEW_SETTINGS();
@@ -7688,7 +8037,7 @@
     if (Object.hasOwn(DIFFICULTIES,p.difficulty)) base.preferences.difficulty=p.difficulty;
     base.preferences.untimed=p.untimed===true;
     base.sessions = Array.isArray(data.sessions) ? data.sessions.filter(validSession).slice(0,12) : [];
-    base.version=13;
+    base.version=14;
     base.migrated=!!data.migrated;
     const now=Date.now();
     for (const [en,m] of Object.entries(base.words)) {
@@ -7703,6 +8052,7 @@
       m.level=clamp(m.level,0,6);
       if(!Number.isFinite(m.due)) m.due=now;
     }
+    initHistory14(base,data);
     return base;
   }
   function studyPool() {
@@ -7725,6 +8075,7 @@
     const now=Date.now(), today=todayStr(), en=q.word.en;
     const old=save.words[en], m=old || (save.words[en]={r:0,w:0,level:0,firstDay:today});
     const ready=!old || m.due<=now, prior=m.level;
+    logAnswer14(q,ok,!old,!!old && ready && m.reviewDay!==today,today);
     if(old && ready) m.reviewDay=today;
     m.lastAt=now;
     save.stats.answered++;
@@ -7838,7 +8189,7 @@
   }
   let save = loadSave();
   function persist() {
-    try {localStorage.setItem(KEY_SAVE,JSON.stringify(save)); $('wq-warning').hidden=true;}
+    try {localStorage.setItem(KEY_SAVE,JSON.stringify(save)); clock14.dirty=false; $('wq-warning').hidden=true;}
     catch(e){$('wq-warning').hidden=false; $('wq-warning').textContent='当前浏览器无法保存进度。请检查网站存储权限与可用空间，关闭页面可能丢失本次记录。';}
   }
 
@@ -8494,6 +8845,7 @@
   }
   function checkpoint(){
     if(!['play','story'].includes(state.page)||!quiz.sessionKey)return;
+    accountTime14();
     const isStory=state.page==='story';
     const pack=q=>q?{...q,word:q.word.en,line:undefined}:null;
     const snap={};
@@ -8515,6 +8867,7 @@
     checkpoint(); stopTimer(); stopSpeak(); resetPreloadQueue();
   }
   function clearRound(){
+    accountTime14();
     save.sessions=save.sessions.filter(s=>s.sessionKey!==quiz.sessionKey);
     quiz.sessionKey=null;
     persist();
@@ -8576,6 +8929,278 @@
   setInterval(refreshDashboard,15000);
 
   // V1.2 | 学习计划与独立错题本。
+  /* V1.4 · 只在本地处理备份。输入文件不能成为 HTML、属性、对象原型或新的词库。 */
+  const BACKUP_LIMIT = 16 * 1024 * 1024, UNDO_KEY = KEY_SAVE+'-restore-undo';
+  let backupPending=null, backupRead=0, backupUndo=null;
+
+  function backupSnapshot(){
+    return JSON.stringify({format:'WordQuest',version:1,exportedAt:Date.now(),muted:audio.muted,data:save});
+  }
+  function decodeBackup(raw){
+    function check(ok){ if(!ok) throw new Error('invalid WordQuest backup'); }
+    const nat=(v,max=2147483647)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+    const stamp=v=>nat(v,253402300799999);
+    const str=(v,n)=>typeof v==='string'&&v.length<=n;
+    const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
+    const word=en=>own(WORD_BY_EN,en);
+    const day=k=>str(k,10)&&/^\d{4}-\d\d-\d\d$/.test(k)&&dateStr(new Date(k+'T12:00:00'))===k;
+    function fields(o,keys){
+      check(o&&typeof o==='object'&&!Array.isArray(o));
+      if(keys){
+        const valid=keys.split(' ');
+        check(Object.keys(o).every(k=>valid.includes(k)));
+      }
+    }
+    function counts(o,keys){
+      for(const k of keys.split(' '))check(nat(o[k]));
+    }
+    function entries(o,fn){fields(o);for(const [key,value] of Object.entries(o))fn(key,value);}
+    function list(a,max){check(Array.isArray(a)&&a.length<=max);}
+    check(str(raw,BACKUP_LIMIT));
+    const file=JSON.parse(raw);
+    fields(file,'format version exportedAt muted data');
+    check(file.format==='WordQuest'&&file.version===1&&stamp(file.exportedAt)&&typeof file.muted==='boolean');
+    const d=file.data;
+    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history');
+    check(d.version===14&&typeof d.migrated==='boolean');
+    const {stats,preferences:p,books,defaultBookId,progress,words}=d;
+    fields(stats,'answered correct streak lastDay'); counts(stats,'answered correct streak');
+    check(stats.correct<=stats.answered&&(stats.lastDay===''||day(stats.lastDay)));
+    function settings(x){
+      check(own(SCOPES,x.scope)&&own(DIFFICULTIES,x.difficulty)&&typeof x.untimed==='boolean');
+    }
+    fields(p,'goal scope difficulty untimed'); settings(p); check(nat(p.goal,100)&&p.goal>0);
+    entries(d.history,(date,h)=>{
+      check(day(date)); fields(h,'a c n r sec goal types legacy');
+      counts(h,'a c n r sec goal');
+      check(h.c<=h.a&&h.goal<=100&&h.sec<=90000&&(!own(h,'legacy')||typeof h.legacy==='boolean'));
+      entries(h.types,(k,t)=>{
+        check(own(ERROR_NAMES,k)); fields(t,'a c'); counts(t,'a c'); check(t.c<=t.a&&t.a<=h.a);
+      });
+    });
+    entries(progress,(id,item)=>{
+      check(own(SCENE_BY_ID,id)); fields(item,'stars best plays storyStars storyBest');
+      for(const [k,v] of Object.entries(item))check(nat(v,k.endsWith('tars')?3:2147483647));
+    });
+    entries(words,(en,m)=>{
+      check(word(en)); fields(m,'r w level due lastAt firstDay reviewDay err');
+      counts(m,'r w'); check(nat(m.level,6)&&stamp(m.due));
+      if(own(m,'lastAt'))check(stamp(m.lastAt));
+      for(const k of ['firstDay','reviewDay'])if(own(m,k))check(day(m[k]));
+      if(!own(m,'err'))return;
+      const e=m.err;
+      fields(e,'counts consecutive hard fixed clean at last lastType spellings');
+      check(nat(e.consecutive)&&stamp(e.at)&&nat(e.clean));
+      for(const k of ['hard','fixed'])if(own(e,k))check(typeof e[k]==='boolean');
+      if(own(e,'last'))check(str(e.last,70));
+      if(own(e,'lastType'))check(own(ERROR_NAMES,e.lastType));
+      entries(e.counts,(k,v)=>check(own(ERROR_NAMES,k)&&nat(v)));
+      if(own(e,'spellings')){
+        list(e.spellings,4);
+        for(const s of e.spellings){
+          fields(s,'v n'); check(str(s.v,45)&&/^[a-z '-]+$/.test(s.v)&&nat(s.n));
+        }
+      }
+    });
+    const ids=new Set(),names=new Set();
+    list(books,10000);check(books.length&&books[0].system===true);
+    for(const b of books){
+      fields(b,'id name system words');
+      check(str(b.id,80)&&/^book-[a-zA-Z0-9_-]+$/.test(b.id)&&!ids.has(b.id)&&typeof b.system==='boolean');
+      check(str(b.name,20)&&b.name.trim()&&!names.has(b.name)&&b.name.trim()===b.name);
+      ids.add(b.id);names.add(b.name);
+      list(b.words,ALL_WORDS.length);
+      const seen=new Set();
+      for(const w of b.words){
+        fields(w,'en addedAt right wrong');
+        check(word(w.en)&&!seen.has(w.en)&&stamp(w.addedAt));counts(w,'right wrong');seen.add(w.en);
+      }
+    }
+    check(defaultBookId===null||ids.has(defaultBookId));
+
+    const meanings=new Set(ALL_WORDS.map(w=>w.cn));
+    function question(q,story){
+      fields(q,'word type difficulty kind surface draft hinted memoryNote lineIdx options answer');
+      check(word(q.word)&&own(ERROR_NAMES,q.type)&&story===(q.type==='story'));
+      check(own(RQ_LEVELS,q.difficulty)&&q.kind===(q.difficulty==='hard'?'write':q.difficulty==='master'?'dictation':'choice'));
+      check(str(q.surface,256)&&!/[<>]/.test(q.surface)&&str(q.draft,48)&&typeof q.hinted==='boolean');
+      if(own(q,'memoryNote'))check(str(q.memoryNote,120));
+      if(!story)check((q.kind==='choice'?!['write','dictation'].includes(q.type):q.type===q.kind)&&!own(q,'lineIdx'));
+      if(['spell','write','dictation'].includes(q.type)){
+        check(!own(q,'options')&&!own(q,'answer'));return;
+      }
+      const cn=['en2cn','listen'].includes(q.type);
+      list(q.options,4);
+      check(q.options.length===4&&new Set(q.options).size===4&&nat(q.answer,3));
+      check(q.options.every(v=>cn?meanings.has(v):word(v)));
+      check(q.options[q.answer]===(cn?WORD_BY_EN[q.word].cn:q.word));
+    }
+    function feedback(f,on){
+      if(!on){check(f===null);return;}
+      fields(f,'ok chosen gained note pickText praise');
+      check(typeof f.ok==='boolean'&&nat(f.gained)&&Number.isInteger(f.chosen)&&f.chosen>=-3&&f.chosen<=3);
+      check(str(f.pickText,512)&&str(f.note,128)&&!/[<>]/.test(f.note)&&(!f.praise?f.praise==='':PRAISE.includes(f.praise)));
+    }
+    function spelling(sp,en){
+      fields(sp,'answer slots tiles');
+      list(sp.slots,en.length);list(sp.tiles,en.length);
+      check(sp.answer===en&&sp.slots.length===en.length&&sp.tiles.length===en.length);
+      const used=sp.slots.filter(i=>i!==null);
+      check(used.every(i=>nat(i,en.length-1))&&new Set(used).size===used.length);
+      sp.tiles.forEach((t,i)=>{
+        fields(t,'ch id used');check(t.id===i&&str(t.ch,1)&&t.used===used.includes(i));
+      });
+      check(sp.tiles.map(t=>t.ch).sort().join('')===en.split('').sort().join(''));
+    }
+    list(d.sessions,12);
+    const keys=new Set();
+    for(const s of d.sessions){
+      fields(s,'mode sceneId reviewBookId title color idx score combo maxCombo correct wrong phase fb timer timerMax difficulty untimed sessionKey scope ms questions wrongWords dialogue spell');
+      settings(s);counts(s,'idx score combo maxCombo correct wrong');
+      check(stamp(s.ms)&&Number.isFinite(s.timer)&&s.timer>=0&&s.timer<=s.timerMax&&nat(s.timerMax,40)&&s.timerMax>0);
+      check(['scene','story','random','review','daily','due','errors','stubborn','retry'].includes(s.mode));
+      check(['scene','story'].includes(s.mode)?own(SCENE_BY_ID,s.sceneId):s.sceneId===null);
+      check(s.mode==='review'?ids.has(s.reviewBookId):s.reviewBookId===null);
+      check(str(s.title,256)&&!/[<>]/.test(s.title)&&str(s.color,7)&&/^#[0-9a-f]{6}$/i.test(s.color));
+      const key=sessionKey(s.mode,s.sceneId||s.reviewBookId||'',s.scope);
+      check(str(s.sessionKey,150)&&!keys.has(s.sessionKey));
+      check(['errors','stubborn','retry'].includes(s.mode)?
+        s.sessionKey.startsWith(key+'|')&&/^[a-z0-9]+$/.test(s.sessionKey.slice(key.length+1)):s.sessionKey===key);
+      keys.add(s.sessionKey);
+      list(s.questions,100);list(s.wrongWords,s.questions.length);
+      check(s.wrongWords.every(word)&&validSession(s)&&['asking','feedback','idle'].includes(s.phase));
+      if(s.mode==='story'){
+        const x=s.dialogue,lines=SCENE_BY_ID[s.sceneId].story.lines;
+        check(!own(s,'spell')&&s.fb===null);fields(x,'revealed phase q fb');
+        check(nat(x.revealed,lines.length)&&x.revealed>0);
+        const token=line=>parseTokens(line.en).find(p=>p.t==='tok').en;
+        const expected=lines.filter(l=>l.q).map(token);
+        check(s.questions.length===expected.length);
+        s.questions.forEach((q,i)=>{fields(q,'word type');check(q.type==='story'&&q.word===expected[i]);});
+        const line=lines[x.revealed-1];
+        if(x.phase==='read')check(!line.q&&x.q===null);
+        else{question(x.q,true);check(line.q&&x.q.word===token(line));}
+        feedback(x.fb,x.phase==='feedback');
+      }else{
+        check(!own(s,'dialogue'));s.questions.forEach(q=>question(q,false));
+        feedback(s.fb,s.phase==='feedback');
+        if(s.questions[s.idx].type==='spell')spelling(s.spell,s.questions[s.idx].word);
+        else check(!own(s,'spell'));
+      }
+    }
+    file.data=learningSave({stats,books,defaultBookId,progress,words},d);
+    check(file.data.sessions.length===d.sessions.length);
+    return file;
+  }
+
+  function forgetBackup(){
+    ++backupRead;backupPending=backupUndo=null;
+    try{sessionStorage.removeItem(UNDO_KEY);}catch{}
+  }
+  function backupSummary(d){
+    return Object.keys(d.words).length+' 个已学词 · '+d.stats.answered+' 次答题 · '+d.books.length+' 本生词本 · '+d.sessions.length+' 轮未完成';
+  }
+  function renderBackup(){
+    ++backupRead;backupPending=null;
+    try{if(!backupUndo)backupUndo=sessionStorage.getItem(UNDO_KEY);}catch{}
+    $('page-backup').innerHTML=`
+      <button class="back-btn" data-act="nav-home">← 返回首页</button>
+      ${learningNav14("backup")}
+      <div class="wq-shell">
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V1.4</span></div>
+        <section class="wq-panel">
+          <h2>本机学习进度</h2>
+          <p>${backupSummary(save)}</p>
+          <p>包含记忆等级、复习安排、闯关记录、错题、生词本、报告与打卡记录、练习进度和设置。</p>
+          <button class="btn" data-act="backup-export">导出备份文件</button>
+          <p id="backup-download" role="status"></p>
+        </section>
+        <section class="wq-panel">
+          <h2>从备份恢复</h2>
+          <p>选择由 WordQuest 导出的 JSON 文件。文件只在本机读取，确认前不会更改进度。</p>
+          <input hidden type="file" id="backup-file" accept=".json,application/json" aria-label="选择备份文件">
+          <button class="btn ghost" data-act="backup-import">选择备份文件</button>
+          <div id="backup-preview" role="status" tabindex="-1"></div>
+        </section>
+        ${backupUndo?'<section class="wq-panel"><h2>上一次恢复</h2><p>当前标签页暂存了恢复前的本机进度。撤销后，恢复以来的新记录也会一并移除。</p><button class="btn ghost" data-act="backup-undo">撤销上次恢复</button></section>':''}
+      </div>`;
+  }
+  function exportBackup(){
+    const out=$('backup-download');
+    try{
+      const raw=backupSnapshot(),blob=new Blob([raw],{type:'application/json'});
+      if(blob.size>BACKUP_LIMIT){out.textContent='数据超过 16 MB，请先检查浏览器的可用存储空间。';return;}
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='WordQuest-'+todayStr()+'-'+Date.now()+'.json';
+      document.body.appendChild(a);
+      try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      out.textContent='已请求下载。请确认文件已保存到「下载」或「文件」中，并妥善保管。';
+    }catch{out.textContent='无法下载，请用系统浏览器打开本页后重试。';}
+  }
+  async function previewBackup(file){
+    if(!file||state.page!=='backup')return;
+    const seq=++backupRead,out=$('backup-preview');
+    backupPending=null;
+    if(!file.size||file.size>BACKUP_LIMIT){out.textContent='备份文件为空或超过 16 MB，未更改本机进度。';return;}
+    out.textContent='正在检查文件…';
+    try{
+      const raw=await file.text();
+      if(seq!==backupRead||state.page!=='backup')return;
+      const value=decodeBackup(raw),time=new Date(value.exportedAt);
+      backupPending=value;
+      out.innerHTML=`<div class="backup-check">
+        <strong>备份时间 · ${dateStr(time)} ${pad2(time.getHours())}:${pad2(time.getMinutes())}</strong>
+        <p>${backupSummary(value.data)}</p>
+        <p>恢复会覆盖本机进度和设置，两个存档不会合并。建议先导出当前进度。</p>
+        <button class="btn" data-act="backup-apply">确认恢复</button>
+        <button class="btn ghost" data-act="backup-cancel">取消</button>
+      </div>`;
+      out.focus();
+    }catch{
+      if(seq===backupRead)out.textContent='文件无法读取、内容不完整或版本不兼容。请重新选择 WordQuest 备份，本机进度未更改。';
+    }
+  }
+  document.addEventListener('change',e=>{
+    if(e.target.id!=='backup-file')return;
+    const file=e.target.files[0];e.target.value='';previewBackup(file);
+  });
+
+  function applyBackup(undo=false){
+    if(state.page!=='backup')return;
+    const out=$('backup-preview');
+    let next=backupPending;
+    if(undo){
+      try{next=decodeBackup(backupUndo);}
+      catch{out.textContent='暂存的进度不可用，未更改本机进度。';return;}
+    }
+    if(!next||!window.confirm(undo?'确定撤销上次恢复？恢复以来的新记录会被覆盖。':'确定用这份备份覆盖本机的学习进度和设置？'))return;
+    const previous=backupSnapshot();
+    try{
+      const raw=JSON.stringify(next.data),oldSound=localStorage.getItem(KEY_SOUND);
+      localStorage.setItem(KEY_SOUND,next.muted?'1':'0');
+      try{localStorage.setItem(KEY_SAVE,raw);}
+      catch(e){
+        if(oldSound===null)localStorage.removeItem(KEY_SOUND);
+        else localStorage.setItem(KEY_SOUND,oldSound);
+        throw e;
+      }
+    }catch{
+      out.textContent='保存失败，未替换学习进度。请检查浏览器的存储权限和可用空间后重试。';
+      backupPending=null;out.focus();return;
+    }
+    forgetBackup();
+    if(!undo){
+      backupUndo=previous;
+      try{sessionStorage.setItem(UNDO_KEY,previous);}catch{}
+    }
+    stopTimer();stopSpeak();resetPreloadQueue();
+    save=next.data;audio.muted=next.muted;state.bookViewId=null;
+    clock14.carry=0;clock14.date='';clock14.dirty=false;
+    $('wq-warning').hidden=true;
+    updateSoundBtn();resetCalendar();renderHome();renderBackup();go('backup');
+    toast(undo?'已撤销恢复，回到原来的学习进度':'已恢复学习进度和设置');
+  }
+
   function renderSettings(){
     const p=save.preferences;
     const items=(name,labels,desc)=>Object.entries(labels).map(([key,label])=>
@@ -8585,7 +9210,7 @@
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="nav-home">← 返回首页</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V1.3</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V1.4</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -8607,7 +9232,7 @@
           <div class="wq-actions"><button class="btn ghost" type="button" data-act="nav-home">取消</button><button type="submit" class="btn">保存设置</button></div>
         </form>
         ${save.sessions.length?'<section class="wq-panel"><h2>未完成的练习</h2><p>保留最近 12 轮。结束一轮会清除该轮的续学进度，已经作答的记录仍会保留。</p>'+roundRows()+'</section>':''}
-        <section class="wq-panel wq-data"><div><h2>本机学习数据</h2><p>进度保存在当前浏览器和网址下。清理网站数据会移除存档。</p></div>
+        <section class="wq-panel wq-data"><div><h2>本机学习数据</h2><p>进度保存在当前浏览器和网址下。清理网站数据会移除存档。</p><button class="btn ghost small backup-link" data-act="backup">数据备份与恢复</button></div>
         <button class="wq-text danger" data-act="reset-all">重置全部学习数据</button></section>
       </div>`;
   }
@@ -8616,6 +9241,7 @@
     e.preventDefault();
     const form=new FormData(e.target);
     save.preferences={goal:Number(form.get('goal')),scope:form.get('scope'),difficulty:form.get('difficulty'),untimed:form.has('untimed')};
+    if(save.history[todayStr()])save.history[todayStr()].goal=save.preferences.goal;
     persist(); renderHome(); go('home'); toast('学习设置已保存');
   });
   function renderMistakes(kind='errors',page=0){
@@ -8653,9 +9279,320 @@
     startPlay({mode:'retry',words:[w],difficulty:focus,title:'专项巩固'});
   }
 
+  // 打卡日历：选择日期只会切换视图，打卡由实际答题触发。
+  let cal14Selected = '';
+  function resetCalendar() { cal14Selected = todayStr(); }
+  function cal14Key(year, month, day) { return dateStr(new Date(year, month - 1, day, 12)); }
+  function cal14Checked(d) { return !!d && (d.a > 0 || !!d.legacy); }
+  function cal14Goal(d) { return cal14Checked(d) && d.goal > 0 && d.n >= d.goal; }
+  function cal14Duration(sec) {
+    const s = Math.floor(sec || 0);
+    if (!s) return '—';
+    if (s < 60) return s + ' 秒';
+    if (s < 3600) return Math.floor(s / 60) + ' 分' + (s % 60 ? s % 60 + ' 秒' : '');
+    return Math.floor(s / 3600) + ' 小时' + (Math.floor(s % 3600 / 60) ? Math.floor(s % 3600 / 60) + ' 分' : '');
+  }
+  function cal14Scale(d) {
+    if (!cal14Checked(d)) return 0;
+    if (!d.a) return 5;
+    return d.a >= 50 ? 4 : d.a >= 20 ? 3 : d.a >= 10 ? 2 : 1;
+  }
+  function calendarHtml() {
+    const today = todayStr(), history = save.history || {};
+    if (!cal14Selected || cal14Selected > today) resetCalendar();
+    const [year, month, day] = cal14Selected.split('-').map(Number);
+    const isNow = cal14Selected === today;
+    const here = cal14Selected.slice(0, 7);
+    const maxMonth = today.slice(0, 7);
+    const check = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const star = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 .7 2.2 4.7 5.1.7-3.7 3.6.9 5.1L8 12.4l-4.5 2.4.9-5.1L.7 6.1l5.1-.7z" fill="currentColor"/></svg>';
+    const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+    function nav(unit) {
+      const byYear = unit === '年', step = byYear ? 12 : 1;
+      const atEnd = byYear ? year >= Number(today.slice(0, 4)) : here >= maxMonth;
+      return `<div class="cal14-nav">
+        <button type="button" data-act="cal-step" data-step="-${step}" aria-label="上一${unit}" ${year <= 1000 && (byYear || month === 1) ? 'disabled' : ''}>${arrow}</button>
+        <button type="button" data-act="cal-step" data-step="${step}" aria-label="下一${unit}" ${atEnd ? 'disabled' : ''}>${arrow}</button>
+      </div>`;
+    }
+    const weekday = ['一','二','三','四','五','六','日'];
+    const getDay = key => key <= today ? history[key] : undefined;
+    const offset = m => (new Date(year, m - 1, 1, 12).getDay() + 6) % 7;
+    const length = m => new Date(year, m, 0, 12).getDate();
+    const selected = getDay(cal14Selected);
+    let cells = '', monthly = 0, hits = 0, annual = 0, heat = '';
+    for (let m = 1; m <= 12; m++) {
+      const leading = offset(m), n = length(m);
+      let dots = '', count = 0;
+      for (let i = 1; i <= n; i++) {
+        const key = cal14Key(year, m, i);
+        const d = getDay(key), checked = cal14Checked(d), target = cal14Goal(d);
+        if (checked) { count++; annual++; }
+        const future = key > today;
+        const position = i === 1 ? ' style="grid-column:' + (leading + 1) + '"' : '';
+        const caption = future ? '未到' : !checked ? '无打卡记录' : d.a ? '答题 ' + d.a + ' 次' : '旧版打卡';
+        dots += `<i class="cal14-h${cal14Scale(d)}${future?' cal14-future':''}" title="${m}月${i}日 · ${caption}"${position}></i>`;
+        if (m !== month) continue;
+        if (checked) monthly++;
+        if (target) hits++;
+        const label = `${m}月${i}日，${caption}${target?'，新词达标':''}`;
+        cells += `<button type="button" class="cal14-day${checked?' cal14-done':''}${target?' cal14-target':''}" data-act="cal-day" data-day="${key}"
+          aria-label="${label}" aria-pressed="${key===cal14Selected}" ${key===today?'aria-current="date"':''} ${future?'disabled':''}${position}>
+            ${i}${target ? star : checked ? check : ''}
+          </button>`;
+      }
+      const disabled = cal14Key(year,m,1) > today;
+      heat += `<button type="button" class="cal14-month" data-act="cal-month" data-month="${m}" aria-pressed="${m===month}"
+        aria-label="查看${year}年${m}月，${disabled?'尚未开始':'打卡 '+count+' 天'}" ${disabled?'disabled':''}>
+        <span>${m} 月</span><span class="cal14-dots" aria-hidden="true">${dots}</span></button>`;
+    }
+    const checked = cal14Checked(selected), goal = cal14Goal(selected);
+    const info = selected || {};
+    const note = !checked ? (isNow ? '今天答完第一题就会自动打卡。' : '这一天没有可查询的打卡记录。')
+      : info.legacy ? '旧版只保留了部分记录，缺失的明细用横线表示。'
+      : goal ? '已完成当天的新词目标。'
+      : info.goal > 0 && isNow ? '再学 '+(info.goal-info.n)+' 个新词就能达标。' : '当天至少完成了一次答题。';
+    const countText = n => info.legacy && !n && !info.a ? '—' : Number(n||0);
+    const metric = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    const detail = `<dl class="cal14-metrics">
+       ${metric('新词', checked ? countText(info.n) + (info.goal>0?' / '+info.goal:'') : '—')}
+       ${metric('到期复习', checked ? countText(info.r) : '—')}
+       ${metric('答对 / 答题', info.a ? (info.c||0)+' / '+info.a : '—')}
+       ${metric('正确率', info.a ? Math.round(100*(info.c||0)/info.a)+'%' : '—')}
+       ${metric('学习时长', cal14Duration(info.sec))}
+    </dl>`;
+    return `<div class="cal14-root">
+      <div class="cal14-pair">
+        <section class="cal14-box cal14-picker">
+          <div class="cal14-head">
+            <h2 aria-live="polite">${year} 年 ${month} 月</h2>
+            <button type="button" class="cal14-today" data-act="cal-today">今天</button>${nav('月')}
+          </div>
+          <div class="cal14-days">${weekday.map(s=>'<span>'+s+'</span>').join('')}${cells}</div>
+          <div class="cal14-guide"><span>${check}已打卡</span><span>${star}新词达标</span><span><i></i>今天</span></div>
+        </section>
+        <aside class="cal14-box cal14-record">
+          <div class="cal14-totals">
+            <div><strong>${monthly}</strong>${month} 月打卡</div>
+            <div><strong>${hits}</strong>${month} 月达标</div>
+            <div><strong>${Number(activeStreak()) || 0}</strong>当前连签</div>
+          </div>
+          <div class="cal14-detail" aria-live="polite" aria-atomic="true">
+            <div class="cal14-head"><h3>${month} 月 ${day} 日 · 周${weekday[(offset(month)+day-1)%7]}</h3>
+              <span class="cal14-badge${checked?' cal14-yes':''}">${checked ? '已打卡' : isNow?'待打卡':'无记录'}</span>
+            </div>
+            ${detail}<p>${note}</p>
+          </div>
+        </aside>
+      </div>
+      <section class="cal14-box cal14-year">
+        <div class="cal14-head"><h2>${year} 年学习足迹</h2>${nav('年')}</div>
+        <p>全年已记录 ${annual} 天打卡。每格代表一天，从周一开始排列。选月份可查看上方日历。</p>
+        <div class="cal14-months">${heat}</div>
+        <div class="cal14-key"><b>答题次数</b>${['无记录','1–9','10–19','20–49','50+','仅有旧版打卡'].map((v,i)=>'<span><i class="cal14-h'+i+'"></i>'+v+'</span>').join('')}</div>
+      </section>
+    </div>`;
+  }
+  function calendarAction(act, el) {
+    const box = document.getElementById('wq-calendar');
+    if (!box || el.disabled) return;
+    const today = todayStr();
+    if (!cal14Selected) resetCalendar();
+    const [year,month] = cal14Selected.split('-').map(Number);
+    if (act === 'cal-today') resetCalendar();
+    else if (act === 'cal-day' && /^\d{4}-\d\d-\d\d$/.test(el.dataset.day) && el.dataset.day<=today) cal14Selected = el.dataset.day;
+    else if (act === 'cal-step' || act === 'cal-month') {
+      const target = act === 'cal-month' ? +el.dataset.month : month + Number(el.dataset.step);
+      if (!Number.isInteger(target) || target < -11 || target > 24) return;
+      const last = cal14Key(year,target+1,0);
+      const limit = last > today ? today : last;
+      const latest = Object.keys(save.history||{}).filter(k => k.slice(0,7)===limit.slice(0,7) && k<=limit && cal14Checked(save.history[k])).sort().pop();
+      cal14Selected = limit===today ? today : latest || cal14Key(year,target,1);
+    } else return;
+    const focused = document.activeElement===el && el.matches(':focus-visible');
+    const x = window.scrollX, y = window.scrollY;
+    box.innerHTML = calendarHtml();
+    if (focused) {
+      const selector = act === 'cal-step' ? '[data-step="'+Number(el.dataset.step)+'"]' :
+        act === 'cal-day' ? '[data-day="'+cal14Selected+'"]' :
+        act === 'cal-month' ? '.cal14-month[aria-pressed="true"]' : '.cal14-today';
+      const next = box.querySelector(selector);
+      (next && !next.disabled ? next : box.querySelector('.cal14-today'))?.focus({preventScroll:true});
+    }
+    if(act==='cal-month')box.scrollIntoView?.({block:'start'});
+    else window.scrollTo(x,y);
+  }
+
+  /* 学习中心：趋势使用每日明细，累计掌握使用每词的即时等级。 */
+  const rpt14={span:7, metric:'a',date:null,scope:'life'};
+  const rptMetrics14={a:'答题',n:'新词',r:'复习',rate:'正确率',sec:'时长'};
+  const rptColors14=['#a4acc5','#ea7087','#f59a55','#e3b139','#28aba9','#5c8af0','#6d53d9'];
+  function rptIcon14(type){
+    const shapes={
+      reports:'<path d="M3 20h18M6 16v-5m6 5V4m6 12V8" stroke-width="2.6"/>',
+      calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2.3 2.3L16 13"/>',
+      backup:'<rect x="3" y="14" width="18" height="7" rx="2"/><path d="M12 3v8m-4-4 4 4 4-4m.8 10.5h.4"/>'
+    };
+    return `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[type]}</svg>`;
+  }
+  function learningNav14(active=''){
+    return `<nav class="r14-links" aria-label="学习记录">${Object.entries({reports:'学习报告',calendar:'打卡日历',backup:'数据备份'}).map(([key,label])=>
+      `<button type="button" data-act="${key}" ${active===key?'aria-current="page"':''}>${rptIcon14(key)}${label}</button>`).join('')}</nav>`;
+  }
+  function r14Date(delta=0){
+    const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+delta);return dateStr(d);
+  }
+  function r14Time(t){
+    if(!t)return '0 秒';
+    if(t<60)return t+' 秒';
+    const m=Math.floor(t/60);
+    if(m<60)return m+' 分'+(t%60?' '+(t%60)+' 秒':'');
+    return Math.floor(m/60)+' 小时'+(m%60?' '+(m%60)+' 分':'');
+  }
+  const r14Rate=(c,a)=>a?Math.round(c*100/a)+'%':'—';
+  const r14Short=key=>Number(key.slice(5,7))+'/'+Number(key.slice(8));
+  function rptSeries14(){
+    return Array.from({length:rpt14.span},(_,i)=>{
+      const key=r14Date(1+i-rpt14.span);
+      const day=save.history[key]||emptyDay14();
+      return {...day,key,rate:day.a?100*day.c/day.a:null};
+    });
+  }
+  function rptDetail14(day){
+    const key=day.key;
+    const note=day.legacy ? ' · 旧版数据不完整':'';
+    const time=day.legacy&&!day.sec?'—':r14Time(day.sec);
+    const count=v=>day.legacy&&!day.a&&!v?'—':v;
+    return `<strong>${key===todayStr()?'今天':r14Short(key)}${note}</strong><span>${day.a?'答对 '+day.c+' / '+day.a+' 题 · '+r14Rate(day.c,day.a):day.legacy?'旧版打卡': '暂无答题'}</span><span>新词 ${count(day.n)} · 复习 ${count(day.r)} · ${time}</span>`;
+  }
+  function rptChart14(days){
+    const k=rpt14.metric, max=k==='rate'?100:Math.max(1,...days.map(d=>d[k]));
+    const chosen=days.find(d=>d.key===rpt14.date)||days[days.length-1];
+    const metricLabel=(d)=>d.legacy&&!d.a&&!d[k]?'—':k==='sec'?r14Time(d.sec):k==='rate'?r14Rate(d.c,d.a):String(d[k]);
+    const points=days.map((d,i)=>{
+      const value=d[k], height=value?Math.max(3,value/max*100):0;
+      const label=metricLabel(d);
+      const tick=days.length===7 || i%5===0 || i===days.length-1;
+      return `<button type="button" class="r14-col" data-act="rpt-point" data-key="${d.key}" aria-pressed="${d.key===chosen.key}" aria-label="${d.key} ${rptMetrics14[k]} ${label}" title="${r14Short(d.key)} · ${label}">
+        <span class="r14-barbox"><span class="r14-bar" style="height:${height}%">${days.length===7 && value?'<b>'+(k==='sec'?(d.sec<60?d.sec+'秒':Math.round(d.sec/60)+'分'):label)+'</b>':''}</span></span>
+        <span class="r14-x">${tick?(d.key===todayStr()?'今天':r14Short(d.key)):''}</span></button>`;
+    }).join('');
+    return `<div class="r14-chart-tools"><div class="r14-metrics">${Object.entries(rptMetrics14).map(([m,label])=>`<button data-act="rpt-metric" data-m="${m}" aria-pressed="${k===m}">${label}</button>`).join('')}</div>
+      <span class="r14-small">${r14Short(days[0].key)} – ${r14Short(days[days.length-1].key)}</span></div>
+      <div class="r14-scroll"><div class="r14-bars r14-span${days.length}" role="group" aria-label="按日查看${rptMetrics14[k]}">${points}</div></div>
+      <div id="r14-day" class="r14-day" aria-live="polite">${rptDetail14(chosen)}</div>`;
+  }
+  function rptSkills14(days){
+    const skills=[['阅读辨义',['en2cn','cn2en','context','story'],'#7358da'],['听力辨义',['listen'],'#169d95'],['拼写与听写',['write','spell','dictation'],'#d77b32']];
+    const rows=skills.map(([name,types,color])=>{
+      let a=0,c=0;
+      for(const day of days)for(const key of types){const t=day.types[key];if(t){a+=t.a;c+=t.c;}}
+      const width=a?100*c/a:0;
+      return `<div class="r14-stat"><span>${name}</span><small>${a?'答对 '+c+' / '+a:'暂无练习'}</small><b>${r14Rate(c,a)}</b></div>
+        <div class="r14-track"><i style="width:${width}%;background:${color}"></i></div>`;
+    }).join('');
+    return `<div class="r14-pad"><h2>各题型正确率</h2>${rows}<p class="r14-small">按这 ${days.length} 天的实际答题数统计，听写计入拼写。</p></div>`;
+  }
+  function rptSummary14(){
+    const days=rptSeries14();
+    const sum=k=>days.reduce((v,d)=>v+d[k],0), checked=days.filter(d=>d.a||d.legacy).length;
+    const legacy=days.some(d=>d.legacy), partial=legacy&&!sum('a');
+    const answers=partial?'旧版题数未知':(legacy?'新版已答 ':'共答 ')+sum('a')+' 题';
+    const amount=(k,unit)=>partial&&!sum(k)?'—':sum(k)+unit;
+    const cards=[['新学单词',amount('n',' 词')],['到期复习',amount('r',' 词次')],['练习时长',partial&&!sum('sec')?'—':r14Time(sum('sec'))],['答题正确率',r14Rate(sum('c'),sum('a'))]];
+    return `<div class="r14-top"><div><h1>学习报告</h1><p>近 ${days.length} 天打卡 ${checked} 天 · ${answers}</p></div>
+      <div class="r14-tabs">${[7,30].map(n=>`<button type="button" data-act="rpt-range" data-n="${n}" aria-pressed="${days.length===n}">近 ${n} 天</button>`).join('')}</div></div>
+      <section class="r14-summary">${cards.map(([t,v])=>`<div><span>${t}</span><b>${v}</b></div>`).join('')}</section>
+      <div class="r14-usedays">${legacy?'打卡和词数包含可确认的旧版记录。答题数、正确率和练习时长从 V1.4 开始统计。':!sum('a')?'完成第一道题后即可打卡并查看答题趋势。':''}</div>
+      <div class="r14-pair">
+        <section class="r14-card r14-pad"><h2>每日趋势</h2><div id="r14-graph">${rptChart14(days)}</div></section>
+        <section class="r14-card">${rptSkills14(days)}</section>
+      </div>`;
+  }
+  function rptLevel14(d){
+    const counts=LEVEL_NAMES.map(()=>0);
+    Object.values(save.words).forEach(m=>{counts[m.level]++;});
+    const seg=counts.map((n,i)=>n?`<i title="${LEVEL_NAMES[i]} ${n}" style="width:${100*n/d.learned}%;background:${rptColors14[i]}"></i>`:'').join('');
+    return `<section class="r14-card r14-pad"><div class="r14-between"><h2>记忆等级</h2><span class="r14-small">已学 ${d.learned} 词</span></div>
+      <div class="r14-level">${seg}</div><div class="r14-key">${LEVEL_NAMES.map((name,i)=>`<div><i style="background:${rptColors14[i]}"></i>Lv.${i} ${name}<b>${counts[i]}</b></div>`).join('')}</div>
+      <div class="r14-between r14-due"><span>当前待复习 <b>${d.due}</b> 词</span><button class="btn small" data-act="${d.due?'daily-review':'mastered-list'}">${d.due?'开始复习':'已掌握词表'}</button></div></section>`;
+  }
+  function rptHard14(){
+    return Object.keys(save.words).filter(en=>save.words[en].w&&!save.words[en].err?.fixed)
+      .sort((a,b)=>save.words[b].w-save.words[a].w || (save.words[b].err?.at||0)-(save.words[a].err?.at||0))
+      .slice(0,10);
+  }
+  function rptMistakes14(){
+    const list=rptHard14();
+    return `<section class="r14-card r14-pad"><div class="r14-between"><h2>高频错词</h2><button class="r14-text" data-act="errors">查看错题本</button></div>
+      <p class="r14-small">按累计错答次数排列，最多显示 10 个尚未巩固的词。</p>
+      ${list.length?`<div class="r14-chips">${list.map(en=>`<button data-act="word-open" data-en="${escapeHtml(en)}">${escapeHtml(en)} <span>错 ${save.words[en].w} 次</span></button>`).join('')}</div>
+        <button data-act="rpt-review" class="btn small">重练这 ${list.length} 个词</button>`:'<p class="r14-blank">目前没有需要巩固的错词</p>'}</section>`;
+  }
+  function rptScopes14(){
+    const life=rpt14.scope==='life';
+    const units=life?SCENES:IELTS_BANKS.flatMap(b=>b.subs.map(s=>({name:s.name,id:s.id,words:s.chapters.flatMap(c=>c.words)})));
+    return `<div class="r14-between"><h2>各场景学习进度</h2>
+      <div class="r14-tabs">${['life','ielts'].map(k=>`<button data-act="rpt-scope" data-s="${k}" aria-pressed="${k===rpt14.scope}">${SCOPES[k]}</button>`).join('')}</div></div>
+      <p class="r14-small">进度条表示已学比例，点选场景可以继续学习。</p>
+      <div class="r14-areas">${units.map(u=>{
+        const seen=u.words.filter(w=>save.words[w.en]), mastered=seen.filter(w=>save.words[w.en].level===6).length;
+        return `<button data-act="${life?'scene-open':'sub-open'}" data-id="${escapeHtml(u.id)}"><strong>${escapeHtml(u.name)}</strong><span>${seen.length} / ${u.words.length} · 掌握 ${mastered}</span><span class="r14-track"><i style="width:${100*seen.length/u.words.length}%"></i></span></button>`;
+      }).join('')}</div>`;
+  }
+  function rptCurrent14(){
+    const d=dashboard(),pool=studyPool(), remaining=Math.ceil(Math.max(0,d.available-Math.max(0,d.goal-d.todayNew))/d.goal);
+    const projection=remaining?r14Date(remaining).replace(/-/g,' / '):'今天';
+    return `<div class="r14-split-title">累计学习情况</div>
+      <div class="r14-plan"><div><b>${d.scopeName} · 已学 ${pool.length-d.available} / ${pool.length}</b>
+        <p>${d.available?'剩余 '+d.available+' 词。每天在本词库新学 '+d.goal+' 词，预计 '+projection+' 完成第一轮。':'本词库的单词都已学习，继续按记忆等级复习吧。'}</p></div>
+        <button data-act="settings" class="btn small ghost">调整计划</button></div>
+      <div class="r14-pair r14-equal">${rptLevel14(d)}${rptMistakes14()}</div>
+      <section class="r14-card r14-pad" id="r14-scopes">${rptScopes14()}</section>
+      <details class="r14-method"><summary>统计口径</summary><p>答题日期按设备本地时间记录。新词按首次作答统计。复习只统计已到期的单词，每个单词每天最多计一次。正确率为答对题数除以总答题数，包含使用提示的题，超时或选择想不起来计为错答。</p>
+        <p>时长只记录前台对话与答题页面。切换到后台或连续 90 秒没有操作会暂停，回来或再次操作后继续。记忆等级、错词和场景进度展示当前累计数据，不随上方时间范围切换。</p></details>`;
+  }
+  function rptView14(which){
+    const isCal=which==='calendar';
+    if(isCal)resetCalendar();
+    else {rpt14.date=todayStr();rpt14.scope=save.preferences.scope==='ielts'?'ielts':'life';}
+    $('page-records').innerHTML=`<button class="back-btn" data-act="nav-home">← 返回首页</button>${learningNav14(which)}
+      ${isCal?'<h1 class="r14-cal-title">打卡日历</h1><div id="wq-calendar">'+calendarHtml()+'</div>':'<div id="r14-overview">'+rptSummary14()+'</div>'+rptCurrent14()}`;
+    go('records');
+    if(!isCal)rptScroll14();
+  }
+  function rptScroll14(){
+    const scroller=$('r14-graph')?.querySelector('.r14-scroll');
+    if(scroller && rpt14.span===30)scroller.scrollLeft=scroller.scrollWidth;
+  }
+  function rptAction14(act,el){
+    switch(act){
+      case 'rpt-range':
+        rpt14.span=+el.dataset.n===30?30:7;rpt14.date=todayStr();
+        $('r14-overview').innerHTML=rptSummary14();rptScroll14();break;
+      case 'rpt-metric':
+        rpt14.metric=el.dataset.m;
+        $('r14-graph').innerHTML=rptChart14(rptSeries14());rptScroll14();break;
+      case 'rpt-point':{
+        const day=rptSeries14().find(d=>d.key===el.dataset.key);
+        if(!day)return;
+        rpt14.date=day.key;
+        $('r14-graph').querySelectorAll('[data-act="rpt-point"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+        $('r14-day').innerHTML=rptDetail14(day);break;
+      }
+      case 'rpt-scope':rpt14.scope=el.dataset.s;$('r14-scopes').innerHTML=rptScopes14();break;
+      case 'rpt-review':{
+        const words=rptHard14().map(en=>WORD_BY_EN[en]);if(words.length)startPlay({mode:'errors',words});break;
+      }
+    }
+  }
+
+
   function go(page) {
     closeModal();
+    if(state.page==='play'||state.page==='story')stopClock14();
     state.page = page;
+    if(page==='play'||page==='story')active14();
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
     $('nav-home').classList.toggle('active', page === 'home');
     $('nav-book').classList.toggle('active', page === 'book');
@@ -8778,6 +9715,7 @@
         <button type="button" data-act="mastered-list"><b>${d.mastered}${arrow(true)}</b><span class="wq-note">已掌握</span></button>
         <div><b>${save.stats.answered ? d.accuracy+'%' : '—'}</b><span class="wq-note">答题正确率</span></div>
       </div>
+      ${learningNav14()}
       <h2 class="wq-heading">探索词库</h2>
       <div class="wq-grid">
         ${group('life-open','🌏','生活场景',SCENES.length+' 个场景 · 情景对话','#6954d7','#eeebff',lifeLearned,LIFE_WORD_COUNT)}
@@ -9557,6 +10495,7 @@
   /* ---------- 题目渲染 ---------- */
   function renderQuestion() {
     stopSpeak();
+    if (mobileAnswerLayout()) window.scrollTo(0, 0);
     quiz.phase = 'asking';
     quiz.fb = null;
     const q = quiz.questions[quiz.idx];
@@ -9646,6 +10585,36 @@
     </div>`;
   }
 
+
+  function mobileAnswerLayout() {
+    return window.matchMedia?.('(max-width:760px), (max-width:1024px) and (pointer:coarse), (max-width:1024px) and (max-height:510px)')?.matches;
+  }
+
+  function fitMobileFeedback(reveal) {
+    if (!mobileAnswerLayout()) return false;
+    const fb = document.querySelector('.page.active .has-feedback .fb');
+    const bar = fb?.querySelector('.wq-forward');
+    if (!bar) return false;
+
+    // 键盘收起过程中，保持操作按钮在当前可见区域。正常滚动时不抢位置。
+    const vv = window.visualViewport;
+    const inset = vv && vv.scale === 1 ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    const prev = parseInt(bar.style.getPropertyValue('--wq-inset'), 10) || 0;
+    if (prev !== inset) bar.style.setProperty('--wq-inset', inset + 'px');
+    if (!reveal && !(prev > 80 && inset < 20)) return true;
+
+    const top = Math.max(document.querySelector('.topbar').getBoundingClientRect().bottom, vv?.offsetTop || 0) + 14;
+    const bottom = bar.getBoundingClientRect().top - 10;
+    const head = fb.querySelector('.fb-head').getBoundingClientRect();
+    if (head.top < top || head.bottom > bottom) {
+      const room = Math.min(80, Math.max(0, (bottom - top - head.height) / 2));
+      window.scrollBy(0, head.top - top - room);
+    }
+    return true;
+  }
+  window.visualViewport?.addEventListener('resize', () => fitMobileFeedback(false));
+  window.visualViewport?.addEventListener('scroll', () => fitMobileFeedback(false));
+
   function renderFeedback(q, fb, act, label) {
     const w = q.word;
     const isLast = quiz.idx >= quiz.questions.length - 1;
@@ -9680,7 +10649,7 @@
         <div class="fb-label">词义延伸</div>
         <div class="ext-list">${extHtml(w)}</div>
       </div>
-      <button type="button" class="btn full" data-act="${btnAct}">${btnLabel}</button>
+      <div class="wq-forward"><button type="button" class="btn full" data-act="${btnAct}">${btnLabel}</button></div>
     </div>`;
   }
 
@@ -9713,7 +10682,7 @@
         <span>第 <b>${quiz.idx + 1}</b> / ${total} 题</span>
         <span>${fb ? '' : '<span class="q-timer" id="timer-text"></span>'}<span class="qtype-badge ${q.type}">${RQ_LEVELS[q.difficulty]} · ${infoT.label}</span></span>
       </div>
-      <div class="q-card" style="--c:${quiz.color}">
+      <div class="q-card${fb ? ' has-feedback' : ''}" style="--c:${quiz.color}">
         ${fb ? '' : '<div class="timer"><div class="timer-fill" id="timer-fill"></div></div>'}
         ${renderPrompt(q, fb)}
         ${answerArea}
@@ -9722,6 +10691,7 @@
       <div class="kbd-hint">${hint}</div>
     `;
     if (!fb) updateTimerUI();
+    else requestAnimationFrame(() => fitMobileFeedback(true));
   }
 
   /* ---------- 拼写题 ---------- */
@@ -9977,7 +10947,7 @@
           }).join('')}
         </div>`
       : `<div class="res-perfect">🌟 本局全对，按计划复习巩固吧！</div>`;
-    const btns = resultActions();
+    const btns = resultActions() + '<button type="button" class="btn ghost" data-act="reports">学习报告</button>';
 
     $('page-result').innerHTML = `
       <div class="result-card" style="--c:${quiz.color}">
@@ -10050,6 +11020,7 @@
 
   function scrollStoryToEnd() {
     requestAnimationFrame(() => {
+      if (state.page !== 'story' || (dlg.phase === 'feedback' && fitMobileFeedback(true))) return;
       const el = document.querySelector('#page-story .msg.last');
       if (!el) return;
       try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* ignore */ }
@@ -10106,10 +11077,10 @@
     }
     if (dlg.phase === 'feedback' && dlg.fb && dlg.q) {
       const isLast = dlg.revealed >= dlg.lines.length;
-      return `<div class="dlg-dock">${renderFeedback(dlg.q, dlg.fb, 'dlg-next', isLast ? '完成对话 🏁' : '继续对话 →')}</div>`;
+      return `<div class="dlg-dock has-feedback">${renderFeedback(dlg.q, dlg.fb, 'dlg-next', isLast ? '完成对话 🏁' : '继续对话 →')}</div>`;
     }
     const done = dlg.revealed >= dlg.lines.length;
-    return `<div class="dlg-dock"><button type="button" class="btn big full" data-act="dlg-next">${done ? '完成对话 🏁' : '继续 →'}</button></div>`;
+    return `<div class="dlg-dock read-next"><button type="button" class="btn big full" data-act="dlg-next">${done ? '完成对话 🏁' : '继续 →'}</button></div>`;
   }
 
   function renderStoryPage() {
@@ -10275,7 +11246,10 @@
     ensureAudio();
     if (SILENT_ACTS.indexOf(act) < 0) sfxClick();
 
+    if(act.startsWith('cal-')){calendarAction(act,el);return;}
+    if(act.startsWith('rpt-')){rptAction14(act,el);return;}
     switch (act) {
+      case 'reports':case 'calendar':suspendRound();rptView14(act);break;
       case 'nav-home':
         suspendRound();renderHome(); go('home'); break;
       case 'nav-book':
@@ -10410,6 +11384,12 @@
         refreshAfterBookMetaChange();
         break;
       }
+      case 'backup': renderBackup();go('backup');break;
+      case 'backup-export': exportBackup();break;
+      case 'backup-import': $('backup-file').click();break;
+      case 'backup-apply': applyBackup();break;
+      case 'backup-cancel': backupPending=null;$('backup-preview').textContent='';break;
+      case 'backup-undo': applyBackup(true);break;
       case 'book-new':
         openBookNameModal('create'); break;
       case 'book-rename':
@@ -10499,7 +11479,9 @@
       }
       case 'reset-all':
         if (window.confirm('确定重置全部学习数据吗？\n进度、生词本和统计数据都会被清空，且无法恢复。')) {
+          forgetBackup();
           save = defaultSave();
+          clock14.carry=0;clock14.date='';clock14.dirty=false;
           persist();
           renderHome();
           go('home');
@@ -10603,6 +11585,8 @@
   function routeFromHash() {
     const h = (location.hash || '').replace(/^#/, '');
     if (!h) return false;
+    if (h === 'reports'||h === 'calendar') { rptView14(h);return true; }
+    if (h === 'backup') { renderBackup();go('backup');return true; }
     if (h === 'book') { renderBookPage(); go('book'); return true; }
     if (h === 'life') { renderLifePage(); go('life'); return true; }
     if (h === 'banks') { renderBanksPage(); go('banks'); return true; }
