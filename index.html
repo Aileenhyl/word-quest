@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V2.1</title>
+<title>词游世界 · WordQuest V2.1.1</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 <style>
@@ -1273,6 +1273,20 @@
   @media(max-width:370px){.v2 .q-count{font-size:11.5px;padding:5px 6px}.q-headline .v-link{font-size:12px}}
 
 
+  /* 三个页签共用词库选择器。 */
+  .v-bank-filter>div[role=group]{max-width:100%}
+  .v-bank-caption{flex-wrap:wrap;gap:3px 10px;margin-bottom:12px}
+  .v2 .v-daily-tag{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:#217662;font-weight:700}
+  .v2 .v-bank-tip{margin:-5px 0 16px}
+  .v-bank-caption .v-link{flex:none}
+  .v-fast-progress .v-meter{margin:12px 0}
+  .v-filter-note{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+  .v-filter-note .v-link{padding:1px 0}
+  @media(max-width:360px){
+    .v-bank-filter .v-chips{gap:4px}
+    .v-bank-filter .v-chips button{padding:9px 10px}
+    .v-fast-progress .v-between{flex-wrap:wrap;gap:4px 8px}
+  }
 </style>
 </head>
 <body>
@@ -8534,10 +8548,10 @@
   function words20(ids){return ids.flatMap(id=>SCENE_BY_ID[id].words)}
   function learned20(ws){return ws.filter(w=>save.words[w.en]).length}
   function listed20(t,scope){return t.ids.filter(id=>match20(id,scope))}
-  const xp20={tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',card:0,flip:false,sample:0,step:'',picked:null,extras:[],index:0,score:0,choice:null,source:'',shuffle:[],from:'',theme:'',scroll:0};
+  const xp20={filteredRole:'',tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',card:0,flip:false,sample:0,step:'',picked:null,extras:[],index:0,score:0,choice:null,source:'',shuffle:[],from:'',theme:'',scroll:0};
   function clear20(){
     reset21();
-    Object.assign(xp20,{tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',step:'',picked:null,extras:[],source:'',theme:'',scroll:0});
+    Object.assign(xp20,{filteredRole:'',tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',step:'',picked:null,extras:[],source:'',theme:'',scroll:0});
     quiz.ticket='';
   }
 
@@ -9059,8 +9073,7 @@
     initHistory14(base,data);
     return base;
   }
-  function studyPool() {
-    const scope=save.preferences.scope;
+  function studyPool(scope=save.preferences.scope) {
     return scope==='all' ? ALL_WORDS : scope==='life' ? ALL_WORDS.slice(0,LIFE_WORD_COUNT) : ALL_WORDS.slice(LIFE_WORD_COUNT);
   }
   function dueLabel(at){
@@ -9138,14 +9151,14 @@
       difficultyName:DIFFICULTIES[p.difficulty],scopeName:SCOPES[p.scope],available:studyPool().filter(w=>!save.words[w.en]).length,
       resume:sessionSummary(save.sessions[0])};
   }
-  function startBatch(mode){
-    const current=save.sessions.find(s=>s.mode===mode && (mode!=='daily'||s.scope===save.preferences.scope));
+  function startBatch(mode,scope=save.preferences.scope){
+    const current=save.sessions.find(s=>s.mode===mode && (mode!=='daily'||s.scope===scope));
     if(current) return restoreSession(current);
     const d=dashboard();
-    const words=mode==='daily'?studyPool().filter(w=>!save.words[w.en]).slice(0, Math.min(10, d.todayNew<d.goal ? d.goal-d.todayNew:10))
+    const words=mode==='daily'?studyPool(scope).filter(w=>!save.words[w.en]).slice(0, Math.min(10, d.todayNew<d.goal ? d.goal-d.todayNew:10))
       :wordList(mode).slice(0,12);
     if(!words.length) { toast(mode==='daily'?'这个词库的新词已学完，可在学习设置切换范围':'当前没有待复习的单词');renderHome();go('home');return; }
-    startPlay({mode,words});
+    startPlay({mode,words,scope});
   }
 
   function defaultSave() {
@@ -9838,10 +9851,10 @@
     const label=isStory?'情景对话':s.mode==='scene'?'单词闯关':DIFFICULTIES[s.difficulty]||'练习';
     return {category:unit?.isIelts?findSub(unit.subId).sub.name:'',title:unit?.isIelts?unit.desc:(unit?unit.name:s.title),detail:label+' · 第 '+count+'/'+n+(isStory?' 句':' 题')+' · '+s.score+' 分',pct:Math.round(100*complete/n)};
   }
-  function initRound(mode,id){
+  function initRound(mode,id,scope=save.preferences.scope){
     quiz.difficulty=save.preferences.difficulty;
     quiz.untimed=save.preferences.untimed;
-    quiz.scope=save.preferences.scope;
+    quiz.scope=scope;
     quiz.sessionKey=sessionKey(mode,id,quiz.scope);
     quiz.ticket='';
     // 不同的错词专项允许各自暂停，避免新开的一轮覆盖旧练习。
@@ -9900,8 +9913,8 @@
     if(isAsking()){resumeTimer();resumeQuestionMedia();}
     checkpoint();
   }
-  function continueIfSaved(mode,id,ticket=''){
-    const s=save.sessions.find(s=>s.sessionKey===sessionKey(mode,id,save.preferences.scope));
+  function continueIfSaved(mode,id,ticket='',scope=save.preferences.scope){
+    const s=save.sessions.find(s=>s.sessionKey===sessionKey(mode,id,scope));
     if(!s)return false;
     if(ticket)s.ticket=ticket;
     restoreSession(s);return true;
@@ -10125,7 +10138,7 @@
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V2.1</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V2.1.1</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -10229,7 +10242,7 @@
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V2.1</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V2.1.1</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -10613,6 +10626,7 @@
 
 
   function go(page) {
+    if(['home','mine','review','gallery','records','settings','backup','branch'].includes(page))xp20.filteredRole='';
     closeModal();
     if(['play','story','fill'].includes(state.page))stopClock14();
     state.page = page;
@@ -11056,7 +11070,7 @@
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>progress20(r)===r.steps.length).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V2.1</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V2.1.1</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -11077,16 +11091,90 @@
     return `<label class="v-search">${ico20('search',19)}<input id="${id}" type="search" autocomplete="off" maxlength="55" placeholder="${placeholder}" aria-label="${placeholder}" value="${safe20(value)}"></label>`;
   }
   const chipBar20=(act,opts,cur)=>`<div class="v-chips">${Object.entries(opts).sort(([a],[b])=>Number(b==='-1')-Number(a==='-1')).map(([id,t])=>chip20(act,id,t,''+cur===id)).join('')}</div>`;
+  function scopeBar211(tab){
+    const search=tab==='themes'?search20('find20','搜场景、关卡或词汇',xp20.search):
+      tab==='roles'?search20('rolefind20','搜身份、剧情或专属词汇',xp20.roleSearch):'';
+    return `<div class="v-tools v-bank-filter"><div role="group" aria-label="选择词库">${chipBar20('v-scope',scopes20,xp20.scope)}</div>${search}</div>`;
+  }
+  function dailyLink211(scope){
+    return save.preferences.scope===scope?
+      `<small class="v-daily-tag">${ico20('check',15)} 每日词库</small>`:link20('v-plan','设为每日词库',scope);
+  }
   function library20(tab=xp20.tab,restore=false){
-    xp20.tab=tab;
+    xp20.tab=tab;xp20.filteredRole='';
     const tabs=[['themes','compass','主题学习'],['roles','mine','人生体验馆'],['fast','lightning','快速背词']];
     show20('library',`<div class="v-title"><h1>词库</h1>${link20('settings',scopes20[save.preferences.scope]+' · 每天 '+save.preferences.goal+' 词')}</div>
       <div class="v-tabs">${tabs.map(([id,ic,name])=>chip20('v-tab',id,ico20(ic)+name,id===tab)).join('')}</div>
-      ${tab==='themes'?`<div class="v-tools">${chipBar20('v-scope',scopes20,xp20.scope)}${search20('find20','搜场景、关卡或词汇',xp20.search)}</div>
-      <div class="v-filters">${chipBar20('v-group',{'-1':'全部主题',...GROUPS20},xp20.group)}</div>
+      ${scopeBar211(tab)}
+      ${tab==='themes'?`<div class="v-filters">${chipBar20('v-group',{'-1':'全部主题',...GROUPS20},xp20.group)}</div>
       <div id="topicList20">${topicsHtml20()}</div>`:tab==='roles'?rolesHtml20():fast20()}`);
     if(restore)window.scrollTo(0,xp20.scroll||0);
   }
+  // 按每幕关联的核心课归类。原有幕次、故事结局和纪念章始终属于完整故事。
+  function chapters211(r,scope=xp20.filteredRole===r.id?xp20.scope:'all'){
+    return scope==='all'?r.chapters:r.chapters.filter(p=>match20(stepMap20.get(p.id).step.unit,scope));
+  }
+  function rolesInScope211(){
+    return ROLES20.map(r=>({r,chap:chapters211(r,xp20.scope)})).filter(row=>row.chap.length);
+  }
+  function done211(chap){return chap.filter(p=>save.journey.done.includes(p.id)).length}
+  function roleCard20(r,featured=false,chap=null){
+    const n=chap?done211(chap):progress20(r),total=chap?chap.length:r.steps.length;
+    const brief=chap&&chap.length!==r.steps.length?chap.map(p=>p.name).join(' · '):r.intro;
+    return `<button class="v-rolecard ${featured?'featured':''}" ${tag20('v-role',r.id)}>
+      ${featured?pic20(roleArt20(r)):'<span class="v-token">'+r.icon+'</span>'}
+      <span class="v-grow"><small>${r.group} · ${n?n+' / ':''}${total} 幕</small><strong>${r.name}${n===total?' ✓':''}</strong><span>${safe20(brief)}</span></span>${ico20('right',16)}</button>`;
+  }
+  function rolesHtml20(){
+    const groups=[...new Set(rolesInScope211().map(x=>x.r.group))];
+    if(!['全部','进行中','已完成',...groups].includes(xp20.rg))xp20.rg='全部';
+    return `<div class="v-filters"><div class="v-chips">${['全部','进行中','已完成',...groups].map(g=>chip20('v-rgroup',g,g,xp20.rg===g)).join('')}</div></div>
+      <div id="roleList20">${roleList20()}</div>`;
+  }
+  function roleList20(){
+    const q=xp20.roleSearch.toLowerCase().trim(),g=xp20.rg,j=save.journey;
+    const rows=rolesInScope211().filter(({r,chap})=>{
+      const n=done211(chap),started=n||chap.some(p=>j.ready.includes(p.id)||j.current===p.id);
+      return (g==='全部'||r.group===g||g==='进行中'&&started&&n<chap.length||g==='已完成'&&n===chap.length)&&
+        (!q||(r.name+r.intro+r.title+r.group).toLowerCase().includes(q)||chap.some(p=>hit21(p,q)||stepMap20.get(p.id).step.task.toLowerCase().includes(q)));
+    }).sort((a,b)=>Number(b.r.group==='人生阶段')-Number(a.r.group==='人生阶段'));
+    const stages=rows.filter(x=>x.r.group==='人生阶段').length,total=rows.reduce((n,x)=>n+x.chap.length,0);
+    const caption=[rows.length>stages?(rows.length-stages)+' 种职业':'',stages?stages+' 个人生阶段':'',total+' 幕',total*3+' 条专属词汇'].filter(Boolean).join(' · ');
+    return `<div class="v-caption v-bank-caption"><span aria-live="polite">${caption}</span>${dailyLink211(xp20.scope)}</div>
+      ${xp20.scope==='all'?'':'<small class="v-bank-tip">按每幕关联的词库筛选，进入身份后可查看完整故事。</small>'}`+
+      (rows.length?`<div class="v-rolegrid">${rows.map(({r,chap})=>roleCard20(r,false,chap)).join('')}</div>`:no20('没有匹配的身份，试试其他词库或关键词。'));
+  }
+  function fast20(){
+    const d=dashboard(),scope=xp20.scope,name=scopes20[scope],ws=studyPool(scope);
+    const n=learned20(ws),left=Math.ceil(Math.max(0,ws.length-n-Math.max(0,d.goal-d.todayNew))/d.goal);
+    const has=mode=>save.sessions.some(s=>s.mode===mode&&s.scope===scope);
+    const finished=n===ws.length&&!has('daily'),pending=wordList('due').filter(w=>match20(w.sceneId,scope)).length;
+    return `<div class="v-caption v-bank-caption"><span>${name} · ${ws.length} 个词</span>${dailyLink211(scope)}</div>
+    <section class="v-box v-fast-progress">
+      <div class="v-between"><strong>已学 ${n} / ${ws.length} 词</strong><small>${pct20(n,ws.length)}%</small></div>${meter20(pct20(n,ws.length))}
+      <div class="v-between"><small>${n===ws.length?'已学完':left?'按计划约 '+left+' 天后学完':'预计今天学完'}</small><small>${pending} 词待复习</small></div>
+    </section>
+    <div class="v-box v-quick"><div><h2>今日新词 · ${d.todayNew} / ${d.goal}</h2><p>各词库共用今日进度，每轮最多 10 词。</p></div><div class="v-btns">
+    <button class="v-main" ${tag20('daily-new',scope)} ${finished?'disabled':''}>${has('daily')?'继续新词':finished?'新词已学完':d.todayNew>=d.goal?'加练新词':'学习新词'}</button><button class="v-soft" ${tag20('v-mix',scope)}>综合练习</button></div></div>
+    ${head20('按自己的节奏练习',link20('settings','学习设置'))}<div class="v-links">
+      ${info20('random-start',scope,'lightning',has('random')?'继续随机挑战':'随机挑战',name+' · 10 词',2)}
+      ${info20('v-review','','review','复习中心','全部词库的到期复习、错题与生词本',3)}
+    </div><p>综合练习优先选取 6 个新词、3 个到期词和 1 个错词，数量不足时从当前词库补齐。</p>`;
+  }
+  function mix20(scope=save.preferences.scope){
+    const pool=studyPool(scope),list=[],seen=new Set();
+    const pick=(a,n)=>{for(const w of a)if(!seen.has(w.en)){list.push(w);seen.add(w.en);if(!--n)break}};
+    pick(wordList('pending').filter(w=>match20(w.sceneId,scope)),1);
+    pick(wordList('due').filter(w=>match20(w.sceneId,scope)),3);
+    pick(shuffle(pool.filter(w=>!save.words[w.en])),6);
+    if(list.length<10)pick(shuffle(pool.slice()),10-list.length);
+    startPlay({mode:'retry',words:shuffle(list),title:'综合练习',scope});
+  }
+  function selected211(id){
+    return Object.hasOwn(scopes20,id)?id:state.page==='library'&&xp20.tab==='fast'?xp20.scope:save.preferences.scope;
+  }
+
+
   function topicsHtml20(){
     const {scope,search,group}=xp20;
     const q=search.trim().toLowerCase(), hit=v=>v.toLowerCase().includes(q);
@@ -11109,7 +11197,7 @@
       }
       return found.length?head20('搜索结果','<small>'+found.length+' 项</small>')+'<div class="v-links">'+found.join('')+'</div>':no20('这个范围内没有找到，换个关键词或切换词库试试。');
     }
-    return `<div class="v-caption"><span>${rows.length} 个主题 · ${total} 个词 · ${count} 个场景</span> ${group===-1&&scope!=='all'&&scope!==save.preferences.scope?link20('v-plan', '设为每日词库',scope):''}</div>`+
+    return `<div class="v-caption v-bank-caption"><span>${rows.length} 个主题 · ${total} 个词 · ${count} 个场景</span> ${dailyLink211(scope)}</div>`+
       (rows.length?GROUPS20.map((name,i)=>{
         const block=rows.filter(x=>x.t.group===i);
         return block.length?`<section class="v-group">${head20(name)}<div class="v-grid">${block.map(({t,ids})=>{
@@ -11119,32 +11207,6 @@
             <small>${sceneCount(t)} 个场景 · ${ws.length?'已学 '+n+' / '+ws.length+' 词':'短课 '+n21(t.shorts)+' / '+t.shorts.length}</small>${ws.length?meter20(pct20(n,ws.length)):meter20(pct20(n21(t.shorts),t.shorts.length))}</span></button>`;
         }).join('')}</div></section>`:'';
       }).join(''):no20('这个词库在此板块暂无关卡，请切换到全部词库。'));
-  }
-  function fast20(){
-    const d=dashboard(),p=save.preferences;
-    return `${head20('每日词库',link20('settings','学习设置'))}
-    <div class="v-grid v-choose">${['life','ielts','all'].map(k=>{
-      const ws=ALL_WORDS.filter(w=>match20(w.sceneId,k)),n=learned20(ws);
-      const left=Math.ceil(Math.max(0,ws.length-n-Math.max(0,d.goal-d.todayNew))/d.goal);
-      return `<button class="v-box" aria-pressed="${k===p.scope}" ${tag20('v-plan',k)}>
-        <strong>${scopes20[k]}${k===p.scope?ico20('check'):''}</strong><small>已学 ${n} / ${ws.length} 词</small>${meter20(pct20(n,ws.length))}
-        <small>${n===ws.length?'已学完':left?'按计划约 '+left+' 天后学完':'预计今天学完'}</small></button>`;
-    }).join('')}</div>
-    <div class="v-box v-quick"><div><h2>${scopes20[p.scope]} · 今日 ${d.todayNew} / ${d.goal}</h2><p>首次作答计入新词，切换词库共用今天的进度。每轮最多 10 词。</p></div><div class="v-btns">
-    <button class="v-main" data-act="daily-new">${d.todayNew>=d.goal?'加练新词':'学习新词'}</button><button class="v-soft" data-act="v-mix">综合练习</button></div></div>
-    ${head20('按自己的节奏练习')}<div class="v-links">
-      ${info20('random-start','','lightning','随机挑战',scopes20[p.scope]+' · 10 词',2)}
-      ${info20('v-review','','review','复习中心','到期复习、错题与生词本',3)}
-    </div><p>综合练习优先选取本词库的 6 个新词、3 个到期词和 1 个待巩固错词，数量不足时用其他词补齐。</p>`;
-  }
-  function mix20(){
-    const pool=studyPool(),list=[],seen=new Set();
-    const pick=(a,n)=>{for(const w of a)if(!seen.has(w.en)){list.push(w);seen.add(w.en);if(!--n)break}};
-    pick(wordList('pending').filter(w=>match20(w.sceneId,save.preferences.scope)),1);
-    pick(wordList('due').filter(w=>match20(w.sceneId,save.preferences.scope)),3);
-    pick(shuffle(pool.filter(w=>!save.words[w.en])),6);
-    if(list.length<10)pick(shuffle(pool.slice()),10-list.length);
-    startPlay({mode:'retry',words:shuffle(list),title:'综合练习'});
   }
   function topic20(id,back=false){
     const t=tMap20.get(id);if(!t)return;
@@ -11193,7 +11255,7 @@
     if(state.page==='topic')xp20.unitScroll=window.scrollY;
     else if(!['play','story','result'].includes(state.page))xp20.unitScroll=0;
     const {topic,sc}=byUnit20.get(id),p=save.progress[id]||{};
-    if(!match20(id,xp20.scope))xp20.scope='all';
+    if(!ref&&!match20(id,xp20.scope))xp20.scope='all';
     const same=ref?.step.unit===id&&save.journey.ready.includes(ticket);
     Object.assign(xp20,{unit:id,ticket:same?ticket:'',card:0,flip:false,theme:topic.id});
     const resume=mode=>save.sessions.some(s=>s.sceneId===id&&s.mode===mode);
@@ -11216,27 +11278,6 @@
   function roleArt20(r){
     const k={engineer:'engineering',coffee:'food',university:'campus',creator:'social',vet:'pets',pilot:'travel',streamer:'gaming',ai:'tech',doctor:'health',kid:'pets',parent:'family',retired:'travel',teen:'campus',primary:'campus'};
     return k[r.id]||({'工程技术':'engineering','医疗健康':'health','餐饮服务':'food','互联网':'social','商业金融':'money','旅行支线':'travel','教育科研':'campus','时尚美妆':'beauty','交通运输':'city','体育运动':'sports'})[r.group]||byUnit20.get(r.steps[0].unit).topic.id;
-  }
-  function roleCard20(r,featured=false){
-    const n=progress20(r);
-    return `<button class="v-rolecard ${featured?'featured':''}" ${tag20('v-role',r.id)}>
-      ${featured?pic20(roleArt20(r)):'<span class="v-token">'+r.icon+'</span>'}
-      <span class="v-grow"><small>${r.group} · ${n?n+' / ':''}${r.steps.length} 幕</small><strong>${r.name}${n===r.steps.length?' ✓':''}</strong><span>${safe20(r.intro)}</span></span>${ico20('right',16)}</button>`;
-  }
-  function rolesHtml20(){
-    const groups=Array.from(new Set(ROLES20.map(r=>r.group)));
-    return `<div class="v-tools"><div><h2>今天体验谁的一天？</h2><p>${ROLES20.filter(r=>r.group!=='人生阶段').length} 种职业 · 8 个人生阶段 · 独立剧情</p></div>${search20('rolefind20','搜身份、剧情或专属词汇',xp20.roleSearch)}</div>
-      <div class="v-filters"><div class="v-chips">${['全部','进行中','已完成',...groups].map(g=>chip20('v-rgroup',g,g,xp20.rg===g)).join('')}</div></div>
-      <div id="roleList20">${roleList20()}</div>`;
-  }
-  function roleList20(){
-    const q=xp20.roleSearch.toLowerCase().trim(),g=xp20.rg;
-    const rows=ROLES20.filter(r=>{
-      const n=progress20(r),started=n||r.steps.some((_,i)=>save.journey.ready.includes(r.id+':'+i))||save.journey.current.startsWith(r.id+':');
-      return (g==='全部'||r.group===g||g==='进行中'&&started&&n<r.steps.length||g==='已完成'&&n===r.steps.length)&&
-      ((r.name+r.intro+r.title+r.group+r.steps.map(s=>s.task).join(' ')).toLowerCase().includes(q)||r.chapters.some(p=>hit21(p,q)));
-    }).sort((a,b)=>Number(b.group==='人生阶段')-Number(a.group==='人生阶段'));
-    return rows.length?`<div class="v-rolegrid">${rows.map(r=>roleCard20(r)).join('')}</div>`:no20('没有符合条件的身份，试试其他筛选。');
   }
   function role20(id){
     const r=rs20.get(id);if(!r)return;
@@ -11341,7 +11382,10 @@
   function after20(action,unit){
     const id=unit.id,j=save.journey,ref=stepMap20.get(quiz.ticket);
     if(ref){
-      const n=ref.role.steps.findIndex((s,i)=>!j.done.includes(ref.role.id+':'+i));
+      const allowed=ref.role.chapters?chapters211(ref.role):null;
+      const n=ref.role.steps.findIndex((s,i)=>!j.done.includes(ref.role.id+':'+i)&&(!allowed||allowed.includes(ref.role.chapters[i])));
+      if(n<0&&allowed&&allowed.length<ref.role.chapters.length&&progress20(ref.role)<ref.role.steps.length)
+        return action('v-full-role','查看完整故事',ref.role.id,true)+action('v-role','返回故事',ref.role.id);
       return (n<0?action('v-gallery','领取纪念章', '',true):action('v-step','继续第 '+(n+1)+' 幕',ref.role.id+':'+n,true))+
         (quiz.mode==='story'?action('scene-start','单词闯关',id):'')+action('v-role','返回故事',ref.role.id);
     }
@@ -11365,13 +11409,16 @@
       case 'v-more':a.sample=a.sample?0:3;renderHome();break;
       case 'v-roles':a.rg='全部';a.roleSearch='';library20('roles');break;
       case 'v-tab':library20(id);break;
-      case 'v-scope':a.scope=id;a.group=-1;library20('themes');break;
+      case 'v-scope':
+        if(!Object.hasOwn(scopes20,id)||a.scope===id)break;
+        a.scope=id;a.group=-1;a.rg='全部';a.scroll=0;a.roleScroll=0;
+        library20(a.tab);break;
       case 'v-group':a.group=Number(id);library20('themes');break;
       case 'v-plan':
         if(!Object.hasOwn(scopes20,id))break;
         save.preferences.scope=id;a.scope=id;
         persist();library20();toast('每日词库已切换为'+scopes20[id]);break;
-      case 'v-mix':mix20();break;
+      case 'v-mix':mix20(selected211(id));break;
       case 'v-alltopics':library20('themes',true);break;
       case 'v-topic':
         if(state.page==='records'){a.scope=rpt14.scope;a.search='';a.group=-1;a.scroll=0}
@@ -11392,7 +11439,10 @@
       }
       case 'v-rgroup':a.rg=id;library20('roles');break;
       case 'v-role-back':library20('roles');window.scrollTo(0,a.roleScroll||0);break;
-      case 'v-role':role20(id);break;
+      case 'v-role':
+        if(state.page==='library'&&a.tab==='roles')a.filteredRole=id;
+        role20(id);break;
+      case 'v-full-role':a.filteredRole='';role20(id);break;
       case 'v-step':step20(id);break;
       case 'v-answer':step20(a.step,Number(id));break;
       case 'v-prompt':speakUser(stepMap20.get(a.step).step.prompt);break;
@@ -11447,24 +11497,29 @@
       }).join('')}</div></section>`;
   }
   function rolePage21(r){
-    const j=save.journey,chap=r.chapters,n=progress20(r),k=n21(chap),all=chap.length;
+    const j=save.journey,chap=chapters211(r),n=done211(chap),k=n21(chap),all=chap.length;
+    const full=r.chapters.length,subset=all<full,shown=xp20.filteredRole===r.id&&xp20.scope!=='all';
+    const finished=n21(r.chapters)===full;
+    if(!all){xp20.filteredRole='';return rolePage21(r)}
     const next=chap.find(p=>save.field.runs[p.id])||chap.find(p=>p.id===j.current&&!j.done.includes(p.id))||chap.find(p=>!j.done.includes(p.id))||chap.find(p=>!save.field.done.includes(p.id))||chap[0];
     const label=r.group==='人生阶段'?'身份':'职业';
     show20('role',`${back20('v-role-back','人生体验馆')}
       ${hero20(roleArt20(r),r.group+' · '+n+' / '+all+' 幕',r.name,r.title+' · '+r.intro,
         coverAction20('v-chapter21',next.id,n===all?'重温故事':n||j.ready.includes(next.id)?'继续体验':'开始体验'),true)}
-      ${n===all?`<div class="v-note">${r.icon} 已获得「${r.name}」纪念章 · ${link20('v-gallery','查看收藏')}</div>`:''}
-      ${k===all?ending21(r):''}
+      ${subset?`<div class="v-note v-filter-note"><span>${scopes20[xp20.scope]} · 已选 ${all} / ${full} 幕</span>${link20('v-full-role','查看完整故事',r.id)}</div>`:''}
+      ${progress20(r)===full?`<div class="v-note">${r.icon} 已获得「${r.name}」纪念章 · ${link20('v-gallery','查看收藏')}</div>`:''}
+      ${finished?ending21(r):''}
       ${head20('故事路线',link20('v-lex21','专属词汇 · '+(all*3)+' 条',r.id))}
       <p>每幕先用英语回应，再读双语对话，完成 3 道${label}词汇题。原有关联课仍可选学。</p>
-      <div class="v-box v-steps">${chap.map((p,i)=>{
+      <div class="v-box v-steps">${chap.map(p=>{
+        const i=stepMap20.get(p.id).i;
         const done=save.field.done.includes(p.id),started=save.field.runs[p.id],credit=j.done.includes(p.id);
         const status=started?'继续第 '+(started.pos+1)+' 题':done?'专属词汇已练':credit?'原关卡已过 · 新对话待练':j.ready.includes(p.id)?'待练习':'情境应答';
         return `<button class="v-unitline" ${tag20('v-chapter21',p.id)}><span class="v-index ${done?'checked':''}">${done?ico20('check',18):i+1}</span>
-          <span class="v-grow"><small>第 ${i+1} 幕 · ${status}</small><strong>${safe20(p.name)}</strong><small>${safe20(r.steps[i].task)}</small></span>${ico20('right',16)}</button>`;
+          <span class="v-grow"><small>第 ${i+1} 幕 · ${bank20(SCENE_BY_ID[r.steps[i].unit])} · ${status}</small><strong>${safe20(p.name)}</strong><small>${safe20(r.steps[i].task)}</small></span>${ico20('right',16)}</button>`;
       }).join('')}</div>
       <section class="q-epilogue"><small>${label}专属对话 · 已练 ${k} / ${all} 幕</small>${meter20(pct20(k,all))}
-      ${k<all?'完成全部专属对话后，解锁故事结局。':'可在专属词汇里回听每句对话。'}</section>`);
+      ${finished?'可在专属词汇里回听每句对话。':subset?'完成完整故事的全部 '+full+' 幕专属对话后，解锁结局。':'完成全部专属对话后，解锁故事结局。'}</section>`);
   }
   function ending21(r){
     return `<article class="q-ending"><small>${r.icon} 故事结局</small><h2>${safe20(r.title)}</h2><p>${safe20(r.ending)}</p></article>`;
@@ -11563,14 +11618,15 @@
     finish21(p,score);
   }
   function finish21(p,score){
-    const r=p.role,t=p.topic,arr=r?r.chapters:t.shorts;
+    const r=p.role,t=p.topic,arr=r?chapters211(r):t.shorts;
     const n=n21(arr),i=arr.indexOf(p),next=[...arr.slice(i+1),...arr.slice(0,i)].find(x=>!save.field.done.includes(x.id));
-    const end=r&&n===arr.length;
+    const end=r&&n21(r.chapters)===r.chapters.length;
     const target=next?(r?'v-chapter21':'v-read21'):r?'v-role':'v-topic';
     show20('summary',`<div class="q-frame">${jump21(p)}
       ${hero20(r?roleArt20(r):t.id,source21(p)+' · 已练 '+n+' / '+arr.length,p.name,
         '答对 '+score+' / 3 题，已计入答题和打卡记录。'+(score<3?'错词可在「复习」中重练。':''),
-        coverAction20(target,next?.id||r?.id||t.id,next?r?'继续第 '+(arr.indexOf(next)+1)+' 幕':'下一场':'返回'+(r?'故事':'主题')),true)}
+        coverAction20(target,next?.id||r?.id||t.id,next?r?'继续第 '+(stepMap20.get(next.id).i+1)+' 幕':'下一场':'返回'+(r?'故事':'主题')),true)}
+      ${r&&!next&&arr.length<r.chapters.length?`<div class="v-note v-filter-note"><span>已练完${scopes20[xp20.scope]}所选幕次</span>${link20('v-full-role','查看完整故事',r.id)}</div>`:''}
       ${end?ending21(r)+'<div class="v-note">已获得「'+r.name+'」纪念章。'+link20('v-gallery','查看纪念章')+'</div>':''}
       ${head20('本次词汇',link20('v-run21','再练一次',p.id))}
       <section class="v-box">${p.words.map(w=>phrase21(w)).join('')}</section>
@@ -11597,7 +11653,7 @@
       }).join('')}</div>`;
     }
     const q=filter.trim().toLowerCase();
-    const data=role?role.chapters.flatMap(p=>p.words):mode==='all'?[...terms21.values()]:f[mode].map(key=>terms21.get(key));
+    const data=role?chapters211(role).flatMap(p=>p.words):mode==='all'?[...terms21.values()]:f[mode].map(key=>terms21.get(key));
     const items=data.filter(w=>{
       const p=packs21.get(w.deck);
       return !q||[w.en,w.cn,w.ex,w.zh,source21(p),p.name].join(' ').toLowerCase().includes(q);
@@ -12314,8 +12370,8 @@
   const spell = { answer: '', tiles: [], slots: [] };
 
   function startPlay(opts) {
-    if(['scene','review','random'].includes(opts.mode) && continueIfSaved(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:''),opts.ticket))return;
-    initRound(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:''));
+    if(['scene','review','random'].includes(opts.mode) && continueIfSaved(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:''),opts.ticket,opts.scope))return;
+    initRound(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:''),opts.scope);
     quiz.ticket=opts.ticket||'';
     if(opts.difficulty)quiz.difficulty=opts.difficulty;
     let words, pool, title, color;
@@ -12324,9 +12380,9 @@
       if (!s) return;
       words = s.words; pool = s.words; title = s.emoji + ' ' + s.name + ' 闯关'; color = s.color;
     } else if (opts.mode === 'random') {
-      pool=studyPool(); words=shuffle(pool.slice()).slice(0,10); title = '🎲 随机挑战'; color = '#8b5cf6';
+      pool=studyPool(quiz.scope); words=shuffle(pool.slice()).slice(0,10); title = '🎲 随机挑战'; color = '#8b5cf6';
     } else {
-      words = opts.words; pool = opts.mode==='daily'?studyPool():ALL_WORDS;
+      words = opts.words; pool = opts.mode==='daily'||opts.title==='综合练习'?studyPool(quiz.scope):ALL_WORDS;
       title = opts.title || PLAN_TITLES[opts.mode] || '📒 生词本复习'; color = opts.mode==='review'?'#f59e0b':'#6753d6';
     }
     if(!words?.length){toast('没有可用的练习词');return;}
@@ -12606,7 +12662,7 @@
     $('page-play').innerHTML = `
       <div class="play-top">
         <button type="button" class="pill-btn" data-act="play-exit">← 退出</button>
-        <div class="play-title">${quiz.title}</div>
+        <div class="play-title">${['random','daily'].includes(quiz.mode)||quiz.title==='综合练习'?scopes20[quiz.scope]+' · ':''}${quiz.title}</div>
         <div class="play-stats">
           <span class="chip score">⭐ <b id="play-score">${quiz.score}</b></span>
           <span class="chip combo ${quiz.combo >= 3 ? 'hot' : ''}">🔥 <b id="play-combo">${quiz.combo}</b></span>
@@ -12822,11 +12878,14 @@
     const unit = SCENE_BY_ID[quiz.sceneId];
     if(unit&&['story','scene'].includes(quiz.mode))return after20(action,unit);
     if (quiz.mode === 'review') return action('book-review', '再复习一轮', '', true) + action('nav-book', '返回生词本');
-    if (quiz.mode === 'random') return action('random-start', '再来一局', '', true) + home;
+    if (quiz.mode === 'random') return action('random-start', '再来一局', quiz.scope, true) + home;
     const day = dashboard();
     let pending = '';
     if (day.due) pending = action('daily-review', '复习剩余 ' + day.due + ' 词', '', true);
-    else if (day.available && day.todayNew < day.goal) pending = action('daily-new', '继续学新词', '', true);
+    else if(day.todayNew<day.goal){
+      const range=quiz.mode==='daily'||quiz.title==='综合练习'?quiz.scope:save.preferences.scope;
+      if(studyPool(range).some(w=>!save.words[w.en]))pending=action('daily-new','继续学新词',range,true);
+    }
     if(quiz.mode==='retry' && quiz.title==='掌握抽查')return action('mastered-list','查看已掌握')+pending+home;
     const errors = ['errors','stubborn','retry'].includes(quiz.mode);
     const review = quiz.mode === 'stubborn' ? action('stubborn', '返回顽固生词') : action('errors', '查看错题本');
@@ -13187,7 +13246,7 @@
           el.closest('.wq-round')?.remove();toast('已结束本轮');
         }
         break;
-      case 'daily-new':startBatch('daily');break;
+      case 'daily-new':startBatch('daily',selected211(el.dataset.id));break;
       case 'daily-review':startBatch('due');break;
       case 'errors': case 'pending': case 'stubborn': case 'mastered-list':
         renderMistakes(act);go('mistakes');break;
@@ -13223,7 +13282,7 @@
       case 'story-start':
         startStory(el.dataset.id); break;
       case 'random-start':
-        startPlay({ mode: 'random' }); break;
+        startPlay({ mode: 'random',scope:selected211(el.dataset.id) }); break;
       case 'story-exit':
         storyExit(); break;
       case 'dlg-next':
