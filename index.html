@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V1.4</title>
+<title>词游世界 · WordQuest V2.0</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 <style>
@@ -533,112 +533,8 @@
   }
   @media (max-height:660px) { #page-story .dlg-dock { position:relative; bottom:auto } }
 
-  /* 首页 · 今日任务与旅行 */
-  .wq-horizon{mask-image:linear-gradient(90deg,transparent,#000 25%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%)}
-  #page-home{--wq-muted:#5d6688;--wq-violet:#5b48cf;--wq-shadow:0 5px 18px #2923530a; font-variant-numeric:tabular-nums}
-  #page-home button{border:0;color:inherit;background:none;text-align:left;padding:0;font-size:inherit;transition:transform .15s,box-shadow .15s,background-color .15s}
-  #page-home button:focus-visible{outline:3px solid #f28d30;outline-offset:3px}
-  #page-home button:not(:disabled):active{transform:scale(.98)}
-  #page-home button:disabled{cursor:default}
-  #page-home h1,#page-home h2,#page-home p{margin:0}
-  #page-home h2{font-size:19px;line-height:1.45;font-weight:850;letter-spacing:.4px}
-  .wq-start,.wq-grid{display:grid;gap:16px}
-  .wq-start{grid-template-columns:minmax(0,1.68fr) minmax(320px,1fr)}
-  .wq-trip,.wq-plan{border-radius:23px;box-shadow:var(--wq-shadow)}
-  .wq-trip{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;color:white;background:linear-gradient(121deg,#5143bd 3%,#7257e0 51%,#dc96ba 90%,#ffbf84)}
-  .wq-horizon{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:100%;z-index:-2;pointer-events:none}
-  .wq-trip:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#5444c6 0%,#5946cded 23%,#6046ca55 55%,transparent 74%);z-index:-1}
-  .wq-triptext{padding:26px 0 26px 29px;width:61%;min-width:0;overflow-wrap:anywhere}
-  .wq-kicker{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#fff}
-  .wq-kicker:before{content:"";width:19px;height:3px;border-radius:2px;background:#ffda78}
-  #page-home h1{font-size:clamp(24px,3vw,30px);font-weight:900;line-height:1.33;letter-spacing:.45px;margin:11px 0 7px;text-wrap:balance}
-  #page-home .wq-triptext p{color:#faf9ff;font-weight:550;font-size:14px;line-height:1.6}
-  .wq-track{display:block;height:6px;border-radius:6px;background:#edf0fa;overflow:hidden}
-  .wq-track i{display:block;height:100%;background:var(--tone,#7460eb);border-radius:6px}
-  .wq-triptext .wq-track{margin-top:11px;max-width:220px;background:#ffffff4a;--tone:#ffdd85}
-  #page-home .wq-go{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:12px 21px;background:white;color:#5141c1;box-shadow:0 4px 12px #2e216b36;border-radius:14px;font-weight:800;font-size:15px;margin-top:22px}
-  .wq-arrow{width:19px;height:19px;flex:none}
-  .wq-plan{background:white;padding:19px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-  .wq-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  #page-home .wq-settings{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:700;color:var(--wq-violet);padding:9px 6px;margin:-6px;border-radius:9px}
-  .wq-note{font-size:13px;font-weight:550;color:var(--wq-muted);line-height:1.5}
-  .wq-plan .wq-note{display:block;margin-top:4px}
-  .wq-plan-label{color:#464e6f;font-weight:650;font-size:14px;margin-bottom:9px}
-  .wq-plan-label span:last-child{white-space:nowrap;color:var(--wq-muted);font-size:13px}
-  .wq-plan-label strong{font-weight:850;font-size:20px;color:var(--wq-violet)}
-  .wq-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  #page-home .wq-pair button{background:var(--wq-violet);color:#fff;text-align:center;border-radius:13px;font-size:14px;font-weight:750;min-height:45px;padding:8px 5px}
-  #page-home .wq-pair button+button{background:#efedff;color:#5440bf}
-  #page-home .wq-pair button:disabled{background:#f2f4f9;color:#717994}
-  .wq-figures{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;background:white;border-radius:18px;box-shadow:var(--wq-shadow);padding:17px 4px}
-  .wq-figures>div,#page-home .wq-figures>button{flex:1;display:grid;justify-items:center;gap:2px;position:relative}
-  .wq-figures>*+*:before{content:"";background:#e6e8f5;width:1px;height:32px;position:absolute;left:0;top:calc(50% - 16px)}
-  .wq-figures b{font-size:20px;line-height:1.35;font-weight:850;display:flex;align-items:center;gap:4px}
-  #page-home .wq-figures button b{color:var(--wq-violet)}
-  .wq-figures .wq-lv{flex:1.55}
-  .wq-lv b{font-size:17px}
-  #page-home .wq-heading{margin:24px 2px 12px}
-  .wq-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  #page-home .wq-link{display:flex;align-items:center;gap:13px;padding:18px 17px;background:#fff;border-radius:19px;box-shadow:var(--wq-shadow);min-width:0}
-  .wq-emblem{display:grid;place-items:center;border-radius:16px;width:52px;height:52px;background:var(--tint);font-size:26px;flex:none}
-  .wq-info{display:grid;min-width:0;flex:1;gap:4px}
-  .wq-name{font-size:17px;font-weight:820;display:flex;align-items:center;justify-content:space-between;gap:4px}
-  .wq-link .wq-arrow,.wq-figures .wq-arrow{color:#8993b4;width:15px;height:15px}
-  .wq-link .wq-track{flex:1;height:5px}
-  .wq-progress{margin-top:3px;color:var(--wq-muted);font-size:12px;font-weight:650}
-  .wq-count{font-size:14px;min-width:26px;text-align:center;background:var(--tint);color:var(--tone);font-weight:800;border-radius:8px;padding:2px 5px}
-  .wq-practice .wq-emblem{width:39px;height:39px;border-radius:12px;font-size:20px}
-  .wq-practice .wq-name{font-size:16px}
-  .wq-practice .wq-info{gap:2px}
-  #page-home .wq-practice .wq-link{padding:15px 17px}
-  @media (hover:hover){
-    #page-home .wq-link:hover,#page-home .wq-go:hover{transform:translateY(-2px);box-shadow:0 7px 20px #3425771a}
-    #page-home .wq-pair button:not(:disabled):hover{filter:brightness(.96)}
-    #page-home .wq-settings:hover{background:#f1f0ff}
-    #page-home .wq-figures button:hover b{text-decoration:underline}
-  }
-  @media (max-width:920px){
-    .wq-start{grid-template-columns:minmax(0,1.45fr) minmax(298px,1fr)}
-    .wq-grid,.wq-start{gap:11px}
-    #page-home .wq-link,#page-home .wq-practice .wq-link{gap:10px;padding:15px 13px}
-    .wq-triptext{padding-left:22px;width:63%}
-    .wq-emblem{width:41px;height:44px;font-size:22px;border-radius:13px}
-    .wq-plan{padding:18px 16px}
-  }
-  @media (max-width:760px){
-    .wq-start,.wq-grid{grid-template-columns:1fr}
-    .wq-trip,.wq-plan{border-radius:19px}
-    .wq-triptext{padding:20px 0 20px 19px;width:62%}
-    .wq-triptext .wq-track{max-width:145px}
-    #page-home h1{font-size:23px;margin:8px 0 5px}
-    #page-home .wq-triptext p{font-size:13px}
-    #page-home .wq-go{font-size:14px;gap:12px;margin-top:14px;padding:11px 16px;border-radius:12px}
-    #page-home h2{font-size:17px}
-    .wq-plan{gap:10px;padding:15px 17px 16px}
-    .wq-plan-label{margin-bottom:6px}
-    .wq-figures{margin-top:11px;gap:0;flex-wrap:wrap;padding:12px 7px;border-radius:16px}
-    .wq-figures .wq-lv{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
-    .wq-lv b{font-size:15px}
-    .wq-figures>div:nth-child(2):before{display:none}
-    .wq-figures>:not(.wq-lv) b{font-size:17px}
-    .wq-note{font-size:12.5px}
-    #page-home .wq-heading{margin:20px 2px 9px}
-    #page-home .wq-link,#page-home .wq-practice .wq-link{padding:13px 15px;gap:13px;border-radius:16px}
-    .wq-emblem{width:46px;height:47px}
-    .wq-name{font-size:16px}
-    .wq-grid{gap:9px}
-    .wq-progress{margin-top:1px}
-  }
-  @media(max-width:410px){
-    .wq-triptext{width:66%;padding-left:17px}
-    .wq-horizon{right:-18px}
-    .wq-trip:before{background:linear-gradient(90deg,#5444c6,#5946cde6 32%,#6046ca91 61%,transparent 78%)}
-    #page-home h1{font-size:21px}
-    .wq-figures .wq-note{font-size:11.5px}
-    .wq-figures .wq-lv{gap:6px}
-    .wq-figures .wq-lv b{font-size:14px}
-  }
-
+  .wq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media(max-width:760px){.wq-grid{grid-template-columns:1fr;gap:10px}}
 
   /* 学习结算与错词收藏 */
   #page-result .res-sub { color:#576282; line-height:1.7; }
@@ -994,24 +890,334 @@
   #backup-preview .btn{padding:12px 20px}
   #backup-download:empty{display:none}
   #page-backup .backup-check strong{font-size:15px}
+  /* WordQuest 2.0 */
+  :root{--ink:#222743;--sub:#666d8a;--violet:#5845c7;--line:#e9ebf5;--paper:#fff;--surf:#eeebff;--shadow:0 5px 18px #28246208,0 1px 2px #28246204}
+  body{background:linear-gradient(154deg,#f0f1fc 0,#f6f7fc 46%,#f5f6fc 100%) fixed;color:var(--ink)}
+  .topbar{background:#fff;border-color:#ebebf5;backdrop-filter:none}
+  .topbar-in{position:relative;min-height:72px;max-width:1060px;padding:12px 24px}
+  .topbar button,.v2 :where(button[class^="v-"]),.v-chips button,.v-tabs button,.v-choose button{border:0;background:none;font-size:14px;font-weight:700;color:inherit;padding:0;line-height:1.5;transition:background-color .16s,box-shadow .16s,transform .16s;touch-action:manipulation}
+  .v2 button:focus-visible,.topbar button:focus-visible,.v2 summary:focus-visible{outline:3px solid #ed8e32;outline-offset:2px}
+  .v2 button:not(:disabled):active,.topbar button:active{transform:scale(.985)}
+  .v2 button:disabled{cursor:default}
+  .topbar .v-brand,.v-tools-right,#tools20,#nav20,#nav20 button,.v-streak,.v-inline,.v-between,.v-title,.v-heading,.v-sq,.v-btns,.v-acts,.v-link,.v-back,.v-say,.v-tabs,.v-tabs button,.v-tools,.v-search,.v-caption,.v-unitline,.v-row,.v-quick,.v-choose strong,.v-question,.v-option,.v-rolecard,.v-eyebrow{display:flex;align-items:center;gap:10px}
+  #tools20[hidden],#nav20[hidden]{display:none}
+  .topbar .v-brand{font-size:21px;font-weight:900;letter-spacing:.3px}
+  .v-brand small{color:#8589a6;font-size:13px;font-weight:720;letter-spacing:.2px;margin:5px 0 0 -4px}
+  #nav20{position:absolute;left:50%;transform:translateX(-50%);gap:8px}
+  #nav20 button{justify-content:center;gap:7px;white-space:nowrap;padding:10px 17px;border-radius:14px;color:#5c627e;font-size:15px}
+  #nav20 button[aria-current]{background:var(--surf);color:var(--violet)}
+  #tools20,.v-tools-right{gap:6px}
+  .topbar #set20,.topbar #btn-sound{border-radius:50%;display:grid;place-items:center;width:39px;height:39px;color:#505873}
+  .topbar .v-streak{display:inline-flex;border-radius:30px;color:#ae530e;background:#fff2dc;padding:7px 13px;gap:5px;white-space:nowrap;margin-right:6px;font-size:13px}
+  #app{max-width:1060px;padding:26px 24px 70px}
+  .v2{font-variant-numeric:tabular-nums}
+  .v2 h1,.v2 h2,.v2 h3{margin:0;line-height:1.4;font-weight:820}
+  .v2 h1{font-size:27px}.v2 h2{font-size:20px}.v2 h3{font-size:16px}
+  .v2 small,.v2 p,.v2 .v-caption{line-height:1.6;color:var(--sub);font-size:13px;font-weight:500}
+  .v2 p{margin:6px 0;font-size:14px}
+  .v2 small{display:block}
+  .v2 strong{font-size:16px;line-height:1.6;font-weight:760}
+  .v2 svg{flex:none}
+  .v2 .v-link,.v2 .v-back,.v2 .v-say{display:inline-flex;justify-content:center;gap:4px;color:var(--violet);font-size:13.5px;padding:7px 0;font-weight:700}
+  .v2 .v-back{margin:0 0 13px;color:#525b7a;font-size:14px}
+  .v2 .v-heading,.v-title,.v-between,.v-quick,.v-tools,.v-choose strong,.v-caption,.v-question{justify-content:space-between}
+  .v2 .v-heading{margin:24px 0 13px;flex-wrap:wrap}
+  .v-box .v-heading{margin:0 0 12px}
+  .v-title{margin:1px 0 18px}
+  .v2 .v-box,.v2 .v-rolecard,.v2 .v-row,.v2 .v-tile{min-width:0;background:var(--paper);box-shadow:var(--shadow);border-radius:21px;border:1px solid #ebeef7;padding:23px}
+  .v-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;border-radius:26px;color:#fff;background:#5244bc;box-shadow:0 9px 22px #44418e16;min-height:262px}
+  .v-panorama{position:absolute;z-index:-2;right:0;top:0;width:57%;height:100%;object-fit:cover;object-position:62% 47%}
+  .v-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(102deg,#4c3caa 0%,#6252d4 31%,#675bd6 43%,#756adf00 71%),linear-gradient(90deg,#6051c9 43%,transparent 63%)}
+  .v-hero-copy{max-width:62%;min-width:0;padding:31px 0 32px 38px;overflow-wrap:anywhere}
+  .v-hero .v-eyebrow{display:inline-flex;gap:5px;padding:5px 11px 5px 8px;color:#fff;background:#ffffff20;box-shadow:inset 0 0 0 1px #ffffff21;border-radius:30px;font-size:13px;font-weight:650}
+  .v-hero h1{font-size:clamp(28px,3.4vw,38px);margin:11px 0 4px;font-weight:850;letter-spacing:.4px}
+  .v-hero p{color:#f5f3ff;font-weight:500;margin:0;font-size:15px;max-width:410px}
+  .v-hero.compact{min-height:212px}
+  .compact h1{font-size:30px}
+  .compact .v-hero-copy{padding:24px 0 24px 30px}
+  .v-hero .v-acts{margin-top:22px;flex-wrap:wrap;gap:12px}
+  .v2 .v-white,.v2 .v-glass,.v2 .v-main,.v2 .v-soft{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:13px;gap:8px;font-size:15px;font-weight:760;padding:10px 19px}
+  .v2 .v-white{background:white;color:#5040b2;box-shadow:0 4px 10px #211f5a22;padding:12px 22px}
+  .v2 .v-glass{background:#ffffff24;color:white}
+  .v2 .v-main{background:linear-gradient(109deg,#6955e1,#5945c9);color:white}
+  .v2 .v-main:disabled{opacity:.56}
+  .v2 .v-soft{color:var(--violet);background:#f0eeff}
+  .v2 .v-full{width:100%;margin-top:12px}
+  .v-meter{display:flex;overflow:hidden;border-radius:18px;height:7px;background:#edf0f8;margin:13px 0}
+  .v-meter i{border-radius:inherit;background:linear-gradient(90deg,#9584f0,#6551d7)}
+  .v-hero .v-meter{max-width:260px;background:#ffffff46;margin:14px 0 0;height:5px}
+  .v-hero .v-meter i{background:#ffdd91}
+  .v-twin,.v-links,.v-extras,.v-grid,.v-showcase,.v-rolegrid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-twin{margin:18px 0 22px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .v-goal,.v-week,.v-profile{display:flex;flex-direction:column;justify-content:space-between}
+  .v-stats,.v-days,.v-foot{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .v-stats{margin:2px 0 20px}
+  .v-stats>div{text-align:center;flex:1}
+  .v-stats b{font-size:24px;font-weight:820;display:block;line-height:1.35}
+  .v-stats em{font-style:normal;font-size:15px;color:var(--sub);font-weight:600}
+  .v-stats small{margin-top:3px}
+  .v-stats .v-ring{flex:none;width:67px;height:67px;border-radius:50%;background:conic-gradient(#7660e5 var(--arc),#eeebff 0deg);padding:6px}
+  .v-ring span{background:#fff;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-size:15px;font-weight:820;color:var(--violet)}
+  .v-btns>*{flex:1}
+  .v-days{gap:3px}
+  .v2 .v-days button{display:flex;flex-direction:column;align-items:center;gap:9px;flex:1;background:none;min-width:0;border:0;padding:0;color:#6c7394}
+  .v-days button span{background:#f4f5fa;font-size:13px;font-weight:650;display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+  .v-days .done span{background:#6650d1;color:white}
+  .v-days .today span{box-shadow:0 0 0 2px white,0 0 0 4px #9684ed}
+  .v-days .today small{font-weight:700;color:var(--violet)}
+  .v-foot{margin-top:21px;padding:12px 3px 0;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+  .v-foot b{color:var(--ink);font-size:16px}
+  .v-roles,.v-showcase,.v-grid,.v-rolegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .v-grow{display:block;flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+  .v-grow strong{display:block}
+  .v2 .v-row,.v2 .v-rolecard{width:100%;padding:18px;gap:13px;text-align:left}
+  .v-row>svg,.v-unitline>svg,.v-rolecard>svg{color:#989eb5}
+  .v-sq,.v-token,.v-index,.v-avatar,.v-option i{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;background:#f0edff;color:#5e46cb}
+  .v-token{font-size:25px;background:#f4f3fb}
+  .v-sq.c1{background:#ffedf0;color:#c54960}.v-sq.c2{background:#fff3db;color:#b66516}.v-sq.c3{background:#def7f2;color:#107a74}.v-sq.c4{background:#e6f2ff;color:#3967b3}
+  .v-rolecard .v-grow>span{color:var(--sub);font-size:13px;font-weight:500;line-height:1.5;display:block;margin-top:3px}
+  .v-rolecard .v-grow>small{font-size:12px;color:var(--violet)}
+  .v2 .v-rolecard.featured{overflow:hidden;position:relative;padding:0;gap:0}
+  .v-rolecard.featured img{align-self:stretch;width:34%;object-fit:cover;object-position:62% 50%}
+  .v-rolecard.featured .v-grow{padding:16px 13px}
+  .v-rolecard.featured>svg{display:none}
+  .v-inline{gap:15px}
+  .v-box.v-profile{padding:24px}
+  .v-profile .v-inline{justify-content:center}
+  .v-profile .v-stats{border-top:1px solid var(--line);padding-top:20px;margin:22px 0 0}
+  .v-avatar{font-size:31px;width:66px;height:66px;border-radius:50%}
+  .v2 .v-further,.v-journey,.v-quick{margin-top:16px}
+  .v-further summary{cursor:pointer;font-weight:760}
+  .v-tools{margin:17px 0;flex-wrap:wrap}
+  .v-search{background:#fff;border-radius:13px;padding:0 13px;border:1px solid #dfe3f0;flex:0 1 340px;gap:7px;color:#737995;min-width:0}
+  .v-search input{background:none;border:0;font-family:inherit;font-size:15px;color:var(--ink);padding:12px 0;min-width:0;width:100%;outline:none}
+  .v-search:focus-within{border-color:#8f7aef;box-shadow:0 0 0 2px #8877ff21}
+  .v-tabs{gap:5px;border-radius:17px;background:#e8e9f6;padding:5px}
+  .v-tabs button{flex:1;justify-content:center;border-radius:13px;padding:12px 0;color:#58607d;font-size:15px}
+  .v-tabs button[aria-pressed=true]{background:white;color:var(--violet);box-shadow:0 2px 6px #302a520e}
+  .v-chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .v-chips button{border-radius:30px;background:white;padding:10px 18px;color:#586081;box-shadow:0 1px 4px #1b2f520a}
+  .v-chips button[aria-pressed=true]{color:white;background:var(--violet)}
+  .v-filters{margin-bottom:16px}
+  .v-filters .v-chips{gap:4px}
+  .v-filters .v-chips button{font-size:13px;border-radius:10px;background:none;padding:8px 12px;box-shadow:none}
+  .v-filters .v-chips button[aria-pressed=true]{background:#e6e2ff;color:#503bb8}
+  .v-caption{margin-top:12px;min-height:28px}
+  .v-group .v-heading{margin:17px 0 12px}
+  .v-group+.v-group{margin-top:30px}
+  .v-group .v-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .v2 .v-tile{overflow:hidden;text-align:left;padding:0}
+  .v-tile img{width:100%;aspect-ratio:1.94;object-fit:cover;display:block}
+  .v-tile-info{padding:13px 17px 16px;display:block}
+  .v-tile .v-meter{margin:10px 0 0;height:5px}
+  .v-tile small{margin-top:3px}
+  .v-links{gap:12px}
+  .v2 .v-none{text-align:center;color:var(--sub);font-size:15px;margin-top:16px}
+  .v2 .v-choose button{text-align:left}
+  .v-choose button[aria-pressed=true]{box-shadow:0 0 0 2px #7662da inset;color:#503fbb}
+  .v-quick{flex-wrap:wrap}
+  .v-quick .v-btns{flex:0 1 300px}
+  .v-station{margin:14px 0}
+  .v-station h3{color:#5848b9;padding-bottom:12px}
+  .v2 .v-unitline{width:100%;background:transparent;text-align:left;padding:15px 0;gap:16px}
+  .v-station .v-unitline,.v-unitline+.v-unitline{border-top:1px solid var(--line)}
+  .v-index{width:37px;height:37px;font-size:14px;border-radius:12px}
+  .v-index.checked{background:#ddf7f1;color:#128075}
+  .v-stars{color:#eca424;letter-spacing:2px}
+  .v-station .v-unitline:last-child,.v-steps .v-unitline:last-child{padding-bottom:0}
+  .v-steps{margin-top:18px}
+  .v-steps .v-unitline:first-child{padding-top:0}
+  .v2 .v-note{border-radius:15px;padding:14px 18px;background:#eae7ff;color:#5144a0;margin:15px 0;font-size:14px;font-weight:600;line-height:1.65}
+  .v-brief .v-between{margin:18px 0;font-size:15px}
+  .v-brief .v-row{background:#f8f8fd;padding:12px 15px;box-shadow:none}
+  .v-deck{display:flex;flex-direction:column;justify-content:space-between}
+  .v2 .v-flip{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:162px;gap:6px;overflow-wrap:anywhere;width:100%;padding:12px}
+  .v-flip>b,.v2 .v-say{font-size:26px;color:var(--violet);line-height:1.35;gap:12px;overflow-wrap:anywhere}
+  .v-flip>span{color:var(--sub);font-size:14px;font-weight:500;line-height:1.5}
+  .v-deck .v-soft{font-size:13px;padding:8px 12px;min-height:39px}
+  .v-extras,.v-dialog .v-meter{margin:15px 0}
+  .v-expression{padding:17px;background:#fff;border:1px solid var(--line);border-radius:15px}
+  .v-expression .v-say{font-size:19px;margin-right:8px;text-align:left}
+  .v-expression strong{font-size:14px}
+  .v-expression small{line-height:1.7}
+  .v2 .v-dialog{max-width:690px;margin:5px auto;padding:28px}
+  .v-dialog h2{margin-top:23px}
+  .v-question{padding:17px 19px;border-radius:17px 17px 17px 3px;font-size:20px;line-height:1.45;font-weight:700;color:#3c328d;background:#f0eeff;margin:15px 0 20px}
+  .v2 .v-option{width:100%;text-align:left;border-radius:15px;margin:10px 0;padding:14px;font-size:16px;border:1.5px solid #e2e5f2;gap:13px}
+  .v-option i{width:33px;height:33px;border-radius:11px;font-style:normal;font-size:14px}
+  .v-feedback{margin:14px 0;padding:14px;border-radius:13px;font-size:14px;line-height:1.6}
+  .v-feedback strong{font-size:14px;margin-right:8px}
+  .v2 .yes{border-color:#44c4a0;background:#effcf7;color:#13694f}
+  .v2 .no{border-color:#fd8493;background:#fff0f1;color:#ac384e}
+  .v2 .v-medal{text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+  .v-medal span{background:#fff0ce;border:2px solid #f4c56b;box-shadow:0 0 0 4px #fff6e4;display:grid;place-items:center;width:75px;height:75px;font-size:36px;border-radius:50%;margin-bottom:11px}
+  @media(hover:hover){
+    #nav20 button:hover,.topbar #btn-sound:hover,.topbar #set20:hover,.v-unitline:hover,.v-option:not(:disabled):hover{background:#f6f5ff}
+    .v2 .v-row:hover,.v2 .v-rolecard:hover,.v2 .v-tile:hover,.v2 .v-choose button:hover{transform:translateY(-2px);box-shadow:0 7px 20px #30276013}
+    .v2 .v-main:hover,.v2 .v-white:hover{box-shadow:0 4px 14px #30276024;transform:translateY(-1px)}
+    .v2 .v-link:hover,.v2 .v-back:hover{color:#362396}
+  }
+  @media(max-width:940px){
+    #nav20{gap:3px}
+    #nav20 button{padding:10px 12px}
+    .v-brand small{display:none}
+    .v2 .v-box{padding:18px}
+    .v2 .v-ring{width:55px;height:55px}
+    .v-stats{gap:5px}
+    .v-days button span{width:31px;height:31px}
+    .v2 .v-twin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+    .v-group .v-grid,.v-showcase{gap:12px}
+    .v-group .v-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .v-rolegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .v-rolecard.featured img{width:30%}
+    .v-rolecard.featured .v-grow{padding:13px 10px}
+    .v2 .v-btns button{padding:10px 8px}
+  }
+  @media(max-width:760px){
+    .topbar-in{min-height:58px;padding:9px 15px;gap:4px}
+    .topbar .v-brand{font-size:18px;gap:7px}
+    .topbar .v-brand svg{width:31px;height:31px}
+    .topbar #set20,.topbar #btn-sound{width:35px;height:35px}
+    .v-tools-right,#tools20{gap:1px}
+    .topbar .v-streak{margin:0 4px 0 0;padding:6px 9px;font-size:12px;gap:3px}
+    #nav20{display:flex;position:fixed;inset:auto 0 0;transform:none;gap:4px;padding:4px 9px calc(5px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #ebeaf4;box-shadow:0 -5px 16px #25245907;z-index:56}
+    #nav20[hidden]{display:none}
+    #nav20 button{gap:3px;padding:6px 2px 5px;font-size:12px;flex:1;flex-direction:column;border-radius:13px}
+    #nav20 button[aria-current]{color:#5f47cf}
+    #app{padding:14px 14px calc(94px + env(safe-area-inset-bottom,0px))}
+    #app.v-reading{padding-bottom:72px}
+    .toast{bottom:calc(85px + env(safe-area-inset-bottom,0px));white-space:normal;max-width:92vw;width:max-content}
+    .v2 .v-box,.v2 .v-row,.v2 .v-rolecard{border-radius:17px;padding:16px}
+    .v2 h1{font-size:23px}.v2 h2{font-size:18px}
+    .v2 strong{font-size:15px}
+    .v2 small{font-size:12px}
+    .v2 .v-back{margin:0 0 8px}
+    .v2 .v-link{font-size:13px}
+    .v2 .v-title{margin:1px 0 13px}
+    .v2 .v-heading{margin:17px 0 9px}
+    .v-box .v-heading{margin:0 0 10px}
+    .v-hero,.v-hero.compact{border-radius:20px;min-height:205px}
+    .v-hero-copy,.compact .v-hero-copy{padding:22px 0 22px 21px;max-width:69%}
+    .v-hero .v-eyebrow{font-size:12px}
+    .v-hero h1,.compact h1{font-size:26px;margin:9px 0 5px}
+    .v-hero p{font-size:13px;max-width:290px}
+    .v-hero .v-acts{gap:8px;margin-top:17px}
+    .v2 .v-white,.v2 .v-glass,.v2 .v-main,.v2 .v-soft{font-size:14px;padding:10px 14px;min-height:43px;gap:6px}
+    .v2 .v-twin{grid-template-columns:1fr;margin:12px 0}
+    .v-stats{margin:0 0 15px}
+    .v-stats b{font-size:21px}
+    .v-stats em{font-size:13px}
+    .v-profile .v-stats{margin:18px 0 0;padding-top:16px}
+    .v-days{margin:0 0 2px}
+    .v-foot{margin-top:14px;padding-top:11px}
+    .v-group .v-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .v-group+.v-group{margin-top:23px}
+    .v2 .v-tile{border-radius:15px}
+    .v-tile-info{padding:10px 11px 13px}
+    .v-tile-info small{font-size:12px}
+    .v-tile .v-meter{margin-top:8px}
+    .v-links,.v-grid,.v-showcase,.v-rolegrid,.v-extras{gap:10px}
+    .v-choose{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .v-showcase{grid-template-columns:1fr}
+    .v-rolecard.featured img{width:29%;max-height:114px}
+    .v-rolecard.featured .v-grow{padding:11px 14px}
+    .v-rolecard.featured>svg{display:block;margin-right:11px}
+    .v-quick .v-btns{flex-basis:100%;margin-top:4px}
+    .v-avatar{font-size:23px;width:52px;height:52px}
+    .v-search{flex:1 1 100%;max-width:100%}
+    .v-search input{font-size:16px}
+    .v-tools{gap:12px;margin:13px 0}
+    .v-chips button{font-size:13px;padding:9px 16px}
+    .v-filters .v-chips button{font-size:12px;padding:8px 10px}
+    .v-steps .v-unitline,.v-station .v-unitline{gap:11px}
+    .v-unitline strong{font-size:15px}
+    .v-stars{letter-spacing:0;font-size:12px}
+    .v-deck .v-soft{font-size:12px;padding:8px;gap:2px}
+    .v-note{font-size:13px}
+    .v-dialog .v-question{font-size:18px;margin:13px 0;padding:12px 14px}
+    .v2 .v-option{font-size:15px;border-radius:13px;padding:12px 10px}
+    .v-expression{padding:12px}
+    #app .v-dialog:has(.v-full){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+    #app.v-reading .v-dialog .v-full{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:6%;width:88%;box-shadow:0 0 0 7px white,0 -8px 23px #1d194c16;z-index:36}
+    #page-step,#page-phrase{animation:none}
+    .v-hero .v-meter{max-width:160px}
+  }
+  @media(max-width:550px){
+    .v-rolegrid,.v-links,.v-extras,.v-choose{grid-template-columns:1fr}
+    .v2 .v-tile strong{font-size:14px}
+    .v2 .v-row,.v2 .v-rolecard:not(.featured){padding:14px}
+    .v2 .v-sq,.v-token{width:42px;height:42px;border-radius:13px}
+    .v2 .v-grid:not(.v-choose):has(.v-medal){grid-template-columns:repeat(2,minmax(0,1fr))}
+    .v-tabs{gap:4px;padding:4px}
+    .v-tabs button{font-size:13px;padding:11px 1px;gap:5px;white-space:nowrap}
+    .v-tabs svg{width:16px;height:16px}
+    .v-hero-copy,.compact .v-hero-copy{padding:18px 10px 18px 17px;max-width:100%;width:100%}
+    .v-hero .v-eyebrow{padding:4px 9px 4px 6px;font-size:11.5px}
+    .v-hero h1,.compact h1{font-size:24px;max-width:67%}
+    .v-hero p{max-width:65%;line-height:1.55}
+    .v-panorama{width:72%;object-position:60% center}
+    .v-hero:after{background:linear-gradient(95deg,#493ba5 0%,#5848c6 29%,#5143b6cb 54%,#6550cd00 80%),linear-gradient(0deg,#221d5880,transparent 58%)}
+    .v-hero h1,.v-hero p{text-shadow:0 1px 4px #332a866b}
+    .v-hero .v-glass{background:#37317b8c;box-shadow:0 0 0 1px #ffffff5c inset}
+    .v-hero .v-acts{gap:7px}
+    .v-rolecard.featured img{width:31%}
+    .v-steps .v-index,.v-station .v-index{width:32px;height:32px}
+    .v-expression .v-say{font-size:17px}
+    .v-hero .v-acts button{padding:10px 13px}
+    .v-dialog .v-full{font-size:13px}
+    .v2 .v-choose button{padding:13px 16px}
+    .v-choose .v-meter{margin:7px 0}
+  }
+  @media(max-width:368px){
+    #app{padding-left:10px;padding-right:10px}
+    .topbar-in{padding-left:10px;padding-right:10px}
+    .topbar .v-brand{font-size:16px}
+    .v-tabs svg{display:none}
+    .v-stats .v-ring{width:47px;height:47px;padding:5px}
+    .v-stats b{font-size:19px}
+    .v-ring span{font-size:12px}
+    .v2 small,.v-caption,.v-foot{font-size:11.5px}
+    .v-days button span{width:27px;height:27px;font-size:12px}
+    .v2 .v-box{padding:13px}
+    .v-tile-info{padding:9px}
+    .v-tile-info strong{font-size:13px}
+    .v-chips{gap:3px}
+    .v-chips button{padding:8px 12px}
+    .v-hero .v-acts button{padding:9px;font-size:13px}
+    .v-hero h1,.compact h1{font-size:22px}
+    .v-inline{gap:10px}
+    .v-deck .v-between{gap:2px}
+  }
+  @media(max-width:760px) and (max-height:670px){
+    .v-dialog .v-meter{margin:8px 0}
+    .v-dialog h2{margin-top:14px;font-size:16px}
+    .v-dialog .v-question{padding:8px 11px;margin:9px auto;font-size:16px}
+    .v2 .v-dialog .v-option{padding:9px 10px;margin:7px 0}
+    .v-dialog .v-feedback{margin:8px 0;padding:9px;font-size:13px}
+  }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand" data-act="nav-home">📚 <span>词游世界</span><span class="brand-en">WordQuest</span></div>
-    <nav class="nav">
-      <button type="button" class="nav-btn" aria-label="首页" id="nav-home" data-act="nav-home">🏠 <span>首页</span></button>
-      <button type="button" class="nav-btn" id="nav-book" data-act="nav-book">📒 <span>生词本</span><span class="nav-badge empty" id="nav-book-count">0</span></button>
-      <button type="button" class="nav-btn icon" aria-label="声音开关" id="btn-sound" data-act="toggle-sound" title="音效开关">🔊</button>
-    </nav>
+    <button class="v-brand" data-act="nav-home" aria-label="词游世界首页">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6552dc"/><path d="M6 12q6-1 12 3v17q-5-4-12-4zM34 12q-6-1-12 3v17q5-4 12-4z" fill="#fff"/><path d="m20 3 1.9 4.3 4.6 1.5-4.6 1.7L20 15l-1.8-4.5-4.7-1.7 4.7-1.5z" fill="#ffcf72"/></svg>
+      <span>词游世界</span><small>WordQuest</small>
+    </button>
+    <nav id="nav20" aria-label="主导航"></nav>
+    <div class="v-tools-right">
+      <div id="tools20"><button type="button" class="v-streak" data-act="calendar" title="连续学习天数"><span aria-hidden="true">🔥</span><span id="streak20"></span></button>
+      <button type="button" aria-label="学习设置" data-act="settings" id="set20"></button></div>
+      <button type="button" aria-label="声音开关" id="btn-sound" data-act="toggle-sound" title="音效开关"></button>
+    </div>
   </div>
 </header>
 
 <div role="alert" id="wq-warning" hidden></div>
 <main id="app">
-  <section class="page" id="page-home"></section>
+  <section class="page v2" id="page-home"></section>
   <section class="page" id="page-life"></section>
   <section class="page" id="page-banks"></section>
   <section class="page" id="page-scene"></section>
@@ -1025,6 +1231,16 @@
   <section class="page" id="page-settings"></section>
   <section class="page" id="page-records"></section>
   <section class="page" id="page-backup"></section>
+  <section class="page v2" id="page-library"></section>
+  <section class="page v2" id="page-topic"></section>
+  <section class="page v2" id="page-lesson"></section>
+  <section class="page v2" id="page-role"></section>
+  <section class="page v2" id="page-step"></section>
+  <section class="page v2" id="page-branch"></section>
+  <section class="page v2" id="page-review"></section>
+  <section class="page v2" id="page-mine"></section>
+  <section class="page v2" id="page-gallery"></section>
+  <section class="page v2" id="page-phrase"></section>
 </main>
 
 <div class="toast" role="status" id="toast"></div>
@@ -7924,7 +8140,7 @@
   const MINUTE = 60000, DAY = 86400000;
   const LEVEL_NAMES = ['待认识','陌生','有印象','初步熟悉','比较熟悉','熟练','已掌握'];
   const INTERVALS = [10*MINUTE, 10*MINUTE, DAY, 3*DAY, 7*DAY, 15*DAY, 30*DAY];
-  const SCOPES = {life:'生活场景', ielts:'雅思词库', all:'全部词库'};
+  const SCOPES = {life:'生活英语', ielts:'雅思词库', all:'全部词库'};
   const DIFFICULTIES = {auto:'智能分级',easy:'简单',normal:'普通',hard:'困难',master:'大师'};
   const PLAN_TITLES = {daily:'今日新词',due:'到期复习',errors:'错词专练',stubborn:'顽固生词',retry:'本局错词重练'};
   const ERROR_NAMES = {en2cn:'英选中',cn2en:'中选英',listen:'听音辨义',spell:'字母拼写',story:'对话填空',context:'语境选择',write:'自主拼写',dictation:'听写'};
@@ -8029,6 +8245,220 @@
   },15000);
 
 
+  // 主题只索引原关卡，保留原词库、对话、记忆和存档 ID。
+  const GROUPS20 = ["日常生活","城市与探索","学习与职业","数字与潮流","情感与人际"];
+  const TOPICS20 = [
+    {"id":"home","group":0,"name":"居家生活","icon":"🏠","desc":"看房签约、布置新家与日常维修","scenes":[{"name":"找一套新房","ids":["ielts-city-rent-01","ielts-city-rent-02","ielts-city-rent-03","ielts-city-rent-04"]},{"name":"搬家与布置","ids":["ielts-city-rent-05","ielts-city-rent-06","ielts-city-rent-07","home"]},{"name":"维修与节能","ids":["ielts-city-rent-09","ielts-city-neighbour-03","ielts-earth-energy-06","ielts-earth-eco-04"]},{"name":"换房与退租","ids":["ielts-city-rent-10","ielts-city-rent-11"]}]},
+    {"id":"food","group":0,"name":"餐饮美食","icon":"🍔","desc":"下厨烘焙、点餐外卖与街边小吃","scenes":[{"name":"在家下厨","ids":["cooking","ielts-life-food-07","ielts-life-food-11","ielts-life-food-09"]},{"name":"餐厅与聚会","ids":["restaurant","ielts-life-food-01","ielts-life-food-03","ielts-life-food-06","ielts-life-food-10"]},{"name":"早餐摊与夜市","ids":["ielts-life-food-05","ielts-life-food-04","ielts-life-travel-03"]},{"name":"买菜与外卖","ids":["ielts-life-food-08","ielts-life-food-02","ielts-trend-shopping-09"]}]},
+    {"id":"shop","group":0,"name":"购物消费","icon":"🛒","desc":"超市采购、比价下单与售后沟通","scenes":[{"name":"购物清单与优惠","ids":["supermarket","ielts-trend-shopping-01","ielts-trend-shopping-06","ielts-trend-shopping-07"]},{"name":"配送与售后","ids":["ielts-trend-shopping-03","ielts-trend-shopping-04","ielts-trend-shopping-10"]},{"name":"消费选择","ids":["ielts-trend-shopping-11","ielts-earth-eco-09"]}]},
+    {"id":"beauty","group":0,"name":"美妆时尚","icon":"💄","desc":"出门妆容、护肤测评与服饰直播","scenes":[{"name":"妆容与护肤","ids":["makeup","ielts-trend-shopping-05","ielts-trend-shopping-08"]},{"name":"时尚直播间","ids":["ielts-trend-shopping-02"]}]},
+    {"id":"health","group":0,"name":"医疗健康","icon":"🏥","desc":"就诊、体检与日常作息","scenes":[{"name":"就诊与检查","ids":["doctor","ielts-life-health-08","ielts-life-health-04","ielts-life-health-10"]},{"name":"作息与保养","ids":["ielts-life-health-01","ielts-life-health-13","ielts-life-health-09","ielts-life-health-11"]}]},
+    {"id":"pets","group":0,"name":"宠物与动物","icon":"🐶","desc":"领养照护、动物救助与野外观察","scenes":[{"name":"养宠与救助","ids":["pets","ielts-city-neighbour-07","ielts-earth-wildlife-04"]},{"name":"走进动物世界","ids":["ielts-earth-wildlife-01","ielts-earth-wildlife-05","ielts-earth-wildlife-06","ielts-earth-wildlife-07"]},{"name":"动物与栖息地","ids":["ielts-earth-wildlife-02","ielts-earth-wildlife-03","ielts-earth-wildlife-08"]}]},
+    {"id":"sports","group":0,"name":"运动健身","icon":"🏀","desc":"健身房、跑步训练与饮食规划","scenes":[{"name":"开始训练","ids":["fitness","ielts-life-health-05","ielts-life-health-06"]},{"name":"体重与饮食","ids":["ielts-life-health-02","ielts-life-health-07"]}]},
+    {"id":"family","group":0,"name":"家庭与人生","icon":"👨‍👩‍👧","desc":"亲子相处、婚礼祝福与人生转折","scenes":[{"name":"一家人的日常","ids":["ielts-life-family-01","ielts-life-family-04","ielts-life-family-08","ielts-life-family-07"]},{"name":"家里的大事","ids":["ielts-life-family-09","ielts-life-family-10","ielts-work-office-11"]}]},
+    {"id":"travel","group":1,"name":"环球旅行","icon":"✈️","desc":"从签证面谈到海外第一周","scenes":[{"name":"出发与抵达","ids":["ielts-campus-abroad-09","ielts-campus-abroad-10","travel","ielts-campus-abroad-11"]},{"name":"住宿与观光","ids":["ielts-life-travel-01","ielts-life-travel-05","ielts-life-travel-10","ielts-life-travel-09"]},{"name":"旅途中的变数","ids":["ielts-life-travel-08"]}]},
+    {"id":"city","group":1,"name":"城市交通","icon":"🚇","desc":"地铁换乘、网约车与通勤路线","scenes":[{"name":"地铁与公交","ids":["transport","ielts-city-commute-01","ielts-city-commute-02","ielts-city-commute-03"]},{"name":"开车与叫车","ids":["ielts-city-commute-06","ielts-city-commute-07","ielts-city-commute-04"]},{"name":"通勤路上","ids":["ielts-city-commute-05","ielts-city-commute-08","ielts-city-commute-09","ielts-city-commute-11"]}]},
+    {"id":"fun","group":1,"name":"休闲娱乐","icon":"🎬","desc":"看电影、听播客、登上音乐舞台","scenes":[{"name":"周末与通勤","ids":["leisure","ielts-city-commute-10"]},{"name":"电影院与电影节","ids":["ielts-trend-arts-01","ielts-trend-arts-02","ielts-trend-arts-06"]},{"name":"音乐社的舞台","ids":["ielts-campus-clubs-03","ielts-campus-clubs-05","ielts-trend-arts-04","ielts-trend-arts-07","ielts-trend-arts-10"]}]},
+    {"id":"culture","group":1,"name":"社会文化","icon":"🏛️","desc":"地方民俗、艺术展览与文化交流","scenes":[{"name":"年节与习俗","ids":["ielts-life-family-02","ielts-life-family-03","ielts-life-family-05","ielts-life-family-06"]},{"name":"艺术与阅读","ids":["ielts-trend-arts-03","ielts-trend-arts-05","ielts-trend-arts-08","ielts-trend-arts-09","ielts-trend-arts-11"]},{"name":"古迹与文化交流","ids":["ielts-life-travel-02","ielts-life-travel-04","ielts-life-travel-11"]},{"name":"社区与公共服务","ids":["ielts-city-neighbour-04","ielts-city-neighbour-05","ielts-city-neighbour-08","ielts-city-neighbour-10"]}]},
+    {"id":"nature","group":1,"name":"自然环境","icon":"🌱","desc":"天气预警、气候变化与环保行动","scenes":[{"name":"天气与预警","ids":["weather","ielts-earth-climate-01","ielts-earth-climate-02","ielts-earth-climate-03","ielts-earth-climate-04","ielts-earth-climate-11"]},{"name":"气候与生活","ids":["ielts-earth-climate-05","ielts-earth-climate-06","ielts-earth-climate-07","ielts-earth-climate-08","ielts-earth-climate-10"]},{"name":"减塑与回收","ids":["ielts-city-neighbour-09","ielts-earth-eco-01","ielts-earth-eco-02","ielts-earth-eco-03","ielts-earth-eco-05"]},{"name":"保护地球","ids":["ielts-earth-eco-06","ielts-earth-eco-07","ielts-earth-eco-08","ielts-earth-eco-12"]},{"name":"环保与发展","ids":["ielts-earth-eco-10","ielts-earth-eco-11","ielts-earth-eco-13","ielts-earth-energy-10"]}]},
+    {"id":"space","group":1,"name":"宇宙与探索","icon":"🌌","desc":"从卫星云图到山野探险","scenes":[{"name":"卫星观测与科技前沿","ids":["ielts-earth-climate-09","ielts-trend-tech-12"]},{"name":"山野探险","ids":["ielts-life-travel-07","ielts-life-travel-06"]}]},
+    {"id":"campus","group":2,"name":"校园与教育","icon":"🎓","desc":"入学选课、社团招新与留学申请","scenes":[{"name":"新生入学","ids":["campus","ielts-campus-study-01","ielts-campus-study-02","ielts-campus-study-03","ielts-campus-study-09"]},{"name":"社团招新","ids":["ielts-campus-clubs-01","ielts-campus-clubs-02","ielts-campus-clubs-04"]},{"name":"从期末到毕业","ids":["ielts-campus-study-06","ielts-campus-study-07","ielts-campus-study-12"]},{"name":"留学申请","ids":["ielts-campus-abroad-01","ielts-campus-abroad-02","ielts-campus-abroad-03","ielts-campus-abroad-04"]},{"name":"面试与奖学金","ids":["ielts-campus-abroad-05","ielts-campus-abroad-06","ielts-campus-abroad-07","ielts-campus-abroad-08"]}]},
+    {"id":"work","group":2,"name":"职场与职业","icon":"💼","desc":"投递简历、跨部门协作与职业发展","scenes":[{"name":"准备面试","ids":["ielts-work-interview-01","ielts-work-interview-02","ielts-work-interview-03","ielts-work-interview-04"]},{"name":"签约入职","ids":["ielts-work-interview-05","ielts-work-interview-06","ielts-work-interview-07"]},{"name":"会议与沟通","ids":["office","ielts-work-interview-08","ielts-work-interview-09","ielts-work-office-03","ielts-work-office-04"]},{"name":"职场日常","ids":["ielts-work-office-01","ielts-work-office-02","ielts-work-office-05","ielts-work-office-08","ielts-work-office-10"]},{"name":"职业发展","ids":["ielts-work-office-07","ielts-work-office-09","ielts-work-interview-11"]}]},
+    {"id":"money","group":2,"name":"商业与经济","icon":"💰","desc":"从创业融资到经营一家咖啡店","scenes":[{"name":"创业与融资","ids":["ielts-work-startup-01","ielts-work-startup-02","ielts-work-startup-03"]},{"name":"经营咖啡店","ids":["ielts-work-startup-04","ielts-work-startup-05","ielts-work-startup-06","ielts-work-startup-07","ielts-work-startup-08"]},{"name":"收支与扩张","ids":["ielts-work-startup-09","ielts-work-startup-10"]}]},
+    {"id":"science","group":2,"name":"科研与学术","icon":"🔬","desc":"记录观察、做实验与学术汇报","scenes":[{"name":"笔记与报告","ids":["ielts-campus-study-11","ielts-campus-study-05","ielts-campus-study-04"]},{"name":"实验与野外观察","ids":["ielts-campus-study-08","ielts-earth-wildlife-10","ielts-earth-wildlife-09"]}]},
+    {"id":"engineering","group":2,"name":"工业与工程","icon":"🏭","desc":"机器人、芯片与能源工程","scenes":[{"name":"芯片与机器人","ids":["ielts-trend-tech-09","ielts-trend-tech-10"]},{"name":"发电与能源","ids":["ielts-earth-energy-01","ielts-earth-energy-02","ielts-earth-energy-03","ielts-earth-energy-04","ielts-earth-energy-09","ielts-earth-energy-07"]},{"name":"绿色交通与建筑","ids":["ielts-earth-energy-05","ielts-earth-energy-08"]}]},
+    {"id":"tech","group":3,"name":"科学技术","icon":"💻","desc":"数码设备、AI 助手与智能生活","scenes":[{"name":"手机与电脑","ids":["tech","ielts-trend-tech-01","ielts-trend-tech-06"]},{"name":"智能生活","ids":["ielts-trend-tech-02","ielts-trend-tech-03","ielts-trend-tech-07","ielts-trend-tech-04"]}]},
+    {"id":"social","group":3,"name":"互联网与社交媒体","icon":"🌐","desc":"短视频、网络热梗与线上社区","scenes":[{"name":"分享与创作","ids":["ielts-trend-social-01","ielts-trend-tech-05","ielts-trend-social-05","ielts-trend-social-09"]},{"name":"网络热点与社区","ids":["ielts-trend-social-02","ielts-trend-social-06","ielts-trend-social-07","ielts-trend-social-11"]},{"name":"隐私与信息辨别","ids":["ielts-trend-social-03","ielts-trend-social-04","ielts-trend-social-10"]}]},
+    {"id":"gaming","group":3,"name":"游戏与数字娱乐","icon":"🎮","desc":"从电竞赛场到虚拟现实体验馆","scenes":[{"name":"电竞与沉浸式游戏","ids":["ielts-trend-tech-08","ielts-trend-tech-11"]}]},
+    {"id":"mind","group":4,"name":"心理与情感","icon":"🧠","desc":"应对压力、管理情绪与适应变化","scenes":[{"name":"压力与情绪","ids":["ielts-campus-study-10","ielts-life-health-03","ielts-life-health-12"]},{"name":"生活的变化","ids":["ielts-trend-social-08","ielts-life-family-11"]}]},
+    {"id":"people","group":4,"name":"人际关系与社会交往","icon":"🤝","desc":"结交朋友、化解矛盾与邻里互助","scenes":[{"name":"室友与邻居","ids":["ielts-city-rent-08","ielts-city-neighbour-01","ielts-city-neighbour-02","ielts-city-neighbour-06"]},{"name":"友谊与聚会","ids":["party","ielts-campus-clubs-06","ielts-campus-clubs-07","ielts-campus-clubs-08","ielts-campus-clubs-09","ielts-campus-clubs-10"]},{"name":"同事之间","ids":["ielts-work-interview-10","ielts-work-office-06","ielts-work-office-12"]}]},
+  ];
+
+  // 身份体验 · 原创场景应答，后接原词库的对话与练习
+  const ROLES20=[
+    {"id":"kid","group":"人生阶段","name":"幼儿园小朋友","icon":"🧸","intro":"带着小狗的照片上学，和新朋友一起游戏。","steps":[{"unit":"pets","task":"告诉小伙伴，你的小狗叫豆豆。","prompt":"What's your puppy's name?","options":["He's two years old.","His name is Doudou."],"answer":1,"why":"name 问名字，年龄用 how old 提问。"},{"unit":"ielts-life-family-04","task":"游戏轮到你了，邀请新朋友一起玩。","prompt":"Can I play too?","options":["Wait until I finish.","Yes! Let's play together."],"answer":1,"why":"together 表示一起，let's 用来提议。"},{"unit":"ielts-life-family-08","task":"和家人约好明天一起去公园。","prompt":"When shall we go to the park?","options":["Tomorrow morning!","By bus!"],"answer":0,"why":"when 询问时间，明早是 tomorrow morning。"}]},
+    {"id":"primary","group":"人生阶段","name":"小学生","icon":"🎒","intro":"和同桌一起办一场校园爱心义卖。","steps":[{"unit":"cooking","task":"向奶奶借一份苹果派食谱。","prompt":"What do you need to make the pie?","options":["Could I borrow your recipe?","Can I try a slice?"],"answer":0,"why":"recipe 是食谱，slice 指切好的一片。"},{"unit":"ielts-city-neighbour-05","task":"告诉志愿者你可以在下午帮忙。","prompt":"Can you help at the stall before lunch?","options":["I'm free after lunch.","I'll be there at ten this morning."],"answer":0,"why":"after lunch 对应午饭之后。"},{"unit":"party","task":"派对上把义卖成果分享给大家。","prompt":"How much money did we raise?","options":["We sold fifty pies.","We raised fifty dollars."],"answer":1,"why":"raise money 指筹款，how much 在这里询问金额。"}]},
+    {"id":"teen","group":"人生阶段","name":"中学生","icon":"🎧","intro":"校园歌唱比赛快到了，和队友一起登台。","steps":[{"unit":"ielts-campus-clubs-01","task":"问音乐社的报名地点。","prompt":"Would you like to join our music club?","options":["Yes! Where do I sign up?","Yes! When do we perform?"],"answer":0,"why":"where 询问地点，sign up 表示报名。"},{"unit":"ielts-campus-clubs-03","task":"把排练时间从四点改到五点。","prompt":"Shall we rehearse at four?","options":["Let's finish by five.","Could we make it five instead?"],"answer":1,"why":"make it five 表示约在五点，by five 表示最晚五点。"},{"unit":"ielts-campus-clubs-05","task":"轮到你们上场了，介绍你的搭档。","prompt":"Are you singing solo tonight?","options":["No, I'm singing with my classmate.","Yes, my classmate is in the audience."],"answer":0,"why":"solo 是独唱，sing with someone 是和别人合唱。"}]},
+    {"id":"university","group":"人生阶段","name":"大学生","icon":"🎓","intro":"从迎新日到期末，过好离家的第一学期。","steps":[{"unit":"ielts-campus-study-01","task":"找一位学长问路，你要去迎新会。","prompt":"Are you looking for the lecture hall?","options":["Yes, is that where orientation is?","Yes, are the exams over?"],"answer":0,"why":"orientation 常指新生入学指导活动。"},{"unit":"ielts-city-rent-08","task":"和室友约定轮流倒垃圾。","prompt":"Who takes out the trash?","options":["Let's split the rent.","Let's take turns."],"answer":1,"why":"take turns 指轮流做一件事。"},{"unit":"ielts-campus-study-05","task":"认领小组报告中的图表工作。","prompt":"Which part can you do?","options":["I'll grade the reports.","I'll prepare the charts."],"answer":1,"why":"charts 是图表，grade 在此指给作业评分。"},{"unit":"ielts-campus-study-06","task":"考试前想邀请室友帮忙抽查单词。","prompt":"How can I help you study?","options":["Could you take the exam for me?","Could you quiz me on these words?"],"answer":1,"why":"quiz someone on something 是就某项内容提问测试。"}]},
+    {"id":"rookie","group":"人生阶段","name":"应届毕业生","icon":"💼","intro":"毕业后的第一周，争取第一份工作和自己的小家。","steps":[{"unit":"ielts-work-interview-01","task":"向招聘方确认简历是否收到。","prompt":"Did you send us your CV?","options":["Yes. Did it come through?","Yes. When do I start work?"],"answer":0,"why":"come through 在此表示邮件成功送达。"},{"unit":"ielts-work-interview-05","task":"确认对方说的是税前月薪。","prompt":"Do you have any questions about the offer?","options":["Is that my annual take-home pay?","Is that the monthly salary before tax?"],"answer":1,"why":"monthly 表示每月，before tax 表示税前。"},{"unit":"ielts-city-rent-03","task":"看房时确认押金可以退还。","prompt":"The deposit is one month's rent.","options":["Is the rent due today?","Is it refundable?"],"answer":1,"why":"refundable 表示可退还，due 表示到期应付。"},{"unit":"ielts-work-interview-07","task":"第一天，在前台说明自己是新员工。","prompt":"Do you have an appointment?","options":["I'm here for a job interview.","It's my first day on the team."],"answer":1,"why":"first day on the team 表示刚加入团队。"}]},
+    {"id":"senior","group":"人生阶段","name":"项目负责人","icon":"📋","intro":"第一次带队出差，准时完成客户汇报。","steps":[{"unit":"ielts-work-office-03","task":"把技术组拉进同一场讨论。","prompt":"Who else should join the call?","options":["Let's invite the engineering team.","Let's call off the meeting."],"answer":0,"why":"join the call 是加入通话，call off 则是取消。"},{"unit":"ielts-work-office-10","task":"告诉同事你会提前一天抵达。","prompt":"Will you arrive on the day of the meeting?","options":["I'll leave the day after.","I'll arrive the day before."],"answer":1,"why":"the day before 指前一天。"},{"unit":"ielts-work-office-04","task":"会议快结束了，邀请客户提问。","prompt":"Is that the end of your presentation?","options":["Yes. I'll send you the slides later.","Yes. Any questions before we wrap up?"],"answer":1,"why":"wrap up 指结束，any questions 用来邀请提问。"}]},
+    {"id":"parent","group":"人生阶段","name":"年轻父母","icon":"🏡","intro":"准备一次三代人都能参与的家庭周末。","steps":[{"unit":"ielts-life-family-01","task":"让家人知道外公外婆也会来。","prompt":"Is it just the three of us?","options":["Yes, Grandma can't make it.","No, the grandparents are joining us too."],"answer":1,"why":"join us 表示一起来，can't make it 表示来不了。"},{"unit":"ielts-life-family-08","task":"鼓励孩子自己选一个活动。","prompt":"Can we do something together?","options":["Sure. I've already chosen for you.","Of course. What would you like to do?"],"answer":1,"why":"would like 可以礼貌地询问意愿。"},{"unit":"ielts-life-family-10","task":"拍完全家福后，提议印一张送给外婆。","prompt":"What shall we do with this photo?","options":["Let's print a copy for Grandma.","Let's ask Grandma to take another one."],"answer":0,"why":"print a copy 在这里是把照片打印一份。"}]},
+    {"id":"retired","group":"人生阶段","name":"退休旅行者","icon":"🌅","intro":"告别工位，开启第一次不赶时间的慢旅行。","steps":[{"unit":"ielts-work-office-11","task":"在欢送会上感谢一起共事的同事。","prompt":"Any last words for the team?","options":["It's been a pleasure working with you.","See you at my desk on Monday."],"answer":0,"why":"It's been a pleasure 常用于道别时表达感谢。"},{"unit":"ielts-life-travel-01","task":"打算在古镇住两晚。","prompt":"How long are you staying in town?","options":["For two nights.","In two nights."],"answer":0,"why":"for 加时长表示持续，在此用来回答住多久。"},{"unit":"ielts-life-travel-09","task":"请路人帮忙拍一张合影。","prompt":"Would you like a photo of the view?","options":["Could you show us the way back?","Could you take a photo of us together?"],"answer":1,"why":"a photo of us together 在这里指我们的合影。"}]},
+    {"id":"engineer","group":"工程技术","name":"机器人工程师","icon":"🤖","intro":"让新样机赶上周五的公开演示。","steps":[{"unit":"ielts-work-office-03","task":"和机械组确认，今天只测左腿。","prompt":"Which leg are we testing today?","options":["Both legs at once.","Just the left one."],"answer":1,"why":"just 在这里表示「仅仅」。"},{"unit":"ielts-campus-study-08","task":"实验课演示出了差错，请助手重新记录读数。","prompt":"Do you need the old results?","options":["Yes, let's reuse last week's numbers.","No, please record the new readings."],"answer":1,"why":"readings 可以指仪表读数。"},{"unit":"ielts-trend-tech-10","task":"向观众介绍机器人的自动导航功能。","prompt":"Are you steering it by hand?","options":["No, it can find its own way.","Yes, I control each step."],"answer":0,"why":"by hand 是手动地，find its own way 指自主寻路。"},{"unit":"ielts-work-office-04","task":"汇报最后展示一段测试视频。","prompt":"Can we see the robot in action?","options":["Here's a clip of the walking test.","Here's a list of parts."],"answer":0,"why":"in action 是在运行中，clip 是视频片段。"}]},
+    {"id":"architect","group":"工程技术","name":"建筑师","icon":"🏛️","intro":"为社区设计一座节能阅览室。","steps":[{"unit":"ielts-city-neighbour-04","task":"征求邻居们对阅览室的意见。","prompt":"Can residents suggest ideas?","options":["The final design has already been approved.","Yes, what would you like to see here?"],"answer":1,"why":"suggest ideas 是提出建议，what would you like 用来征求意见。"},{"unit":"ielts-earth-energy-08","task":"介绍如何利用自然光。","prompt":"Why are the windows so large?","options":["They let in more daylight.","They keep out all the light."],"answer":0,"why":"let in 是让光线进入。"},{"unit":"ielts-earth-eco-11","task":"向评审解释方案方便行人使用。","prompt":"How will people get here on foot?","options":["There's a car park underground.","A path will connect it to the park."],"answer":1,"why":"on foot 是步行，path 是小路。"}]},
+    {"id":"mechanic","group":"工程技术","name":"机械设计师","icon":"⚙️","intro":"和同事完成一件小型机械展品。","steps":[{"unit":"ielts-trend-tech-06","task":"确认设计软件的版本。","prompt":"Which version did you install?","options":["The largest file.","The latest release."],"answer":1,"why":"latest release 指最新发布的版本。"},{"unit":"ielts-trend-tech-11","task":"请同事在虚拟场景中转动模型。","prompt":"What should I do with this model?","options":["Please put the headset away.","Rotate it slowly, please."],"answer":1,"why":"rotate 是旋转，headset 是头戴设备。"},{"unit":"ielts-trend-tech-12","task":"向观众说明展品是原型机。","prompt":"Can we buy one today?","options":["It's still a prototype.","It's on sale at the entrance."],"answer":0,"why":"prototype 是供测试和演示的原型。"}]},
+    {"id":"electrician","group":"工程技术","name":"电气工程师","icon":"⚡","intro":"为居民介绍社区的新供电方案。","steps":[{"unit":"ielts-earth-energy-01","task":"说明新太阳能板将装在屋顶。","prompt":"Where will the panels go?","options":["Up on the roof.","Next to the entrance."],"answer":0,"why":"panel 在这里指太阳能板。"},{"unit":"ielts-earth-energy-09","task":"介绍社区与电网的连接。","prompt":"Is this building off the grid?","options":["No, it's connected to the grid.","Yes, it's completely independent."],"answer":0,"why":"off the grid 表示脱离公共电网。"},{"unit":"ielts-earth-energy-05","task":"告诉车主充电站周一开始开放。","prompt":"When can we use the charging station?","options":["Until Monday.","Starting Monday."],"answer":1,"why":"starting 表示从何时开始，until 表示持续到何时。"}]},
+    {"id":"creator","group":"互联网","name":"视频博主","icon":"📱","intro":"把第一条短视频做成自己的招牌栏目。","steps":[{"unit":"ielts-trend-tech-05","task":"向搭档说明视频是做给新手看的。","prompt":"Who is this video for?","options":["People who are just starting out.","People who teach advanced classes."],"answer":0,"why":"start out 是刚起步。"},{"unit":"ielts-trend-social-01","task":"请求朋友同意后再发布合照。","prompt":"Will our photo be in your post?","options":["Only if you're happy with that.","I've already posted it."],"answer":0,"why":"only if 表示只有在得到许可的前提下。"},{"unit":"ielts-trend-social-05","task":"面对合作邀请，先问清对方的要求。","prompt":"Would you like to work with our brand?","options":["I've already signed the deal.","What would you like me to create?"],"answer":1,"why":"would like me to 后接对方希望你做的事。"},{"unit":"ielts-trend-social-09","task":"邀请粉丝分享鼓励新人的话。","prompt":"What should we put in the comments?","options":["A list of our biggest sponsors.","A few kind words for new creators."],"answer":1,"why":"kind words 是友善、鼓励的话语。"}]},
+    {"id":"streamer","group":"互联网","name":"游戏主播","icon":"🎮","intro":"从第一次开播到管理自己的观众社区。","steps":[{"unit":"ielts-trend-tech-08","task":"告诉观众今晚要直播决赛。","prompt":"What are you streaming tonight?","options":["A preview of next month's games.","The tournament final."],"answer":1,"why":"final 作名词可指决赛。"},{"unit":"ielts-trend-social-06","task":"请老观众向新人解释一个梗。","prompt":"Some viewers don't get the joke.","options":["Could you explain the meme?","Can you repeat it louder?"],"answer":0,"why":"get the joke 是听懂笑点，meme 是网络梗。"},{"unit":"ielts-trend-social-11","task":"将下次直播安排置顶。","prompt":"How can we keep the schedule visible?","options":["Let's pin the post.","Let's close the thread."],"answer":0,"why":"pin a post 表示置顶帖子。"}]},
+    {"id":"product","group":"互联网","name":"产品经理","icon":"🗂️","intro":"协调一次新手机发布，处理第一批用户反馈。","steps":[{"unit":"ielts-work-interview-08","task":"把发布时间列为首个议题。","prompt":"What's first on the agenda?","options":["Let's discuss the launch date.","Let's leave the launch date until last."],"answer":0,"why":"first on the agenda 指议程第一项。"},{"unit":"ielts-trend-tech-01","task":"邀请记者在发布会上试用新机。","prompt":"Can we try the new phone?","options":["Only photos are available today.","Yes, the demo units are right here."],"answer":1,"why":"demo unit 是展示用样机。"},{"unit":"ielts-trend-shopping-10","task":"请客服汇总最常见的投诉。","prompt":"Which issues should I list first?","options":["Start with the most frequent complaints.","Start with our most popular products."],"answer":0,"why":"frequent 表示频繁发生的。"}]},
+    {"id":"ai","group":"互联网","name":"AI 应用开发者","icon":"🧠","intro":"为远程团队演示一款会议助手。","steps":[{"unit":"ielts-work-office-05","task":"远程演示前确认屏幕共享正常。","prompt":"What do you need to check first?","options":["Can everyone see my screen?","Can everyone meet at the office?"],"answer":0,"why":"see my screen 用于询问屏幕是否共享成功。"},{"unit":"ielts-trend-tech-02","task":"让助手把会议内容整理成三点。","prompt":"How would you like the summary?","options":["A full transcript, please.","Three bullet points, please."],"answer":1,"why":"bullet point 是条目，transcript 是逐字记录。"},{"unit":"ielts-trend-tech-04","task":"说明演示只使用虚构数据。","prompt":"Are those real customer records?","options":["Yes, they're from yesterday's calls.","No, we made up these examples."],"answer":1,"why":"make up 在此指编造或虚构。"}]},
+    {"id":"editor","group":"互联网","name":"视频剪辑师","icon":"🎞️","intro":"为电影节完成一条无障碍宣传短片。","steps":[{"unit":"ielts-trend-arts-01","task":"先选首映礼上观众到场的画面。","prompt":"Which shot should open the video?","options":["The guests leaving after the credits.","The audience arriving at the premiere."],"answer":1,"why":"open 在这里指作为开场。"},{"unit":"ielts-trend-tech-05","task":"为听不清声音的观众加字幕。","prompt":"What about people watching without sound?","options":["I'll add captions.","I'll turn up the volume."],"answer":0,"why":"captions 是屏幕上可阅读的字幕。"},{"unit":"ielts-trend-arts-06","task":"确认颁奖礼开始前交片。","prompt":"Will the video be ready by the ceremony?","options":["Yes, I'll start editing afterward.","Yes, I'll send it an hour before."],"answer":1,"why":"by 表示不迟于某个时间点。"}]},
+    {"id":"coffee","group":"餐饮服务","name":"咖啡店主","icon":"☕","intro":"开一家街角小店，迎接早高峰的第一批顾客。","steps":[{"unit":"ielts-work-startup-04","task":"告诉房东你想开一家外带咖啡店。","prompt":"What kind of place are you planning?","options":["A coffee shop for takeout orders.","A restaurant with table service."],"answer":0,"why":"takeout 指外带，table service 指桌边服务。"},{"unit":"ielts-work-startup-05","task":"告诉搭档每杯定价三美元。","prompt":"How much should we charge per cup?","options":["Three dollars each.","Three cups for a dollar."],"answer":0,"why":"each 表示每一个，per cup 表示每杯。"},{"unit":"ielts-work-startup-07","task":"请同事接替周五早班。","prompt":"Which shift do you need me to cover?","options":["Every Friday evening.","Friday morning, please."],"answer":1,"why":"cover a shift 指替人值班。"},{"unit":"ielts-work-startup-08","task":"邀请首位顾客尝尝新品。","prompt":"What's new on the menu today?","options":["Our regular menu hasn't changed.","Would you like to try our new latte?"],"answer":1,"why":"would you like to try 是邀请试尝的常用说法。"}]},
+    {"id":"chef","group":"餐饮服务","name":"厨师","icon":"🍳","intro":"为今晚的素食聚会设计一道招牌菜。","steps":[{"unit":"ielts-life-food-08","task":"采购当天早上采摘的番茄。","prompt":"Which tomatoes would you like?","options":["The ones arriving tomorrow.","The ones picked this morning."],"answer":1,"why":"picked 在这里是采摘。"},{"unit":"ielts-life-food-03","task":"确认客人希望完全使用植物食材。","prompt":"Can you make it entirely plant-based?","options":["Yes, we'll add some cheese made from cow's milk.","Yes, we'll use only plant ingredients."],"answer":1,"why":"entirely 表示完全，plant-based 指以植物为原料。"},{"unit":"ielts-life-food-09","task":"向顾客提供打包盒。","prompt":"Could we take the rest home?","options":["I'll bring you a container.","I'll clear everything away."],"answer":0,"why":"take the rest home 指打包带走剩菜。"}]},
+    {"id":"baker","group":"餐饮服务","name":"烘焙师","icon":"🥐","intro":"把奶奶的苹果派带到周末早市。","steps":[{"unit":"cooking","task":"请奶奶教你做她的拿手甜点。","prompt":"What shall we bake first?","options":["Could you show me how to serve coffee?","Could you show me how to make your apple pie?"],"answer":1,"why":"show me how to 表示教我如何做。"},{"unit":"ielts-life-food-07","task":"请学徒把面团分成六份。","prompt":"How many portions should I make?","options":["Divide the dough into six.","Mix in six cups of flour."],"answer":0,"why":"divide into 是分成，dough 指面团。"},{"unit":"ielts-life-food-05","task":"告诉早起的客人刚烤好一盘。","prompt":"Are the pies fresh?","options":["Yes, they just came out of the oven.","These are yesterday's last batch."],"answer":0,"why":"just came out of the oven 指刚出炉。"}]},
+    {"id":"waiter","group":"餐饮服务","name":"餐厅服务员","icon":"🍽️","intro":"独立接待一桌来庆祝生日的客人。","steps":[{"unit":"restaurant","task":"核对预订餐位时用的姓氏。","prompt":"We have a table booked for six.","options":["What name is it under?","Will you be paying together?"],"answer":0,"why":"What name is it under 是核对预订姓名的常用问法。"},{"unit":"ielts-life-food-10","task":"为客人补一把餐叉。","prompt":"I seem to be missing a fork.","options":["I'll bring you one right away.","Shall I take your plate away?"],"answer":0,"why":"one 在回答中代指前面提到的 fork。"},{"unit":"party","task":"配合朋友们，暂时别把蛋糕端出来。","prompt":"Should we bring out the cake now?","options":["Yes, bring it out immediately.","Not yet. Wait for our signal."],"answer":1,"why":"not yet 表示还没到时候。"}]},
+    {"id":"deliverycook","group":"餐饮服务","name":"外卖店长","icon":"🥡","intro":"处理雨夜的订单，跟进顾客的退款诉求。","steps":[{"unit":"ielts-trend-shopping-09","task":"核实顾客的订单号。","prompt":"My food still hasn't arrived.","options":["Could I take your order now?","Could I have your order number?"],"answer":1,"why":"order number 是订单编号，take an order 是接受点单。"},{"unit":"ielts-life-food-02","task":"告诉顾客骑手因大雨晚点了。","prompt":"Why is the delivery late?","options":["Heavy rain has delayed the rider.","We delivered it ahead of schedule."],"answer":0,"why":"delay 指耽搁，ahead of schedule 是提前。"},{"unit":"ielts-trend-shopping-04","task":"客人希望退款，确认已提交申请。","prompt":"Have you requested my refund?","options":["Yes, I've ordered a replacement.","Yes, I've submitted the request."],"answer":1,"why":"refund 是退款，replacement 是替换品。"}]},
+    {"id":"doctor","group":"医疗健康","name":"门诊医生","icon":"🩺","intro":"从接诊到复诊，学会听清患者的诉求。","steps":[{"unit":"doctor","task":"先问患者哪里不舒服。","prompt":"Good morning, Doctor.","options":["Have you paid at the front desk?","What brings you in today?"],"answer":1,"why":"What brings you in 是门诊中询问来意的表达。"},{"unit":"ielts-life-health-08","task":"问清嗓子不适持续了多久。","prompt":"My throat hurts.","options":["How often do you travel?","How long has it been sore?"],"answer":1,"why":"how long 询问持续时间。"},{"unit":"ielts-life-health-04","task":"请患者指出报告中看不懂的部分。","prompt":"I'm confused by the report.","options":["Which part would you like me to explain?","Would you like a later appointment?"],"answer":0,"why":"which part 用于确认具体是哪一部分。"}]},
+    {"id":"nurse","group":"医疗健康","name":"门诊护士","icon":"🏥","intro":"陪一位新患者完成候诊、检查和复诊预约。","steps":[{"unit":"doctor","task":"请患者在候诊区稍等。","prompt":"Where should I wait?","options":["The exit is on your left.","Please take a seat in the waiting area."],"answer":1,"why":"waiting area 就是候诊区。"},{"unit":"ielts-life-health-04","task":"告诉患者报告可在前台领取。","prompt":"Where can I collect my report?","options":["During your next visit.","At the front desk."],"answer":1,"why":"where 问地点，at the front desk 指在前台。"},{"unit":"ielts-life-health-09","task":"为复诊安排周二下午的时间。","prompt":"Do you have an afternoon appointment?","options":["How about Tuesday at two p.m.?","How about Tuesday at ten a.m.?"],"answer":0,"why":"p.m. 表示中午十二点至午夜之前。"}]},
+    {"id":"dentist","group":"医疗健康","name":"牙医","icon":"🦷","intro":"接待一位紧张的初诊患者。","steps":[{"unit":"ielts-life-health-03","task":"让患者说说最担心的环节。","prompt":"I'm nervous about my first visit.","options":["What worries you most?","How did you find our address?"],"answer":0,"why":"worry 在此指令人担心。"},{"unit":"ielts-life-health-10","task":"请患者指出不舒服的是哪一颗牙。","prompt":"One of my teeth hurts.","options":["Can you point to it?","Can you book a visit online?"],"answer":0,"why":"point to 表示指向。"},{"unit":"ielts-work-interview-09","task":"确认通过邮件发送预约提醒。","prompt":"Can I get a reminder by email?","options":["Yes, we'll call you afterward.","Yes, we'll email you the day before."],"answer":1,"why":"the day before 指约定日期的前一天。"}]},
+    {"id":"vet","group":"医疗健康","name":"兽医","icon":"🐾","intro":"接收一只获救的小狗，了解它的新生活。","steps":[{"unit":"ielts-earth-wildlife-04","task":"向救助者询问发现小狗的位置。","prompt":"I brought in this puppy.","options":["Where did you find it?","Who named it?"],"answer":0,"why":"where did you find it 询问发现地点。"},{"unit":"pets","task":"核对新主人观察到的日常习惯。","prompt":"What would you like to know about him?","options":["How much was his collar?","What does he usually do after breakfast?"],"answer":1,"why":"usually 用于询问日常习惯。"},{"unit":"ielts-city-neighbour-07","task":"询问小狗和邻居家宠物的相处情况。","prompt":"There are other dogs in our building.","options":["How many floors are there?","How does he get along with them?"],"answer":1,"why":"get along with 意为与某人或动物相处。"}]},
+    {"id":"reception","group":"医疗健康","name":"体检中心预约员","icon":"📆","intro":"协调一位上班族的体检和调期。","steps":[{"unit":"ielts-work-office-08","task":"确认顾客已经请好周三的假。","prompt":"I've taken Wednesday off.","options":["Shall I book you in for Wednesday?","Shall I cancel your day off?"],"answer":0,"why":"take a day off 指请一天假。"},{"unit":"ielts-life-health-04","task":"顾客要提前一天，把预约改到周二。","prompt":"Could we bring Wednesday's checkup forward a day?","options":["Sure, let's move it to Thursday.","Sure, let's make it Tuesday."],"answer":1,"why":"bring forward a day 是提前一天。"},{"unit":"ielts-life-health-10","task":"询问是否还要预约眼科检查。","prompt":"Can I book another exam here?","options":["Would you like to cancel both visits?","Would you like an eye exam as well?"],"answer":1,"why":"as well 表示也、还。"}]},
+    {"id":"teacher","group":"教育科研","name":"英语教师","icon":"📝","intro":"带新生完成第一次英语课堂展示。","steps":[{"unit":"ielts-campus-study-01","task":"邀请学生用一句话介绍自己。","prompt":"How should we introduce ourselves?","options":["Write a two-page essay about a friend.","Tell us about yourself in one sentence."],"answer":1,"why":"in one sentence 即用一句话。"},{"unit":"ielts-campus-study-04","task":"告诉学生可以带提示卡上台。","prompt":"May I use notes during my talk?","options":["Please leave all notes at your seat.","Yes, you may bring cue cards."],"answer":1,"why":"cue cards 是演讲提示卡。"},{"unit":"ielts-campus-study-07","task":"约学生课后单独讨论成绩。","prompt":"Could we talk about my grade?","options":["Let's talk privately after class.","I'll read out your score in class."],"answer":0,"why":"privately 是私下地。"}]},
+    {"id":"researcher","group":"教育科研","name":"实验室研究员","icon":"🔬","intro":"和同伴完成一次可重复的课堂实验。","steps":[{"unit":"ielts-campus-study-08","task":"请同伴重新做一遍实验。","prompt":"What should we try next?","options":["Let's skip the experiment.","Let's repeat the experiment."],"answer":1,"why":"repeat 意为重复，skip 表示跳过。"},{"unit":"ielts-campus-study-11","task":"提醒同伴记下单位。","prompt":"Is it enough to write down the numbers?","options":["The numbers alone will do.","Please include the units too."],"answer":1,"why":"units 在测量语境里指计量单位。"},{"unit":"ielts-campus-study-04","task":"报告时分别展示两次结果。","prompt":"How will you present the two results?","options":["I'll show them side by side.","I'll show the first one only."],"answer":0,"why":"side by side 即并排放在一起。"}]},
+    {"id":"professor","group":"教育科研","name":"大学教授","icon":"📚","intro":"从选课咨询到毕业，陪学生走完关键几步。","steps":[{"unit":"ielts-campus-study-02","task":"提醒学生先阅读课程要求。","prompt":"Can I enroll straight away?","options":["Check the course requirements first.","You can skip the prerequisites."],"answer":0,"why":"requirements 是要求，first 表示先做。"},{"unit":"ielts-campus-abroad-03","task":"请学生发来推荐信截止日期。","prompt":"Could you write me a reference?","options":["Of course. What's your flight number?","Of course. When is it due?"],"answer":1,"why":"when is it due 询问截止时间。"},{"unit":"ielts-campus-study-12","task":"向毕业生送上祝贺。","prompt":"I finally finished my degree!","options":["Congratulations on graduating!","Good luck on your entrance exam!"],"answer":0,"why":"graduating 是毕业，entrance exam 是入学考试。"}]},
+    {"id":"advisor","group":"教育科研","name":"留学顾问","icon":"🌍","intro":"帮申请人从筛选学校走到行前准备。","steps":[{"unit":"ielts-campus-abroad-01","task":"了解申请人希望攻读的专业。","prompt":"How do we narrow down the choices?","options":["What subject would you like to study?","How heavy is your luggage?"],"answer":0,"why":"narrow down 指缩小选择范围。"},{"unit":"ielts-campus-abroad-02","task":"鼓励申请人说明自己的动机。","prompt":"What should my personal statement explain?","options":["Why you're interested in the course.","How far the airport is from campus."],"answer":0,"why":"personal statement 通常需要说明学习动机。"},{"unit":"ielts-campus-abroad-10","task":"提醒学生核对行前清单。","prompt":"What can I do before I pack?","options":["Start unpacking your bags.","Go through your checklist."],"answer":1,"why":"go through 在此表示逐项检查。"}]},
+    {"id":"founder","group":"商业金融","name":"创业者","icon":"🚀","intro":"把白板上的点子变成一场融资路演。","steps":[{"unit":"ielts-work-startup-01","task":"说明辞职后要创办自己的公司。","prompt":"What's your next move?","options":["I'm staying in my current job.","I'm starting my own business."],"answer":1,"why":"start a business 指创业。"},{"unit":"ielts-work-startup-02","task":"在商业计划中指出服务对象。","prompt":"Who is your target customer?","options":["Students looking for affordable meals.","Our founding team has four people."],"answer":0,"why":"target customer 是目标顾客。"},{"unit":"ielts-work-startup-03","task":"说明资金将用于开发第一个产品。","prompt":"How would you use the funding?","options":["Our first product is already profitable.","We'd build our first product."],"answer":1,"why":"would 表示设想中将如何使用资金。"}]},
+    {"id":"hr","group":"商业金融","name":"招聘专员","icon":"🤝","intro":"从筛选简历到带新员工入职。","steps":[{"unit":"ielts-work-interview-01","task":"请应聘者发来最新版简历。","prompt":"Which document do you need?","options":["Your most recent CV, please.","Your first school timetable, please."],"answer":0,"why":"most recent 表示最近的。"},{"unit":"ielts-work-interview-04","task":"请候选人举一次团队合作的例子。","prompt":"What would you like me to talk about?","options":["Tell me about a time you worked in a team.","List your favorite hobbies."],"answer":0,"why":"a time 在这里指一段具体经历。"},{"unit":"ielts-work-interview-07","task":"为新员工介绍同事。","prompt":"Who's on my new team?","options":["Let me show you the car park.","Let me introduce you to everyone."],"answer":1,"why":"introduce someone to 表示把某人介绍给他人。"}]},
+    {"id":"marketing","group":"商业金融","name":"市场策划师","icon":"📣","intro":"为新店准备一场开业推广。","steps":[{"unit":"ielts-work-startup-06","task":"提议发放首单折扣。","prompt":"How can we attract new customers?","options":["Let's offer a discount on first orders.","Let's reward returning customers only."],"answer":0,"why":"first orders 是首次下单。"},{"unit":"ielts-trend-shopping-02","task":"邀请观众在直播中提问。","prompt":"Where should viewers ask questions?","options":["Post them in the live chat.","Save them until next month."],"answer":0,"why":"live chat 是直播聊天区。"},{"unit":"ielts-trend-shopping-05","task":"希望顾客留下真实评价。","prompt":"What should I write in my review?","options":["Please copy our sales pitch.","Please share your honest experience."],"answer":1,"why":"honest experience 是真实体验。"}]},
+    {"id":"accountant","group":"商业金融","name":"会计师","icon":"🧾","intro":"帮店主算清本月成本与收入。","steps":[{"unit":"ielts-work-startup-05","task":"先对照每笔采购和收据。","prompt":"What do you need to check our costs?","options":["The receipts for all purchases.","The list of next month's bookings."],"answer":0,"why":"receipts 指购买后得到的收据。"},{"unit":"ielts-work-startup-09","task":"说明这个月支出超过收入。","prompt":"Did we make a profit this month?","options":["No, we spent more than we earned.","Yes, we earned more than we spent."],"answer":0,"why":"spend more than one earns 指入不敷出。"},{"unit":"ielts-work-startup-10","task":"建议扩张前先估算新店租金。","prompt":"What should we estimate before expanding?","options":["Last year's actual sales.","The rent for a second location."],"answer":1,"why":"estimate 表示估算，a second location 指另一家门店。"}]},
+    {"id":"photographer","group":"艺术设计","name":"摄影师","icon":"📷","intro":"为古镇拍一组街头生活照片。","steps":[{"unit":"ielts-life-travel-01","task":"与向导约好清晨在古桥见面。","prompt":"Where and when shall we meet?","options":["At the old bridge at dawn.","At the new gate at dusk."],"answer":0,"why":"dawn 是黎明，dusk 是黄昏。"},{"unit":"ielts-trend-arts-08","task":"先征得街头艺人的拍摄许可。","prompt":"Why are you holding that camera?","options":["I've already uploaded your picture.","May I photograph your performance?"],"answer":1,"why":"May I 用于征求许可。"},{"unit":"ielts-life-travel-09","task":"请助手选出三张竖幅照片。","prompt":"Which shots do you need for the cover?","options":["Three vertical ones.","Three horizontal ones."],"answer":0,"why":"vertical 是竖向，horizontal 是横向。"}]},
+    {"id":"director","group":"艺术设计","name":"电影导演","icon":"🎬","intro":"带着第一部短片参加城市电影节。","steps":[{"unit":"ielts-trend-arts-01","task":"向观众介绍首映短片的片名。","prompt":"What's your first film called?","options":["It runs for twelve minutes.","It's called The Last Train."],"answer":1,"why":"What's it called 询问名称。"},{"unit":"ielts-trend-arts-02","task":"想听观众对结局的感受。","prompt":"What feedback would you like?","options":["Where did you buy your ticket?","How did the ending make you feel?"],"answer":1,"why":"ending 指故事结尾，feedback 是反馈。"},{"unit":"ielts-trend-arts-06","task":"在领奖台上把荣誉归给全体剧组。","prompt":"Who deserves the credit?","options":["The entire crew made this possible.","I did everything alone."],"answer":0,"why":"crew 是全体摄制人员。"}]},
+    {"id":"curator","group":"艺术设计","name":"策展人","icon":"🖼️","intro":"从街头发现新锐艺术家，策划周末展览。","steps":[{"unit":"ielts-trend-arts-08","task":"邀请壁画作者参加展览。","prompt":"Why did you contact me about my mural?","options":["We'd like to paint over it.","We'd love to show your work."],"answer":1,"why":"mural 是壁画，show your work 是展出作品。"},{"unit":"ielts-trend-arts-11","task":"请手工艺人演示刺绣步骤。","prompt":"What would you like me to demonstrate?","options":["How much the finished piece costs.","How you make these stitches."],"answer":1,"why":"demonstrate 表示演示，stitches 指针脚。"},{"unit":"ielts-trend-arts-03","task":"告诉游客展览可以免费参观。","prompt":"How much is admission?","options":["Entry is free.","The gift shop is open."],"answer":0,"why":"admission 在这里指入场费。"}]},
+    {"id":"dancer","group":"艺术设计","name":"舞蹈演员","icon":"🩰","intro":"为社区舞台排练一段双人舞。","steps":[{"unit":"ielts-campus-clubs-03","task":"邀请舞伴从第二段开始练习。","prompt":"Shall we start at the beginning?","options":["Let's start with the second part.","Yes, from the very first step."],"answer":0,"why":"second part 是第二部分。"},{"unit":"ielts-trend-arts-10","task":"告诉乐手开场要放慢节奏。","prompt":"How should we play the opening?","options":["A little slower, please.","A little louder, please."],"answer":0,"why":"slower 描述速度，louder 描述音量。"},{"unit":"ielts-city-neighbour-04","task":"向主持人介绍双人舞。","prompt":"How many dancers are in this piece?","options":["It's a solo.","It's a duet."],"answer":1,"why":"duet 在舞蹈中指双人舞。"}]},
+    {"id":"musician","group":"艺术设计","name":"小提琴手","icon":"🎻","intro":"和伙伴们办一场毕业音乐会。","steps":[{"unit":"ielts-campus-clubs-04","task":"为音乐会申请场地租金。","prompt":"What does your club need funding for?","options":["To buy new sports uniforms.","To rent a concert hall."],"answer":1,"why":"funding 是经费，rent 是租用。"},{"unit":"ielts-trend-arts-04","task":"告诉指挥你坐在第一排。","prompt":"Where are you sitting tonight?","options":["At the back of the hall.","In the front row."],"answer":1,"why":"front row 表示第一排。"},{"unit":"ielts-campus-clubs-09","task":"把最后一曲献给毕业的朋友。","prompt":"Who is the last song for?","options":["Our friends who are graduating.","The students who just enrolled."],"answer":0,"why":"graduate 是毕业，enroll 是入学。"}]},
+    {"id":"makeup","group":"时尚美妆","name":"化妆师","icon":"💄","intro":"为一场婚礼试妆，再准备第一次公开作品展示。","steps":[{"unit":"makeup","task":"确认新娘想要清淡自然的妆容。","prompt":"I'd prefer something subtle.","options":["Let's go for a dramatic look.","Let's try a natural look."],"answer":1,"why":"subtle 表示低调、不夸张。"},{"unit":"ielts-life-family-09","task":"确定拍照前就能完成妆容。","prompt":"Will I be ready in time for the photos?","options":["Yes, we'll finish before the shoot.","We'll start after the shoot."],"answer":0,"why":"shoot 在这里指拍摄。"},{"unit":"ielts-trend-social-01","task":"只在得到新娘同意后分享照片。","prompt":"Will you post my wedding photos?","options":["Only with your permission.","They're already on my public page."],"answer":0,"why":"with your permission 指经过你的同意。"}]},
+    {"id":"stylist","group":"时尚美妆","name":"造型师","icon":"🧣","intro":"为一场戏剧首演准备可重复使用的造型。","steps":[{"unit":"ielts-trend-arts-07","task":"确认服装要在第一幕后更换。","prompt":"When do I change costumes?","options":["After the first act.","Before the curtain rises."],"answer":0,"why":"act 在戏剧里指一幕。"},{"unit":"ielts-earth-eco-03","task":"把旧围巾改成腰带。","prompt":"What can we do with these old scarves?","options":["Let's turn them into belts.","Let's order new scarves."],"answer":0,"why":"turn A into B 指把 A 改成 B。"},{"unit":"makeup","task":"演员希望眼妆与蓝色服装搭配。","prompt":"Which eye shadow matches my blue dress?","options":["Let's change the dress to red.","Let's use the same shade of blue."],"answer":1,"why":"shade 在此指颜色的深浅或色调。"}]},
+    {"id":"beauty","group":"时尚美妆","name":"美妆博主","icon":"🪞","intro":"制作一段真实的口红试色测评。","steps":[{"unit":"makeup","task":"先试手里颜色较浅的那支口红。","prompt":"Which lipstick will you try first?","options":["The darker shade.","The lighter shade."],"answer":1,"why":"lighter 在对比颜色时表示更浅。"},{"unit":"ielts-trend-tech-05","task":"告诉观众视频没有使用滤镜。","prompt":"Did you use a filter for this clip?","options":["Yes, I added a warm glow.","No, I filmed it without one."],"answer":1,"why":"without one 中的 one 代指滤镜。"},{"unit":"ielts-trend-shopping-05","task":"向观众解释这支口红是自费购买的。","prompt":"Was the lipstick a gift from the brand?","options":["No, I paid for it myself.","Yes, it was a free sample."],"answer":0,"why":"paid for it myself 表示自己花钱买的。"}]},
+    {"id":"pilot","group":"交通运输","name":"民航飞行员","icon":"🛫","intro":"用三段客舱广播，陪乘客完成一次雨天航行。","steps":[{"unit":"travel","task":"欢迎乘客登机，并介绍本次目的地是伦敦。","prompt":"Where are we flying today?","options":["Welcome to our flight from London to Paris.","Welcome aboard our flight to London."],"answer":1,"why":"to 指目的地，from 指出发地。"},{"unit":"ielts-earth-climate-02","task":"说明目的地阴天有小雨。","prompt":"What is the weather like in London?","options":["It's cloudy with light rain.","It's sunny with clear skies."],"answer":0,"why":"light rain 指小雨，clear skies 指晴朗的天空。"},{"unit":"ielts-life-travel-08","task":"航班比原计划晚到十五分钟，向旅客致歉。","prompt":"Will we arrive on time?","options":["Sorry, we're running fifteen minutes late.","We're fifteen minutes ahead of schedule."],"answer":0,"why":"run late 指晚点，ahead of schedule 表示提前。"}]},
+    {"id":"flight","group":"交通运输","name":"空乘人员","icon":"✈️","intro":"陪旅客走完一次跨国航班。","steps":[{"unit":"travel","task":"请旅客出示登机牌，以便帮忙找座位。","prompt":"Can you help me find my seat?","options":["May I see your boarding pass?","May I see the menu?"],"answer":0,"why":"boarding pass 是登机牌。"},{"unit":"ielts-earth-climate-01","task":"播报目的地预计有雨。","prompt":"What's the forecast for our destination?","options":["Rain is expected there.","It rained at our departure airport."],"answer":0,"why":"destination 是目的地，departure airport 是出发机场。"},{"unit":"ielts-life-travel-08","task":"航班延误，指引乘客到服务台咨询转机。","prompt":"I might miss my connection.","options":["The baggage belt is downstairs.","The service desk can check your next flight."],"answer":1,"why":"connection 在航空语境中可指转乘航班。"}]},
+    {"id":"metro","group":"交通运输","name":"地铁站务员","icon":"🚇","intro":"引导第一次搭地铁的旅客顺利换乘。","steps":[{"unit":"transport","task":"告诉乘客在哪里买单程票。","prompt":"Where do I buy a single ticket?","options":["At the machine by the entrance.","On the last train tonight."],"answer":0,"why":"single ticket 是单程票，by 在此表示在旁边。"},{"unit":"ielts-city-commute-02","task":"确认下一站换乘。","prompt":"Should I change trains here?","options":["Yes, change here.","No, change at the next stop."],"answer":1,"why":"change trains 就是换乘列车。"},{"unit":"ielts-city-commute-03","task":"告知出站后搭乘公交的位置。","prompt":"Where can I catch the bus?","options":["Right outside Exit B.","It runs every ten minutes."],"answer":0,"why":"catch the bus 表示乘公交，Exit B 是 B 出口。"}]},
+    {"id":"driver","group":"交通运输","name":"网约车司机","icon":"🚕","intro":"在晚高峰把接站的乘客送到酒店。","steps":[{"unit":"ielts-city-commute-07","task":"告诉乘客你在车站南门等候。","prompt":"Which entrance are you at?","options":["I'm waiting at the south gate.","I'm heading for the north gate."],"answer":0,"why":"waiting at 表示正在某处等候。"},{"unit":"ielts-city-commute-04","task":"解释施工导致路线改变。","prompt":"Why are we taking a different route?","options":["It's the same route as usual.","The main road is under repair."],"answer":1,"why":"under repair 指维修或施工中。"},{"unit":"ielts-city-commute-01","task":"确认到达时间大约是六点半。","prompt":"What time should we get there?","options":["In about half an hour.","Around half past six."],"answer":1,"why":"half past six 是六点半，half an hour 是半小时。"}]},
+    {"id":"courier","group":"交通运输","name":"快递员","icon":"📦","intro":"把一件延误的跨境包裹交到收件人手中。","steps":[{"unit":"ielts-trend-shopping-08","task":"向顾客确认这件货来自海外。","prompt":"Is my parcel coming from abroad?","options":["No, it's from a local shop.","Yes, it's an international shipment."],"answer":1,"why":"from abroad 是从国外寄来。"},{"unit":"ielts-trend-shopping-03","task":"明天才能送到，向收件人致歉。","prompt":"Will it get here today?","options":["Sorry, it'll arrive tomorrow.","It was delivered yesterday."],"answer":0,"why":"will arrive 表示预计将会送达。"},{"unit":"ielts-city-neighbour-01","task":"邻居想代收，但收件人要求当面签收。","prompt":"Can I sign for my neighbor?","options":["Of course, just sign here.","The recipient needs to sign in person."],"answer":1,"why":"in person 表示本人亲自到场。"}]},
+    {"id":"reporter","group":"公共服务","name":"新闻记者","icon":"🎙️","intro":"追踪暴雨后的本地消息，发布核实过的报道。","steps":[{"unit":"ielts-earth-climate-02","task":"向居民询问下雨的起始时间。","prompt":"What would you like to know about the rain?","options":["When did you move here?","When did it start?"],"answer":1,"why":"start 用于询问某件事何时开始。"},{"unit":"ielts-trend-social-10","task":"要求编辑先核实照片出处。","prompt":"Shall we publish this photo now?","options":["Let's verify the source first.","Let's publish it without checking."],"answer":0,"why":"verify the source 是核实来源。"},{"unit":"ielts-trend-social-02","task":"对读者说明报道已经更新。","prompt":"Is the original article still current?","options":["We haven't reviewed it yet.","We've updated it with new facts."],"answer":1,"why":"update 意为更新，current 在此表示符合现状。"}]},
+    {"id":"volunteer","group":"公共服务","name":"社区志愿者","icon":"🫶","intro":"和邻居一起打造一座共享花园。","steps":[{"unit":"ielts-city-neighbour-05","task":"邀请新居民周六加入。","prompt":"How can I volunteer?","options":["Saturday's event is over.","Join us on Saturday."],"answer":1,"why":"join us 表示加入我们。"},{"unit":"ielts-city-neighbour-10","task":"为孩子们预留一块种花的地方。","prompt":"Who is this flower bed for?","options":["It's reserved for adults only.","We've saved it for the children."],"answer":1,"why":"save something for someone 是为某人留出某物。"},{"unit":"ielts-earth-eco-04","task":"约定花园使用收集的雨水。","prompt":"What shall we water the plants with?","options":["The rainwater we've collected.","The bottled water we bought."],"answer":0,"why":"water 在问题里是动词，表示浇水。"}]},
+    {"id":"property","group":"公共服务","name":"物业管理员","icon":"🏢","intro":"处理一栋公寓楼里的三张服务工单。","steps":[{"unit":"ielts-city-neighbour-03","task":"问清报修住户的房号。","prompt":"My kitchen tap is leaking.","options":["Which apartment are you in?","Have you seen the garden?"],"answer":0,"why":"which apartment 用来确认住户所在房间。"},{"unit":"ielts-city-neighbour-02","task":"记下噪声出现的具体时间。","prompt":"The music upstairs is loud every night.","options":["How many rooms are upstairs?","What time does it usually start?"],"answer":1,"why":"what time 用于询问具体时刻。"},{"unit":"ielts-city-neighbour-08","task":"提醒访客在前台登记。","prompt":"I'm here to visit a friend.","options":["Please sign out before you arrive.","Please sign in at reception."],"answer":1,"why":"sign in 表示登记进入，sign out 表示登记离开。"}]},
+    {"id":"librarian","group":"公共服务","name":"图书管理员","icon":"📖","intro":"帮新生找到座位、借到书，再参加读书会。","steps":[{"unit":"ielts-campus-study-03","task":"指引同学去二楼自习区。","prompt":"Where can I study quietly?","options":["Try the café across the street.","Try the study area on the second floor."],"answer":1,"why":"study area 是自习区。"},{"unit":"ielts-trend-arts-09","task":"向读者推荐一本诗集。","prompt":"Do you have anything by a poet?","options":["Here's a travel timetable.","Here's a collection of poems."],"answer":1,"why":"poet 是诗人，poems 是诗。"},{"unit":"ielts-campus-clubs-01","task":"邀请读者报名参加读书会。","prompt":"Can new readers join your book club?","options":["Yes, sign up at this desk.","Members aren't allowed to read here."],"answer":0,"why":"sign up 作动词短语表示报名。"}]},
+    {"id":"coach","group":"体育运动","name":"健身教练","icon":"🏋️","intro":"迎接第一次来健身房的新会员。","steps":[{"unit":"fitness","task":"确认对方以前是否来过这家健身房。","prompt":"I'm here for a session.","options":["Is this your first visit?","Is your membership ending today?"],"answer":0,"why":"first visit 是初次到访。"},{"unit":"ielts-life-health-05","task":"学员想看动作示范，你答应先做一遍。","prompt":"Could you show me that move?","options":["Go ahead, I'll watch you.","Sure, watch me do it first."],"answer":1,"why":"watch me do it 是看我做一遍。"},{"unit":"ielts-life-health-06","task":"邀请学员加入周末慢跑团。","prompt":"Do you offer group activities?","options":["Would you like to join our weekend running group?","We only offer private lessons."],"answer":0,"why":"group activities 是集体活动。"}]},
+    {"id":"runner","group":"体育运动","name":"长跑运动员","icon":"🏃","intro":"为城市公益跑准备，和伙伴一起越过终点。","steps":[{"unit":"ielts-life-health-06","task":"与队友约好以相同速度前进。","prompt":"Shall we run together?","options":["No, let's race each other.","Yes, let's keep the same pace."],"answer":1,"why":"pace 是步速或配速。"},{"unit":"weather","task":"确认周末比赛当天的天气。","prompt":"Which forecast should I check?","options":["Saturday's, the day of the race.","Last Monday's weather report."],"answer":0,"why":"forecast 指对未来天气的预测。"},{"unit":"ielts-city-neighbour-04","task":"把完赛奖牌展示给社区的孩子们。","prompt":"What did you get at the finish line?","options":["A medal for finishing.","A map of the starting area."],"answer":0,"why":"finish line 是终点线，medal 是奖牌。"}]},
+    {"id":"esports","group":"体育运动","name":"电竞选手","icon":"🕹️","intro":"和刚组建的战队打完第一场公开赛。","steps":[{"unit":"ielts-trend-social-07","task":"约新队友今晚线上碰面。","prompt":"When can we meet online?","options":["At the stadium entrance.","How about tonight?"],"answer":1,"why":"when 询问时间，online 表示在线。"},{"unit":"ielts-trend-tech-08","task":"请队友掩护你后退。","prompt":"What do you need from the team?","options":["Cover me while I fall back.","Stay ahead and leave me alone."],"answer":0,"why":"cover me 表示掩护我，fall back 是后退。"},{"unit":"ielts-trend-social-03","task":"赛后遇到侮辱性评论，提议举报。","prompt":"How should we handle the abusive comments?","options":["Let's post them again for everyone.","Let's report them to the moderators."],"answer":1,"why":"report 在这里是举报，moderators 是版主。"}]},
+    {"id":"ranger","group":"自然探索","name":"野生动物保护员","icon":"🐼","intro":"为来访学生讲解保护区的工作。","steps":[{"unit":"ielts-earth-wildlife-01","task":"向学生介绍基地里的大熊猫。","prompt":"What animals live at this center?","options":["We grow bamboo here.","We care for giant pandas."],"answer":1,"why":"giant panda 指大熊猫。"},{"unit":"ielts-earth-wildlife-08","task":"用简单英语解释什么是栖息地。","prompt":"What's a habitat?","options":["It's how much an animal eats.","It's where an animal naturally lives."],"answer":1,"why":"habitat 指动植物自然生活的环境。"},{"unit":"ielts-earth-wildlife-03","task":"邀请大家关注濒危物种。","prompt":"Which animals need special attention?","options":["Species at risk of extinction.","Only the most common species."],"answer":0,"why":"at risk of extinction 指面临灭绝风险。"}]},
+    {"id":"weathercaster","group":"自然探索","name":"气象播报员","icon":"🌦️","intro":"把观测站的数据变成观众听得懂的天气预报。","steps":[{"unit":"ielts-earth-climate-09","task":"说明今天记录的是风速。","prompt":"What are you measuring right now?","options":["The number of viewers.","The speed of the wind."],"answer":1,"why":"measure 是测量，wind speed 是风速。"},{"unit":"ielts-earth-climate-01","task":"告诉导播，先播本地天气。","prompt":"Which forecast comes first?","options":["The international one.","The local one."],"answer":1,"why":"local 指本地的。"},{"unit":"ielts-earth-climate-05","task":"说明今晚的节目会比较不同季节。","prompt":"What's the focus of tonight's show?","options":["How the seasons differ.","How to repair the camera."],"answer":0,"why":"differ 表示存在差异。"}]},
+    {"id":"ecoguide","group":"自然探索","name":"海洋讲解员","icon":"🌊","intro":"带领游客完成一次海岸环保探索。","steps":[{"unit":"ielts-earth-wildlife-05","task":"请船上的游客观察远处的海豚。","prompt":"What should we look for?","options":["Watch for dolphins in the distance.","Look for footprints in the forest."],"answer":0,"why":"in the distance 意为在远处。"},{"unit":"ielts-earth-eco-01","task":"指出海滩上最多的垃圾是塑料瓶。","prompt":"What did you find most often?","options":["We hardly saw any bottles.","Plastic bottles were everywhere."],"answer":1,"why":"everywhere 表示到处都是，hardly 表示几乎不。"},{"unit":"ielts-earth-eco-07","task":"邀请游客周日参与海滩清洁。","prompt":"Can we help protect the coast?","options":["The beach tour ended yesterday.","Join Sunday's beach cleanup."],"answer":1,"why":"beach cleanup 是海滩清洁活动。"}]},
+    {"id":"birdwatcher","group":"自然探索","name":"观鸟向导","icon":"🦉","intro":"带第一次观鸟的游客认识候鸟。","steps":[{"unit":"ielts-earth-wildlife-02","task":"解释鸟群为何会季节性迁徙。","prompt":"Why are these birds traveling south?","options":["They stay here all year.","They're migrating for the winter."],"answer":1,"why":"migrate 指迁徙。"},{"unit":"ielts-earth-wildlife-10","task":"请游客用望远镜观察树梢。","prompt":"Where should I point my binoculars?","options":["At your notebook.","At the top of that tree."],"answer":1,"why":"binoculars 是双筒望远镜。"},{"unit":"ielts-earth-wildlife-09","task":"让游客记录小鸟筑巢的行为。","prompt":"What shall I write in my field notes?","options":["Describe how the birds build their nests.","List the names of our tour guides."],"answer":0,"why":"nest 表示鸟巢，field notes 指实地记录。"}]},
+    {"id":"traveler","group":"自由职业","name":"旅行博主","icon":"🗺️","intro":"记录一段住进当地人家里的山野之旅。","steps":[{"unit":"ielts-life-travel-05","task":"向房东确认早餐是否包含在房费里。","prompt":"Anything else about your stay?","options":["Is breakfast included in the price?","What time does dinner start?"],"answer":0,"why":"included in the price 指已经含在价格中。"},{"unit":"ielts-life-travel-07","task":"向向导确认徒步路线有多长。","prompt":"What would you like to know about the trail?","options":["How far is it from start to finish?","Who designed the trail map?"],"answer":0,"why":"how far 询问距离，trail 是步道。"},{"unit":"ielts-life-travel-09","task":"邀请读者为下一张封面投票。","prompt":"How will you choose the cover photo?","options":["I'll keep all the photos private.","I'll let my readers vote."],"answer":1,"why":"vote 是投票。"}]},
+    {"id":"author","group":"自由职业","name":"小说作者","icon":"✍️","intro":"从一张老照片中寻找灵感，完成新书分享会。","steps":[{"unit":"ielts-life-family-10","task":"向长辈打听老照片里的人物。","prompt":"What caught your eye in this album?","options":["How much was the camera?","Who is the woman in this picture?"],"answer":1,"why":"who 询问人物身份，album 是相册。"},{"unit":"ielts-trend-arts-09","task":"介绍自己的新书是一部历史小说。","prompt":"What kind of book have you written?","options":["It's a historical novel.","It's a collection of recipes."],"answer":0,"why":"historical novel 是历史小说。"},{"unit":"ielts-trend-social-11","task":"邀请读者在线讨论故事结局。","prompt":"Where can we discuss the ending?","options":["I'll keep the ending to myself.","Let's start a thread on the forum."],"answer":1,"why":"start a thread 指发起一个讨论帖。"}]},
+    {"id":"illustrator","group":"自由职业","name":"插画师","icon":"🎨","intro":"为独立书店完成一张活动海报。","steps":[{"unit":"ielts-trend-arts-09","task":"跟店主确认海报的主题是诗歌之夜。","prompt":"What's the poster for?","options":["It's for our poetry night.","It's for a sports tournament."],"answer":0,"why":"poetry night 指诗歌主题晚会。"},{"unit":"ielts-trend-arts-11","task":"向店主介绍手绘草图。","prompt":"Is this the finished artwork?","options":["Yes, it's the final print.","It's a sketch I drew by hand."],"answer":1,"why":"sketch 是草图，by hand 指手工完成。"},{"unit":"ielts-work-interview-09","task":"通过邮件发送最终文件。","prompt":"Where can I find the finished poster?","options":["I'll start drawing it tomorrow.","It's attached to this email."],"answer":1,"why":"attached to this email 表示作为邮件附件发送。"}]}
+  ];
+
+  // 场景拓展与地道表达采用独立 ID，不计入核心词汇的掌握率。
+  const EXTRAS20 = [
+    {"id":"home-1","topic":"home","kind":"场景拓展","en":"spare key","cn":"备用钥匙","ex":"I left a spare key with my neighbor.","zh":"我在邻居那里留了一把备用钥匙。"},
+    {"id":"home-2","topic":"home","kind":"地道表达","en":"make yourself at home","cn":"别拘束，就当在自己家","ex":"Come in and make yourself at home!","zh":"快进来，别拘束！"},
+    {"id":"food-1","topic":"food","kind":"场景拓展","en":"side dish","cn":"配菜","ex":"Can I have a salad as my side dish?","zh":"我的配菜可以选沙拉吗？"},
+    {"id":"food-2","topic":"food","kind":"地道表达","en":"on the house","cn":"由店家免费招待","ex":"Dessert is on the house tonight.","zh":"今晚的甜点是店里送的。"},
+    {"id":"shop-1","topic":"shop","kind":"场景拓展","en":"price tag","cn":"商品价签","ex":"I can't find a price tag on this jacket.","zh":"我找不到这件夹克的价签。"},
+    {"id":"shop-2","topic":"shop","kind":"地道表达","en":"a bit steep","cn":"价格有点贵","ex":"Thirty dollars for a mug seems a bit steep.","zh":"一个杯子要三十美元，感觉有点贵。"},
+    {"id":"beauty-1","topic":"beauty","kind":"场景拓展","en":"concealer","cn":"遮瑕膏，遮瑕产品","ex":"I use a little concealer under my eyes.","zh":"我会在眼下涂一点遮瑕膏。"},
+    {"id":"beauty-2","topic":"beauty","kind":"地道表达","en":"try it on","cn":"试穿一下","ex":"I love this dress. Can I try it on?","zh":"我很喜欢这条连衣裙，可以试穿一下吗？"},
+    {"id":"health-1","topic":"health","kind":"场景拓展","en":"waiting room","cn":"候诊室","ex":"The nurse called my name from the waiting room door.","zh":"护士在候诊室门口叫了我的名字。"},
+    {"id":"health-2","topic":"health","kind":"地道表达","en":"under the weather","cn":"身体有些不舒服","ex":"I'm feeling a little under the weather today.","zh":"我今天感觉有点不舒服。"},
+    {"id":"pets-1","topic":"pets","kind":"场景拓展","en":"litter box","cn":"猫砂盆","ex":"The kitten learned to use the litter box in a day.","zh":"小猫一天就学会了用猫砂盆。"},
+    {"id":"pets-2","topic":"pets","kind":"地道表达","en":"take the dog for a walk","cn":"带狗出去散步，遛狗","ex":"Could you take the dog for a walk after dinner?","zh":"晚饭后你能去遛一下狗吗？"},
+    {"id":"sports-1","topic":"sports","kind":"场景拓展","en":"warm-up","cn":"热身运动","ex":"We started with a five-minute warm-up.","zh":"我们先做了五分钟热身运动。"},
+    {"id":"sports-2","topic":"sports","kind":"地道表达","en":"catch my breath","cn":"喘口气，缓一缓","ex":"Give me a minute to catch my breath.","zh":"给我一分钟喘口气。"},
+    {"id":"family-1","topic":"family","kind":"场景拓展","en":"family tree","cn":"家谱，家庭关系图","ex":"Grandma helped me draw our family tree.","zh":"奶奶帮我画了我们家的家谱。"},
+    {"id":"family-2","topic":"family","kind":"地道表达","en":"runs in the family","cn":"是家里人共有的特点","ex":"Musical talent runs in the family.","zh":"我们家的人都有音乐天赋。"},
+    {"id":"travel-1","topic":"travel","kind":"场景拓展","en":"layover","cn":"转机停留时间","ex":"We have a two-hour layover in Singapore.","zh":"我们在新加坡转机时要停留两小时。"},
+    {"id":"travel-2","topic":"travel","kind":"地道表达","en":"travel light","cn":"轻装出行","ex":"Let's travel light and just bring backpacks.","zh":"我们轻装出行吧，只带背包。"},
+    {"id":"city-1","topic":"city","kind":"场景拓展","en":"bike lane","cn":"自行车专用道","ex":"There's a new bike lane along the river.","zh":"河边新修了一条自行车专用道。"},
+    {"id":"city-2","topic":"city","kind":"地道表达","en":"get off at","cn":"在某站下车","ex":"We need to get off at the next stop.","zh":"我们得在下一站下车。"},
+    {"id":"fun-1","topic":"fun","kind":"场景拓展","en":"box office","cn":"剧场或影院的售票处","ex":"Pick up your tickets at the box office before the show.","zh":"演出开始前请到售票处取票。"},
+    {"id":"fun-2","topic":"fun","kind":"地道表达","en":"count me in","cn":"算我一个","ex":"A movie on Friday? Count me in!","zh":"周五看电影？算我一个！"},
+    {"id":"culture-1","topic":"culture","kind":"场景拓展","en":"guided tour","cn":"有讲解员带领的参观","ex":"We booked a guided tour of the museum.","zh":"我们预约了博物馆的导览服务。"},
+    {"id":"culture-2","topic":"culture","kind":"地道表达","en":"soak up the atmosphere","cn":"尽情感受现场氛围","ex":"We stayed in the square to soak up the atmosphere.","zh":"我们留在广场上，尽情感受现场的氛围。"},
+    {"id":"nature-1","topic":"nature","kind":"场景拓展","en":"carbon footprint","cn":"碳足迹","ex":"Taking the train can reduce your carbon footprint.","zh":"乘火车出行可以减少你的碳足迹。"},
+    {"id":"nature-2","topic":"nature","kind":"地道表达","en":"clear up","cn":"天气放晴","ex":"The forecast says it'll clear up this afternoon.","zh":"预报说今天下午天会放晴。"},
+    {"id":"space-1","topic":"space","kind":"场景拓展","en":"constellation","cn":"星座","ex":"Can you spot the constellation Orion?","zh":"你能找到猎户座吗？"},
+    {"id":"space-2","topic":"space","kind":"地道表达","en":"out of this world","cn":"棒极了，好得令人惊叹","ex":"The view from the mountaintop was out of this world.","zh":"从山顶望出去的景色美极了。"},
+    {"id":"campus-1","topic":"campus","kind":"场景拓展","en":"office hours","cn":"老师固定的答疑时间","ex":"Can I come by during your office hours?","zh":"我可以在您的答疑时间过来吗？"},
+    {"id":"campus-2","topic":"campus","kind":"地道表达","en":"pull an all-nighter","cn":"熬通宵赶工或复习","ex":"Let's start now so we don't have to pull an all-nighter.","zh":"我们现在就开始吧，免得要熬通宵。"},
+    {"id":"work-1","topic":"work","kind":"场景拓展","en":"sick leave","cn":"病假","ex":"My colleague is on sick leave this week.","zh":"我的同事这周请了病假。"},
+    {"id":"work-2","topic":"work","kind":"地道表达","en":"call it a day","cn":"今天就到这里，收工","ex":"The report is ready. Let's call it a day.","zh":"报告写好了，今天就收工吧。"},
+    {"id":"money-1","topic":"money","kind":"场景拓展","en":"cash flow","cn":"现金流","ex":"Late payments can hurt a small business's cash flow.","zh":"迟迟收不到款会影响小企业的现金流。"},
+    {"id":"money-2","topic":"money","kind":"地道表达","en":"break even","cn":"收支平衡，不赚不赔","ex":"We need to sell 80 cups of coffee a day to break even.","zh":"我们每天要卖出八十杯咖啡才能保本。"},
+    {"id":"science-1","topic":"science","kind":"场景拓展","en":"peer review","cn":"同行评审","ex":"The journal sent our paper out for peer review.","zh":"期刊把我们的论文送交同行评审了。"},
+    {"id":"science-2","topic":"science","kind":"地道表达","en":"get to the bottom of","cn":"彻底查清原因","ex":"We ran the test again to get to the bottom of the error.","zh":"为了查清误差的原因，我们又做了一次测试。"},
+    {"id":"engineering-1","topic":"engineering","kind":"场景拓展","en":"blueprint","cn":"工程设计图，蓝图","ex":"The engineer checked the dimensions on the blueprint.","zh":"工程师核对了设计图上的尺寸。"},
+    {"id":"engineering-2","topic":"engineering","kind":"地道表达","en":"back to the drawing board","cn":"重新设计，从头再来","ex":"The prototype failed, so it's back to the drawing board.","zh":"原型没通过测试，只好重新设计了。"},
+    {"id":"tech-1","topic":"tech","kind":"场景拓展","en":"touchscreen","cn":"触摸屏","ex":"The touchscreen stopped responding after the update.","zh":"更新后，触摸屏没反应了。"},
+    {"id":"tech-2","topic":"tech","kind":"地道表达","en":"up and running","cn":"已投入正常运行","ex":"The new system is up and running.","zh":"新系统已经正常运行了。"},
+    {"id":"social-1","topic":"social","kind":"场景拓展","en":"pinned comment","cn":"置顶评论","ex":"The full recipe is in the pinned comment.","zh":"完整食谱在置顶评论里。"},
+    {"id":"social-2","topic":"social","kind":"地道表达","en":"give a shout-out to","cn":"公开致谢或点名感谢","ex":"I'd like to give a shout-out to our video editor.","zh":"我想特别感谢一下我们的视频剪辑师。"},
+    {"id":"social-3","topic":"social","kind":"场景拓展","en":"DM","cn":"社交平台上的私信","ex":"Send me a DM if you want the link.","zh":"想要链接的话，给我发条私信。"},
+    {"id":"social-4","topic":"social","kind":"地道表达","en":"go viral","cn":"在网上迅速走红","ex":"I never expected that clip to go viral.","zh":"我没想到那段视频会在网上走红。"},
+    {"id":"gaming-1","topic":"gaming","kind":"场景拓展","en":"checkpoint","cn":"游戏中的存档点","ex":"We can restart from the last checkpoint.","zh":"我们可以从上一个存档点重新开始。"},
+    {"id":"gaming-2","topic":"gaming","kind":"地道表达","en":"one more round","cn":"再来一局","ex":"Do we have time for one more round?","zh":"我们还有时间再来一局吗？"},
+    {"id":"mind-1","topic":"mind","kind":"场景拓展","en":"homesickness","cn":"思乡之情","ex":"Calling an old friend helped ease my homesickness.","zh":"给老朋友打了个电话后，我没那么想家了。"},
+    {"id":"mind-2","topic":"mind","kind":"地道表达","en":"take it easy","cn":"放轻松，别太勉强自己","ex":"You've had a long week. Take it easy this weekend.","zh":"你这周够辛苦了，周末好好放松一下吧。"},
+    {"id":"people-1","topic":"people","kind":"场景拓展","en":"icebreaker","cn":"打破初次见面时尴尬气氛的活动或话题","ex":"The host used a simple quiz as an icebreaker.","zh":"主持人用一个简单的问答游戏来活跃气氛。"},
+    {"id":"people-2","topic":"people","kind":"地道表达","en":"hit it off","cn":"一见如故，很合得来","ex":"My roommate and I hit it off right away.","zh":"我和室友一见面就很合得来。"}
+  ];
+
+  // 内容索引。主题、身份和旧版链接都指向同一个关卡与同一个记忆记录。
+  const choices20=[
+    ['metro','🚇','坐地铁','transport','询问去市中心该在哪个站台上车。','Where are you headed?', ['Which platform for the city centre?','When does my flight leave?'],0,'platform 是火车或地铁的站台。'],
+    ['cab','🚕','叫一辆车','ielts-city-commute-07','确认司机能把你送到旅馆门口。','Where should I drop you off?', ['I took off at noon.','By the front entrance to my hotel, please.'],1,'drop someone off 指把乘客送到某地。'],
+    ['power','🔋','先给手机充电','tech','在问讯处借一个充电器。','Can I help you?', ['Could I borrow a charger?','Could I check a suitcase?'],0,'向别人借来物品用 borrow。']
+  ].map(([id,icon,name,unit,task,prompt,options,answer,why])=>({
+    id:'london-'+id,icon,name:'伦敦初到 · '+name,group:'旅行支线',intro:'赶在晚上八点前抵达住处，安顿好行李。',steps:[
+      {unit,task,prompt,options,answer,why},
+      {unit:'ielts-life-travel-05',task:'到了住处，报出预订人 Lin 的名字。',prompt:'Good evening! Do you have a booking?',options:['Yes, it’s under the name Lin.','Can you book me a flight?'],answer:0,why:'under the name 后面接预订时留下的姓名。'},
+      {unit:'ielts-campus-abroad-11',task:'第二天要去新生报到。约室友一起出发。',prompt:'Are you going to orientation tomorrow?',options:['My room faces east.','I am. Shall we walk there together?'],answer:1,why:'orientation 在校园场景里常指新生入学说明会。'}
+    ]
+  }));
+  const tMap20=new Map(TOPICS20.map(t=>[t.id,t])), byUnit20=new Map(), rs20=new Map([...ROLES20,...choices20].map(r=>[r.id,r])), stepMap20=new Map(),extraMap20=new Map(EXTRAS20.map(x=>[x.id,x]));
+  for(const t of TOPICS20){
+    t.ids=t.scenes.flatMap(s=>s.ids);
+    for(const sc of t.scenes)for(const id of sc.ids)byUnit20.set(id,{topic:t,sc});
+  }
+  for(const role of rs20.values())role.steps.forEach((step,i)=>stepMap20.set(role.id+':'+i,{step,role,i}));
+  const study20=['balanced','exam','practical'];
+  function journeyData20(v,strict=false){
+    function expect(b){if(!b&&strict)throw Error('Invalid journey data');return b}
+    if(!expect(v&&typeof v==='object'&&!Array.isArray(v)))v={};
+    const out={};
+    const fields=['focus','pins','practiced','ready','done','current','last'];
+    expect(Object.keys(v).every(k=>fields.includes(k)));
+    out.focus=expect(study20.includes(v.focus))?v.focus:'balanced';
+    for(const [key,map] of [['pins',extraMap20],['practiced',extraMap20],['ready',stepMap20],['done',stepMap20]]){
+      const list=expect(Array.isArray(v[key])&&v[key].length<=map.size)?v[key]:[];
+      out[key]=Array.from(new Set(list.filter(k=>map.has(k))));
+      expect(out[key].length===list.length);
+    }
+    out.done=out.done.filter(k=>expect(out.ready.includes(k)));
+    out.current=expect(v.current===''||stepMap20.has(v.current))?v.current:'';
+    out.last=expect(v.last===''||byUnit20.has(v.last))?v.last:'';
+    return out;
+  }
+  function ticketValid20(s){
+    if(s.ticket===undefined||s.ticket==='')return true;
+    return ['scene','story'].includes(s.mode)&&stepMap20.get(s.ticket)?.step.unit===s.sceneId&&!!s.sceneId;
+  }
+  function addUnique20(list,v){if(!list.includes(v))list.push(v)}
+  function complete20(){
+    const ticket=quiz.ticket,ref=stepMap20.get(ticket),j=save.journey;
+    if(ref&&ticketValid20(quiz)&&j.ready.includes(ticket)){
+      addUnique20(j.done,ticket);
+      const {role}=ref;
+      const pos=role.steps.findIndex((_,i)=>!j.done.includes(role.id+':'+i));
+      j.current=pos<0?'':role.id+':'+pos;
+    }
+    if(quiz.sceneId&&byUnit20.has(quiz.sceneId))j.last=quiz.sceneId;
+  }
+  function done20(id){const p=save.progress[id];return !!(p?.stars||p?.storyStars)}
+  function progress20(role){return role.steps.filter((_,i)=>save.journey.done.includes(role.id+':'+i)).length}
+  function title20(u){return u.isIelts?u.desc:u.story.title}
+  function bank20(u){return u.isIelts?'雅思词库':'生活英语'}
+  function match20(id,scope){return scope==='all'||!!SCENE_BY_ID[id].isIelts===(scope==='ielts')}
+  function words20(ids){return ids.flatMap(id=>SCENE_BY_ID[id].words)}
+  function learned20(ws){return ws.filter(w=>save.words[w.en]).length}
+  function listed20(t,scope){return t.ids.filter(id=>match20(id,scope))}
+  const xp20={tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',card:0,flip:false,sample:0,step:'',picked:null,extras:[],index:0,score:0,choice:null,source:'',shuffle:[],from:'',theme:'',scroll:0};
+  function clear20(){
+    Object.assign(xp20,{tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',step:'',picked:null,extras:[],source:'',theme:'',scroll:0});
+    quiz.ticket='';
+  }
+
   function learningSave(base, data = {}) {
     const p=data.preferences || {};
     base.preferences=NEW_SETTINGS();
@@ -8037,7 +8467,8 @@
     if (Object.hasOwn(DIFFICULTIES,p.difficulty)) base.preferences.difficulty=p.difficulty;
     base.preferences.untimed=p.untimed===true;
     base.sessions = Array.isArray(data.sessions) ? data.sessions.filter(validSession).slice(0,12) : [];
-    base.version=14;
+    base.version=20;
+    base.journey=journeyData20(data.journey);
     base.migrated=!!data.migrated;
     const now=Date.now();
     for (const [en,m] of Object.entries(base.words)) {
@@ -8683,7 +9114,7 @@
   function updateSoundBtn() {
     const b = $('btn-sound');
     if (!b) return;
-    b.textContent = audio.muted ? '🔇' : '🔊';
+    b.innerHTML=ico20(audio.muted?'mute':'volume');
     b.title = audio.muted ? '音效已关闭，点击开启' : '音效已开启，点击关闭';
   }
   function toggleSound() {
@@ -8813,6 +9244,7 @@
 
   // V1.1 | 保存题目顺序、选项、已给出的反馈和未提交的拼写。词库内容只保留英文索引。
   function validSession(s){
+    if(s&&!ticketValid20(s))return false;
     if(!s || !Array.isArray(s.questions) || !s.questions.length || !s.questions.every(q=>q && Object.hasOwn(WORD_BY_EN,q.word)))return false;
     if(s.mode==='story'){
       const lines=SCENE_BY_ID[s.sceneId]?.story?.lines, d=s.dialogue;
@@ -8838,6 +9270,7 @@
     quiz.untimed=save.preferences.untimed;
     quiz.scope=save.preferences.scope;
     quiz.sessionKey=sessionKey(mode,id,quiz.scope);
+    quiz.ticket='';
     // 不同的错词专项允许各自暂停，避免新开的一轮覆盖旧练习。
     if(['errors','stubborn','retry'].includes(mode))quiz.sessionKey+='|'+Date.now().toString(36);
     quiz.pausedAt=0;
@@ -8849,6 +9282,7 @@
     const isStory=state.page==='story';
     const pack=q=>q?{...q,word:q.word.en,line:undefined}:null;
     const snap={};
+    if(quiz.ticket)snap.ticket=quiz.ticket;
     for(const k of ['mode','sceneId','reviewBookId','title','color','idx','score','combo','maxCombo','correct','wrong',
       'phase','fb','timer','timerMax','difficulty','untimed','sessionKey','scope']) snap[k]=quiz[k];
     snap.ms=Math.max(0,(quiz.pausedAt||Date.now())-quiz.startTime);
@@ -8867,6 +9301,7 @@
     checkpoint(); stopTimer(); stopSpeak(); resetPreloadQueue();
   }
   function clearRound(){
+    complete20();
     accountTime14();
     save.sessions=save.sessions.filter(s=>s.sessionKey!==quiz.sessionKey);
     quiz.sessionKey=null;
@@ -8878,7 +9313,7 @@
     const unpack=q=>q?{...q,word:WORD_BY_EN[q.word]}:null;
     const {questions,wrongWords,dialogue,spell:tiles,ms,...rest}=data;
     stopTimer(); stopSpeak(); resetPreloadQueue();
-    Object.assign(quiz,rest,{questions:questions.map(unpack),wrongWords:wrongWords.map(en=>WORD_BY_EN[en]).filter(Boolean),
+    Object.assign(quiz,{ticket:''},rest,{questions:questions.map(unpack),wrongWords:wrongWords.map(en=>WORD_BY_EN[en]).filter(Boolean),
       startTime:Date.now()-ms,pausedAt:0,timerPaused:false,timerInt:null,mastered:[],elapsed:0,stars:0,acc:0});
     if(data.mode==='story'){
       Object.assign(dlg,dialogue,{sceneId:unit.id,scene:unit,story:unit.story,lines:unit.story.lines,q:unpack(dialogue.q)});
@@ -8892,9 +9327,10 @@
     if(isAsking()){resumeTimer();resumeQuestionMedia();}
     checkpoint();
   }
-  function continueIfSaved(mode,id){
+  function continueIfSaved(mode,id,ticket=''){
     const s=save.sessions.find(s=>s.sessionKey===sessionKey(mode,id,save.preferences.scope));
     if(!s)return false;
+    if(ticket)s.ticket=ticket;
     restoreSession(s);return true;
   }
   function resumeByKey(key){
@@ -8961,8 +9397,9 @@
     fields(file,'format version exportedAt muted data');
     check(file.format==='WordQuest'&&file.version===1&&stamp(file.exportedAt)&&typeof file.muted==='boolean');
     const d=file.data;
-    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history');
-    check(d.version===14&&typeof d.migrated==='boolean');
+    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history'+(d.version===20?' journey':''));
+    if(d.version===20)journeyData20(d.journey,true);
+    check((d.version===14||d.version===20)&&typeof d.migrated==='boolean');
     const {stats,preferences:p,books,defaultBookId,progress,words}=d;
     fields(stats,'answered correct streak lastDay'); counts(stats,'answered correct streak');
     check(stats.correct<=stats.answered&&(stats.lastDay===''||day(stats.lastDay)));
@@ -9055,7 +9492,8 @@
     list(d.sessions,12);
     const keys=new Set();
     for(const s of d.sessions){
-      fields(s,'mode sceneId reviewBookId title color idx score combo maxCombo correct wrong phase fb timer timerMax difficulty untimed sessionKey scope ms questions wrongWords dialogue spell');
+      fields(s,'mode sceneId reviewBookId title color idx score combo maxCombo correct wrong phase fb timer timerMax difficulty untimed sessionKey scope ms questions wrongWords dialogue spell ticket');
+      check(!s.ticket||d.version===20&&d.journey.ready.includes(s.ticket));
       settings(s);counts(s,'idx score combo maxCombo correct wrong');
       check(stamp(s.ms)&&Number.isFinite(s.timer)&&s.timer>=0&&s.timer<=s.timerMax&&nat(s.timerMax,40)&&s.timerMax>0);
       check(['scene','story','random','review','daily','due','errors','stubborn','retry'].includes(s.mode));
@@ -9098,20 +9536,20 @@
     try{sessionStorage.removeItem(UNDO_KEY);}catch{}
   }
   function backupSummary(d){
-    return Object.keys(d.words).length+' 个已学词 · '+d.stats.answered+' 次答题 · '+d.books.length+' 本生词本 · '+d.sessions.length+' 轮未完成';
+    return Object.keys(d.words).length+' 个已学词 · '+d.stats.answered+' 次答题 · '+d.books.length+' 本生词本 · '+d.sessions.length+' 轮未完成 · '+d.journey.done.length+' 幕已完成 · '+d.journey.pins.length+' 条表达收藏';
   }
   function renderBackup(){
     ++backupRead;backupPending=null;
     try{if(!backupUndo)backupUndo=sessionStorage.getItem(UNDO_KEY);}catch{}
     $('page-backup').innerHTML=`
-      <button class="back-btn" data-act="nav-home">← 返回首页</button>
+      <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V1.4</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V2.0</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
-          <p>包含记忆等级、复习安排、闯关记录、错题、生词本、报告与打卡记录、练习进度和设置。</p>
+          <p>包含记忆等级、复习安排、闯关记录、错题、生词本、报告与打卡记录、练习进度、身份任务、表达收藏和设置。支持恢复 V1.4 和 V2.0 的备份。</p>
           <button class="btn" data-act="backup-export">导出备份文件</button>
           <p id="backup-download" role="status"></p>
         </section>
@@ -9195,6 +9633,7 @@
     }
     stopTimer();stopSpeak();resetPreloadQueue();
     save=next.data;audio.muted=next.muted;state.bookViewId=null;
+    clear20();
     clock14.carry=0;clock14.date='';clock14.dirty=false;
     $('wq-warning').hidden=true;
     updateSoundBtn();resetCalendar();renderHome();renderBackup();go('backup');
@@ -9208,9 +9647,9 @@
         <span><strong>${label}</strong><small>${desc[key]}</small></span></label>`).join('');
     const descriptions={auto:'从识词到听写，跟随每词等级变化',easy:'中英选择，保留对话翻译，不限时',normal:'选择、听音、语境和字母拼写',hard:'看英文语境，自主拼写目标词',master:'听发音写单词，可主动查看提示'};
     $('page-settings').innerHTML=`
-      <button class="back-btn" data-act="nav-home">← 返回首页</button>
+      <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V1.4</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V2.0</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -9219,6 +9658,9 @@
             <div class="wq-grid">${items('scope',SCOPES,{life:LIFE_WORD_COUNT+' 词',ielts:(ALL_WORDS.length-LIFE_WORD_COUNT)+' 词',all:ALL_WORDS.length+' 词'})}</div>
             <p>到期复习覆盖所有学过的单词，切换词库也不会漏掉。</p>
           </section>
+          <section class="wq-panel"><h2>主题学习偏好</h2>
+            <div class="wq-grid wq-diff">${Object.entries(focuses20).map(([k,v])=>`<label class="wq-option"><input type="radio" name="focus20" value="${k}" ${save.journey.focus===k?'checked':''}><span><strong>${v}</strong><small>${{balanced:'先学核心词，再选学表达',exam:'主题页只展示核心关卡',practical:'优先展示拓展词和地道表达'}[k]}</small></span></label>`).join('')}</div>
+            <p>拓展内容独立收藏和练习，不计入核心词库进度。</p></section>
           <section class="wq-panel">
             <h2>答题难度</h2>
             <div class="wq-grid wq-diff">${items('difficulty',DIFFICULTIES,descriptions)}</div>
@@ -9240,8 +9682,10 @@
     if(e.target.id!=='wq-plan')return;
     e.preventDefault();
     const form=new FormData(e.target);
+    if(study20.includes(form.get('focus20')))save.journey.focus=form.get('focus20');
     save.preferences={goal:Number(form.get('goal')),scope:form.get('scope'),difficulty:form.get('difficulty'),untimed:form.has('untimed')};
     if(save.history[todayStr()])save.history[todayStr()].goal=save.preferences.goal;
+    xp20.scope=save.preferences.scope;xp20.group=-1;xp20.search='';
     persist(); renderHome(); go('home'); toast('学习设置已保存');
   });
   function renderMistakes(kind='errors',page=0){
@@ -9267,7 +9711,7 @@
     }).join('');
     const act=kind==='mastered-list'?'复习本页':'重练本页';
     $('page-mistakes').innerHTML=`
-      <button class="back-btn" data-act="nav-home">← 返回首页</button>
+      <button class="back-btn" data-act="v-review">← 返回复习</button>
       <div class="wq-heading"><div><h1>${kind==='mastered-list'?'已掌握':'错题本'}</h1><p>${subtitle[kind]}</p></div>
       ${n?`<button class="btn small" data-act="drill-list" data-kind="${kind}" data-num="${page}">${act} · ${Math.min(n-start,12)} 词</button>`:''}</div>
       <nav class="wq-tabs">${Object.entries(tabs).map(([k,t])=>`<button data-act="${k}" class="${k===kind?'on':''}">${t} ${wordList(k).length}</button>`).join('')}</nav>
@@ -9531,13 +9975,13 @@
   }
   function rptScopes14(){
     const life=rpt14.scope==='life';
-    const units=life?SCENES:IELTS_BANKS.flatMap(b=>b.subs.map(s=>({name:s.name,id:s.id,words:s.chapters.flatMap(c=>c.words)})));
-    return `<div class="r14-between"><h2>各场景学习进度</h2>
+    const units=TOPICS20.map(t=>({id:t.id,name:t.name,words:words20(listed20(t,rpt14.scope))})).filter(u=>u.words.length);
+    return `<div class="r14-between"><h2>各主题学习进度</h2>
       <div class="r14-tabs">${['life','ielts'].map(k=>`<button data-act="rpt-scope" data-s="${k}" aria-pressed="${k===rpt14.scope}">${SCOPES[k]}</button>`).join('')}</div></div>
-      <p class="r14-small">进度条表示已学比例，点选场景可以继续学习。</p>
+      <p class="r14-small">进度条表示已学比例，点选主题可以继续学习。</p>
       <div class="r14-areas">${units.map(u=>{
         const seen=u.words.filter(w=>save.words[w.en]), mastered=seen.filter(w=>save.words[w.en].level===6).length;
-        return `<button data-act="${life?'scene-open':'sub-open'}" data-id="${escapeHtml(u.id)}"><strong>${escapeHtml(u.name)}</strong><span>${seen.length} / ${u.words.length} · 掌握 ${mastered}</span><span class="r14-track"><i style="width:${100*seen.length/u.words.length}%"></i></span></button>`;
+        return `<button data-act="v-topic" data-id="${escapeHtml(u.id)}"><strong>${escapeHtml(u.name)}</strong><span>${seen.length} / ${u.words.length} · 掌握 ${mastered}</span><span class="r14-track"><i style="width:${100*seen.length/u.words.length}%"></i></span></button>`;
       }).join('')}</div>`;
   }
   function rptCurrent14(){
@@ -9556,7 +10000,7 @@
     const isCal=which==='calendar';
     if(isCal)resetCalendar();
     else {rpt14.date=todayStr();rpt14.scope=save.preferences.scope==='ielts'?'ielts':'life';}
-    $('page-records').innerHTML=`<button class="back-btn" data-act="nav-home">← 返回首页</button>${learningNav14(which)}
+    $('page-records').innerHTML=`<button class="back-btn" data-act="v-mine">← 返回我的</button>${learningNav14(which)}
       ${isCal?'<h1 class="r14-cal-title">打卡日历</h1><div id="wq-calendar">'+calendarHtml()+'</div>':'<div id="r14-overview">'+rptSummary14()+'</div>'+rptCurrent14()}`;
     go('records');
     if(!isCal)rptScroll14();
@@ -9594,141 +10038,804 @@
     state.page = page;
     if(page==='play'||page==='story')active14();
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
-    $('nav-home').classList.toggle('active', page === 'home');
-    $('nav-book').classList.toggle('active', page === 'book');
+    chrome20();
     window.scrollTo(0, 0);
     updateNav();
   }
   function updateNav() {
-    const el = $('nav-book-count');
-    const n = totalBookWords();
-    el.textContent = n;
-    el.classList.toggle('empty', n === 0);
+    $('streak20').textContent=activeStreak()+' 天';
+  }
+  // 词游世界 · 每个主题沿用同一片天空，不依赖外部插图。
+  function wArt20(themeId){
+    const sets=[
+      ['travel city campus','#8585ed','#ffc5ac','#ee9fbb','#977dc7','#6159b4','#3b397e'],
+      ['nature sports pets','#5acacb','#fff0ba','#8ccfc3','#52aaa8','#347e8a','#235774'],
+      ['family beauty people fun','#b687e7','#ffd0b5','#ef96a3','#ba73a0','#895692','#504380'],
+      ['work money health home shop science','#60b0eb','#ffe6b3','#94c2df','#6c9ad4','#4d6db8','#35477e'],
+      ['space gaming tech','#302a75','#ae78e5','#9974d3','#7056ba','#503a95','#302761'],
+      ['engineering food culture','#f58f8c','#ffe699','#f8ac7f','#d87881','#925691','#573b7e'],
+      ['mind social','#776edc','#f6b6e7','#cc92d8','#9276d4','#6b55bc','#413483']
+    ];
+    const set=sets.find(s=>s[0].split(' ').includes(themeId)), t=set?themeId:'travel';
+    const [,sky,light,far,mid,near,front]=set||sets[0];
+    const snowy=['nature','sports','travel'].includes(t),dark=set===sets[4],village=['home','family','pets'].includes(t);
+    const ice='#fff6d8',bright='#fffdf0',ink='#383469',blue='#5259a8',glass='#85e3e1',red='#fa6767',gold='#ffc260',orange='#ff9258',teal='#31b6a7',plum='#884473',lav='#b7b4fa',sand='#ffd6a4';
+    const op=a=>a===1?'':' opacity="'+a+'"';
+    const p=(c,d,a=1)=>'<path fill="'+c+'" d="'+d+'"'+op(a)+'/>';
+    const l=(c,w,d,extra='')=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" d="'+d+'" '+extra+'/>';
+    const o=(c,x,y,rx,ry=rx,a=1)=>'<ellipse fill="'+c+'" cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"'+op(a)+'/>';
+    const r=(c,x,y,w,h,k=0,a=1)=>'<rect fill="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+k+'"'+op(a)+'/>';
+    const g=(x,y,s,v,rot=0)=>'<g transform="translate('+x+' '+y+')'+(rot?' rotate('+rot+')':'')+(s===1?'':' scale('+s+')')+'">'+v+'</g>';
+    const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+    const grad=(id,a,b)=>'<linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>';
+    const star=(x,y,s,c=bright)=>g(x,y,s,p(c,'M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11'));
+    const heart=(x,y,s,c=red)=>g(x,y,s,p(c,'M0 15C-3 12-17 4-15-5C-13-14-4-14 0-7C5-14 14-14 15-5C17 4 3 12 0 15Z'));
+    const cloud=(x,y,s,a)=>g(x,y,s,p(bright,'M-48 0Q-46-8-36-8Q-32-22-16-17C-8-39 22-36 24-15Q40-18 41-6Q51-6 54 0Z',a)+r(bright,3,6,31,3,2,a*.7));
+    const pine=(x,y,s,c)=>g(x,y,s,p(c,'M-2 3H2V-5H17L9-21H14L6-36H10L0-59L-10-36H-6L-14-21H-9L-17-5H-2Z'));
+    const tree=(x,y,s,c=teal)=>g(x,y,s,o(c,0,-39,19,32)+p(ink,'M0-71Q30-31 0-7Q37-30 3-71Z',.14)+l(front,4,'M0 1v-48m0 21l-10-10m10 18l10-11'));
+    const stars=star(102,94,.54)+star(378,43,.95)+star(220,52,.82)+star(158,32,.43)+star(447,124,.57)+star(76,142,.6);
+    const dusk=o(ice,375,144,101,101,.21)+o(ice,375,144,77,77,.27)+o(ice,375,144,57);
+    let art=r('url(#sky)',0,0,480,300)+(!dark?dusk+cloud(81,120,1.2,.62)+cloud(208,90,.76,.7)+cloud(436,75,.85,.82)+cloud(401,146,1.3,.59):
+      rep(27,i=>o(bright,(53*i+25)%480,(i*97+6)%201,1+i%2)))+stars;
+    const peaks=p(far,'M0 192L48 142L79 159L131 116L163 150L191 131L253 179L305 139L338 172L401 119L445 157L480 132V300H0Z')+
+      p(ice,'M97 144L131 116L153 139L132 131L121 138L118 134ZM368 147L401 119L432 146L407 135L404 142L394 137Z',.8);
+    const hills=p(mid,'M0 165Q65 140 153 182Q210 153 262 174Q317 192 368 180Q438 143 480 155V300H0Z');
+    const city=rep(15,i=>{const x=i*34,h=21+(i*53+33)%74;
+      return r(far,x,200-h,35,h,2)+(i%4===2?p(far,'M'+(x+2)+' '+(201-h)+'l14-23 14 23Z'):'')+l(bright,3,'M'+(x+7)+' '+(210-h)+'h21m-21 8h21','opacity=".42" stroke-dasharray="3 6"')});
+    const waves=p(near,'M0 207Q77 153 161 187Q213 206 312 185Q408 145 480 188V300H0Z');
+    const bank=p(near,'M480 184Q376 191 327 235Q209 184 0 199V300H480Z');
+    const lake=p(snowy?'url(#lake)':near,'M0 206Q216 186 480 203V300H0Z')+l(ice,2.7,'M250 224h54m18-13h29m-43 21h30m-148-22h39m60 46h40m-95-12h22m11-7h10m78-14h5','opacity=".72"');
+    const ground=p(front,'M0 209Q102 183 227 248T480 263V300H0Z')+p(front,'M480 214Q426 215 350 258T200 300H480Z');
+    const shrub=(x,y,s,c)=>g(x,y,s,p(c,'M-45 0Q-48-18-30-18Q-22-48 3-26Q17-28 19-14Q38-22 44 0Z'));
+    const plant=(x,y,s,c,rot=0)=>g(x,y,s,p(c,'M0 0Q-33-7-31-23Q-15-24-5-7Q-19-37-8-47Q6-43 0-10Q8-33 28-34Q31-15 0 0Z'),rot);
+    const trim=shrub(452,284,1.3,front)+shrub(124,297,1.4,front)+plant(423,298,.96,near,12)+plant(171,299,.8,near,-18)+plant(469,300,1.3,near,-20)+
+      rep(8,i=>o(i%2?gold:sand,[102,198,452,283,385,119,333,400][i],[274,269,252,286,279,281,293,273][i],2.3));
+    const pinebank=ground+pine(462,238,1.14,front)+pine(439,235,.76,front)+pine(407,250,.64,front)+pine(115,235,.8,front)+pine(162,233,.49,front)+pine(136,227,1.16,front);
+    const flight=(x,y,s)=>g(x,y,s,l(bright,2.5,'M-129 80Q-29 77-70 32C-99 9-104 81-24 12','stroke-dasharray="4 7"')+g(0,0,1,
+      p(ice,'M-25-3L24-18L-7 16L-9 4Z')+p('#ffac8c','M-9 4L24-18L-6 10L-7 16Z')+p(bright,'M-6 10L24-18L8 19Z'),-9));
+    const balloon=(x,y,s,a)=>g(x,y,s,p('url(#coral)','M-56-3A56 56 0 0 1 56-3C56 28 23 40 13 60H-13C-23 40-56 28-56-3Z')+
+      p(ice,'M-12 60C-45 18-51-39-11-58C-29-36-24 8-6 60ZM12 60C45 18 51-39 11-58C29-36 24 8 6 60ZM0-59Q-21-34-2 60H2Q21-34 0-59Z')+
+      p(plum,'M-55 5Q-26 22 44-34Q73 6 27 43L13 60H-13C-23 40-51 29-55 5Z',.1)+
+      l(plum,2.6,'M-11 62l5 21H6l5-21')+r(plum,-14,58,28,7,3)+r('#ad5b4b',-10,77,20,14,3)+r(gold,-12,76,24,5,2)+
+      g(-32,-34,1,o(bright,0,0,5,13,.5),35),a);
+    if(snowy){
+      art+=peaks+hills+lake+(t==='sports'?'':pinebank);
+      if(t==='travel')art+=balloon(167,135,.34,-8)+flight(208,56,.83)+balloon(302,107,1.18,10)+star(396,183,.86)+star(222,132,.61);
+      if(t==='nature')art+=pine(234,237,1.7,near)+pine(389,221,1.12,near)+pine(424,228,1.55,near)+
+        p('#4e9591','M0 254Q292 200 480 235V300H0Z')+o(front,310,241,130,12,.3)+
+        p(orange,'M194 239L257 128L356 128L414 230L326 239Z')+p(gold,'M257 128L356 128L414 230L326 239Z')+
+        p(ink,'M219 239L259 163L296 239Z')+p('#ffb260','M219 239L259 163L252 221Z')+
+        l(sand,3,'M184 239L256 127L325 239M355 128L426 236M246 110L258 129L268 107')+
+        p(red,'M257 123L257 74L299 86L257 96Z')+l(ink,3,'M257 126V71')+
+        shrub(393,272,.7,near)+plant(170,260,.75,front)+star(312,84,.8);
+      if(t==='sports')art+=
+        p('#62c4cf','M0 196Q87 184 194 199T480 192V300H0Z')+
+        p('#38a4b5','M0 242Q148 219 282 251T480 236V300H0Z')+
+        p(near,'M0 258Q91 192 230 247T480 248V300H0Z')+
+        l(bright,3,'M88 206H151M114 217H180M415 211H479M347 272H380M234 266H268M282 281H317','opacity=".75"')+
+        g(300,189,1,l(ink,5,'M0 29V-137')+p(red,'M1-138l41 13-41 13')+
+        p(ice,'M-8-109L-8 12H-98Q-31-31-8-109')+p(teal,'M7-99Q77-35 85 12H7Z')+
+        p(bright,'M7-59Q36-37 48 12H30Q27-28 7-59Z')+p(red,'M-118 19H111Q94 51 63 51H-81Z')+
+        l(ice,6,'M-116 20H111M-97 38H85')+l(bright,3,'M-122 52H99m-148 8h87'),4);
+    }else if(dark){
+      art+=p(mid,'M0 226Q242 105 480 246V300H0Z')+p(near,'M0 262Q148 182 261 241T480 218V300H0Z')+ground;
+    }else art+=(village?hills:city+hills)+waves+bank+ground;
+
+    const windowPane=(x,y,s)=>g(x,y,s,r(ice,-15,-21,30,42,4)+r(blue,-12,-18,24,36,2)+p(glass,'M-12 15V-18H12Z')+l(ice,3,'M0-18V18M-12 0H12'));
+    const flag=(x,y)=>g(x,y,1,p(red,'M0 3L35 11L0 20Z')+l(ink,3,'M0 0V32'));
+    const clock=(x,y,s)=>g(x,y,s,o(ink,0,0,23)+o(ice,0,0,19)+l(ink,3.4,'M0-12V0L12 4')+o(orange,0,0,3));
+    const shadow=(x,y,w)=>o(front,x,y,w,11,.44);
+    const lawn=p(near,'M0 223Q352 202 480 229V300H0Z')+p(mid,'M0 300Q237 185 480 251V300Z',.43)+shrub(103,237,1,front)+shrub(440,242,1,front);
+    if(t==='home'){
+      art+=lawn+tree(187,226,1.74,near)+tree(156,230,1.29,teal)+tree(414,229,1.35,teal)+tree(441,237,.9,near)+
+        p(sand,'M262 228Q259 252 304 266Q333 278 300 300H394Q416 257 324 245L292 228Z')+shadow(302,232,116)+
+        r(plum,344,75,19,54)+r(red,339,71,29,10,2)+cloud(383,57,.52,.55)+
+        p(ice,'M204 233V139L271 72L334 139V233Z')+p(sand,'M334 233V139H397V233Z')+
+        p(red,'M188 148L265 62H346L411 148H323L268 85L213 148Z')+
+        p('#e64f66','M265 62L334 148H315L268 89L214 148H188Z')+l(plum,5,'M190 148L266 64L329 149H411')+
+        o(teal,266,128,14)+o(ice,266,128,9)+r(near,250,163,36,70,16)+r(blue,250,198,36,35)+o(gold,276,201,3)+
+        windowPane(224,185,.83)+windowPane(309,185,.83)+windowPane(365,185,.86)+
+        shrub(203,234,.61,teal)+shrub(390,237,.81,teal)+l(ice,3,'M242 234H295')+
+        flight(195,92,.64);
+    }
+    if(t==='food'){
+      const bean=(x,y,s,rot)=>g(x,y,s,o('#87415a',0,0,14,22)+l('#c37157',3,'M0-21C13-7-14 10 0 21'),rot);
+      art+=shadow(298,245,122)+o(ice,288,224,116,20)+o(sand,288,219,110,14)+
+        l(ice,21,'M350 138C435 86 430 207 332 205')+
+        p(red,'M194 116H375Q376 224 283 226Q194 224 194 116Z')+
+        p('#e8545c','M195 128Q228 227 357 182Q339 225 283 226Q197 223 195 128Z')+
+        l(sand,5,'M208 147Q212 172 232 184')+o(ice,284.5,116,90.5,25)+o('#a35652',284,118,77,17)+
+        o('#743856',284,121,70,12)+g(280,118,'1.45 .42',heart(0,0,1,bright))+
+        l(bright,6,'M245 84C257 69 225 62 245 45M282 82C300 61 267 47 288 27M319 81C333 68 304 61 322 48','opacity=".9"')+
+        bean(160,215,.8,-35)+bean(197,245,.64,68)+bean(377,231,.9,51)+bean(418,217,.57,-10)+
+        star(164,155,1.12,gold)+star(410,105,.9);
+    }
+    if(t==='beauty'){
+      art+=shadow(298,244,129)+
+        g(307,133,1,r(ink,-11,43,22,88,8)+r(gold,-9,40,18,88,7)+o(plum,0,0,76,85)+o(gold,0,-3,73,83)+
+          o(bright,0,-3,65,75)+o('#99cdea',0,-3,59,69)+p(bright,'M-56 19L19-69Q31-65 41-53L-41 46Q-51 35-56 19ZM-31 56L49-40L54-28L-21 61Z',.67)+
+          star(15,25,1.4)+star(36,4,.7),17)+
+        g(211,153,1,r(ink,-27,15,54,81,7)+r(plum,-23,18,16,74,6)+r(gold,-27,11,54,23,2)+r(ice,-20,-16,40,27,2)+
+          p('#ef4a79','M-15-16V-44Q-15-65-5-68L15-52V-16Z')+g(3,-60,1,o('#ff92a5',0,0,17,5),37)+
+          l('#ff92a5',4,'M-7-49V-23'),-9)+
+        g(380,213,1,r(plum,-17,-55,34,45,6)+r(red,-33,-26,66,56,12)+r(ink,-25,-17,50,38,7)+o(ice,0,2,15)+heart(0,1,.58,red)+
+          l('#f18eac',4,'M-9-48V-32'))+
+        star(180,64,1.35,gold)+star(425,137,1.2)+star(162,104,.7);
+    }
+    if(t==='health'){
+      const tyre=x=>o(ink,x,226,24)+o(lav,x,226,14)+o(blue,x,226,7)+o(ice,x-2,223,2);
+      art+=lawn+l(front,5,'M136 248H438')+tree(147,223,1.25,teal)+tree(428,225,1.16,teal)+
+        g(279,141,1,r(red,-19,-76,38,31,15)+r('#ffb4a7',-14,-72,10,17,6)+r(ink,-25,-56,50,10,4)+
+          l(bright,5,'M-36-69L-54-80M0-90V-104M35-70L52-80'))+
+        p(sand,'M305 125H358Q374 125 383 146L400 182L411 188Q423 193 423 210V223H305Z')+
+        p(blue,'M329 138H358Q368 138 373 151L384 178H329Z')+
+        p(glass,'M332 141H357Q367 141 371 152L379 175H332Z')+
+        p(bright,'M336 175L354 141H364L346 175Z',.72)+r(ice,171,90,152,133,12)+
+        r(ink,166,211,264,15,6)+r(teal,171,186,247,16,4)+r(gold,397,188,21,12,5)+
+        r(red,216,128,64,22,5)+r(red,237,107,22,64,5)+tyre(222)+tyre(369)+
+        l(bright,4,'M103 154H169M127 168H149M136 135H164','opacity=".77"')+star(388,88,1.22)+star(181,64,.98);
+    }
+    if(t==='family'){
+      const portrait=(x,y,size,hair,coat,long)=>g(x,y,size,
+        (long?r(hair,-30,-44,60,71,23):'')+r(coat,-31,10,62,49,21)+r(sand,-9,-4,18,25,9)+
+        o(sand,-20,-10,8)+o(sand,20,-10,8)+o(sand,0,-12,24,26)+
+        p(hair,long?'M-26-9Q-31-46 0-46Q32-45 26-9Q14-13 9-31Q-3-17-26-9Z':'M-23-12Q-36-33-17-41L-19-49Q16-47 23-35Q29-27 24-13L17-24Q-5-17-17-25Z')+
+        o(ink,-10,-10,2.4,3.5)+o(ink,10,-10,2.4,3.5)+o('#f9a083',-15,-4,4,2)+o('#f9a083',15,-4,4,2)+l(plum,1.5,'M-4-2Q0 3 4-2'));
+      art+=lawn+tree(150,225,1.55,teal)+tree(425,235,1.65,near)+shadow(289,249,112)+
+        g(292,152,1,r(plum,-110,-95,220,200,9)+r(bright,-110,-100,220,200,9)+r('#93ded9',-97,-87,194,152,5)+
+          cloud(-47,-47,.58,.81)+o(ice,58,-48,24)+
+          portrait(-43,-1,1.31,ink,teal,false)+portrait(38,4,1.31,plum,red,true)+portrait(-2,46,.97,ink,gold,false)+
+          r(bright,-101,62,202,38,4)+heart(0,80,.85)+r(sand,-56,79,31,3,1)+r(sand,25,79,31,3,1),-6)+
+        heart(397,69,1.68,red)+heart(425,37,.71,ice)+star(166,74,1.5)+star(431,116,.92,gold);
+    }
+    if(t==='pets'){
+      art+=lawn+tree(418,238,1.66,teal)+tree(134,237,1.04,teal)+shadow(294,250,126)+
+        g(291,120,1,p(gold,'M-90 19Q-99-15-87-75Q-83-88-69-80L-32-56Q0-64 30-56L74-80Q84-85 88-74Q100-10 89 18Q86 72 0 73Q-81 71-90 19Z')+
+          p('#fe947f','M-80-29L-77-65L-46-48ZM77-29L75-65L46-48Z')+p(orange,'M-21-58L-14-33L-7-60ZM-4-60L5-23L13-59ZM17-59L23-41L32-56Z')+
+          o(ice,0,29,53,37)+o(ink,-33,-3,7,10)+o(ink,33,-3,7,10)+o(bright,-30,-6,2.5)+o(bright,36,-6,2.5)+
+          o('#fe947f',-53,13,11,6)+o('#fe947f',53,13,11,6)+o(plum,0,9,6,4)+l(ink,3,'M-14 18Q-6 27 0 13Q6 27 14 18M-59 8L-100-3M-60 16L-103 20M59 8L100-3M60 16L103 20'))+
+        r(orange,192,166,202,81,14)+r(sand,189,159,205,84,12)+r(gold,182,153,220,22,7)+heart(292,206,1.48,red)+
+        rep(2,i=>g(233+117*i,154,1,r(ice,-20,-14,40,42,17)+l(sand,2,'M-6 27V14M6 27V14')))+
+        heart(164,82,.98,red)+star(407,62,1.43)+star(161,143,.91,gold);
+    }
+    if(t==='money'){
+      const coin=(x,y,s)=>g(x,y,s,o(orange,0,0,36)+o(gold,0,-3,34)+o(ice,0,-3,27)+o(gold,0,-3,22)+star(0,-3,1.57,bright));
+      art+=shadow(299,249,130)+l('#ed8c99',7,'M369 160Q409 166 405 145C401 125 376 140 397 150Q412 158 422 131')+
+        r('#db6f83',219,184,29,63,8)+r('#db6f83',325,184,29,63,8)+
+        o('#ed8a96',287,168,103,72)+o('#ffaea7',285,163,102,69)+p('#ffaea7','M216 138L220 81Q222 76 229 79L268 105Z')+
+        p('#ea7f81','M229 116L229 91L250 107Z')+o('#ee6f80',193,178,28,24)+o('#ff9293',187,177,24,24)+
+        o(plum,179,177,3,7)+o(plum,194,177,3,7)+o(ink,232,148,5,8)+o('#ff8489',249,168,10,6)+
+        r(plum,272,102,51,8,4)+coin(297,53,.85)+star(366,91,1.3)+star(249,46,.8)+
+        rep(4,i=>r(orange,341,233-i*13,66,14,6)+r(gold,341,230-i*13,66,10,5)+r(ice,350,231-i*13,8,8,2))+
+        coin(329,219,.92);
+    }
+    if(t==='shop'){
+      const c='#6852bf',emblem=l(ink,4,'M-10-7V-12a10 10 0 0 1 20 0V-7')+p(c,'M-18-9H18L21 21H-21Z')+heart(0,6,.5,ice);
+      art+=lawn+tree(156,234,1.4,teal)+tree(436,237,1.15,near)+shadow(296,237,127)+
+        r(c,203,78,196,159,5)+r(ice,196,80,191,157,3)+r(c,191,76,199,12,4)+r(sand,196,92,190,12)+
+        r(ink,208,153,112,69,5)+r(glass,212,157,104,60,3)+p(bright,'M244 157H282L239 217H212V202ZM294 157H303L261 217H252Z',.61)+
+        r(ink,258,157,4,62)+r(c,329,152,46,85,4)+r(glass,334,158,36,47,1)+o(ice,365,216,3)+r(sand,335,208,23,4,2)+
+        r(sand,208,216,110,10,4)+r(ink,190,129,200,28,4,.2)+
+        rep(10,i=>g(183+i*22,137,1,p(i%2?c:ice,'M0 0L'+(16-i*3)+'-35H'+(35-i*3)+'L22 0V4Q22 15 11 15Q0 15 0 4Z')+p(ink,'M0 0H22V4Q22 15 11 15Q0 15 0 4Z',.12)))+
+        o(ink,292,82,38)+o(bright,292,82,34)+g(292,82,1,emblem)+star(225,55,.9)+star(364,53,.58)+
+        r(orange,173,209,23,30,4)+plant(185,210,.71,teal)+shrub(413,240,.54,teal);
+      art+=g(224,225,1,r(ink,-18,-18,37,38,3)+l(gold,3,'M-18 24V-18H18V24')+l(ice,2,'M-8-7H8M-8 0H2M-8 7H6'),5);
+    }
+    if(t==='campus'||t==='culture'){
+      const school=t==='campus';
+      art+=lawn+tree(158,240,1.35,teal)+tree(430,238,1.48,teal)+shadow(291,237,122);
+      if(school){
+        art+=flag(296,22)+p(sand,'M262 149V86H330V149Z')+
+          p(ink,'M247 86L296 46L343 86Z')+clock(296,109,.9)+
+          r(red,184,145,222,87)+rep(9,i=>windowPane(196+i*25,170,.58)+windowPane(196+i*25,207,.58))+
+          r(ink,179,134,230,14,3);
+      }else art+=
+        p(near,'M191 129L295 65L398 129Z')+p(ice,'M191 129L295 65L398 129H372L295 82L218 129Z')+
+        flag(295,31)+star(295,110,1.33,gold);
+      const n=school?3:6;
+      art+=r(sand,school?244:194,134,school?102:202,98)+r(ink,school?254:204,147,school?82:182,91)+
+        rep(n,i=>g((school?258:203)+i*(school?37:36),146,1,r(ice,-9,0,19,81)+r(sand,0,0,10,81)+r(ice,-12,-2,25,9,2)+r(ice,-12,75,25,7,2)))+
+        r(ice,school?237:183,130,school?115:225,14,2)+(school?p(blue,'M229 145L295 118L359 145Z')+p(sand,'M238 145L295 124L351 145Z'):'')+
+        r(sand,187,226,219,7,1)+r(ice,176,233,240,7,1)+r(sand,165,240,261,7,1)+shrub(168,246,.51,teal)+shrub(415,247,.54,teal);
+    }
+    if(t==='city'||t==='work'){
+      art+=rep(5,i=>{const x=[109,173,247,312,372][i],y=[123,87,110,58,102][i],c=[front,mid,ink,near,blue][i];return g(x,y,1,
+        r(c,0,0,55,126)+r(ink,38,2,21,126,1,.48)+r(c,12,-10,29,12,1)+l(c,3,'M27-23V-10')+
+        rep(7,j=>l(j%2?gold:ice,5,'M9 '+(12+j*14)+'h26','stroke-dasharray="4 9" opacity=".8"')))});
+      if(t==='city')art+=
+        r(front,0,235,480,65)+r(near,0,239,480,12)+l(lav,4,'M188 300L322 222H356L275 300')+
+        g(305,177,1,p('#a53f5f','M-44 69L-164 35V-23L-44-60Z')+p(ice,'M-44-50L-164-19V24L-44 49Z')+
+        rep(5,i=>r(blue,-157+i*22,-11-i*5,14,24+i*7,3))+
+        r(red,-52,-63,131,131,24)+r(ice,-44,-51,115,106,17)+r(ink,-40,-42,107,64,11)+r(glass,-34,-36,44,49,6)+r(glass,17,-36,44,49,6)+
+        p(bright,'M-32 11L-9-36H0L-23 11ZM18 9L42-36H52L29 11Z',.63)+r(blue,-17,-58,61,13,6)+r(ice,1,-55,26,6,3)+
+        o(gold,-23,39,10)+o(gold,50,39,10)+l(ink,4,'M-3 37H31M-3 45H31')+r(ink,-33,63,90,11,4))+
+        plant(432,258,1.22,teal);
+      else art+=flight(232,60,.79)+lawn+tree(393,236,1.16,teal)+tree(177,236,1.52,teal)+shadow(292,241,94)+
+        g(292,188,1,l(plum,13,'M-29-48V-67H29V-48')+r(plum,-78,-51,157,106,13)+r(orange,-78,-51,149,102,13)+
+          p(gold,'M-78-38Q-78-51-65-51H60Q71-51 71-38V-9Q0 25-78-9Z')+r(plum,-14,-5,27,28,5)+r(ice,-11,-1,21,15,3),-5);
+    }
+    if(t==='fun'){
+      art+=lawn+g(313,131,1,l(ink,9,'M-53 116L0 0L49 116')+l(ice,4,'M-53 116L0 0L49 116')+
+        '<circle r="88" fill="none" stroke="'+ice+'" stroke-width="5"/><circle r="68" fill="none" stroke="'+plum+'" stroke-width="3"/>'+
+        rep(12,i=>g(0,0,1,l(bright,2.7,'M0 0V-88')+g(0,-88,1,r(ink,-11,-4,22,23,7)+r(ice,-7,0,14,10,3)+r([red,gold,teal][i%3],-12,8,24,12,5),-i*30),i*30))+
+        o(red,0,0,23)+o(gold,0,0,16)+o(bright,0,0,9))+
+        flag(184,111)+r(red,136,185,96,58)+rep(3,i=>r(ice,144+i*33,187,14,56))+
+        p(red,'M121 193L184 140L247 193Z')+p(ice,'M157 193L184 140L199 193Z')+p(ink,'M170 243L184 201L199 243Z')+shrub(416,249,.92,teal);
+    }
+    if(t==='space'){
+      const planet=g(298,150,1,o('url(#coral)',0,0,85)+p(orange,'M-84-12Q-12 17 85-9Q-18 41-84-2Z')+
+        p(gold,'M-79-32Q-24-1 84-12L80-30Q-45-21-63-57Z')+
+        p(plum,'M-70 48Q15 80 75 35A85 85 0 0 1-70 48Z',.34)+o(ice,-32,-57,12,7,.5)+
+        p(ice,'M-83-11C-209 13-119 51 17 44C131 40 189-4 83-11V-6C157 4 99 22 10 24C-94 28-151 7-83-5Z'),-19);
+      art+=planet+star(224,54,1.3)+star(368,211,1.3)+o(glass,434,54,15)+o(lav,130,186,20)+
+        g(170,107,.68,p(gold,'M-12 27Q-24 46 0 80Q21 56 12 30Z')+p(red,'M0-22Q-40 6-35 52L0 22L35 52Q40 6 0-22Z')+
+          p(ice,'M0-67Q-34-33-18 29H19Q33-33 0-67Z')+p(red,'M0-67Q-15-50-16-38H16Q13-53 0-67Z')+o(blue,0,-9,15)+o(glass,0,-9,10),31);
+    }
+    if(t==='tech'){
+      art+=g(291,140,1,l(lav,6,'M0-44V-81M-47 38L-80 84M48 41L70 67L108 9')+
+        o(gold,0,-90,13)+o(bright,-3,-94,4)+o(ice,-82,87,15)+o(ice,108,8,15)+r(lav,-53,33,106,78,33)+r(ice,-52,33,94,74,35)+
+        r('#9697dd',-109,-28,218,58,19)+r(lav,-93,-67,186,134,46)+r(bright,-93,-67,179,123,45)+
+        r(ink,-73,-48,146,93,34)+r('#242952',-72,-46,140,84,31)+o(glass,-35,-6,9,17)+o(glass,35,-6,9,17)+
+        l(glass,5,'M-11 13Q0 26 11 13')+r(red,-58,13,17,6,3)+r(red,45,13,17,6,3)+heart(0,83,.73),-8)+
+        star(162,102,1.34,gold)+star(425,95,1.7,glass)+star(177,176,.74)+shadow(289,264,72);
+    }
+    if(t==='gaming'){
+      art+=g(293,158,1,p(lav,'M-118 44L-97-31Q-83-69-40-62H40Q84-69 98-29L119 49C128 107 86 108 69 85L44 51H-42L-66 85C-87 111-129 101-118 44Z')+
+        p(bright,'M-118 37L-98-38Q-84-76-42-68H40Q84-76 98-36L118 42C125 90 88 97 69 72L44 35H-42L-66 72C-88 101-130 94-118 37Z')+
+        o(lav,-59,-10,40)+o(blue,-59,-10,36)+r(ink,-70,-39,22,57,4)+r(ink,-87,-21,56,22,4)+o(near,-59,-10,7)+
+        o(red,68,-34,12)+o(gold,45,-11,12)+o(teal,91,-11,12)+o(blue,68,12,12)+r(mid,-11,-11,25,7,3)+
+        o(blue,-24,24,16)+o(ink,-24,23,11)+o(blue,23,24,16)+o(ink,23,23,11),-13)+
+        p(red,'M246 38H256V28H275V38H285V28H305V38H315V58H305V68H295V78H285V88H275V78H265V68H255V58H246Z')+r(ice,256,39,11,10)+
+        star(184,101,1.14,gold)+star(410,188,1.34)+star(352,74,.63,gold);
+    }
+    if(t==='science'){
+      const flask=(x,y,s,c,a)=>g(x,y,s,p(ice,'M-19-59V-4L-66 69Q-80 94-53 94H53Q80 94 66 69L19-4V-59Z')+
+        p(c,'M-25 23Q-9 4 24 23L55 72Q62 83 50 83H-50Q-62 83-55 72Z')+r(ink,-28,-66,56,13,6)+
+        o(bright,-15,42,6)+o(bright,12,64,8)+o(bright,16,37,4)+l(bright,4,'M-49 71L-39 54'),a);
+      art+=shadow(293,252,121)+flask(344,164,.9,red,7)+flask(238,151,1.08,teal,-12)+
+        g(294,75,.76,rep(3,i=>g(0,0,1,'<ellipse rx="67" ry="22" fill="none" stroke="'+ink+'" stroke-width="3"/>'+o(gold,67,0,8),i*60))+o(red,0,0,13))+
+        o(glass,370,65,12)+o(ice,393,92,7)+o(gold,156,125,7)+star(387,146,.8);
+    }
+    if(t==='engineering'){
+      const gear=(x,y,s,c)=>g(x,y,s,rep(10,i=>g(0,0,1,r(c,-10,-69,20,38,2),i*36))+o(c,0,0,54)+o(ink,0,0,34)+o(sand,0,0,23));
+      art+=gear(355,165,1.01,ice)+gear(414,99,.45,teal)+shadow(273,246,128)+
+        g(210,193,1,r(ink,-43,18,91,30,5)+r(gold,-55,42,117,10,3)+
+        l(ink,47,'M0 22L36-89L122-126')+l(gold,35,'M0 22L36-89L122-126')+
+        l(ink,10,'M120-120L144-95L144-73L156-64M144-95L162-95L178-84')+
+        o(ink,36,-89,29)+o(orange,36,-89,23)+o(ice,36,-89,13)+o(ink,0,6,27)+o(orange,0,6,19)+o(ice,0,6,10)+o(ink,122,-126,21)+o(gold,122,-126,14))+
+        star(393,118,1.1,bright);
+    }
+    if(t==='social'||t==='people'){
+      const speech=(x,y,s,c,face)=>g(x,y,s,r(c,-73,-45,145,86,28)+p(c,'M-45 28L-57 65L-7 34Z')+
+        (face?o(ink,-29,-7,6,10)+o(ink,29,-7,6,10)+l(ink,4,'M-10 6Q0 20 10 6')+o(red,-43,7,9,4)+o(red,43,7,9,4):
+        o(ink,-29,-1,6)+o(ink,0,-1,6)+o(ink,29,-1,6)));
+      art+=shadow(296,255,107);
+      if(t==='social')art+=g(306,146,1,r(ink,-63,-107,129,219,23)+r(lav,-56,-100,115,202,16)+
+        r(ink,-25,-96,53,10,5)+r(ice,-46,-72,94,104,9)+r(teal,-38,-64,78,62,4)+o(gold,14,-46,11)+p(near,'M-38-17L-16-47L17-2H-38Z')+
+        p(blue,'M-19-2L17-34L40-15V-2Z')+heart(-29,15,.56)+r(mid,-13,11,53,6,3)+r(ice,-46,43,77,7,3)+r(ice,-46,57,55,7,3)+r(ink,-19,88,38,4,2),11)+
+        speech(194,118,.85,gold,false)+g(389,160,.73,r(red,-52,-43,104,86,22)+heart(0,-1,1.93,ice),9)+flight(172,49,.55);
+      else art+=speech(244,115,1.13,teal,true)+speech(347,181,1.16,ice,true)+heart(367,72,1.72,red)+heart(392,42,.67,ice)+star(179,188,1.2,gold);
+    }
+    if(t==='mind'){
+      art+=shadow(290,253,122)+g(294,202,1,p(ink,'M-130-27Q-69-44 0-15Q71-44 130-27L105 46H-105Z')+
+        p(ice,'M0-22Q-43-66-118-49L-95 29Q-27 20 0 44Q39 17 95 29L118-49Q44-66 0-22Z')+p(sand,'M0-22Q-43-66-118-49Q-27-39 0 44Z',.7)+
+        l('#dd91a4',3,'M0-23V41M21-6Q51-21 87-20M21 5Q53-10 83-9M21 17Q54 1 79 3M-21-7Q-51-22-87-21M-21 5Q-51-10-83-10'))+
+        g(294,178,1,l(teal,7,'M0 0Q18-33 0-77')+p(teal,'M6-24Q-49-21-56-66Q-17-66 6-24ZM6-35Q67-32 75-84Q20-83 6-35Z')+
+        heart(0,-99,2.47,red)+l(ice,6,'M-24-106Q-23-116-16-115'))+
+        star(187,111,1.36)+star(386,132,.92)+star(216,76,.61,gold);
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="w2-land" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><defs>'+
+      grad('sky',sky,light)+grad('coral','#ffac50','#ed426b')+grad('lake','#fbb6a7','#8f94da')+'</defs>'+art+trim+'</svg>';
   }
 
-  /* =====================================================================
-   *  首页
-   * ===================================================================== */
-
-  // 旅途插画，离线可用
-  function journeySky() {
-    return `<svg class="wq-horizon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458 240" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="wq-sunset" x2="0%" y2="100%"><stop stop-color="#ffc48a" stop-opacity="0"/><stop offset="1" stop-color="#ffce8b"/></linearGradient>
-        <linearGradient id="wq-balloon" x2="0%" y2="100%"><stop stop-color="#ff9658"/><stop offset="1" stop-color="#ee4867"/></linearGradient>
-        <linearGradient id="wq-hill" x2="0%" y2="100%"><stop stop-color="#6e59c8"/><stop offset="1" stop-color="#483f9a"/></linearGradient>
-        <path id="wq-cloud" d="M0 0q1-9 13-9q6-16 23-6q8-1 10 6q17-1 18 9Z"/>
-        <path id="wq-pine" d="M0 0h12L8-10h2l-4-14-4 14h2Z"/>
-        <path id="wq-twinkle" d="M0-6Q0 0 5 0Q0 0 0 6Q0 0-5 0Q0 0 0-6Z"/>
-      </defs>
-      <path fill="url(#wq-sunset)" d="M0 0h458v240H0z"/>
-      <circle cx="426" cy="120" r="59" fill="#ffeab2" opacity=".23"/>
-      <circle cx="426" cy="120" r="44" fill="#ffefb3"/>
-      <g fill="#fff1da"><use href="#wq-cloud" transform="translate(372 108) scale(.75)"/><use href="#wq-cloud" transform="translate(190 128) scale(1.35)" opacity=".65"/><use href="#wq-cloud" transform="translate(411 49) scale(.8)" opacity=".74"/></g>
-      <g fill="#fffbd7"><use href="#wq-twinkle" x="262" y="91"/><use href="#wq-twinkle" x="399" y="27"/><use href="#wq-twinkle" x="198" y="64"/><use href="#wq-twinkle" x="289" y="27"/></g>
-      <path d="M0 141L80 126L125 142L184 127L221 140L266 122L311 147L365 136L394 141L458 116V240H0Z" fill="#de8eab"/>
-      <path d="M0 148L132 142L218 152L282 135L354 167L416 144L458 140V240H0Z" fill="#ad78ba"/>
-      <path d="M0 163Q83 126 207 145T400 174L458 158V240H0Z" fill="#8966bc"/>
-      <path d="M0 184Q136 139 250 167T458 172V240H0Z" fill="#ffcdac"/>
-      <path d="M317 184h48m11 5h19m-29 6h39m-138-21h36" stroke="#fff6d6" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-      <g transform="translate(404 117)"><g fill="#ffe8c2"><path d="M-19 38V19H6V38H8V12H23V38Z"/><path d="M-11 28V8H1V27Z"/></g><path d="M-23 19L-6 8 10 19ZM4 12L16-8 27 12ZM-13 8L-5-6 3 8Z" fill="#764394"/><path d="M16-7v-10l12 3-12 4" fill="#e45166" stroke="#b94875"/><path d="M-6 12v5m21-2v5m-29 3v5m10-4v5" stroke="#996087" stroke-width="3"/></g>
-      <path d="M458 139Q417 142 369 160T240 169Q299 171 364 178T458 184Z" fill="#6d59ba"/>
-      <path d="M0 147Q116 124 226 169T386 240H0Z" fill="url(#wq-hill)"/>
-      <path d="M458 179Q373 186 325 212T186 240H458Z" fill="#51439e"/>
-      <g fill="#51439e"><use href="#wq-pine" x="417" y="190"/><use href="#wq-pine" x="390" y="196"/><use href="#wq-pine" x="443" y="188"/><use href="#wq-pine" x="368" y="203"/></g>
-      <path d="M160 240Q266 193 312 215T458 213V240Z" fill="#3e368a"/>
-      <g fill="#3e368a"><use href="#wq-pine" transform="translate(258 216) scale(1.3)"/><use href="#wq-pine" x="275" y="215"/><use href="#wq-pine" x="411" y="230"/></g>
-      <g transform="translate(335 76) rotate(9)">
-        <path d="M-40-5a40 40 0 1180 0c0 22-25 36-31 49H-9C-17 30-40 18-40-5Z" fill="url(#wq-balloon)"/>
-        <path d="M-6 43C-24 12-31-28-7-44C-29-40-37-8-23 16L-9 43ZM6 43C24 12 31-28 7-44C29-40 37-8 23 16L9 43ZM-1-45Q-16-22-2 43H3Q16-25 1-45Z" fill="#ffe6a6"/>
-        <path d="M-9 42L-5 58H5L9 42" stroke="#794262" stroke-width="1.8" fill="none"/>
-        <path d="M-10 41H10L8 46H-8Z" fill="#884678"/>
-        <path d="M-8 55H8L6 65H-6Z" fill="#a35747"/><path d="M-9 55H9V59H-9Z" fill="#ffba64"/>
-        <ellipse cx="-22" cy="-22" rx="6" ry="13" transform="rotate(33 -22 -22)" fill="#fff" opacity=".36"/>
-      </g>
-      <path d="M77 83Q177 125 171 50Q165 17 142 53Q142 82 226 49" fill="none" stroke="#fff" stroke-opacity=".7" stroke-linecap="round" stroke-width="2" stroke-dasharray="4 8"/>
-      <g transform="translate(231 47) rotate(-21)"><path d="M-15-3L-20-11H-15L-8-4H0L-11-22H-5L12-4H21Q31 0 21 4H12L-5 22H-11L0 4H-8L-15 11H-20L-15 3Z" fill="#fff"/></g>
-    </svg>`;
+  // 四个主入口与统一组件
+  function ico20(name,n=20){
+    const d={
+      home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+      library:'M3 4h3v16H3zM9 4h3v16H9zM14 5l3-1 4 15-3 1z',
+      review:'M3 11A9 9 0 1 1 5.5 18M3 4v7h7m2-4v5l3 2',
+      mine:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 6.5 0 0 1 16 0Z',
+      right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',arrow:'M4 12h16M13 5l7 7-7 7',
+      volume:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8m3-11q7 7 0 14',
+      mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m-6 0 6-6',
+      settings:'M3 7h9m5 0h4M3 17h4m5 0h9M17 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M12 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
+      search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+      book:'M12 6Q6 2 2 5v14q4-3 10 1 6-4 10-1V5q-4-3-10 1v14',
+      pin:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
+      check:'M4 12l5 5L20 6',plus:'M5 12h14M12 5v14',
+      lightning:'M14 2 4 14h7l-1 8 10-12h-7z',
+      compass:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M16 8l-2.5 5.5L8 16l2.5-5.5z',
+      star:'m12 2 3.1 6.6 7.2 1-5.2 5.1 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.2-5.1 7.2-1z',
+      report:'M3 20h18M6 16v-5m6 5V4m6 12V8',
+      calendar:'M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2zM7 2v5m10-5v5M3 10h18M9 15l2 2 4-4',
+      error:'M5 3h14v18H5zM3 8h4M3 16h4M10 9l5 5m0-5-5 5',chat:'M20 14a3 3 0 0 1-3 3H9l-5 4V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3zM8 8h8M8 12h5',
+      backup:'M4 14h16l1 6H3zM12 3v8m-4-4 4 4 4-4',
+      target:'M22 12a10 10 0 1 1-10-10m5 10a5 5 0 1 1-5-5m0 5 8-8m-2 2V2m0 4h4',
+      path:'M5 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6M8 5h8c6 0 6 7 0 7H8c-6 0-6 7 0 7h8'
+    };
+    return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d[name]||d.star}"/></svg>`;
   }
-
-  function renderHome() {
+  const uri20=new Map();
+  function pic20(id,cls=''){
+    if(!uri20.has(id))uri20.set(id,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(wArt20(id)));
+    return `<img class="${cls}" src="${uri20.get(id)}" alt="" decoding="async">`;
+  }
+  const safe20=x=>escapeHtml(String(x)), pct20=(a,b)=>b?Math.min(100,Math.round(100*a/b)):0;
+  const tag20=(act,id='')=>`data-act="${act}" data-id="${safe20(id)}"`;
+  const meter20=p=>`<span class="v-meter"><i style="width:${p}%"></i></span>`;
+  const back20=(act,t,id='')=>`<button class="v-back" ${tag20(act,id)}>${ico20('left',16)}${t}</button>`;
+  const link20=(act,t,id='')=>`<button class="v-link" ${tag20(act,id)}>${t}${ico20('right',16)}</button>`;
+  const no20=t=>`<div class="v-box v-none">${t}</div>`;
+  const head20=(t,r='')=>`<div class="v-heading"><h2>${t}</h2>${r}</div>`;
+  const chip20=(act,k,t,on)=>`<button ${tag20(act,k)} aria-pressed="${!!on}">${t}</button>`;
+  const info20=(act,id,icon,title,sub,n=0)=>`<button class="v-row" ${tag20(act,id)}><span class="v-sq c${n%5}">${ico20(icon,23)}</span><span class="v-grow"><strong>${title}</strong><small>${sub}</small></span>${ico20('right',17)}</button>`;
+  function show20(page,html){
+    $('page-'+page).innerHTML=html;go(page);
+    if((page==='step'||page==='phrase')&&window.matchMedia?.('(max-width:760px)').matches){
+      requestAnimationFrame(()=>{
+        if(state.page!==page)return;
+        const panel=$('page-'+page), feedback=panel.querySelector('.v-feedback, .v-dialog [role="status"] p');
+        if(!feedback)return;
+        const button=panel.querySelector('.v-dialog .v-full');
+        const gap=feedback.getBoundingClientRect().bottom+16-(button?.getBoundingClientRect().top||window.innerHeight);
+        if(gap>0)window.scrollBy(0,Math.ceil(gap));
+      });
+    }
+  }
+  function chrome20(){
+    const p=state.page,hidden=['story','play','step'].includes(p)||(p==='phrase'&&!!document.querySelector('#page-phrase .v-dialog'));
+    $('nav20').hidden=hidden;
+    $('tools20').hidden=hidden;
+    $('app').classList.toggle('v-reading',hidden);
+    const active=['mine','records','backup','settings','gallery'].includes(p)?'mine':['review','mistakes','book','phrase'].includes(p)?'review':p==='home'?'home':'library';
+    for(const btn of document.querySelectorAll('#nav20 button')){
+      if(btn.dataset.id===active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+    }
+    $('streak20').textContent=activeStreak()+' 天';
+  }
+  function hero20(id,top,title,sub,actions='',compact=false,progress=null){
+    return `<article class="v-hero${compact?' compact':''}">${pic20(id,'v-panorama')}<div class="v-hero-copy">
+      <div class="v-eyebrow">${ico20('pin',15)}${top}</div><h1>${safe20(title)}</h1>
+      <p>${safe20(sub)}</p>${progress===null?'':meter20(progress)}
+      ${actions?'<div class="v-acts">'+actions+'</div>':''}</div></article>`;
+  }
+  function coverAction20(act,id,label,second=''){
+    return `<button class="v-white" ${tag20(act,id)}>${label} ${ico20('arrow',18)}</button>${second}`;
+  }
+  function recommended20(){
+    const j=save.journey,d=dashboard(),r=d.resume,s=save.sessions[0];
+    if(s){
+      const ref=stepMap20.get(s.ticket),topic=byUnit20.get(s.sceneId)?.topic;
+      return hero20(topic?.id||'travel','上次学到 · '+(ref?ref.role.name:topic?.name||SCOPES[s.scope]||'背词练习'),
+        r.title,r.detail,coverAction20('resume','继续','继续学习'),false,r.pct);
+    }
+    const ref=stepMap20.get(j.current);
+    if(ref)return hero20(byUnit20.get(ref.step.unit).topic.id,'人生体验馆 · 第 '+(ref.i+1)+' 幕',ref.role.name,ref.step.task,coverAction20('v-step',j.current,'继续体验'));
+    const a=Object.keys(SCENE_BY_ID).filter(k=>match20(k,save.preferences.scope));
+    const last=a.includes(j.last)?j.last:'';
+    const near=last?listed20(byUnit20.get(last).topic,save.preferences.scope):[];
+    const id=near.find(k=>!done20(k))||a.find(k=>!done20(k))||a[0];
+    const u=SCENE_BY_ID[id],x=byUnit20.get(id);
+    return hero20(x.topic.id,bank20(u)+' · '+x.topic.name,title20(u),
+      x.sc.name+' · '+u.words.length+' 个单词 · '+u.story.lines.filter(l=>l.q).length+' 个对话填空',
+      coverAction20('v-unit',id,d.learned?'继续学习':'开始学习',`<button class="v-glass" data-act="v-library">探索词库 ${ico20('right',15)}</button>`));
+  }
+  function week20(){
+    const days=Array.from({length:7},(_,i)=>r14Date(i-6));
+    return `<article class="v-box v-week">${head20('最近 7 天',link20('calendar','打卡日历'))}
+      <div class="v-days">${days.map((k,i)=>{
+        const date=new Date(k+'T12:00:00'),done=cal14Checked(save.history[k]);
+        return `<button ${tag20('v-day',k)} aria-label="${k} ${done?'已打卡':'未打卡'}" class="${done?'done ':''}${i===6?'today':''}"><small>${i===6?'今天':'日一二三四五六'[date.getDay()]}</small><span>${done?ico20('check',17):date.getDate()}</span></button>`;
+      }).join('')}</div>
+      <div class="v-foot"><span>连续学习 <b>${activeStreak()}</b> 天</span><span>近 7 天答题 <b>${days.reduce((n,k)=>n+(save.history[k]?.a||0),0)}</b> 次</span></div></article>`;
+  }
+  function renderHome(){
     lastClockKey=todayStr()+'|'+Object.values(save.words).filter(m=>m.due<=Date.now()).length;
-    const d = dashboard();
-    const r = d.resume;
-    const lv = levelInfo(d.mastered);
-    const lifeLearned = SCENES.reduce((n,s) => n+s.words.filter(w => save.words[w.en]).length, 0);
-    const stories = Object.values(SCENE_BY_ID).filter(u => u.story &&
-      (d.scopeName === '全部词库' || !!u.isIelts === (d.scopeName === '雅思词库')));
-    const intro = stories.find(u => !save.progress[u.id]?.storyStars) || stories[0] || SCENES[0];
-    const introLines = intro.story.lines.filter(l => l.q).length;
-    const arrow = (chevron=false) => `<svg aria-hidden="true" class="wq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${chevron?'M9 5l7 7-7 7':'M4 12h16M13 5l7 7-7 7'}"/></svg>`;
-    const bar = pct => `<span class="wq-track" aria-hidden="true"><i style="width:${Math.min(100,Math.max(0,+pct||0))}%"></i></span>`;
-    const group = (act,emoji,name,note,ink,tint,n,total) => `
-      <button class="wq-link" type="button" data-act="${act}" style="--tone:${ink};--tint:${tint}">
-        <span class="wq-emblem" aria-hidden="true">${emoji}</span>
-        <span class="wq-info">
-          <span class="wq-name">${name}${total===0 ? `<span class="wq-count">${n}</span>` : arrow(true)}</span>
-          <span class="wq-note">${note}</span>
-          ${total ? `<span class="wq-between wq-progress">${bar(n*100/total)}已学 ${n}/${total}</span>` : ''}
-        </span>
-      </button>`;
-    const rangeName = escapeHtml(d.scopeName);
-    $('page-home').innerHTML = `
-      <div class="wq-start">
-        <article class="wq-trip">
-          ${journeySky()}
-          <div class="wq-triptext">
-            <div class="wq-kicker">${r ? '上次学到'+(r.category?' · '+escapeHtml(r.category):'') : d.learned ? '推荐对话' : '初次见面，试试情景对话'}</div>
-            <h1>${escapeHtml(r ? r.title : intro.story.title)}</h1>
-            <p>${r ? escapeHtml(r.detail) : escapeHtml(intro.isIelts ? IELTS_BANK_BY_ID[intro.bankId].name : intro.name)+' · '+introLines+' 个对话填空'}</p>
-            ${r ? bar(r.pct) : ''}
-            <button type="button" class="wq-go" ${r ? 'data-act="resume"' : `data-act="story-start" data-id="${intro.id}"`}>${r ? '继续学习' : '开始对话'} ${arrow()}</button>
+    const d=dashboard(),p=pct20(d.todayNew,d.goal),due=d.due||save.sessions.some(s=>s.mode==='due');
+    const has=save.sessions.some(s=>s.mode==='daily'&&s.scope===save.preferences.scope);
+    const picks=['engineer','university','coffee','creator','vet','pilot'].map(k=>rs20.get(k)).filter(Boolean);
+    for(const r of ROLES20)if(!picks.includes(r)&&picks.length<6)picks.push(r);
+    const sample=[...picks.slice(xp20.sample),...picks.slice(0,xp20.sample)].slice(0,3);
+    $('page-home').innerHTML=`${recommended20()}
+      <div class="v-twin">
+        <article class="v-box v-goal">${head20('今日任务',link20('settings','调整计划'))}
+          <div class="v-stats">
+            <div class="v-ring" style="--arc:${p*3.6}deg"><span>${p}%</span></div>
+            <div><b>${d.todayNew}<em> / ${d.goal}</em></b><small>${p===100?'新词已达标':'已学新词'}</small></div>
+            <div><b>${d.due}</b><small>到期待复习</small></div>
+            <div><b>${d.reviewed}</b><small>已复习</small></div>
           </div>
-        </article>
-        <article class="wq-plan">
-          <div>
-            <div class="wq-between">
-              <h2>今日任务</h2>
-              <button type="button" class="wq-settings" data-act="settings">
-                <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h8m5 0h3M2 14h3m5 0h8"/><circle cx="12.5" cy="6" r="2.5"/><circle cx="7.5" cy="14" r="2.5"/></svg>学习设置
-              </button>
-            </div>
-            <span class="wq-note">${rangeName} · ${escapeHtml(d.difficultyName)}</span>
-          </div>
-          <div>
-            <div class="wq-between wq-plan-label">
-              <span>${d.todayNew>=d.goal?'今日达标':'今日新词'}　<strong>${d.todayNew}</strong> / ${d.goal}</span>
-              <span>已复习 ${d.reviewed} 词</span>
-            </div>
-            ${bar(100*d.todayNew/d.goal)}
-          </div>
-          <div class="wq-pair">
-            <button type="button" data-act="daily-new" ${d.available===0 ? 'disabled' : ''}>${d.available===0 ? '本词库已学完' : d.todayNew>=d.goal ? '加练新词' : '学习新词'}</button>
-            <button type="button" data-act="daily-review" ${d.due ? '' : 'disabled'}>${d.due ? '今日复习 '+d.due : '暂无待复习'}</button>
-          </div>
-        </article>
+          <div class="v-btns"><button class="v-main" data-act="daily-new" ${d.available||has?'':'disabled'}>${ico20('book',18)}${has?'继续新词':!d.available?'新词已学完':p===100?'加练新词':'学习新词'}</button>
+          <button class="v-soft" data-act="${due?'daily-review':'v-review'}">${ico20('review',18)}${due?'开始复习':'复习中心'}</button></div>
+        </article>${week20()}
       </div>
-      <div class="wq-figures">
-        <div class="wq-lv"><b>${lv.name}</b><span class="wq-note">${lv.next ? '再掌握 '+lv.remain+' 个词升级' : '已获最高称号'}</span></div>
-        <div><b>${d.streak} 天</b><span class="wq-note">连续打卡</span></div>
-        <div><b>${d.learned}</b><span class="wq-note">已学单词</span></div>
-        <button type="button" data-act="mastered-list"><b>${d.mastered}${arrow(true)}</b><span class="wq-note">已掌握</span></button>
-        <div><b>${save.stats.answered ? d.accuracy+'%' : '—'}</b><span class="wq-note">答题正确率</span></div>
-      </div>
-      ${learningNav14()}
-      <h2 class="wq-heading">探索词库</h2>
-      <div class="wq-grid">
-        ${group('life-open','🌏','生活场景',SCENES.length+' 个场景 · 情景对话','#6954d7','#eeebff',lifeLearned,LIFE_WORD_COUNT)}
-        ${group('banks-open','🎓','雅思词库',IELTS_BANKS.length+' 大类 · '+IELTS_BUILT_CHAPTERS+' 章','#db8a27','#fff2dc',Math.max(0,d.learned-lifeLearned),ALL_WORDS.length-LIFE_WORD_COUNT)}
-        ${group('random-start','🎲','随机挑战',rangeName+' · 随机 10 词','#227b99','#ddf6fa')}
-      </div>
-      <h2 class="wq-heading">专项练习</h2>
-      <div class="wq-grid wq-practice">
-        ${group('errors','✍️','错题本','自动收录答错的词','#b13e50','#ffeaed',d.wrong,0)}
-        ${group('stubborn','🔥','顽固生词','集中练习反复出错的词','#a55613','#fff0dd',d.stubborn,0)}
-        ${group('nav-book','📒','生词本','复习自己收藏的词','#5541bd','#eeebff',totalBookWords(),0)}
-      </div>`;
+      ${head20('人生体验馆',`<div class="v-inline"><button class="v-link" data-act="v-more">${ico20('review',15)}换一组</button>${link20('v-roles','查看全部')}</div>`)}
+      <div class="v-showcase">${sample.map(r=>roleCard20(r,true)).join('')}</div>
+      ${save.sessions.length>1?`<details class="v-box v-further"><summary>未完成的练习 · ${save.sessions.length} 轮</summary>${roundRows()}</details>`:''}`;
   }
+  function review20(){
+    const d=dashboard(),pending=wordList('pending').length, due=d.due||save.sessions.some(s=>s.mode==='due');
+    show20('review',`<div class="v-title"><h1>复习</h1>${link20('reports','学习报告')}</div>
+    ${hero20('campus','所有词库 · 今天已复习 '+d.reviewed+' 词',d.due?d.due+' 个单词待复习':due?'有一轮复习待完成':d.reviewed?'已完成到期复习':'暂无到期单词',
+    due?'优先练习最早到期的单词，每轮最多 12 词。':pending?'还有 '+pending+' 个错词可以巩固。':'可以重温生词本，或参加一次随机挑战。',due?coverAction20('daily-review','','开始复习'):pending?coverAction20('pending','','巩固错词'):coverAction20('random-start','','随机挑战'),true)}
+    ${head20('我的词表')}<div class="v-links">
+      ${info20('nav-book','','book','生词本',save.books.length+' 本 · 已收藏 '+totalBookWords()+' 条')}
+      ${info20('errors','','error','错题本',d.wrong+' 词 · '+pending+' 词待巩固',1)}
+      ${info20('stubborn','','target','顽固生词',d.stubborn+' 词 · 连续错答两次',2)}
+      ${info20('mastered-list','','check','已掌握',d.mastered+' 词 · Lv.6',3)}
+    </div>${head20('专项练习')}<div class="v-links">
+      ${info20('random-start','','lightning','随机挑战',d.scopeName+' · 随机 10 词',2)}
+      ${info20('v-mix','','path','综合练习','优先抽取新词、到期词和错词',3)}
+      ${info20('v-extra-list','','star','表达收藏夹',save.journey.pins.length+' 条 · 场景拓展与地道表达',1)}
+      ${info20('v-extra-test','all','chat','表达小测','听读实用表达，选择合适的释义',4)}
+    </div>`);
+  }
+  function mine20(){
+    const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>progress20(r)===r.steps.length).length;
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V2.0</small></div>
+    <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
+    <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
+    ${head20('学习记录')}<div class="v-links">
+      ${info20('reports','','report','学习报告','趋势、题型与主题掌握程度')}
+      ${info20('calendar','','calendar','打卡日历','逐日记录与全年热力图',3)}
+      ${info20('v-gallery','','star','体验纪念章','已收集 '+medals+' 枚 · 查看所有旅程',2)}
+      ${info20('v-extra-list','','chat','表达收藏夹','已收藏 '+j.pins.length+' 条表达',1)}
+    </div>${head20('偏好与数据')}<div class="v-links">
+      ${info20('settings','','settings','学习设置',d.scopeName+' · 每天 '+d.goal+' 个新词')}
+      ${info20('backup','','backup','数据备份','本机导出、恢复与撤销',4)}
+    </div>${save.sessions.length?`<section class="v-box v-further"><h2>未完成的练习</h2>${roundRows()}</section>`:''}`);
+  }
+
+  const scopes20={all:'全部词库',life:'生活英语',ielts:'雅思词库'};
+  const focuses20={balanced:'综合学习',exam:'备考优先',practical:'实用优先'};
+  function search20(id,placeholder,value){
+    return `<label class="v-search">${ico20('search',19)}<input id="${id}" type="search" autocomplete="off" maxlength="55" placeholder="${placeholder}" aria-label="${placeholder}" value="${safe20(value)}"></label>`;
+  }
+  const chipBar20=(act,opts,cur)=>`<div class="v-chips">${Object.entries(opts).sort(([a],[b])=>Number(b==='-1')-Number(a==='-1')).map(([id,t])=>chip20(act,id,t,''+cur===id)).join('')}</div>`;
+  function library20(tab=xp20.tab,restore=false){
+    xp20.tab=tab;
+    const tabs=[['themes','compass','主题学习'],['roles','mine','人生体验馆'],['fast','lightning','快速背词']];
+    show20('library',`<div class="v-title"><h1>词库</h1>${link20('settings',scopes20[save.preferences.scope]+' · 每天 '+save.preferences.goal+' 词')}</div>
+      <div class="v-tabs">${tabs.map(([id,ic,name])=>chip20('v-tab',id,ico20(ic)+name,id===tab)).join('')}</div>
+      ${tab==='themes'?`<div class="v-tools">${chipBar20('v-scope',scopes20,xp20.scope)}${search20('find20','搜主题、关卡或单词',xp20.search)}</div>
+      <div class="v-filters">${chipBar20('v-group',{'-1':'全部主题',...GROUPS20},xp20.group)}</div>
+      <div id="topicList20">${topicsHtml20()}</div>`:tab==='roles'?rolesHtml20():fast20()}`);
+    if(restore)window.scrollTo(0,xp20.scroll||0);
+  }
+  function topicsHtml20(){
+    const {scope,search,group}=xp20;
+    const q=search.trim().toLowerCase(), hit=v=>v.toLowerCase().includes(q);
+    const rows=TOPICS20.filter(t=>group===-1||group===t.group).map(t=>({t,ids:listed20(t,scope)})).filter(x=>x.ids.length);
+    const total=rows.reduce((n,r)=>n+words20(r.ids).length,0);
+    if(q){
+      const found=[];
+      for(const {t,ids} of rows){
+        if(hit(t.name+t.desc))found.push(info20('v-topic',t.id,'compass',t.name,'主题 · '+ids.length+' 关',t.group));
+        for(const id of ids){
+          const u=SCENE_BY_ID[id],sc=byUnit20.get(id).sc, w=u.words.find(w=>hit(w.en)||hit(w.cn));
+          if(w||hit(u.name+title20(u)+sc.name+u.story.title+(u.story.en||'')))found.push(info20('v-unit',id,'book',safe20(title20(u)),safe20(t.name+' · '+(w?w.en+' '+w.cn:sc.name)),t.group));
+        }
+      }
+      return found.length?head20('搜索结果','<small>'+found.length+' 项</small>')+'<div class="v-links">'+found.join('')+'</div>':no20('这个范围内没有找到，换个关键词或切换词库试试。');
+    }
+    return `<div class="v-caption">${rows.length} 个主题 · ${total} 个词 ${group===-1&&scope!=='all'&&scope!==save.preferences.scope?link20('v-plan', '设为每日词库',scope):''}</div>`+
+      (rows.length?GROUPS20.map((name,i)=>{
+        const block=rows.filter(x=>x.t.group===i);
+        return block.length?`<section class="v-group">${head20(name)}<div class="v-grid">${block.map(({t,ids})=>{
+          const ws=words20(ids),n=learned20(ws);
+          return `<button class="v-tile" ${tag20('v-topic',t.id)}>${pic20(t.id)}
+            <span class="v-tile-info"><strong>${t.name}</strong>
+            <small>${ids.length} 关 · 已学 ${n} / ${ws.length} 词</small>${meter20(pct20(n,ws.length))}</span></button>`;
+        }).join('')}</div></section>`:'';
+      }).join(''):no20('这个词库在此板块暂无关卡，请切换到全部词库。'));
+  }
+  function fast20(){
+    const d=dashboard(),p=save.preferences;
+    return `${head20('每日词库',link20('settings','学习设置'))}
+    <div class="v-grid v-choose">${['life','ielts','all'].map(k=>{
+      const ws=ALL_WORDS.filter(w=>match20(w.sceneId,k)),n=learned20(ws);
+      const left=Math.ceil(Math.max(0,ws.length-n-Math.max(0,d.goal-d.todayNew))/d.goal);
+      return `<button class="v-box" aria-pressed="${k===p.scope}" ${tag20('v-plan',k)}>
+        <strong>${scopes20[k]}${k===p.scope?ico20('check'):''}</strong><small>已学 ${n} / ${ws.length} 词</small>${meter20(pct20(n,ws.length))}
+        <small>${n===ws.length?'已学完':left?'按计划约 '+left+' 天后学完':'预计今天学完'}</small></button>`;
+    }).join('')}</div>
+    <div class="v-box v-quick"><div><h2>${scopes20[p.scope]} · 今日 ${d.todayNew} / ${d.goal}</h2><p>首次作答计入新词，切换词库共用今天的进度。每轮最多 10 词。</p></div><div class="v-btns">
+    <button class="v-main" data-act="daily-new">${d.todayNew>=d.goal?'加练新词':'学习新词'}</button><button class="v-soft" data-act="v-mix">综合练习</button></div></div>
+    ${head20('按自己的节奏练习')}<div class="v-links">
+      ${info20('random-start','','lightning','随机挑战',scopes20[p.scope]+' · 10 词',2)}
+      ${info20('v-review','','review','复习中心','到期复习、错题与生词本',3)}
+    </div><p>综合练习优先选取本词库的 6 个新词、3 个到期词和 1 个待巩固错词，数量不足时用其他词补齐。</p>`;
+  }
+  function mix20(){
+    const pool=studyPool(),list=[],seen=new Set();
+    const pick=(a,n)=>{for(const w of a)if(!seen.has(w.en)){list.push(w);seen.add(w.en);if(!--n)break}};
+    pick(wordList('pending').filter(w=>match20(w.sceneId,save.preferences.scope)),1);
+    pick(wordList('due').filter(w=>match20(w.sceneId,save.preferences.scope)),3);
+    pick(shuffle(pool.filter(w=>!save.words[w.en])),6);
+    if(list.length<10)pick(shuffle(pool.slice()),10-list.length);
+    startPlay({mode:'retry',words:shuffle(list),title:'综合练习'});
+  }
+  function topic20(id,back=false){
+    const t=tMap20.get(id);if(!t)return;
+    if(state.page==='library')xp20.scroll=window.scrollY;
+    xp20.theme=id;
+    const scope=xp20.scope,ids=listed20(t,scope),ws=words20(ids);
+    const first=ids.find(k=>!done20(k))||ids[0],n=ids.filter(done20).length;
+    const x=EXTRAS20.filter(v=>v.topic===id);
+    const f=save.journey.focus;
+    const extras=`<details class="v-box v-further" ${f==='practical'?'open':''}><summary>表达加餐 · ${x.length} 条</summary><p>场景拓展与地道表达单独收藏，不计入核心词库。</p>${extraCards20(x)}
+        <button class="v-soft" ${tag20('v-extra-test',id)}>练习本主题表达</button></details>`;
+    const trip=id==='travel'?`<div class="v-journey">${info20('v-branch','','path','旅行支线 · 初到伦敦','地铁、打车还是先充电？选一条路线体验。',2)}</div>`:'';
+    let i=0;
+    show20('topic',`${back20('v-alltopics','主题学习')}
+      ${hero20(id,scopes20[scope]+' · '+GROUPS20[t.group],t.name,`${t.desc} · 已学 ${learned20(ws)} / ${ws.length} 词`,first?coverAction20('v-unit',first,n===ids.length?'重温关卡':n?'继续学习':'进入首关'):'',true)}
+      ${f==='practical'?extras:''}${trip}
+      ${head20('场景与关卡','<small>已完成 '+n+' / '+ids.length+' 关</small>')}
+      ${t.scenes.map(sc=>{
+        const a=sc.ids.filter(k=>ids.includes(k));
+        return !a.length?'':`<section class="v-box v-station"><h3>${sc.name}</h3>${a.map(k=>{
+          const u=SCENE_BY_ID[k],p=save.progress[k]||{},cur=save.sessions.find(s=>s.sceneId===k);
+          return `<button class="v-unitline" ${tag20('v-unit',k)}><span class="v-index ${done20(k)?'checked':''}">${String(++i).padStart(2,'0')}</span>
+            <span class="v-grow"><strong>${safe20(title20(u))}</strong><small>${bank20(u)} · ${u.words.length} 词 · ${cur?'可续学':done20(k)?'已完成':'已学 '+learned20(u.words)+' 词'}</small></span>
+            <span class="v-stars">${'★'.repeat(Math.max(p.stars||0,p.storyStars||0))}</span>${ico20('right',16)}</button>`;
+        }).join('')}</section>`;
+      }).join('')}
+      ${f==='balanced'?extras:''}`);
+    if(back)window.scrollTo(0,xp20.unitScroll||0);
+  }
+  function card20(u){
+    const w=u.words[xp20.card],flip=xp20.flip;
+    return `<div class="v-between"><small>核心词汇 · ${xp20.card+1} / ${u.words.length}</small><button class="v-link" data-act="word-speak" data-en="${safe20(w.en)}" aria-label="朗读单词">${ico20('volume')}</button></div>
+      <button data-act="v-flip" class="v-flip" aria-pressed="${flip}"><b>${safe20(w.en)}</b><span>${safe20(w.ph)}</span>
+      ${flip?`<strong>${safe20(w.cn)}</strong><span>${safe20(w.ex)}</span><small>${safe20(w.exCn)}</small>`:'<small>点击卡片查看释义与例句</small>'}</button>
+      <div class="v-between"><button class="v-soft" data-act="v-prev">${ico20('left',15)}上一个</button>
+      <button class="v-link book-btn" data-act="word-book" data-book-en="${safe20(w.en)}" data-wq-mark="true">${isWordMarked(w.en)?'✓ 已收藏':'＋ 生词本'}</button>
+      <button class="v-soft" data-act="v-next">下一个${ico20('right',15)}</button></div>`;
+  }
+  function lesson20(id,ticket=''){
+    const u=SCENE_BY_ID[id],ref=stepMap20.get(ticket);
+    if(!u)return;
+    if(state.page==='topic')xp20.unitScroll=window.scrollY;
+    else if(!['play','story','result'].includes(state.page))xp20.unitScroll=0;
+    const {topic,sc}=byUnit20.get(id),p=save.progress[id]||{};
+    if(!match20(id,xp20.scope))xp20.scope='all';
+    const same=ref?.step.unit===id&&save.journey.ready.includes(ticket);
+    Object.assign(xp20,{unit:id,ticket:same?ticket:'',card:0,flip:false,theme:topic.id});
+    const resume=mode=>save.sessions.some(s=>s.sceneId===id&&s.mode===mode);
+    const label=(mode,desc)=>resume(mode)?'继续'+desc:desc;
+    const acts=`<button class="v-white" ${tag20('v-launch','story')}>${ico20('chat')}${label('story','情景对话')}</button><button class="v-glass" ${tag20('v-launch','scene')}>${ico20('lightning',17)}${label('scene','单词闯关')}</button>`;
+    show20('lesson',`${same?back20('v-role',ref.role.name,ref.role.id):back20('v-topic-back',topic.name,topic.id)}
+      ${hero20(topic.id,bank20(u)+' · '+sc.name,title20(u),u.words.length+' 个核心词 · '+u.story.lines.filter(l=>l.q).length+' 个对话填空',acts,true)}
+      ${same?`<div class="v-note">${ref.role.icon} ${ref.role.name} · 第 ${ref.i+1} 幕。完成对话或单词闯关，即可完成本幕。</div>`:''}
+      <div class="v-twin">
+        <section class="v-box v-deck" id="deck20">${card20(u)}</section>
+        <section class="v-box v-brief"><h2>本关进度</h2><p>已学 ${learned20(u.words)} / ${u.words.length} 词</p>${meter20(pct20(learned20(u.words),u.words.length))}
+        <div class="v-between">情景对话<span class="stars big">${starHtml(p.storyStars||0)}</span></div>
+        <div class="v-between">单词闯关<span class="stars big">${starHtml(p.stars||0)}</span></div>
+        ${info20('v-unit-weak',id,'target','本关错词巩固',u.words.filter(w=>save.words[w.en]?.w).length+' 个错词',1)}
+        </section>
+      </div>
+      ${head20('本关词表','<small>点击单词看详情</small>')}<div class="word-list">${u.words.map(wordRowHtml).join('')}</div>`);
+  }
+
+  function roleArt20(r){
+    const k={engineer:'engineering',coffee:'food',university:'campus',creator:'social',vet:'pets',pilot:'travel',streamer:'gaming',ai:'tech',doctor:'health',kid:'pets',parent:'family',retired:'travel',teen:'campus',primary:'campus'};
+    return k[r.id]||({'工程技术':'engineering','医疗健康':'health','餐饮服务':'food','互联网':'social','商业金融':'money','旅行支线':'travel','教育科研':'campus','时尚美妆':'beauty','交通运输':'city','体育运动':'sports'})[r.group]||byUnit20.get(r.steps[0].unit).topic.id;
+  }
+  function roleCard20(r,featured=false){
+    const n=progress20(r);
+    return `<button class="v-rolecard ${featured?'featured':''}" ${tag20('v-role',r.id)}>
+      ${featured?pic20(roleArt20(r)):'<span class="v-token">'+r.icon+'</span>'}
+      <span class="v-grow"><small>${r.group} · ${n?n+' / ':''}${r.steps.length} 幕</small><strong>${r.name}${n===r.steps.length?' ✓':''}</strong><span>${safe20(r.intro)}</span></span>${ico20('right',16)}</button>`;
+  }
+  function rolesHtml20(){
+    const groups=Array.from(new Set(ROLES20.map(r=>r.group)));
+    return `<div class="v-tools"><div><h2>今天体验谁的一天？</h2><p>${ROLES20.filter(r=>r.group!=='人生阶段').length} 种职业 · 8 个人生阶段 · 跨词库故事</p></div>${search20('rolefind20','搜索身份或工作内容',xp20.roleSearch)}</div>
+      <div class="v-filters"><div class="v-chips">${['全部','进行中','已完成',...groups].map(g=>chip20('v-rgroup',g,g,xp20.rg===g)).join('')}</div></div>
+      <div id="roleList20">${roleList20()}</div>`;
+  }
+  function roleList20(){
+    const q=xp20.roleSearch.toLowerCase().trim(),g=xp20.rg;
+    const rows=ROLES20.filter(r=>{
+      const n=progress20(r),started=n||r.steps.some((_,i)=>save.journey.ready.includes(r.id+':'+i))||save.journey.current.startsWith(r.id+':');
+      return (g==='全部'||r.group===g||g==='进行中'&&started&&n<r.steps.length||g==='已完成'&&n===r.steps.length)&&
+      (r.name+r.intro+r.group+r.steps.map(s=>s.task).join(' ')).toLowerCase().includes(q);
+    }).sort((a,b)=>Number(b.group==='人生阶段')-Number(a.group==='人生阶段'));
+    return rows.length?`<div class="v-rolegrid">${rows.map(r=>roleCard20(r)).join('')}</div>`:no20('没有符合条件的身份，试试其他筛选。');
+  }
+  function role20(id){
+    const r=rs20.get(id);if(!r)return;
+    if(state.page==='library')xp20.roleScroll=window.scrollY;
+    else if(state.page==='home')xp20.roleScroll=0;
+    const j=save.journey,n=progress20(r),first=r.steps.findIndex((_,i)=>!j.done.includes(id+':'+i));
+    const london=r.group==='旅行支线';
+    show20('role',`${back20(london?'v-branch':'v-role-back',london?'初到伦敦':'人生体验馆')}
+      ${hero20(roleArt20(r),r.group+' · '+n+' / '+r.steps.length+' 幕',r.name,r.intro,coverAction20('v-step',id+':'+Math.max(0,first),first<0?'重温故事':n||j.ready.includes(id+':0')?'继续体验':'开始体验'),true)}
+      ${first<0?`<div class="v-note">${r.icon} 已获得「${r.name}」纪念章。${link20('v-gallery','查看收藏')}</div>`:''}
+      ${head20('故事路线',link20('v-gallery','体验纪念章'))}
+      <p>先用英语回应角色，再从关联课中完成情景对话或单词闯关。每幕可单独体验，词汇记录与日常学习共享。</p>
+      <div class="v-box v-steps">${r.steps.map((s,i)=>{
+        const key=id+':'+i,u=SCENE_BY_ID[s.unit],done=j.done.includes(key);
+        return `<button class="v-unitline" ${tag20('v-step',key)}><span class="v-index ${done?'checked':''}">${done?ico20('check'):i+1}</span><span class="v-grow"><small>第 ${i+1} 幕 · ${done?'已完成':j.ready.includes(key)?'待练习':'情境应答'}</small><strong>${safe20(s.task)}</strong><small>${bank20(u)} · ${safe20(title20(u))}</small></span>${ico20('right',17)}</button>`;
+      }).join('')}</div>`);
+  }
+  function step20(key,answer=null){
+    const ref=stepMap20.get(key);if(!ref)return;
+    const {role:r,step:s,i}=ref,j=save.journey;
+    if(answer===null){xp20.step=key;xp20.picked=null;if(!j.done.includes(key)){j.current=key;persist()}}
+    else if(key!==xp20.step)return;
+    else xp20.picked=answer;
+    const picked=xp20.picked,ok=picked===s.answer;
+    if(ok){addUnique20(j.ready,key);persist()}
+    const ready=j.ready.includes(key);
+    const u=SCENE_BY_ID[s.unit];
+    show20('step',`${back20('v-role',r.name,r.id)}
+      <section class="v-box v-dialog">
+        <div class="v-between"><strong>${r.icon} ${r.name}</strong><small>第 ${i+1} / ${r.steps.length} 幕</small></div>
+        ${meter20(pct20(i+1,r.steps.length))}
+        <h2>${safe20(s.task)}</h2><div class="v-question" lang="en">${safe20(s.prompt)}<button data-act="v-prompt" class="v-link" aria-label="朗读问题">${ico20('volume',22)}</button></div>
+        <p>选择符合任务的回答</p>
+        ${s.options.map((t,k)=>`<button class="v-option ${k===picked?ok?'yes':'no':''}" ${tag20('v-answer',k)} ${ok?'disabled':''}><i>${'AB'[k]}</i>${safe20(t)}</button>`).join('')}
+        <div aria-live="polite">${picked===null?'':`<div class="v-feedback ${ok?'yes':'no'}"><strong>${ok?'回答正确':'再试一次'}</strong> ${safe20(s.why)}</div>`}</div>
+        ${ready?`<button class="v-main v-full" ${tag20('v-link-unit',key)}>进入关联课 · ${safe20(title20(u))} ${ico20('arrow',17)}</button>`:'<small>情境应答用于热身，关联课中的作答才计入学习报告。</small>'}
+      </section>`);
+  }
+  function gallery20(){
+    const all=[...rs20.values()],end=all.filter(r=>progress20(r)===r.steps.length),doing=all.filter(r=>progress20(r)&&!end.includes(r));
+    show20('gallery',`${back20('v-mine','我的')}
+      ${hero20('culture','人生体验馆 · 旅行支线','体验纪念章','已收集 '+end.length+' / '+all.length+' 枚 · 每条路线完成所有任务可获得一枚纪念章。',coverAction20('v-roles','','选择新身份'),true)}
+      ${head20('已获得')}${end.length?'<div class="v-grid">'+end.map(r=>`<button class="v-box v-medal" ${tag20('v-role',r.id)}><span>${r.icon}</span><strong>${r.name}</strong><small>${r.group} · ${r.steps.length} 幕全部完成</small></button>`).join('')+'</div>':no20('完成第一条故事路线，收下你的第一枚纪念章。')}
+      ${doing.length?head20('正在收集')+'<div class="v-rolegrid">'+doing.map(r=>roleCard20(r)).join('')+'</div>':''}
+      ${head20('旅行支线') }<div class="v-rolegrid">${choices20.map(r=>roleCard20(r)).join('')}</div>`);
+  }
+  function branch20(){
+    show20('branch',`${back20('v-topic','环球旅行','travel')}
+      ${hero20('travel','旅行支线 · 第一天','初到伦敦','手机只剩 5% 的电量，你需要在晚上八点前赶到住处。现在怎么走？','',true)}
+      ${head20('选择你的路线')}<p>不同的选择会遇到不同的人、练习不同的单词。抵达住处后，三条路线汇合。</p>
+      <div class="v-rolegrid">${choices20.map(r=>info20('v-role',r.id,'path',r.icon+' '+r.name.split(' · ')[1],r.steps[0].task,choices20.indexOf(r))).join('')}</div>`);
+  }
+  function extraCards20(list){
+    return `<div class="v-extras">${list.map(x=>`<article class="v-expression">
+      <div class="v-between"><small>${tMap20.get(x.topic).name} · ${x.kind}</small>
+      <button class="v-link" ${tag20('v-pin',x.id)} aria-pressed="${save.journey.pins.includes(x.id)}">${save.journey.pins.includes(x.id)?'✓ 已收藏':'＋ 收藏'}</button></div>
+      <button class="v-say" ${tag20('v-say',x.id)}>${safe20(x.en)} ${ico20('volume',17)}</button> <strong>${safe20(x.cn)}</strong>
+      <p lang="en">${safe20(x.ex)}</p><small>${safe20(x.zh)}</small></article>`).join('')}</div>`;
+  }
+  function phraseList20(all=false){
+    xp20.source=all?'all':'pins';
+    const list=all?EXTRAS20:save.journey.pins.map(k=>extraMap20.get(k));
+    show20('phrase',`${back20('v-review','复习中心')}
+      <div class="v-title"><h1>表达收藏夹</h1>${link20('v-extra-list',all?'只看收藏':'全部表达',all?'':'all')}</div>
+      <div class="v-between"><p>${all?'全部':'已收藏'} ${list.length} 条 · 累计答对过 ${save.journey.practiced.length} 条</p>
+      ${list.length?`<button class="v-soft" ${tag20('v-extra-test',all?'all':'pins')}>开始小测</button>`:''}</div>
+      ${list.length?extraCards20(list):no20('还未收藏表达。'+link20('v-extra-list','浏览全部表达','all'))}`);
+  }
+  function startExtra20(from){
+    const a=from==='all'?EXTRAS20:from==='pins'?save.journey.pins.map(k=>extraMap20.get(k)):EXTRAS20.filter(x=>x.topic===from);
+    if(!a.length)return;
+    Object.assign(xp20,{extras:shuffle(a.slice()).slice(0,10),index:0,score:0,choice:null,source:from});quizExtra20();
+  }
+  function quizExtra20(pick=null){
+    const a=xp20,x=a.extras[a.index],n=a.extras.length;
+    const back=tMap20.has(a.source)?back20('v-topic','返回主题',a.source):back20('v-extra-list','表达收藏夹',a.source==='all'?'all':'');
+    if(!x)return show20('phrase',back+hero20('social','表达小测','答对 '+a.score+' / '+n+' 题','表达练习单独记录，不影响核心词的掌握率。',coverAction20('v-extra-test',a.source,'再练一次'),true));
+    if(pick===null){a.choice=null;a.shuffle=shuffle([x,...shuffle(EXTRAS20.filter(v=>v.id!==x.id)).slice(0,2)])}
+    else if(a.choice!==null)return;
+    else{
+      a.choice=pick;
+      if(a.shuffle[pick]===x){a.score++;addUnique20(save.journey.practiced,x.id);persist()}
+    }
+    show20('phrase',`${back}<section class="v-box v-dialog"><div class="v-between"><b>${x.kind}</b><small>${a.index+1} / ${n}</small></div>
+      ${meter20(pct20(a.index+1,n))}<button class="v-say" ${tag20('v-say',x.id)}>${safe20(x.en)} ${ico20('volume')}</button>
+      <p>${safe20(x.ex)}</p>${a.shuffle.map((v,i)=>`<button class="v-option ${pick===null?'':v===x?'yes':i===pick?'no':''}" ${tag20('v-pick',i)} ${pick===null?'':'disabled'}><i>${'ABC'[i]}</i>${safe20(v.cn)}</button>`).join('')}
+      ${pick===null?'':`<div role="status"><p>${x===a.shuffle[pick]?'答对了':'正确释义 · '+safe20(x.cn)}。${safe20(x.zh)}</p><button class="v-main v-full" data-act="v-exnext">${a.index===n-1?'查看结果':'继续 →'}</button></div>`}</section>`);
+  }
+
+  // 菜单与深层入口共用同一套路由
+  function launch20(mode){
+    const {unit,ticket}=xp20;
+    if(!byUnit20.has(unit))return;
+    const saved=save.sessions.find(s=>s.sceneId===unit&&s.mode===mode);
+    if(saved&&ticket&&saved.ticket&&saved.ticket!==ticket&&!save.journey.done.includes(saved.ticket)){
+      if(!window.confirm('这轮练习正在另一条故事中使用。要保留答题进度并将本轮关联到当前任务吗？原任务可以稍后重练。'))return;
+    }
+    if(mode==='story')startStory(unit,ticket);else startPlay({mode:'scene',sceneId:unit,ticket});
+  }
+  function after20(action,unit){
+    const id=unit.id,j=save.journey,ref=stepMap20.get(quiz.ticket);
+    if(ref){
+      const n=ref.role.steps.findIndex((s,i)=>!j.done.includes(ref.role.id+':'+i));
+      return (n<0?action('v-gallery','领取纪念章', '',true):action('v-step','继续第 '+(n+1)+' 幕',ref.role.id+':'+n,true))+
+        (quiz.mode==='story'?action('scene-start','单词闯关',id):'')+action('v-role','返回故事',ref.role.id);
+    }
+    const t=byUnit20.get(id).topic,scope=match20(id,xp20.scope)?xp20.scope:'all',ids=listed20(t,scope);
+    const next=ids[ids.indexOf(id)+1],story=quiz.mode==='story';
+    return (story?action('scene-start','单词闯关',id,true):'')+
+      (next?action('v-unit','下一关 →',next,!story):action('v-topic','返回主题',t.id,!story))+
+      action(story?'story-start':'result-again',story?'再演一遍':'再练一次',id)+action('v-unit','本关词表',id);
+  }
+  document.addEventListener('input',e=>{
+    if(e.target.id==='find20'){xp20.search=e.target.value;$('topicList20').innerHTML=topicsHtml20()}
+    if(e.target.id==='rolefind20'){xp20.roleSearch=e.target.value;$('roleList20').innerHTML=roleList20()}
+  });
+  function action20(act,el){
+    const id=el.dataset.id||'',a=xp20,j=save.journey;
+    switch(act){
+      case 'v-library':library20('themes');break;
+      case 'v-review':review20();break;
+      case 'v-mine':mine20();break;
+      case 'v-day':rptView14('calendar');cal14Selected=id;$('wq-calendar').innerHTML=calendarHtml();break;
+      case 'v-more':a.sample=a.sample?0:3;renderHome();break;
+      case 'v-roles':a.rg='全部';a.roleSearch='';library20('roles');break;
+      case 'v-tab':library20(id);break;
+      case 'v-scope':a.scope=id;a.group=-1;library20('themes');break;
+      case 'v-group':a.group=Number(id);library20('themes');break;
+      case 'v-plan':
+        if(!Object.hasOwn(scopes20,id))break;
+        save.preferences.scope=id;a.scope=id;
+        persist();library20();toast('每日词库已切换为'+scopes20[id]);break;
+      case 'v-mix':mix20();break;
+      case 'v-alltopics':library20('themes',true);break;
+      case 'v-topic':
+        if(state.page==='records'){a.scope=rpt14.scope;a.search='';a.group=-1;a.scroll=0}
+        if(!listed20(tMap20.get(id),a.scope).length)a.scope='all';
+        topic20(id);break;
+      case 'v-topic-back':topic20(id,true);break;
+      case 'v-unit':lesson20(id);break;
+      case 'v-unit-weak':{
+        const words=SCENE_BY_ID[id].words.filter(w=>save.words[w.en]?.w);
+        if(!words.length)toast('这一关还没有错词');else startPlay({mode:'errors',words});break;
+      }
+      case 'v-launch':launch20(id);break;
+      case 'v-flip':case 'v-next':case 'v-prev':{
+        const u=SCENE_BY_ID[a.unit],n=u.words.length;
+        if(act==='v-flip')a.flip=!a.flip;
+        else{a.card=(a.card+(act==='v-next'?1:-1)+n)%n;a.flip=false}
+        $('deck20').innerHTML=card20(u);break;
+      }
+      case 'v-rgroup':a.rg=id;library20('roles');break;
+      case 'v-role-back':library20('roles');window.scrollTo(0,a.roleScroll||0);break;
+      case 'v-role':role20(id);break;
+      case 'v-step':step20(id);break;
+      case 'v-answer':step20(a.step,Number(id));break;
+      case 'v-prompt':speakUser(stepMap20.get(a.step).step.prompt);break;
+      case 'v-link-unit':lesson20(stepMap20.get(id).step.unit,id);break;
+      case 'v-gallery':gallery20();break;
+      case 'v-branch':branch20();break;
+      case 'v-say':speakUser(extraMap20.get(id).en);break;
+      case 'v-pin':{
+        if(!extraMap20.has(id))break;
+        const pinned=j.pins.includes(id);
+        if(pinned)j.pins=j.pins.filter(k=>k!==id);else j.pins.unshift(id);
+        persist();el.textContent=pinned?'＋ 收藏':'✓ 已收藏';el.setAttribute('aria-pressed',String(!pinned));
+        if(state.page==='phrase'){const y=window.scrollY;phraseList20(a.source==='all');window.scrollTo(0,y)}
+        break;
+      }
+      case 'v-extra-list':phraseList20(id==='all');break;
+      case 'v-extra-test':startExtra20(id);break;
+      case 'v-pick':quizExtra20(Number(id));break;
+      case 'v-exnext':a.index++;quizExtra20();break;
+    }
+  }
+  function navBoot20(){
+    $('nav20').innerHTML=[['home','首页'],['library','词库'],['review','复习'],['mine','我的']].map(([id,label])=>`<button ${tag20(id==='home'?'nav-home':'v-'+id,id)}>${ico20(id,21)}<span>${label}</span></button>`).join('');
+    $('set20').innerHTML=ico20('settings',20);
+  }
+  function hash20(h){
+    if(h==='library')library20('themes');
+    else if(h==='roles')library20('roles');
+    else if(h==='fast')library20('fast');
+    else if(h==='review')review20();
+    else if(h==='mine')mine20();
+    else if(h==='london')branch20();
+    else if(h==='gallery')gallery20();
+    else if(h.startsWith('role=')&&rs20.has(h.slice(5)))role20(h.slice(5));
+    else if(h.startsWith('topic=')&&tMap20.has(h.slice(6)))topic20(h.slice(6));
+    else if(h.startsWith('lesson=')&&byUnit20.has(h.slice(7)))lesson20(h.slice(7));
+    else return false;
+    return true;
+  }
+
 
   function renderLifePage() {
     const sceneCards = SCENES.map(s => {
@@ -10024,7 +11131,7 @@
     }
     const isCurExplicitDef = explicitDef && explicitDef.id === cur.id;
     $('page-book').innerHTML = `
-      <button type="button" class="back-btn" data-act="nav-home">← 返回首页</button>
+      <button type="button" class="back-btn" data-act="v-review">← 返回复习</button>
       ${save.sessions[0] ? `<button type="button" class="back-btn" data-act="resume">继续练习 · ${escapeHtml(sessionSummary(save.sessions[0]).title)}</button>` : ''}
       <div class="book-head">
         <div>
@@ -10376,8 +11483,9 @@
   const spell = { answer: '', tiles: [], slots: [] };
 
   function startPlay(opts) {
-    if(['scene','review','random'].includes(opts.mode) && continueIfSaved(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:'')))return;
+    if(['scene','review','random'].includes(opts.mode) && continueIfSaved(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:''),opts.ticket))return;
     initRound(opts.mode,opts.sceneId || (opts.mode==='review'?quiz.reviewBookId:''));
+    quiz.ticket=opts.ticket||'';
     if(opts.difficulty)quiz.difficulty=opts.difficulty;
     let words, pool, title, color;
     if (opts.mode === 'scene') {
@@ -10430,11 +11538,7 @@
     stopSpeak();
     resetPreloadQueue();
     quiz.phase = 'idle';
-    if (quiz.mode === 'scene') {
-      const u = SCENE_BY_ID[quiz.sceneId];
-      if (u && u.isIelts) { renderSubPage(u.subId); go('sub'); }
-      else { renderScene(quiz.sceneId); go('scene'); }
-    }
+    if (quiz.mode === 'scene') lesson20(quiz.sceneId,quiz.ticket);
     else if (quiz.mode === 'review') { renderBookPage(); go('book'); }
     else { renderHome(); go('home'); }
   }
@@ -10885,18 +11989,7 @@
       `<button type="button" class="btn${primary ? '' : ' ghost'}" data-act="${act}" data-id="${escapeHtml(id)}"${tip ? ' title="' + escapeHtml(tip) + '"' : ''}>${escapeHtml(label)}</button>`;
     const home = action('nav-home', '返回首页');
     const unit = SCENE_BY_ID[quiz.sceneId];
-    if (unit && (quiz.mode === 'story' || quiz.mode === 'scene')) {
-      const story = quiz.mode === 'story';
-      const units = unit.isIelts
-        ? IELTS_BANKS.flatMap(bank => bank.subs.flatMap(sub => sub.chapters.map(ch => ch.unit)))
-        : SCENES;
-      const i = units.findIndex(u => u.id === unit.id);
-      const next = i >= 0 ? units[i+1] : null;
-      const advance = next ? action(story ? 'story-start' : 'scene-start', unit.isIelts ? '下一章 →' : '下一场景 →', next.id, !story, next.name) : '';
-      const back = unit.isIelts ? action('unit-back', '返回章节', unit.id) : action('scene-open', '返回场景', unit.id);
-      if (story) return action('scene-start', '🎯 单词闯关', unit.id, true) + advance + action('story-start', '再演一遍', unit.id) + back;
-      return advance + action('result-again', '再玩一次', unit.id, !next) + back;
-    }
+    if(unit&&['story','scene'].includes(quiz.mode))return after20(action,unit);
     if (quiz.mode === 'review') return action('book-review', '再复习一轮', '', true) + action('nav-book', '返回生词本');
     if (quiz.mode === 'random') return action('random-start', '再来一局', '', true) + home;
     const day = dashboard();
@@ -10977,9 +12070,10 @@
     q: null, fb: null,
   };
 
-  function startStory(sceneId) {
-    if(continueIfSaved('story',sceneId))return;
+  function startStory(sceneId,ticket='') {
+    if(continueIfSaved('story',sceneId,ticket))return;
     initRound('story',sceneId);
+    quiz.ticket=ticket;
     const scene = SCENE_BY_ID[sceneId];
     if (!scene || !scene.story) { toast('这个场景还没有情景对话哦～'); return; }
     const story = scene.story;
@@ -11012,10 +12106,7 @@
     stopSpeak();
     resetPreloadQueue();
     dlg.phase = 'idle';
-    const u = SCENE_BY_ID[dlg.sceneId];
-    if (u && u.isIelts) { renderSubPage(u.subId); go('sub'); return; }
-    renderScene(dlg.sceneId);
-    go('scene');
+    lesson20(dlg.sceneId,quiz.ticket);
   }
 
   function scrollStoryToEnd() {
@@ -11246,6 +12337,7 @@
     ensureAudio();
     if (SILENT_ACTS.indexOf(act) < 0) sfxClick();
 
+    if(act.startsWith('v-')){if(el.disabled)return;suspendRound();action20(act,el);return;}
     if(act.startsWith('cal-')){calendarAction(act,el);return;}
     if(act.startsWith('rpt-')){rptAction14(act,el);return;}
     switch (act) {
@@ -11481,6 +12573,7 @@
         if (window.confirm('确定重置全部学习数据吗？\n进度、生词本和统计数据都会被清空，且无法恢复。')) {
           forgetBackup();
           save = defaultSave();
+          clear20();
           clock14.carry=0;clock14.date='';clock14.dirty=false;
           persist();
           renderHome();
@@ -11585,6 +12678,7 @@
   function routeFromHash() {
     const h = (location.hash || '').replace(/^#/, '');
     if (!h) return false;
+    if(hash20(h))return true;
     if (h === 'reports'||h === 'calendar') { rptView14(h);return true; }
     if (h === 'backup') { renderBackup();go('backup');return true; }
     if (h === 'book') { renderBookPage(); go('book'); return true; }
@@ -11611,6 +12705,7 @@
   // 调试句柄（自动化测试用，不影响游戏逻辑）
   window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg, banks: () => IELTS_BANKS };
 
+  navBoot20();
   updateSoundBtn();
   updateNav();
   if(save.migrated){ save.migrated=false; persist(); }
