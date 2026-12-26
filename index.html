@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V2.0</title>
+<title>词游世界 · WordQuest V2.1</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 <style>
@@ -1196,6 +1196,83 @@
     .v-dialog .v-feedback{margin:8px 0;padding:9px;font-size:13px}
   }
 
+  /* 短对话、专属故事与情境词汇 */
+  .q-frame{max-width:770px;margin:auto}
+  .q-top,.q-speech,.q-audio,.q-phrase,.q-related,.q-dock{display:flex;gap:12px;align-items:center}
+  .q-top{padding:3px 0}
+  .q-thumb{width:108px;height:78px;object-fit:cover;border-radius:16px;flex:none}
+  .q-top h1{font-size:25px;line-height:1.3;margin:4px 0}
+  .v2 p.q-lead,.q-epilogue{background:#eeebff;color:#484282;line-height:1.75;padding:14px 18px;border-radius:15px;margin:15px 0}
+  .q-epilogue{font-size:13px}
+  .q-epilogue .v-meter{margin:8px 0}
+  .q-ending{border-radius:18px;padding:22px;margin:16px 0;background:linear-gradient(115deg,#e1f6ef,#f2f8e9);border:1px solid #cae8e3}
+  .q-ending h2{color:#166b62;font-size:21px;margin-top:5px}
+  .q-ending p,.q-ending small{color:#326362}
+  .q-ending p{font-size:15px;line-height:1.75}
+  .q-related{justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+  .q-resume{margin:14px 0 0}
+  .q-resume .v-row{width:100%}
+  .q-shorts .v-row small{overflow-wrap:anywhere}
+  .q-talk{display:grid;gap:14px}
+  .q-speech{align-items:flex-start}
+  .q-speech>small{color:#5a657f;font-weight:700;min-width:32px;text-align:center;padding-top:18px}
+  .q-speech.q-you{flex-direction:row-reverse}
+  .q-you>small{color:#6153c5}
+  .q-bubble{flex:1;max-width:88%;min-width:0;padding:13px 19px 10px;background:#fff;border-radius:5px 20px 20px 20px;border:1px solid #e8ebf6;box-shadow:var(--shadow)}
+  .q-you .q-bubble{background:#efedff;border-color:#e2defb;border-radius:20px 5px 20px 20px}
+  .q-audio{border:none;justify-content:space-between;line-height:1.5;font-family:inherit;font-size:17px;font-weight:650;color:var(--ink);padding:4px 0;background:none;width:100%;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+  .q-audio svg,.q-phrase svg{flex:none;color:#6853cc}
+  .q-translation{color:#586280;font-size:14px;margin-bottom:5px;line-height:1.6}
+  .q-audio mark,.q-fill mark,.q-gap{color:#533ab5;background:#ede8ff;border-radius:4px;padding:0 2px}
+  .q-you mark{background:#dbd4ff}
+  .q-phrase{flex-wrap:wrap;gap:5px 10px;border-top:1px solid #e0e0f291;margin-top:7px;padding-top:6px;line-height:1.5;color:#525870;font-size:14px}
+  .q-phrase .v-link{font-size:15px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+  .q-phrase .q-save,.v-feedback .q-save{font-size:13px;flex:none;margin-left:auto}
+  .q-save[aria-pressed=true]{color:#187b69}
+  .v-feedback .q-save{display:flex}
+  .q-phrase:first-child{border:0;margin:0;padding-top:0}
+  .q-fill .v-between small{flex:none}
+  .q-fill .v-question{gap:6px}
+  .q-fill .v-option,.q-fill .v-question span{overflow-wrap:anywhere}
+  .q-fill .v-option i{flex:none}
+  .q-chips{margin:15px 0}
+  #page-shelf .v-search{width:100%;max-width:none;display:flex;margin:12px 0}
+  .q-tile>.v-link{text-align:left;justify-content:flex-start;font-size:14px;color:#6e7692;white-space:normal}
+  .q-tile .q-audio{font-size:16px;margin-top:8px}
+  .q-tile .v-soft{margin-top:9px;width:100%}
+  .v2 p.q-help{font-size:13px;margin:14px 0}
+  .q-pager{margin:20px auto}
+  .q-dock{margin-top:14px}
+  #app .q-dock button{margin:0;min-height:47px}
+  .q-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin:18px 0 6px}
+  .q-count{display:inline-flex;align-items:center;gap:5px;border-radius:20px;background:#e8e5ff;color:#5546ae;font-size:13px;padding:5px 10px;font-weight:650}
+  .v-dialog .q-intro{font-size:14px;line-height:1.65;padding:10px 13px;border-radius:12px;color:#534b82;background:#efedff}
+  .q-mini{font-size:13px;color:var(--sub);line-height:1.6}
+  @media(max-width:760px){
+    #page-short,#page-fill{animation:none}
+    #app.v-reading:has(#page-short.active){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+    .q-thumb{width:75px;height:61px;border-radius:13px}
+    .q-top h1{font-size:20px}
+    .q-speech{gap:6px}
+    .q-speech>small{font-size:11px;min-width:23px;padding-top:14px}
+    .q-bubble{max-width:93%;padding:10px 12px 7px}
+    .q-audio{font-size:15px;gap:8px}
+    .q-dock{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 20px #36307513;padding:9px 15px calc(10px + env(safe-area-inset-bottom,0px));z-index:35}
+    .q-phrase .v-link{font-size:14px}
+    .q-phrase .q-save{font-size:12px}
+    .q-translation,.q-phrase,.v-dialog .q-intro{font-size:13px}
+    .q-phrase{gap:1px 7px}
+    .v2 p.q-lead{padding:10px 12px;margin:11px 0;font-size:13px}
+    .v2 .q-chips button{font-size:13px;padding:9px 11px}
+    .q-shorts .v-links{gap:9px}
+    .q-ending{padding:16px}
+  }
+  #core21{scroll-margin-top:86px}
+  .v2 .q-headline{gap:5px 8px}
+  .v2 .q-count{font-size:12px}
+  @media(max-width:370px){.v2 .q-count{font-size:11.5px;padding:5px 6px}.q-headline .v-link{font-size:12px}}
+
+
 </style>
 </head>
 <body>
@@ -1241,6 +1318,10 @@
   <section class="page v2" id="page-mine"></section>
   <section class="page v2" id="page-gallery"></section>
   <section class="page v2" id="page-phrase"></section>
+  <section class="page v2" id="page-short"></section>
+  <section class="page v2" id="page-summary"></section>
+  <section class="page v2" id="page-fill"></section>
+  <section class="page v2" id="page-shelf"></section>
 </main>
 
 <div class="toast" role="status" id="toast"></div>
@@ -8220,10 +8301,10 @@
       clock14.date=day;clock14.carry=span%1000;cursor=cut;
     }
     clock14.start=null;
-    if(now<clock14.until && !document.hidden && (state.page==='play'||state.page==='story')) clock14.start=now;
+    if(now<clock14.until && !document.hidden && ['play','story','fill'].includes(state.page)) clock14.start=now;
   }
   function active14(){
-    if(document.hidden||!['play','story'].includes(state.page))return;
+    if(document.hidden||!['play','story','fill'].includes(state.page))return;
     const now=Date.now();
     accountTime14(now);
     clock14.start=now;clock14.until=now+90000;
@@ -8241,7 +8322,7 @@
   setInterval(()=>{
     if(clock14.start===null)return;
     accountTime14();
-    if(clock14.dirty)checkpoint();
+    if(clock14.dirty){if(state.page==='fill')persist();else checkpoint()}
   },15000);
 
 
@@ -8455,9 +8536,500 @@
   function listed20(t,scope){return t.ids.filter(id=>match20(id,scope))}
   const xp20={tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',card:0,flip:false,sample:0,step:'',picked:null,extras:[],index:0,score:0,choice:null,source:'',shuffle:[],from:'',theme:'',scroll:0};
   function clear20(){
+    reset21();
     Object.assign(xp20,{tab:'themes',scope:'all',group:-1,rg:'全部',search:'',roleSearch:'',unit:'',ticket:'',step:'',picked:null,extras:[],source:'',theme:'',scroll:0});
     quiz.ticket='';
   }
+
+  const STORIES21 = [
+    ["engineer","小栗的第一封信","苏工翻过那张明信片，背面画着一串绕开椅子的爪印。第一排的小观众又补了一枚，正好跨过那条蓝线。"],
+    ["architect","把树荫留给读者","开馆那天，周姨推着童车从公园一路走到窗边。长凳上摊着一本图画书，书里夹着孙女画的第一张阅览室草图。"],
+    ["mechanic","会潜水的木鲸","第二版木鲸换上了细握把和长曲柄。小男孩再来时，只用一只手就能让鲸尾拍起浪花，另一只手忙着给妹妹指齿轮。"],
+    ["electrician","日落后的合唱","周一夜里，老邮局的窗户亮到九点。林叔把团员接齐，特意给你留了第一排的座位，谢幕时还请你上台和大家一起合唱。"],
+    ["creator","拍坏的第一条","一周后，新人发来一段歪歪扭扭的早餐视频。阿岚笑着把它收进观众投稿夹，文件夹的名字就叫「第一条，发了」。"],
+    ["streamer","会跑的纸杯","下次开播，跑过屏幕的第一只纸杯来自上周提问的新人。阿布把它截了下来，和那只真正的纸杯一起放在频道首页。"],
+    ["product","请把名字写全","更新推出后，小夏收到父亲的截图。通话记录里终于完整显示了他给女儿存的名字「在外地做手机的夏小满」。"],
+    ["ai","谁是林工","车门关上前，项目经理发来了演示账号生成的三条待办。两位林工各认领了一条，第三条留给他自己，给助手取个名字。"],
+    ["editor","听见那只车铃","颁奖礼上，字幕刚一亮起，小唐就和前排观众同时转头。那个骑车来的女孩正坐在身旁，手里还握着一顶头盔。"],
+    ["coffee","七点电车前的咖啡","电车铃响时，花店店员把三枚硬币和一朵橙色小花留在窗台。你把花画上价目板，给新品取名「七点差两分」。"],
+    ["chef","园丁的冷汤","第二天，老杜送来新拍的合影。小青正举着满满一碗汤，背面是他给冷汤取的菜名「菜园里的最后一个夏天」。"],
+    ["baker","六片小叶子","收摊时，奶奶翻开旧食谱，发现你和小齐补上了画着六片叶子的新一页。她在下面添了一行小字「下周做十二只」。"],
+    ["waiter","留给她的位置","林爷爷回头吹蜡烛时，半年没见的外孙女从第六个座位站起来。她把那块布餐巾叠成一只小船，悄悄送到了服务台。"],
+    ["deliverycook","没赶上车的牛肉面","次日放晴，陈先生路过店门，进来点了一碗热面。他把行李箱靠在墙边，笑着说今天坐下一趟车，慢慢吃。"],
+    ["doctor","歌谱里的星星","老人把注解夹进歌谱，临走又翻到最后一页。这次她画了一颗空心的星，打算把下次想问的问题都写在旁边。"],
+    ["nurse","二十六号看见了","周二下午，许先生带女儿来到门诊，指着屏幕给她看自己的新号码。蓝色纸条背后多了一幅他亲手画的大厅地图。"],
+    ["dentist","举手就停","预约那天，阿南提早到了。他主动把外套挂好，在坐上牙椅前举起左手，你也举手回应，两个人都笑了。"],
+    ["vet","黄鸭的新朋友","新主人发来下一段视频，两只邻居家的狗轮流把黄鸭送回来。镜头最后，小狗叼着黄鸭，熟门熟路地跑回自己的门口。"],
+    ["reception","织布机停下的半天","周二中午，周岚打来电话，说自己刚好赶上回厂的班车。你把两间诊室的路线添进了预约短信。"],
+    ["teacher","下一站，讲台","第二次展示时，阿禾把车票放进口袋，抬头问大家想在哪站下车。坐在最后一排的孩子也举起了手。"],
+    ["researcher","斜坡上的两道粉笔印","下课前，那位同学按照片上的刻度摆好木球。球停在原来两次落点之间，小谭给上方那道线贴了醒目的箭头。"],
+    ["professor","一张会说家乡话的地图","秋天，你在新生课上点开地图，祖父的声音响了起来。第一排的学生翻开笔记本，认真写下了第一行音标。"],
+    ["advisor","从一片水洼出发","开学后小贝寄来两张地图。第一张画着故乡公园的水洼，第二张是她和新同学一起测绘的校园雨水花园。"],
+    ["founder","晚八点的六份饭","试运营第一晚，最后一张取餐票在八点零七分被扫走。你把六个空饭盒的照片贴在了办公室的白板上。"],
+    ["hr","让恐龙走进展馆","一个月后，林舟和同期入职的木工带来一只折叠长颈鹿。你试着推了推，它轻巧地穿过了面试室的门。"],
+    ["marketing","给左手留个位置","第二场课少摆了两张椅子，每位学员都能把左手伸展开。橱窗最显眼的位置，摆着那只歪嘴杯。"],
+    ["accountant","花架空了，钱去哪了","老板把两份预算夹回饼干盒，暂时只租了车站的周末花摊。月底见面，她已经把收据按日期排好了。"],
+    ["photographer","古桥上响起铜铃","样刊送到桥头，艺人一眼认出自己补过的袖口。他把封面举给船夫看，木偶又向渡船挥了一次手。"],
+    ["director","末班车的第十二张票","十二个人站在自己名字的投影下合了影。散场时已经没有地铁，大家沿着高架桥一路笑着走回了旅馆。"],
+    ["curator","门牌十七号","闭馆时，白墙上多出了三十块绣着门牌号的方布。画家把它们按街巷原来的顺序，一块一块缝在了一起。"],
+    ["dancer","两只飞鸟的距离","灯亮时，两道影子擦肩飞过，袖口的羽毛刚好碰了一下。谢幕后，阿棠把地板上的两段胶带贴进了排练日记。"],
+    ["musician","给毕业生留把椅子","老社长坐进第一排，那把空椅子终于派上了用场。散场后，他在琴盒里留下一枚硬币，给下一届的音乐会。"],
+    ["makeup","雀斑也要上镜","苏叶选定了裁剪后的照片。展览那天，她带着童年照来找你，两张照片并在一起，鼻梁上的雀斑一颗也没少。"],
+    ["stylist","十秒钟的海浪","外套落下，银色流苏在蓝裙边荡开，台下的小观众齐声喊海浪。演完最后一场，三条围巾又完整地回到了戏箱里。"],
+    ["beauty","杏色到底偏不偏粉","最早发来截图的粉丝留言，说终于看懂了两种灯光下的差别。你把那张白纸贴在窗边，留给下次试色。"],
+    ["pilot","飞往一把小雨伞","旅客离机后，乘务长把画送回驾驶舱。终点多了一把红雨伞，旁边还有一座大钟，指针停在三点四十五分。"],
+    ["flight","小提琴赶得上吗","回程登机时，你一眼认出了蓝色琴盒。她赶上了早班机和试演，这次还特意把乐团的录取信放在登机牌旁。"],
+    ["metro","九点前送到月亮","傍晚，他带着孩子坐地铁回家。孩子从纸月亮背后揭下一颗金色贴纸，端端正正贴在地图的换乘站旁。"],
+    ["driver","红盒子里的秘密","六点二十八分，你在侧门停稳。乘客揭开盒盖看了一眼，奶油写的八十岁生日快乐，连最后那颗小爱心都还在。"],
+    ["courier","跨过海的针脚","她跑下楼签完字，拆出一条奶奶亲手缝的裙子。临出院门时，你认出了裙摆上那朵和包裹外层一模一样的小花。"],
+    ["reporter","照片里那抹红","傍晚，钟表店主发来一张照片。积水退去，蓝栏杆映在步道上，照片下方还特意写着拍摄时间和摄影人的名字。"],
+    ["volunteer","比妈妈高的花","夏末的向日葵长得比阿岚还高。她女儿在新海报上画了一把小水壶，旁边歪歪扭扭写着欢迎新邻居来当园丁。"],
+    ["property","六楼的夜曲","月底回访时，五〇二的住户说终于睡得安稳了。前台多了一张午间音乐会的请柬，落款是六楼那对钢琴搭档。"],
+    ["librarian","书签上的半句诗","周五，她站在窗前念完那首诗。散场后，借书台上多了十二张手写书签，每张都留着半句诗，等下一位读者来找。"],
+    ["coach","画在地图上的终点","第四个周末，小齐和女儿一同跑回集合点。孩子在地图上补画了两个人，一大一小，连侧跨步迈出的脚都一样。"],
+    ["runner","一颗星星一本书","新书送到那天，孩子们把号码布上的星星一颗颗贴到书脊上。最后两颗星刚好并排，像你和搭档一同冲线的样子。"],
+    ["esports","蓝桥集合","第二天八点，五个人准时上了语音。辅助队员把护盾亮起的那一帧截了下来，成了战队的第一张全员合照。"],
+    ["ranger","熊猫身后的山","学生寄回了一本画满的图册。扉页上是那串泥脚印，翻过一页，连成片的竹林从熊猫脚下一直铺到了鸟儿栖息的山顶。"],
+    ["weathercaster","一只纸杯的天气预报","晚间节目结束，屏幕上多了一张观众投稿。小女孩画了四季的风车，还给家门口那条街做起了自己的风速记录。"],
+    ["ecoguide","海面和沙滩的两道弧","周日傍晚，阿海从同一个角度拍下第三张照片。潮水线干干净净，只剩一串志愿者的脚印从海边弯回码头。"],
+    ["birdwatcher","图鉴里多了一页春天","孩子把速写夹进旧图鉴，爷爷笑着翻到前一页。那儿也有一只衔着树枝的鸟，署名旁的日期是四十年前。"],
+    ["traveler","从一只纸袋走进山里","沾着玉米粉的手赢了。你把封面印成明信片寄回山里，几天后收到了房东的回信，信封上画着一座小石磨。"],
+    ["author","没有地址的末班信","讨论帖里，姑婆第一次学会了上传照片。那是站台照的另一半，画面边缘的女人正把伞举过一个送信孩子的头顶。"],
+    ["illustrator","橱窗里的诗歌之夜","活动当晚，一位手里还攥着车票的客人推开店门。他说自己在街对面等车，忽然很想知道灯光里的诗写了什么。"],
+    ["kid","给豆豆留一扇门","秋千旁响起了跑调的小狗歌。豆豆摇着尾巴跑过去，两个小朋友同时伸出手，比画起昨天搭的那扇圆门。"],
+    ["primary","苹果派换来的恐龙","奶奶收到一张画着恐龙吃派的卡片。周一的图书角里，借阅登记表的头两个名字恰好是你和同桌。"],
+    ["teen","第二支话筒","第一句唱完，阿宁准时接上和声。谢幕时，你们把写着两个名字的号码牌撕成两半，各自夹进了谱子里。"],
+    ["university","地图的背面","放假前，你们把地图夹进文件袋。正面有第一天的指路箭头，背面写满了值日表、作业草稿和两种颜色的英文单词。"],
+    ["rookie","两扇朝东的窗","回到出租屋，你把第一张工牌放在窗台上。手机里是工作室发来的合照，背后那扇窗也正好朝东。"],
+    ["senior","蓝圈里的日期","回程车上，客户确认收到了纪要。你在团队群里发出最后一页的照片，技术组和销售组同时回了一个蓝色圆圈。"],
+    ["parent","野餐布上的小剧场","外婆家的相框里，五个人和两只木偶挤在一起。照片背面是孩子歪歪扭扭的字，写着“外婆永远坐第一排”。"],
+    ["retired","没有日期的日历","你把石桥合照贴上第一页，给同事寄了张明信片。老搭档问下一站去哪儿，你合上日历，先叫了两碗热面。"]
+  ];
+  const CAREERS21 = [
+    ["engineer","1","左脚慢了半拍","周五要让四足机器人小栗穿过展台送明信片。试走时，左前脚总蹭到地上的蓝线，机械组的苏工带着工具来了。","front paw","前爪","The left front paw keeps catching on the mat.","左前爪总被垫子绊住。","joint angle","关节角度","Can we check the joint angle as it lifts?","能检查一下抬脚时的关节角度吗？","motion sensor","运动传感器","I'll bring the motion sensor over.","我把运动传感器拿过来。"],
+    ["engineer","2","消失的半秒","实验课上，小栗又碰到了蓝线，屏幕上的轨迹却很平滑。助手发现记录里少了半秒，正准备翻出上周的表格。","data logger","数据记录仪","The data logger missed the first step.","数据记录仪漏记了第一步。","sampling rate","采样率","Let's check the sampling rate before we try again.","重试之前先检查一下采样率。","foot clearance","抬脚离地高度","Now we can see the foot clearance drop on the turn.","现在能看到转弯时脚抬得变低了。"],
+    ["engineer","3","临时多出一把椅子","调好转弯时的抬脚高度，周五的展示终于开始。一位观众把椅子挪到了蓝线上，小栗叼着明信片停了下来。","obstacle detection","障碍物检测","Is that obstacle detection at work?","这是障碍物检测功能起作用了吗？","route planning","路线规划","Yes, and the route planning software is looking for a detour.","对，路线规划软件正在寻找绕行路线。","turning radius","转弯半径","That tight turning radius really helps here!","这么小的转弯半径在这里真管用！"],
+    ["engineer","4","蓝线旁的慢镜头","小栗绕过椅子，把明信片送到了第一排。汇报快结束时，苏工指了指投影仪，示意你把前后两次试走都放给大家看。","side view","侧视图","Can you show us the side view?","能让大家看看侧面视角吗？","slow motion","慢动作","Watch the left leg in slow motion.","请用慢动作看左腿。","gait cycle","步态周期","The new gait cycle looks much smoother!","新的步态周期看起来顺畅多了！"],
+    ["architect","1","榕树下的长凳","社区要在旧车棚旁建阅览室。听说窗前的长凳会被搬走，每天带孙女去树下看书的周姨把你叫住了。","reading nook","阅读角","Could we have a reading nook under that tree?","那棵树下能留一个阅读角吗？","site plan","总平面图","Show me where you sit on this site plan.","请在这张总平面图上指一下您常坐的位置。","tree canopy","树冠","Right here, under the tree canopy.","就在这里，树冠下面。"],
+    ["architect","2","午后的那束光","你把长凳留在原处，给它配了一扇面向榕树的大窗。周姨在模型里放了一本迷你图画书，担心午后会晃眼。","direct sunlight","阳光直射","Won't direct sunlight hit the pages?","阳光不会直接照到书页上吗？","roof overhang","屋檐挑出部分","This roof overhang shades the desks at noon.","这段挑出的屋檐能在中午为书桌遮阳。","reading lamp","阅读灯","We may not even need a reading lamp until evening.","或许天黑前都用不着开阅读灯。"],
+    ["architect","3","童车推到门前","评审会上，周姨的孙女沿着模型里的绿道推动玩具童车。车轮卡在门槛前，评审俯身看了看公园那头的入口。","main entrance","主入口","Are there steps at the main entrance?","主入口有台阶吗？","step-free access","无台阶通行","The revised plan provides step-free access from the park.","修改后的方案可以从公园一路无台阶通行。","floor plan","平面图","I see the bench on the floor plan too.","我在平面图上还看到了那张长凳。"],
+    ["mechanic","1","图纸里少了一颗齿","科技馆想让孩子们摇动手柄，看一只木鲸跃出海面。同事阿乐打开你的模型时，一只齿轮变成了光滑的圆盘。","assembly file","装配文件","Did you send the whole assembly file?","你发的是完整的装配文件吗？","missing part","缺失的零件","I found the missing part in the old folder.","我在旧文件夹里找到了缺失的零件。","spur gear","直齿圆柱齿轮","Good, the spur gear is back in place.","好了，直齿圆柱齿轮回到原位了。"],
+    ["mechanic","2","鲸尾卡住了","装配图恢复后，木鲸却在最高处卡住。阿乐戴上头显，你让他慢慢转动虚拟模型，仔细看鲸尾下面那根杆。","connecting rod","连杆","The connecting rod hits the base here.","连杆在这里碰到了底座。","mounting hole","安装孔","Let's move the mounting hole up a little.","把安装孔往上挪一点试试。","full rotation","完整转动一圈","Now the handle makes a full rotation!","现在手柄能转完一整圈了！"],
+    ["mechanic","3","第一位小船长","展览开门后，一个小男孩反复摇动手柄，还蹲下来数齿轮。得知暂时买不到木鲸，他想把自己的意见画给你看。","hand crank","手摇曲柄","Could you make the hand crank longer?","能把手摇曲柄做得再长一点吗？","grip diameter","握把直径","Would a smaller grip diameter help too?","把握把直径也缩小一点会好用些吗？","scale model","比例模型","Yes, like the one on that scale model.","会的，就像那个比例模型上的一样。"],
+    ["electrician","1","屋顶上的空白","老邮局改成社区活动中心，屋顶准备发电。居民林叔带来一张航拍照，想知道设计图里为何留出一片空白。","solar array","太阳能电池板阵列","Why does the solar array stop here?","为什么太阳能电池板阵列只铺到这里？","shaded area","阴影区","The clock tower creates this shaded area.","这片阴影区是钟楼投下的影子。","roof space","屋顶空间","So the rest of the roof space gets more sun.","原来其余屋顶空间能晒到更多太阳。"],
+    ["electrician","2","排练到日落以后","林叔的合唱团每周排练到晚上九点。看到大厅里发电曲线随日落降到了零，他担心以后要摸黑唱最后一首歌。","power supply","供电","What happens to our power supply after dark?","天黑以后我们怎么供电呢？","utility grid","公共电网","We draw power from the utility grid at night.","我们夜里从公共电网取电。","energy meter","电能表","Can we see that on the energy meter?","能在电能表上看到这部分用电吗？"],
+    ["electrician","3","邮车也要充电","昔日停邮车的院子划出了两个充电位。林叔赶来问开放日期，原来他想开电动车接腿脚不便的团员来排练。","charging bay","充电车位","Can I reserve a charging bay for rehearsal nights?","排练的晚上我能预约充电车位吗？","booking system","预约系统","The booking system shows both spaces a week ahead.","预约系统能提前一周显示两个车位的情况。","charging session","一次充电","Great, I'll book a charging session for Monday evening.","太好了，我预约周一晚上的充电时段。"],
+    ["creator","1","一张歪斜的桌子","搭档阿岚第一次拍早餐教程，回放里整张桌子都歪了。她想删掉那几秒，你觉得这正好能做第一期的开头。","opening clip","开场片段","Should we keep that crooked opening clip?","那个歪斜的开场片段要留着吗？","grid lines","取景网格线","Yes, then I'll show how to turn on the grid lines.","留着，然后我示范怎么打开取景网格线。","camera angle","拍摄角度","We can fix the camera angle on screen!","我们可以当着观众的面把拍摄角度调正！"],
+    ["creator","2","合照里的门牌","纠正镜头的小教程剪好了，阿岚发现封面合照里露出了自家门牌。你把准备发布的手机递给她，等她决定。","cover photo","封面照片","I like the cover photo, except for my address.","我喜欢这张封面照片，就是上面露出了我家地址。","crop tool","裁剪工具","I'll use the crop tool to cut that part out.","我会用裁剪工具把那部分裁掉。","final preview","最终预览","The final preview looks good to me. Go ahead!","最终预览看起来不错，发吧！"],
+    ["creator","3","桌面支架的邀请","视频下有人问，一个人怎么拍出平稳的画面。第二天，一家支架品牌找上门，你想保留每期从失误讲起的习惯。","product demo","产品演示","We'd love a quick product demo of our new stand.","我们希望你简短演示一下我们的新支架。","sponsored post","赞助帖","Can I show a failed take in a sponsored post?","我可以在赞助帖里放一段拍坏的镜头吗？","creative brief","创意简报","Absolutely, I'll add that to the creative brief.","当然，我会把这一点写进创意简报。"],
+    ["creator","4","把失误留在片头","第二期上线，阿岚不小心碰倒支架的镜头收到许多笑脸。一个新人却留言说，自己连第一条片子都不敢发。","comment section","评论区","What gave you the courage to share your work? Was it the comment section?","是什么让你有勇气分享作品的？是评论区吗？","first take","第一次试拍","Someone told me my first take made them brave enough to try.","有人告诉我，我的第一次试拍让他们有勇气试试。","video reply","视频回复","I'll send a video reply with my own blooper!","我要发一条视频回复，给大家看我自己的失误镜头！"],
+    ["streamer","1","最后一局的纸杯","今晚是你第一次独立解说决赛。调试设备时，你碰翻了桌上的空纸杯，麦克风里响起一串很像马蹄的声音。","sound check","试音","Was that galloping part of the sound check?","刚才那阵马蹄声也是试音的一部分吗？","desk mic","桌面麦克风","My desk mic picked up a paper cup rolling away.","桌面麦克风录到了一个纸杯滚走的声音。","live commentary","直播解说","Please keep that sound for the live commentary!","直播解说时请一定保留这个音效！"],
+    ["streamer","2","冲线前的马蹄声","冠军在终点前反超，弹幕里全是纸杯图案。最先听见试音的观众阿布看见新人发问，赶紧提醒你还有人没听过这段。","chat replay","聊天回放","The chat replay starts too late for that bit.","聊天回放开始得太晚，没录到那一段。","highlight clip","精彩片段","I'll play the highlight clip with the cup sound.","我来放带纸杯音效的精彩片段。","custom emote","自定义表情","Now everyone knows why we need a custom emote!","现在大家都知道为什么我们需要一个自定义表情了！"],
+    ["streamer","3","纸杯回来那天","阿布画好长着四条腿的纸杯，准备在下次直播送给大家。赛后消息刷得太快，开播通知几秒就被顶走了。","channel moderator","频道管理员","Should I ask the channel moderator to pin it?","要我请频道管理员把它置顶吗？","stream schedule","直播日程","Yes, please include the stream schedule for next week.","好，请把下周的直播日程也放进去。","countdown timer","倒计时器","I'll add a countdown timer for the big reveal.","我会给揭晓环节加一个倒计时器。"],
+    ["product","1","爸妈能看清的屏幕","为长辈设计的新手机快上市了。测试员小夏发现大字号会把来电人的名字挤出屏幕，团队还没敲定发布日。","release window","发布时间段","Is our release window still the first week of May?","我们还打算在五月第一周发布吗？","usability test","可用性测试","Let's run one more usability test with larger text first.","我们先用大字号再做一次可用性测试吧。","launch checklist","发布检查清单","I'll put long names on the launch checklist.","我会把长姓名显示列入发布检查清单。"],
+    ["product","2","一通特别长的来电","小夏连夜把来电姓名改成了两行显示。发布会上，有记者想用自己通讯录里长达十几个字的联系人名称试一试。","incoming call","来电","Can we simulate an incoming call from this contact?","可以模拟这个联系人打来的电话吗？","font size","字号","Sure, set the font size to the largest option.","当然，请把字号调到最大。","display name","显示名称","I can read the whole display name now.","现在我能看清完整的显示名称了。"],
+    ["product","3","用户来信里的第二行","发售第三天，收件箱里出现几十张截屏。来电界面已经没问题，用户却说看未接来电时仍然很难找到家人。","support ticket","客服工单","Nearly every support ticket mentions missed calls.","几乎每张客服工单都提到未接来电。","call history","通话记录","Can we reproduce the issue in the call history?","能在通话记录里复现这个问题吗？","text wrapping","文字自动换行","Yes, text wrapping is still off there.","能，那里的文字自动换行还没启用。"],
+    ["ai","1","同名的两位林工","远程团队常把任务分错给两位姓林的同事。你设计了一场模拟会议，准备用会议助手区分两位发言人的分工。","shared screen","共享屏幕","I can see the meeting notes on the shared screen.","我能看到共享屏幕上的会议记录。","speaker labels","发言人标签","Can you read both speaker labels clearly?","两位发言人的标签都能看清吗？","full name","全名","Yes, each label shows a full name now.","能，现在每个标签都显示了全名。"],
+    ["ai","2","三条就够了","模拟会议结束，两位林工分别领到设计和测试任务。项目经理马上要赶火车，只来得及扫一眼手机上的摘要。","action item","待办事项","Should each bullet cover one action item?","每个要点写一件待办事项吗？","task owner","任务负责人","Yes, put the task owner at the start of each line.","对，把任务负责人放在每一行开头。","due date","截止日期","Done. I've added the due date beside each name.","整理好了。每个名字旁都标明了截止日期。"],
+    ["ai","3","过于眼熟的名字","项目经理忽然认出了摘要里的一家公司，担心客户信息投上了屏幕。你打开事先准备好的演示文件夹。","sample data","样例数据","Where did you get the sample data?","你从哪里拿到这些样例数据的？","mock meeting","模拟会议","We wrote a script for a mock meeting.","我们给一场模拟会议写了剧本。","demo account","演示账号","Could I try that script with a demo account?","我能用演示账号试试那个剧本吗？"],
+    ["editor","1","红毯尽头的一声铃","电影节要在颁奖礼前播放一条短片。首映礼素材里，一个骑车赶来的女孩按响车铃，红毯两侧的观众纷纷回头。","wide shot","远景镜头","Should we start with a wide shot of the crowd?","要从人群的远景镜头开始吗？","close-up","特写镜头","Yes, then cut to a close-up of the bell.","对，然后切到车铃的特写镜头。","reaction shot","反应镜头","I found a great reaction shot of the front row.","我找到了一段很棒的前排观众反应镜头。"],
+    ["editor","2","静音时谁在回头","试映时，听障志愿者小唐问，大家为什么突然转身。你关掉声音重看了一遍，发现画面里只露出了半个车把。","sound cue","声音提示","The turn makes no sense without that sound cue.","少了那声提示，转身的动作就看不懂了。","caption track","字幕轨道","I'll add the bell to the caption track.","我会把铃声说明加到字幕轨道里。","time code","时间码","Here's the exact time code for the first ring.","这是第一声铃响的准确时间码。"],
+    ["editor","3","银幕前的最后一遍","离颁奖礼还有九十分钟，放映员发现导出的版本没带上声音说明。小唐赶到机房，准备陪你看完最后一遍。","export settings","导出设置","Did you check the export settings?","你检查导出设置了吗？","open captions","固定显示的字幕","Yes, this version has open captions.","检查了，这一版带有固定显示的字幕。","final cut","最终剪辑版","The bell shows up perfectly in the final cut.","最终剪辑版里的铃声提示出现得恰到好处。"],
+    ["coffee","1","赶车的人","你在电车站旁看中一间旧报刊亭。每天七点，几十位乘客从窗前匆匆走过，房东担心屋里连张桌子也摆不下。","service window","售卖窗口","Is one service window enough?","一个售卖窗口够用吗？","pickup counter","取餐台","I'll add a pickup counter on the side.","我会在侧面加一个取餐台。","morning rush","早高峰","That should keep the line moving during the morning rush.","这样早高峰排队也能快些。"],
+    ["coffee","2","三枚硬币","试营业那天，一位赶车的花店店员翻遍口袋才凑够零钱。搭档建议把招牌咖啡改成整数定价，顺便再算一遍成本。","unit cost","单位成本","Does the unit cost include the cup?","单位成本里含杯子吗？","paper sleeve","纸杯套","Yes, even the paper sleeve is in there.","含，连纸杯套也算进去了。","price board","价目板","I'll write three dollars on the price board.","我把三美元写到价目板上。"],
+    ["coffee","3","周五七点的约定","周五早上，烘豆师请你去尝一款带橙香的新豆。你得赶在第一班电车来前交接好钥匙，请搭档先开店。","opening shift","开店早班","What do I need for the opening shift?","开店早班需要准备什么？","grind size","研磨粗细","Check the grind size before the first order.","接第一单前先检查研磨粗细。","test shot","试萃的一份浓缩咖啡","I'll pull a test shot at half past six.","我会在六点半试萃一份浓缩咖啡。"],
+    ["coffee","4","第一杯橙香","七点差两分，你拎着新豆赶回店里。花店店员正好掏出三枚硬币，闻到一丝像橘子皮一样清新的香气。","house blend","店内招牌拼配咖啡","Is this your usual house blend?","这是你们平常的招牌拼配咖啡吗？","single-origin coffee","单一产地咖啡","Today we're using a single-origin coffee with hints of orange.","今天我们用的是带淡淡橙香的单一产地咖啡。","milk foam","奶泡","I can smell the orange through the milk foam!","隔着奶泡都能闻见橙香！"],
+    ["chef","1","最后一筐红番茄","退休聚会上，园丁老杜想请同事尝尝自己种的番茄。你赶到菜市，他的摊位上还摆着一筐刚摘下的果子。","vine-ripened tomatoes","藤上自然成熟的番茄","Are these vine-ripened tomatoes for the party?","这些藤上自然成熟的番茄是聚会用的吗？","cold soup","冷汤","Yes, I'm making a cold soup for everyone.","对，我要给大家做一道冷汤。","fresh basil","新鲜罗勒","Take some fresh basil from my garden too.","也带些我园子里的新鲜罗勒吧。"],
+    ["chef","2","空着的汤碗","老杜递来一张从前的聚餐照，照片里的客人小青面前只有一只空碗。这次她特意来厨房问汤里有没有奶油。","dairy products","乳制品","So there are no dairy products in the soup?","那汤里没有乳制品吧？","oat cream","燕麦奶油","That's right, I used oat cream instead.","对，我换成了燕麦奶油。","basil oil","罗勒油","I love the swirl of basil oil on top.","我好喜欢表面这一圈罗勒油。"],
+    ["chef","3","再留一碗","小青喝完第二碗才知道，老杜正忙着给大家合影，自己还没坐下来吃饭。她端着剩下的汤来找你帮忙。","tight-fitting lid","密封严实的盖子","Does the container have a tight-fitting lid?","这个打包盒的盖子盖得紧吗？","soup container","汤盒","Yes, I'll put his name on the soup container.","紧的，我把他的名字写在汤盒上。","recipe card","食谱卡片","Could we tuck a recipe card in the bag too?","还能在袋里放一张食谱卡片吗？"],
+    ["baker","1","没写下来的花纹","奶奶打算把早市的摊位交给你。她的旧食谱写了面粉和苹果的分量，唯独没写派皮上那片小叶子是怎么做的。","pie crust","派皮","Can you roll out the pie crust first?","能先把派皮擀开吗？","pastry cutter","面点切模","Do I use this pastry cutter for the leaves?","要用这个面点切模做叶子吗？","dough scraps","边角面团","Yes, cut them from the dough scraps.","对，用边角面团切出叶子。"],
+    ["baker","2","第六片叶子","凌晨四点，学徒小齐发现早市的摊位只放得下六只小派。你们打算把奶奶的大派缩小，每只仍留一片叶子。","kitchen scale","厨房秤","Should I weigh each piece on the kitchen scale?","每一块都要用厨房秤称吗？","pie tin","派盘","Yes, we want the same amount in each pie tin.","对，每个派盘里的分量要一样。","apple filling","苹果馅","There's just enough apple filling for six.","苹果馅刚好够做六只。"],
+    ["baker","3","循着香气来的客人","早市刚开，一位挎篮子的阿姨就循着香气走来。她认出了奶奶的招牌，却没见过这六只小小的苹果派。","cooling rack","晾凉架","Are those little ones on the cooling rack yours?","晾凉架上的小派是你们做的吗？","egg wash","刷面蛋液","Yes, the egg wash gives each leaf that shine.","是的，刷面蛋液让每片叶子都这么亮。","golden crust","金黄的酥皮","I'd know that golden crust anywhere!","那层金黄的酥皮我一眼就认得！"],
+    ["waiter","1","靠窗的第六个座位","第一次独立值晚班，你接到一桌生日预订。来电者特别交代第六个座位要朝向门口，迎宾台前已经来了五个人。","guest list","宾客名单","Is the surname Lin on your guest list?","你们的宾客名单上有姓林的吗？","window table","靠窗餐桌","Yes, your window table is ready.","有，您预订的靠窗餐桌已经准备好了。","extra chair","额外的椅子","Please leave that extra chair facing the door.","请让那把多出来的椅子朝着门口。"],
+    ["waiter","2","少了一把叉子","客人陆续落座，寿星林爷爷发现餐具少了一件。你拿着干净的托盘走近，听见他问今年谁会坐在空位上。","salad fork","沙拉叉","Could I have a salad fork too?","也能给我拿一把沙拉叉吗？","place setting","一套餐具","Of course, I'll check each place setting again.","当然，我再检查一遍每套餐具。","cloth napkin","布餐巾","There's a cloth napkin on the empty chair.","空椅子上有一块布餐巾。"],
+    ["waiter","3","灯光暗下之前","第五道菜已经撤下，后厨推来了生日蛋糕。门外终于出现一个拖着行李箱的身影，你向同事比了个稍等的手势。","dessert trolley","甜点推车","Where should I park the dessert trolley?","我把甜点推车停在哪儿？","service station","餐厅服务工作台","Leave it by the service station until she sits down.","先放在服务工作台旁边，等她坐下。","birthday candles","生日蜡烛","She's seated. I'll light the birthday candles now.","她坐下了，我现在去点生日蜡烛。"],
+    ["deliverycook","1","雨夜的同名订单","暴雨突至，店里连续接到两份署名陈先生的牛肉面订单。电话里传来车站广播声，你得先弄清是哪一份迟到了。","order confirmation","订单确认信息","The order confirmation says 418.","订单确认信息上写的是四一八号。","delivery address","配送地址","Is the delivery address the east entrance of the station?","配送地址是车站东口吗？","pickup point","取餐地点","Yes, I'm at the pickup point by the clock.","对，我就在钟旁边的取餐点。"],
+    ["deliverycook","2","末班车的广播","四一八号的骑手还在桥那头避雨，陈先生的末班车却快到站了。你重新接起电话，决定把最新情况说清楚。","estimated arrival","预计到达时间","What's the estimated arrival time now?","现在预计几点能送到？","delivery window","预计送达时段","We've missed the delivery window, and I can't give an exact time yet.","已经错过预计送达时段，我暂时说不准具体时间。","order cancellation","取消订单","Could you help me with an order cancellation?","能帮我取消这笔订单吗？"],
+    ["deliverycook","3","一张电子回执","陈先生已经坐上车，手机信号时断时续。你跟骑手确认配送终止，又查了一遍后台，客户正等着退款申请的消息。","refund status","退款状态","Where can I check the refund status?","我能在哪里查看退款状态？","order details","订单详情","Open the order details and tap the refund tab.","打开订单详情，点一下退款标签。","reference number","业务参考编号","Got it, I can see the reference number now.","找到了，我现在能看到业务参考编号了。"],
+    ["doctor","1","歌谱背面的几行字","第一位来诊的老人把一本合唱谱放在桌上，开口时声音很轻。你留意到她把一周的变化都记在了谱子背面。","hoarse voice","嘶哑的嗓音","I've had a hoarse voice since our last rehearsal.","上次排练后我的嗓音就嘶哑了。","symptom diary","症状日记","May I look at the symptom diary you've kept?","能让我看看您记的症状日记吗？","voice changes","声音变化","I marked the voice changes with little stars.","我用小星星标出了声音变化。"],
+    ["doctor","2","星星从哪天开始","老人指着星期五画下的第一颗星，补充说喉咙也疼。你发现星星标的是声音的变化，还得单独核对疼痛的时间。","sore throat","咽喉疼痛","The sore throat started on Sunday, two days later.","喉咙是两天后的周日开始疼的。","medical history","病史","I'll record those dates separately in your medical history.","我会在您的病史里把这两个日期分开记。","throat discomfort","咽喉不适","I also noted when the throat discomfort got worse.","我还记下了咽喉不适加重的时间。"],
+    ["doctor","3","把报告读给她听","复诊时，老人又带来了那本歌谱。报告上有一行被红笔圈了起来，她把眼镜换了两副，还是没弄懂那几个字。","test results","检查结果","What do the letters beside my test results mean?","检查结果旁边的字母是什么意思？","medical terms","医学术语","Let's go through those medical terms together.","我们一起来看看这些医学术语吧。","printed copy","纸质副本","Could I take a printed copy with your notes?","我能带走一份有您注解的纸质副本吗？"],
+    ["nurse","1","蓝色的小纸条","新来的患者许先生第一次独自到这家门诊。他听不清大厅广播，把写着姓名的蓝色纸条递给你，想找个能看到叫号屏的位置。","queue number","排队号码","Which one is my queue number?","哪一个是我的排队号码？","display board","叫号显示屏","Look for 26 on the display board above the door.","请留意门上方的叫号显示屏，等二十六号。","consultation room","诊室","I can see the consultation room from here too.","从这里也能看见诊室。"],
+    ["nurse","2","两座相似的柜台","检查结束，许先生拿着蓝色纸条回到大厅。两座柜台的标牌颜色很像，他站在分岔口，想确认取报告的地方。","registration desk","挂号台","Is that the registration desk on the left?","左边那个是挂号台吗？","report collection","报告领取","Yes, the counter on the right is for report collection.","是的，右边的柜台负责报告领取。","collection slip","领取凭条","I'll keep my collection slip handy.","我会把领取凭条放在顺手的位置。"],
+    ["nurse","3","周二的两点钟","报告顺利拿到了，许先生想在女儿休息的那天回来复诊。他翻到纸条背面，上午一栏已经写满了公交换乘时间。","follow-up visit","复诊","Can my daughter come to the follow-up visit?","我女儿能陪我来复诊吗？","appointment card","预约卡","Of course, I'll write the time on your appointment card.","当然，我把时间写在您的预约卡上。","text reminder","短信提醒","Could I get a text reminder as well?","我还可以收到短信提醒吗？"],
+    ["dentist","1","椅背还没放下","初诊的阿南一进门就盯着器械托盘。他把外套紧紧抱在胸前，你把牙椅留在直立的位置，先听他说说顾虑。","dental drill","牙钻","It's the sound of the dental drill.","我怕的是牙钻的声音。","dental mirror","口腔镜","Would you like to see the dental mirror first?","你愿意先看看口腔镜吗？","dental chair","牙椅","Yes, while the dental chair is still upright, please.","好，请先让牙椅保持直立。"],
+    ["dentist","2","约好一个手势","阿南看过小镜子，愿意让你检查了。他说吃饭时有颗牙会疼，却怕张开嘴后没办法告诉你具体位置。","back tooth","后牙","It's a back tooth on the left.","是左侧的一颗后牙。","upper jaw","上颌","Is it in your upper jaw?","在上颌吗？","hand signal","手势信号","Yes. Can we agree on a hand signal for a break?","是的，我们能约个暂停的手势吗？"],
+    ["dentist","3","下一次也这样","检查时阿南举过两次手，你们每次都停下来休息。临走他问，能否把下次的安排提前一天发给他，好做些准备。","email reminder","邮件提醒","Can the email reminder include the time?","邮件提醒里可以写上时间吗？","visit notes","就诊记录","Yes, I'll also put our signal in your visit notes.","可以，我还会把我们的手势写进就诊记录。","next appointment","下次预约","That makes me feel better about my next appointment.","这样我对下次预约就放心多了。"],
+    ["vet","1","站牌下的小狗","救助员抱来一只湿漉漉的小狗，项圈上只有一枚磨花的铜牌。你想先把发现地点写进接收记录，方便寻找原主人。","bus shelter","公交候车亭","He was under the bus shelter near the canal.","它在运河旁的公交候车亭下面。","intake form","接收登记表","I'll put that location on his intake form.","我会把这个位置写进它的接收登记表。","identification tag","身份牌","I brought the identification tag from his collar too.","我还带来了它项圈上的身份牌。"],
+    ["vet","2","早餐后的固定路线","寻主公告一直没有回音，小狗终于被住在运河边的一家人领养。第一次回访时，新主人带来一段早餐后拍的视频。","morning walk","早晨散步","He grabs his lead for his morning walk.","它叼起牵引绳要出去晨间散步。","daily routine","日常作息","Is that part of his daily routine now?","这已经成了它日常作息的一部分吗？","favourite toy","最喜欢的玩具","Yes, and he always takes his favourite toy along.","是的，它还总是带上最喜欢的玩具。"],
+    ["vet","3","一只黄鸭的去向","又过了一个月，新主人说小狗的玩具黄鸭总在散步后失踪。他给你看了一张照片，里面还有楼上养的两只狗。","play session","玩耍时段","They have a play session in the courtyard every day.","它们每天都在院子里一起玩一阵。","body language","肢体语言","What do you notice about his body language?","你观察到它有什么肢体语言？","play bow","邀玩鞠躬","He does a play bow and drops the duck at their feet.","它压低前身邀请玩耍，把黄鸭放在它们脚边。"],
+    ["reception","1","铅笔圈出的周三","织布厂的排班表贴出来了。周岚终于请到周三一天假，来电时车间铃声刚响，你得赶在她回岗前确认时间。","morning slot","上午的预约时段","Is there a morning slot left?","上午还有可约的时段吗？","provisional booking","暂定预约","I can make a provisional booking for nine.","我可以先帮您暂约九点。","confirmation text","确认短信","Could you send a confirmation text before my shift starts?","能在我上班前发条确认短信吗？"],
+    ["reception","2","突然调换的班次","周一傍晚，同事要陪孩子入学，周岚答应周三替她值班。你刚打开周二的预约表，就看见一个空位闪了出来。","short notice","临时通知","Sorry to change it at such short notice.","很抱歉这么临时才通知您改时间。","last-minute cancellation","临时取消的预约","A last-minute cancellation just freed up Tuesday at ten.","刚有人临时取消，周二十点空出来了。","original appointment","原预约","Could you cancel my original appointment once that's confirmed?","新时间确认后，能帮我取消原预约吗？"],
+    ["reception","3","上班前的最后一站","周岚还想约一次视力检查，可午后就要回厂。你展开两层楼的诊室分布图，试着把两项检查排在同一层。","eye clinic","眼科门诊","Does the eye clinic take bookings for the same day?","眼科门诊能约当天的检查吗？","back-to-back appointments","连续安排的预约","I can book back-to-back appointments on the second floor.","我可以把两项检查接连安排在二楼。","check-in desk","登记服务台","Great, is there just one check-in desk for both?","太好了，两项检查都在同一个服务台登记吗？"],
+    ["teacher","1","藏在书包里的火车","第一堂英语课，别的学生已经举起手，阿禾还低头描着一辆蒸汽火车。你把粉笔递给他，邀他用一句话开场。","class icebreaker","课堂破冰活动","Can I use my drawing for the class icebreaker?","课堂破冰活动时我能用自己的画吗？","sentence starter","起句提示","Try using “I love” as your sentence starter.","试试用“I love”来开头。","model sentence","示范句","Could my line about trains be our model sentence?","我写的那句关于火车的话能当示范句吗？"],
+    ["teacher","2","车票大小的卡片","周五轮到阿禾做展示。他写了满满两页火车发展史，读到第三行就会串行。你们把旧车票剪成三张小卡片。","key words","关键词","Can I put just the key words on each ticket?","每张车票上可以只写关键词吗？","visual aid","视觉教具","Yes, and use your drawing as a visual aid.","可以，再用那幅画辅助讲解。","practice run","试讲","Could we do a practice run before lunch?","午饭前我们能试讲一遍吗？"],
+    ["teacher","3","分数旁边的铅笔字","阿禾在掌声中走下讲台，拿到评分表却立刻皱起眉头。等其他人离开教室，你拿出试讲和正式展示的两份记录。","marking criteria","评分标准","Which part of the marking criteria did I miss?","评分标准里我哪一项没做到？","eye contact","目光交流","You spoke clearly, but work on eye contact next time.","你讲得很清楚，下次多注意目光交流。","peer feedback","同伴反馈","Could I ask for peer feedback on that next week?","下周我能请同学就这一点给些意见吗？"],
+    ["researcher","1","滚得太远的木球","物理课上，同一颗木球两次滚出的距离相差甚远。搭档小谭准备换球，你却看见斜坡上有两道模糊的粉笔印。","release point","释放点","Which chalk line was our release point?","哪道粉笔线是我们的释放点？","repeat trial","重复试验","Let's use the top line for the repeat trial.","重复试验时我们用上面那条线吧。","ramp angle","斜坡角度","I'll keep the ramp angle the same.","我会保持斜坡角度不变。"],
+    ["researcher","2","一百二十还是一点二","小谭这次写下了一点二，旁边一组却报出一百二十。两颗木球明明停在一起，你让大家拿着自己的尺子围过来。","raw data","原始数据","Should I change the raw data to match theirs?","我要把原始数据改得跟他们一样吗？","unit of measurement","计量单位","No, just label each unit of measurement clearly.","不用，把每个计量单位标清楚就好。","conversion factor","换算系数","So our conversion factor from metres to centimetres is a hundred.","那从米换算成厘米的系数就是一百。"],
+    ["researcher","3","能重现的那条线","展示课到了，你把两次从上方刻度释放木球的记录贴到黑板上。一位迟到的同学想照着图表自己再试一遍。","paired bar chart","分组双柱图","Will a paired bar chart show the difference?","用双柱图能看出差异吗？","axis label","坐标轴标签","Yes, let's add centimetres to the axis label.","可以，我们把厘米写进坐标轴标签里。","experimental setup","实验装置","I'll add a photo of the experimental setup too.","我还要附上一张实验装置的照片。"],
+    ["professor","1","没修过的那门课","阿真拿着祖父的旧录音来选方言研究课，想听懂其中几句乡音。你翻开课程手册，指给她看先修课那一栏。","entry requirements","修读条件","Do the entry requirements include phonetics?","修这门课要求学过语音学吗？","introductory module","入门课程单元","Yes, take the introductory module this autumn.","是的，今年秋天先修这门入门课吧。","course outline","课程大纲","I'll read the course outline before I register.","我会先读课程大纲再报名。"],
+    ["professor","2","山村来的邀请函","两年后，阿真已经能给旧录音逐句标音。家乡的口述史项目正在招实习生，她带着一摞标注稿来敲你的门。","application deadline","申请截止时间","The application deadline is next Friday.","申请下周五截止。","writing sample","写作样本","Send me your best writing sample by Monday.","周一前把你最满意的写作样本发给我吧。","reference form","推荐表","I'll attach the reference form as well.","我也会把推荐表附上。"],
+    ["professor","3","毕业袍里的耳机","毕业礼后，阿真从袍子口袋里掏出耳机。她把祖父的录音做成了有注释的有声地图，今天想请你第一个试听。","final dissertation","毕业论文","The map grew out of my final dissertation.","这张地图是从我的毕业论文发展而来的。","university archives","大学档案馆","Would you share it with the university archives?","你愿意把它分享给大学档案馆吗？","consent forms","授权同意书","Yes, once I've collected all the consent forms.","愿意，等我收齐所有人的授权同意书就行。"],
+    ["advisor","1","地图上密密的圆圈","小贝把二十座城市圈进了留学地图，却迟迟选不出学校。聊天时她说起家门口那座一下雨就积水的公园。","urban planning","城市规划","I'd like to study urban planning.","我想学城市规划。","course catalogue","课程目录","Let's check the course catalogue for design studios.","我们翻翻课程目录，找找设计实践课。","field placement","实地实习","I'd love a field placement with a local council.","我很希望能去当地市政部门实习。"],
+    ["advisor","2","删掉第一句话","申请文书开头写着一串学校排名。你请小贝先合上电脑，讲讲她第一次拿着卷尺去量公园水洼的那个下午。","opening paragraph","开篇段落","Could I describe the park in my opening paragraph?","开篇那段可以写公园吗？","research interests","研究兴趣","Yes, show how it shaped your research interests.","可以，写清它如何影响了你的研究兴趣。","word limit","字数限制","I'll cut the rankings to stay within the word limit.","我会删掉排名那段，免得超出字数限制。"],
+    ["advisor","3","清单上空着的一格","录取通知到了。出发前一天，小贝摊开两个行李箱，手绘的积水地图已经装好，宿舍报到那一栏却还没打勾。","arrival window","抵达时段","Where can I find my arrival window?","在哪里能查到我预定的抵达时段？","housing portal","住宿管理平台","Check the housing portal for your check-in details.","去住宿管理平台核对一下入住信息。","room allocation","宿舍分配结果","Found it, right below my room allocation!","找到了，就在宿舍分配结果下面！"],
+    ["founder","1","白板上的六个饭盒","大学城的食堂晚七点关门，六名夜课学生却得八点才下课。辞职那天，你在白板上画了六个等人来取的饭盒。","business idea","创业想法","What's the business idea behind those boxes?","这几个饭盒背后是什么创业想法？","meal pickup","餐食自取","I want to offer late-night meal pickup on campus.","我想在校园里提供夜间餐食自取服务。","potential partner","潜在合作方","I know a potential partner who runs a campus café.","我认识一个潜在合作方，他在学校开咖啡馆。"],
+    ["founder","2","多出来的两块钱","咖啡馆老板愿意留六份饭，学生却嫌配送费贵。你把两种价格写进商业计划，请合伙人带去晚课教室门口。","customer interviews","用户访谈","What did we learn from the customer interviews?","我们从用户访谈中了解到什么？","price point","定价水平","Six dollars is the right price point for dinner.","晚餐定价六美元比较合适。","delivery charge","配送费","Then let's drop the delivery charge and offer pickup.","那就去掉配送费，让大家自取吧。"],
+    ["founder","3","三分钟的路演","路演只剩三分钟。投资人看见你带来的纸质取餐票，问第一笔钱要怎么花，你翻到那张手绘的手机界面。","working prototype","可运行的原型","How soon could you build a working prototype?","你们多久能做出可运行的原型？","preorder system","预订系统","We could build a basic preorder system in six weeks.","六周就能做出一个基础的预订系统。","pilot launch","小规模试运营","Would the café host your pilot launch?","那家咖啡馆愿意让你们在那里试运营吗？"],
+    ["hr","1","漏了一段的履历","玩具厂要招一位展台设计师。林舟提交的简历只写到去年，作品集末页却有一只上个月才亮相的纸板恐龙。","job posting","招聘启事","Is the job posting still open?","这个职位还在招人吗？","updated CV","更新后的简历","Yes, please include the dinosaur project in your updated CV.","还在招，请把恐龙项目写进更新后的简历。","project portfolio","项目作品集","I'll add a photo to my project portfolio too.","我也会在项目作品集里补一张照片。"],
+    ["hr","2","被卡住的尾巴","面试时，林舟带来了纸板恐龙的小样。你发现尾巴能折叠，想知道当初是谁发现它太长，过不了展馆的门。","design team","设计团队","Our design team forgot to measure the doorway.","我们设计团队忘了量门宽。","team conflict","团队分歧","How did you handle the team conflict over the redesign?","修改方案时，你怎么处理团队分歧的？","joint decision","共同决定","We tested both ideas and made a joint decision.","我们把两种方案都试了一遍，再共同做了决定。"],
+    ["hr","3","工位上的纸板盒","入职第一天，林舟的新工位上摆着一盒折好的硬纸板。你拿起入职手册，准备带他去认识那几位留礼物的人。","induction programme","入职培训计划","Is the workshop tour part of the induction programme?","参观车间是入职培训的一部分吗？","line manager","直属主管","Yes, your line manager will show you around.","是的，你的直属主管会带你参观。","new starter","新入职员工","Is there another new starter I can meet today?","今天我还能认识别的新同事吗？"],
+    ["marketing","1","隔着玻璃的客人","街角的陶艺店要开张了。路人常隔着玻璃看拉坯机转动，却很少进门，你在橱窗上贴了一张空白的体验券。","launch campaign","开业推广活动","What's the hook for our launch campaign?","这次开业推广靠什么吸引人？","promo code","优惠码","Let's print a promo code on each card.","我们在每张卡片上印一个优惠码吧。","redemption rate","优惠券核销率","Then we can track the redemption rate by location.","这样我们就能按投放地点追踪核销率。"],
+    ["marketing","2","屏幕上的一双手","开业直播中，店主用沾满泥浆的手捏出一只杯子。弹幕里接连出现左手图标，你请大家把具体问题发出来。","live demonstration","现场演示","Should I pause the live demonstration for questions?","要暂停现场演示来回答问题吗？","booking link","预约链接","Keep going. I'll pin the booking link in the chat.","继续吧，我把预约链接置顶到聊天区。","audience poll","观众投票","Let's run an audience poll on a left-handed class.","我们发起观众投票，看看有多少人想上左撇子专场吧。"],
+    ["marketing","3","第一只歪嘴杯","左撇子专场结束，第一位学员捧着歪歪扭扭的杯子走过来。她想写评价，又担心提到桌子太挤会让店主难堪。","customer review","顾客评价","Can I mention the cramped tables in my customer review?","我能在评价里提桌子太挤这件事吗？","booking page","预约页面","Please do, there's a feedback box on the booking page.","当然，预约页面上就有反馈框。","follow-up email","回访邮件","I'll send photos when I get your follow-up email.","收到回访邮件后我把照片发来。"],
+    ["accountant","1","月底的饼干铁盒","花店老板把装着整月收据的饼干盒倒在桌上。你发现两张金额相同的丝带采购单，纸角都印着一朵红玫瑰。","supplier invoice","供应商发票","Is this supplier invoice for the silk ribbon?","这张供应商发票是买丝带的吗？","purchase order","采购订单","Yes, let's match the number to the purchase order.","对，我们拿编号跟采购订单核对一下。","duplicate receipt","重复的收据","I see, the second slip is a duplicate receipt.","明白了，第二张是重复的收据。"],
+    ["accountant","2","卖空的花架","重复的采购记录已经剔除，账上却还有个负数。老板指着空花架不敢相信，你把临时冷柜的租赁账单摊开。","sales revenue","销售收入","Didn't our sales revenue go up this month?","我们这个月的销售收入没有增加吗？","operating expenses","营业费用","It did, but operating expenses rose even faster.","增加了，但营业费用涨得更快。","net loss","净亏损","How much of our net loss came from renting that fridge?","我们净亏损里有多少是租冷柜造成的？"],
+    ["accountant","3","车站旁的空铺","车站旁的商铺贴出招租告示，老板想在那里开分店。你拿出一张空白预算表，把租金那一栏推到她面前。","monthly rent","月租金","Should we use the advertised monthly rent?","我们用广告上列的月租金吗？","fixed costs","固定成本","Yes, add it to the other fixed costs.","对，把它和其他固定成本加在一起。","break-even point","盈亏平衡点","Can we work out the break-even point for each shop?","我们能分别算出两家店的盈亏平衡点吗？"],
+    ["photographer","1","第一班渡船","古镇画报需要一张能看出清晨气息的封面。向导说桥下每天有班送豆腐的渡船，你决定去等它出发。","shooting location","拍摄地点","Why pick the bridge as our shooting location?","为什么选桥当拍摄地点？","soft light","柔光","I want to catch the ferry in the soft light.","我想拍下柔光中的渡船。","river mist","河面薄雾","The river mist usually lifts just after sunrise.","日出后不久，河面上的薄雾通常就散了。"],
+    ["photographer","2","雾里的铜铃","船迟迟没来，桥边却响起了铜铃声。一位手偶艺人正在给木偶系铃铛，你放下相机，先走过去打个招呼。","street performance","街头表演","Will the whole street performance fit in the picture?","你要拍下整场街头表演吗？","close-up shot","特写镜头","I'd love a close-up shot of your hands, if that's okay.","如果您同意，我想拍一张您双手的特写。","photo credit","摄影署名","Of course, whose name will go in the photo credit?","当然可以，摄影署名会写谁的名字？"],
+    ["photographer","3","封面上方的留白","手偶艺人听到船桨声，抬手让木偶向船夫致意。回到编辑部，你请助手挑出三张能放下刊名的竖幅照片。","portrait orientation","竖向构图","Are these three all in portrait orientation?","这三张都是竖向构图吗？","negative space","画面留白","Yes, pick the one with more negative space above the bell.","是的，选铃铛上方留白更多的那张。","cover layout","封面版式","I'll try it in the cover layout now.","我现在就把它放进封面版式里试试。"],
+    ["director","1","站台熄灯前","城市电影节的大厅里，你捏着一张旧车票等候开场。主持人看见票背面有几个铅笔字，便问起你的处女作。","opening shot","开场镜头","Does this ticket appear in the opening shot?","开场镜头里有这张车票吗？","short film","短片","Yes, my short film begins with a ticket in a puddle.","有，我的短片从水洼里的一张车票开始。","screening room","放映厅","The screening room is full, so let's take our seats.","放映厅坐满了，我们也入座吧。"],
+    ["director","2","没出现的列车","最后一班车始终没有进站。银幕暗下去，后排有人叹了口气。映后交流时，一位观众举手问你最想听哪类意见。","final scene","最后一场戏","The final scene reminded me of saying goodbye.","最后一场戏让我想起了告别。","off-screen sound","画外音响","Was it the off-screen sound of the train whistle?","是因为画面外传来的火车汽笛声吗？","fade to black","画面渐暗至黑场","Actually, it was the long fade to black.","其实是因为画面慢慢暗下去的那段黑场。"],
+    ["director","3","十二个人的名字","短片获得观众选择奖，主持人只念了你的名字。你走到话筒前，把旧车票翻过来，背面写着另外十一位伙伴的名字。","acceptance speech","获奖感言","Who comes first in your acceptance speech?","你的获奖感言里第一个提到谁？","sound designer","声音设计师","Our sound designer recorded that whistle at midnight.","我们的声音设计师半夜去录了那声汽笛。","end credits","片尾字幕","Let's put the end credits back on the screen.","我们把片尾字幕再打到银幕上吧。"],
+    ["curator","1","即将被拆的墙","周末展览还空着一面白墙。你在巷口发现一幅画满旧门牌的壁画，脚手架已经搭好，画家正在给它拍最后一张照片。","site-specific work","为特定场地创作的作品","How can we move a site-specific work like this?","这种专为场地创作的作品怎么搬走呢？","full-scale print","原尺寸印刷品","We could display a full-scale print of the mural.","我们可以展出一幅原尺寸的壁画印刷品。","artist statement","艺术家自述","I'll write an artist statement about the missing doors.","我会写一篇艺术家自述，讲讲那些消失的门。"],
+    ["curator","2","针尖上的门牌号","画家带来一位老街坊，她用绣线补出了壁画里缺失的十七号门牌。你想把她的工作台也搬进展厅。","embroidery hoop","绣绷","Shall I bring a spare embroidery hoop?","要我多带一个绣绷吗？","hands-on workshop","动手体验工作坊","Yes, we'd like to run a hands-on workshop.","要的，我们想办一场动手体验工作坊。","sample stitch","示范针脚","I'll sew a sample stitch on each piece of cloth.","我会在每块布上先绣一个示范针脚。"],
+    ["curator","3","把街坊请回来","开展当天，几位搬走多年的街坊站在门口翻找零钱。你迎上前去，给每人递了一张印有旧巷平面图的折页。","admission ticket","入场券","Do I still need an admission ticket?","我还需要领入场券吗？","open day","开放日","No, just walk in and enjoy our open day.","不用，直接进来参加我们的开放日就好。","exhibition guide","展览导览手册","Look, my old address is in the exhibition guide!","看，展览导览手册上有我以前的住址！"],
+    ["dancer","1","总是撞上的肩膀","社区戏台比练功房窄了一米，你和舞伴阿棠排到相向转身那段，肩膀就会碰到一起。你把两条纸胶带贴在地板上。","floor pattern","舞步路线图","Should we change the floor pattern for the turn?","转身时要改一下舞步路线吗？","diagonal line","斜线","Try moving along this diagonal line towards me.","试着沿这条斜线向我移动。","turning point","转身位置","Then the tape can mark my turning point.","那我就用这条胶带标出转身的位置。"],
+    ["dancer","2","多等半拍","两人终于能擦肩而过，可第一段收得太急，阿棠来不及站上起点。乐手放下鼓槌，请你示范开场的步子。","opening tempo","开场速度","Is the opening tempo too fast for that step?","这个步子跟不上现在的开场速度吗？","weight shift","重心转移","Yes, I need more time for the weight shift.","对，我需要多一点时间转移重心。","steady beat","稳定的节拍","I'll slow down and keep a steady beat.","我会放慢速度，保持节拍稳定。"],
+    ["dancer","3","台上的两只飞鸟","演出前，主持人把双人舞《归鸟》报成了独舞。阿棠正忙着缝紧袖口的羽毛，你探出侧幕，轻轻叫住主持人。","dance partner","舞伴","Where will your dance partner come in from?","你的舞伴会从哪边上场？","stage left","舞台左侧（演员视角）","She'll enter from stage left as I turn.","我转身时她会从舞台左侧出来。","lighting cue","灯光提示","I'll give the lighting cue when you cross paths.","等你们交错而过时，我会发出灯光提示。"],
+    ["musician","1","琴盒里的硬币","毕业班最后一次社团例会上，琴盒里凑来的零钱只够租几把椅子。你带着场地报价单去找负责社团经费的老师。","venue hire","场地租赁","How much would venue hire cost for one evening?","租一晚场地要多少钱？","student rate","学生优惠价","The student rate is two hundred pounds.","学生优惠价是两百英镑。","funding request","经费申请","Attach the quote to your funding request.","把报价单附在经费申请后面吧。"],
+    ["musician","2","第一排空着的椅子","经费批下来了。彩排时，指挥找不到你，原来第一排的谱架挪得太高，连同身边那把留给毕业生的空椅子都被挡住了。","music stand","谱架","Can you see me over the music stand?","隔着谱架你能看到我吗？","violin section","小提琴声部","Yes, I'll lower it so the whole violin section can see.","能，我把它调低，让整个小提琴声部都看得见。","dress rehearsal","带妆彩排","Good, let's start the dress rehearsal.","好，我们开始带妆彩排吧。"],
+    ["musician","3","迟到的独奏者","最后一曲开始前，刚从毕业礼赶来的老社长出现在门边，手里还提着琴盒。他走上前，轻声问你最后一曲想献给谁。","closing piece","压轴曲目","Is there room for one more player in the closing piece?","压轴曲目还能再加一位演奏者吗？","solo part","独奏声部","Yes, we saved the solo part for you.","当然，我们特意把独奏声部留给你了。","first downbeat","第一拍的下拍","I'll come in on the first downbeat.","我会在第一拍落下时开始演奏。"],
+    ["makeup","1","想留下的雀斑","新娘苏叶带来一张小时候的照片，说最喜欢鼻梁上的几颗雀斑。你擦掉试色板上的厚重底妆，换了一把小刷子。","light coverage","轻薄遮盖效果","Will light coverage let my freckles show?","底妆薄一点还能看见我的雀斑吗？","tinted moisturiser","润色保湿霜","Yes, let's try a tinted moisturiser on one cheek.","能，我们在一边脸颊试试润色保湿霜吧。","natural finish","自然妆效","I like the natural finish in daylight.","我喜欢日光下这种自然的妆效。"],
+    ["makeup","2","提前到场的摄影师","婚礼当天，摄影师想趁云层散开拍一组窗前照。离约好的时间还差一刻钟，苏叶看了看镜子，又看看你的化妆箱。","bridal makeup","新娘妆","How much of my bridal makeup is left?","我的新娘妆还差多少？","cream blush","膏状腮红","Just a touch of cream blush and we're done.","再抹一点膏状腮红就好了。","touch-up kit","补妆包","Can I take the touch-up kit with me?","我能把补妆包带上吗？"],
+    ["makeup","3","只露出一半的笑脸","你收到第一次公开作品展示的邀请，想选那张窗边照。苏叶同意展示妆容，但希望保留照片里家人的私人空间。","bridal portfolio","新娘妆作品集","Which photo would you use in your bridal portfolio?","你想把哪张照片放进新娘妆作品集？","cropped image","裁剪后的照片","I'd use a cropped image showing only your cheek and nose.","我想用裁剪后只露出你脸颊和鼻子的照片。","final approval","最终确认","Send it to me for final approval before the show.","展出前请发给我做最后确认。"],
+    ["stylist","1","十秒钟换个身份","首演前最后一次联排，演员既要扮渔夫，又要演海的女儿。两场之间只有十秒，你把蓝色裙装藏在宽大的外套里。","quick change","快速换装","Can I manage the quick change on my own?","这次快速换装我一个人能完成吗？","snap fasteners","按扣","Yes, I've replaced the buttons with snap fasteners.","可以，我已把纽扣换成了按扣。","costume rack","戏服架","I'll leave the coat on the costume rack.","我会把外套留在戏服架上。"],
+    ["stylist","2","旧箱子里的浪花","蓝裙的腰线在远处看不清，剧组又没有添置布料的预算。你从旧戏箱里翻出三条有银色流苏的长围巾。","costume budget","戏服预算","Will that keep us within the costume budget?","这么做能把开销控制在戏服预算内吗？","loose ends","散开的带尾","Yes, I'll weave the loose ends into a braid.","能，我把散开的带尾编成辫子。","silver fringe","银色流苏","Let's leave the silver fringe hanging like sea foam.","让银色流苏垂下来，像海浪上的泡沫一样吧。"],
+    ["stylist","3","灯下变色的蓝裙","试灯时，蓝裙在暖光里看上去偏绿。演员拿着两盘眼影来找你，你让她带上那条围巾，走到舞台中央再看。","colour swatch","色样","Did you bring a colour swatch of the dress?","你带了裙子面料的色样吗？","stage lighting","舞台灯光","Yes, compare it with the shadow under the stage lighting.","带了，在舞台灯光下和眼影比一比吧。","matching shade","相配的色调","I found a matching shade in the second palette.","第二盘里有个相配的色调。"],
+    ["beauty","1","窗边的两支杏色","粉丝寄来两张网店截图，想知道两支杏色口红到底差在哪里。你把刚买来的口红按深浅排好，和搭档架起相机。","lip swatch","上唇试色","Can we start with a lip swatch by the window?","能先在窗边拍个上唇试色吗？","single coat","薄涂一层","Sure, I'll apply a single coat of the lighter one.","可以，我先把浅色那支薄涂一层。","peach undertone","蜜桃色底调","I can see a peach undertone already.","已经能看出蜜桃色的底调了。"],
+    ["beauty","2","评论区的另一种颜色","第一段视频发出后，有人说同一支口红在自己家里偏粉，怀疑你加了滤镜。你找到原片，请她留意背景里的白纸。","raw footage","未经处理的原始影像","Could we see the raw footage as well?","能再给我们看看原片吗？","white balance","白平衡","Sure, I locked the white balance before filming.","可以，拍摄前我锁定了白平衡。","side-by-side comparison","并排对比","A side-by-side comparison under two lights would help.","如果能把两种灯光下的效果并排对比就好了。"],
+    ["beauty","3","一张折起的小票","补拍的对比视频引来品牌方转发，评论区随即有人问起合作关系。你从化妆包里翻出那张折成四折的购物小票。","paid promotion","付费推广","Was any part of the video a paid promotion?","视频里有付费推广的部分吗？","proof of purchase","购买凭证","No, I've shared my proof of purchase below.","没有，我在下方放了自己的购买凭证。","product review","产品测评","Thanks for being so clear in your product review.","谢谢你在测评里把情况讲得这么清楚。"],
+    ["pilot","1","舷窗边的小画家","登机快结束了，乘务长送来一张画，纸上有一架飞机，终点却空着。小乘客想听你在欢迎广播里说出城市的名字。","welcome announcement","欢迎广播","Can you mention the drawing in your welcome announcement?","能在欢迎广播里提到那幅画吗？","flight path","飞行路线","Of course, I'll describe our flight path to London.","当然，我会介绍我们飞往伦敦的路线。","window seat","靠窗座位","Our young artist has a window seat today.","我们的小画家今天就坐在窗边。"],
+    ["pilot","2","画纸上的一团云","飞机快到伦敦了，舷窗外白茫茫一片。乘务长捎来小画家的第二个问题，她想知道给画里的城市添太阳还是雨伞。","weather update","天气播报","Can you give the passengers a weather update?","您能给乘客播报一下天气吗？","cloud cover","云层覆盖","There's thick cloud cover and a little rain over London.","伦敦上空云层很厚，还下着小雨。","final approach","最后进近阶段","I'll tell her to look for the river on final approach.","我会告诉她，快要落地时可以找找那条河。"],
+    ["pilot","3","比钟面慢了一刻","客舱里几位乘客担心赶不上转机航班。你拿到最新的到达时间，准备在落地前最后一次广播里说明延误并致歉。","scheduled arrival","原定到达时间","Was our scheduled arrival half past three?","原定到达时间是三点半吗？","local time","当地时间","Yes, we now expect to arrive at three forty-five local time.","对，现在预计当地时间三点四十五分到达。","connecting flights","转机航班","I'll check on the passengers with connecting flights.","我去看看需要转机的乘客。"],
+    ["flight","1","蓝色琴盒","登机快结束了，一位背着蓝色琴盒的旅客还站在舱门边。她第一次出国参加试演，紧张得把座位号看反了。","seat assignment","座位分配","Has my seat assignment changed?","我的座位安排变了吗？","aisle seat","靠过道的座位","You have the aisle seat in row sixteen.","您坐在第十六排靠过道的位置。","overhead bin","机舱上方行李架","Is there room in the overhead bin for my violin?","上方行李架还有地方放我的小提琴吗？"],
+    ["flight","2","云层里的铅笔字","琴盒安顿好了。巡舱时，你看见那位旅客正用铅笔计算两班飞机间的空档，指尖停在地图上那片雨云旁。","arrival time","抵达时间","Has our arrival time changed because of the rain?","下雨会影响我们的抵达时间吗？","landing slot","降落时段","We're waiting for a new landing slot.","我们还在等新的降落时段。","connecting flight","转机航班","I need time to catch my connecting flight.","我得留点时间赶下一班飞机。"],
+    ["flight","3","最后一排小字","落地晚了四十分钟。她抱着琴盒走到舱门口，转机航班即将停止登机，你在到达指引上圈出一排容易看漏的小字。","transfer desk","转机服务柜台","Is the transfer desk far from here?","转机柜台离这儿远吗？","arrival hall","到达大厅","It's just past the glass doors in the arrival hall.","穿过玻璃门，在到达大厅里就能看到。","rebooking","改签","I'll ask about rebooking before I call the orchestra.","我先问问改签的事，再给乐团打电话。"],
+    ["metro","1","背着纸月亮的乘客","早班刚开始，一位乘客背着孩子做的纸月亮来问路。这是他第一次坐地铁，九点前得把道具送到剧场。","ticket machine","自动售票机","Can I pay by card at the ticket machine?","自动售票机可以刷卡吗？","fare zone","票价分区","Yes, and your stop is in the second fare zone.","可以，您要去的车站在第二票价区。","wide gate","宽通道闸机","Can I take this moon through the wide gate?","我能带着这颗月亮走宽闸机吗？"],
+    ["metro","2","两种蓝色","他在站台上摊开地图，发现两条蓝线只差一个色调。纸月亮挡住了站牌，你转过地图，让他对照站名。","interchange station","换乘站","Is Park Road the interchange station?","公园路是换乘站吗？","platform number","站台号","Yes, and the platform number you need there is four.","对，到那儿您要去四号站台。","eastbound train","东行列车","So I'll take the eastbound train from platform four.","那我就从四号站台坐向东开的列车。"],
+    ["metro","3","剧场在河对岸","他刚要收起地图，才发现剧场在终点站的河对岸。你用手指沿着公交线路划过去，他赶紧腾出手记下出口。","bus stop","公交站点","Is there more than one bus stop outside that exit?","那个出口外面有不止一个公交站吗？","route map","线路图","Yes, this route map shows the stop by the bakery.","对，线路图上标着面包店旁的那个站。","direct bus","直达公交车","Great, the direct bus to the theatre stops there.","太好了，直达剧场的公交车就在那里停。"],
+    ["driver","1","南门有两座钟","晚高峰的车站挤满了接客的车。乘客发来一张钟楼照片，照片里还露出半只红色蛋糕盒，南门偏偏有两座钟。","pickup zone","上车区","Is the pickup zone under the smaller clock?","上车区在那座小钟下面吗？","license plate","车牌","Yes, check the license plate against the one in your app.","对，请核对一下车牌和您软件上的号码。","rear seat","后排座位","I'll put the cake on the rear seat beside me.","我把蛋糕放在旁边的后排座位上。"],
+    ["driver","2","河边的绕行牌","后视镜里，乘客护着盒子，悄悄点了点蜡烛的数量。前方主路临时封闭，导航把你引向另一条路。","road closure","道路封闭","How far does the road closure extend?","前面这段路封到哪里？","take a detour","绕道而行","It goes to the bridge, so we'll take a detour by the river.","一直封到桥边，所以我们沿河绕过去。","speed bumps","减速带","Are there any speed bumps along the river?","沿河那条路有减速带吗？"],
+    ["driver","3","惊喜走侧门","河边的车流终于松动了。酒店前台来电说寿星已经坐在大堂，乘客一边找侧门的位置，一边向你确认时间。","drop-off point","下车点","Could we move the drop-off point to the side entrance?","能把下车点改到侧门吗？","hotel driveway","酒店车道","Sure, the hotel driveway goes right around the building.","没问题，酒店的车道绕楼一圈。","trip receipt","行程收据","Can I get my trip receipt in the app later?","我待会儿能在软件里拿到行程收据吗？"],
+    ["courier","1","远道而来的布包","分拣带上有件迟到的包裹，外层缝着一小块碎花布。收件人说那是奶奶的手艺，想知道包裹到了哪儿。","tracking number","运单号","Can you look it up with my tracking number?","你能用我的运单号查一下吗？","sorting center","分拣中心","Yes, it reached our sorting center this morning.","可以，包裹今天早上到了我们的分拣中心。","customs clearance","清关","So it's already been through customs clearance?","这么说它已经清关了？"],
+    ["courier","2","错过了末班车","跨境包裹转运时错过了当天最后一班配送车。收件人要把里面的东西带去毕业典礼，你赶紧联系她。","morning delivery","上午配送","Can I request a morning delivery?","我能申请上午配送吗？","dispatch team","调度团队","Our dispatch team has a slot from eight to ten.","我们调度组还有八点到十点这个时段。","delivery instructions","配送备注","I'll add the courtyard entrance to the delivery instructions.","我会在配送备注里写明走院门。"],
+    ["courier","3","院门口的签名","第二天清晨，你按约来到院子。邻居热心地伸出手，收件人却还在楼上换衣服，包裹标签上有特殊要求。","signature required","需要签名","Does that label say “signature required”?","那张标签上写的是需要签名吗？","proof of delivery","签收凭证","Yes, I need her signature as proof of delivery.","对，我需要她的签名作签收凭证。","parcel locker","快递柜","I'll call her so she knows it's not in the parcel locker.","我打电话告诉她一声，免得她去快递柜找。"],
+    ["reporter","1","钟楼敲了几下","雨停后，网络上流传着老桥被淹的消息。你在桥边找到经营了三十年的钟表店，店主记得雨滴打在橱窗上的声音。","eyewitness account","目击者讲述","Do you want an eyewitness account of the storm?","你想听我讲讲亲眼看到的暴雨情况吗？","reconstruct the timeline","还原事件时间线","Yes, I'm trying to reconstruct the timeline of the flooding.","对，我在梳理积水出现的时间线。","time stamp","时间标记","My shop camera shows a time stamp of seven fifteen.","我店里摄像头上的时间标记是七点十五分。"],
+    ["reporter","2","照片里的旧栏杆","编辑收到一张老桥泡在水里的照片。你放大画面，发现桥上的栏杆还是红色，可它去年冬天就刷成了蓝色。","image source","图片来源","The sender didn't give an image source.","发图的人没有注明图片来源。","original file","原始文件","Can we ask the photographer for the original file?","我们能向摄影师索要原始文件吗？","news archive","新闻档案库","Wait, I found the same picture in our news archive from last June.","等等，我在去年六月的新闻档案里找到了同一张照片。"],
+    ["reporter","3","老桥今天的颜色","你们撤下待发图片，换上今天拍到的蓝栏杆。积水只到了桥下步道，一位读者来问早上的报道还准不准。","updated headline","更新后的标题","Does the updated headline mention the footpath?","改过的标题提到步道了吗？","editorial note","编者按","Yes, and the editorial note explains how we checked the photo.","提到了，编者按里还解释了我们怎样核实照片。","publication date","发布日期","Now I can see the publication date of the old report too.","现在我也能看到那篇旧报道的发布日期了。"],
+    ["volunteer","1","荒地边的新邻居","旧车棚拆走后，楼下留了一块光秃秃的地。你正贴招募海报，刚搬来的阿岚抱着一盆快要开花的薄荷走了过来。","community garden","社区花园","Can I bring my mint to the community garden?","我能把薄荷带到社区花园吗？","planting day","集体种植日","Of course, Saturday is our first planting day.","当然，周六是我们第一次集体种植的日子。","hand trowel","园艺手铲","I'll bring a hand trowel for the mint.","我会带把园艺手铲来种薄荷。"],
+    ["volunteer","2","一块矮花圃","周六来了十几个孩子，最小的只能踮脚看见花圃边缘。阿岚指着薄荷旁那块矮花圃，问那里准备种些什么。","seed packet","种子袋","Can my daughter choose a seed packet?","我女儿可以挑一袋种子吗？","plant label","植物标牌","Yes, she can draw her flower on a plant label too.","可以，她还能把自己的花画在植物标牌上。","sunflower seeds","葵花籽","She's picked sunflower seeds to grow something taller than us.","她选了葵花籽，想种出比我们还高的花。"],
+    ["volunteer","3","下雨的夜班","第一场夜雨把屋檐下的大桶装满了。孩子们担心周末没人照看新芽，阿岚拿出一张空白值班表，请你安排。","rain barrel","雨水收集桶","Is there enough in the rain barrel for every bed?","雨水桶里的水够浇所有花圃吗？","watering can","浇水壶","Yes, let's give each team a small watering can.","够，我们给每组配一把小浇水壶吧。","watering schedule","浇水时间表","I'll put our names on the watering schedule for Sundays.","我把我们的名字填在浇水表的周日那栏。"],
+    ["property","1","厨房里下小雨","新公寓换了管理团队，旧工单上只留着一张水渍照片。你刚接起电话，听筒里就传来有节奏的滴答声。","unit number","房号","My unit number is six oh two.","我住六〇二。","maintenance request","维修申请","I'll add that to your maintenance request now.","我现在就把房号补到您的维修申请上。","plumbing repair","管道维修","Can we schedule the plumbing repair for after my piano lesson?","能把管道维修安排在我上完钢琴课以后吗？"],
+    ["property","2","楼下的节拍","水龙头修好当晚，五〇二的住户又来投诉楼上的琴声。你想起钢琴课，决定先核对两家说的时间。","noise complaint","噪声投诉","My noise complaint is about the music after ten.","我投诉的是十点以后响起的音乐。","quiet hours","规定的安静时段","That's during quiet hours, so I'll speak to your upstairs neighbor.","那是规定的安静时段，我去和楼上的邻居聊聊。","practice room","练习室","Could they use the practice room downstairs instead?","他们能改去楼下的练习室吗？"],
+    ["property","3","抱着乐谱的访客","六楼的住户接受了练习室的提议。第三张工单来自前台，一位抱着乐谱的访客说和朋友约在楼下排练。","visitor log","访客登记簿","Do I put my name in this visitor log?","我要把名字写在这本访客登记簿上吗？","visitor pass","访客证","Yes, then I'll give you a visitor pass.","对，登记后我给您一张访客证。","room booking","房间预订","My friend made the room booking under the name Chen.","我朋友用陈这个姓预订了房间。"],
+    ["librarian","1","窗边空着的椅子","迎新周最后一天，一个背着旧帆布包的新生进馆找安静的座位。她从包里掏出一张书签，上面只有半句诗。","reading room","阅览室","Does that reading room have desks by the windows?","那个阅览室有靠窗的书桌吗？","study carrel","独立自习隔间","Yes, the last study carrel looks out over the lake.","有，最里面那间自习隔间正对着湖。","library catalog","图书馆目录","Perfect, I'll search the library catalog for this line of poetry.","太好了，我去图书馆目录里搜搜这句诗。"],
+    ["librarian","2","残句的下半行","新生没搜到诗名，拿着书签回来。你认出那是本地诗人写湖水的诗，沿着书架找到了收录它的诗集。","table of contents","目录页","I recognize a title in the table of contents.","我认得目录里的一个标题。","first edition","第一版","This first edition even has a drawing of our lake.","这本初版书里还有一幅我们这片湖的画。","loan period","借阅期限","How long is the loan period for this book?","这本书能借多久？"],
+    ["librarian","3","十二把椅子","还书那天，她在服务台旁看见读书会海报。海报上的椅子围成一圈，她数了两遍，才小声问自己能不能来。","reading list","阅读书单","Is this collection on the reading list?","这本诗集在书单上吗？","poetry reading","诗歌朗读会","Yes, we're opening Friday's poetry reading with it.","在，我们周五的诗歌朗读会就用它开场。","opening poem","开场诗","May I sign up to read the opening poem?","我能报名朗读开场的那首诗吗？"],
+    ["coach","1","站在门边的会员","新会员小齐提早二十分钟到，始终没敢走进训练区。他把体验券折了又折，说以前只在电视里见过这些器械。","trial session","体验课","Yes, I'm here for a trial session.","是的，我来上一节体验课。","gym floor","健身房训练区","Let's take a quick tour of the gym floor together.","我们先一起快速逛逛训练区吧。","fitness goal","健身目标","My fitness goal is to finish a run with my daughter.","我的健身目标是和女儿一起跑完全程。"],
+    ["coach","2","镜子前的第一步","小齐停在镜子前，试着模仿热身动作，左右脚却总是弄反。他往旁边让出一个人的位置，等你示范。","warm-up routine","热身动作组合","Is this part of the warm-up routine?","这是热身动作的一部分吗？","side step","侧跨步","Yes, I'll demonstrate the side step facing the same way as you.","对，我和你面朝同一个方向，示范一下侧跨步。","repetition","一次重复动作","Could you count each repetition out loud?","你能每做一遍就大声数一下吗？"],
+    ["coach","3","多一个人的周末","体验课快结束了，小齐拿出女儿画的公园路线图。她的跑步活动还剩四个周末，他想找几个同伴一起练。","beginner group","初学者小组","Does the club have a beginner group?","俱乐部有初学者小组吗？","group run","集体跑步活动","Yes, and our next group run is in that very park.","有，下次集体跑步就在你画上的那个公园。","meeting point","集合地点","Can you mark the meeting point on her map?","你能在她的地图上标出集合地点吗？"],
+    ["runner","1","画满星星的号码布","社区孩子把纸星星别在你的训练包上，每一颗都代表公益跑要募集的一本书。第一次搭档的队友有些担心跟不上。","running partner","跑步搭档","I've never had a running partner before.","我以前从来没和搭档一起跑过。","steady pace","稳定的配速","We'll find a steady pace we can both hold.","我们一起找个都能保持的稳定配速。","practice lap","练习圈","Let's try one practice lap around the park.","咱们先绕公园试跑一圈吧。"],
+    ["runner","2","桥上的逆风","试跑时两个人的脚步终于合上了拍子，可比赛路线还要经过一座长桥。队友指着手机上排成行的天气图标。","race day","比赛日","The forecast shows a strong breeze on race day.","预报说比赛当天风会挺大。","headwind","逆风","We might face a headwind on the bridge.","上桥时我们可能会遇到逆风。","pace group","配速组","Shall we stay with our pace group until we cross it?","过桥之前我们都跟着自己的配速组跑，好吗？"],
+    ["runner","3","终点后的提问","桥上风果然很大。你和队友互相等了三次，最终一起冲线。回到社区，孩子们把你们围在了还空着的书架旁。","finisher medal","完赛奖牌","Can I hold your finisher medal?","我能拿一下你的完赛奖牌吗？","race bib","比赛号码布","Sure, and here's the race bib with all your stars on it.","当然，这儿还有贴满你们星星的比赛号码布。","charity run","公益跑","Did the charity run raise enough for all our books?","这次公益跑筹到的钱够买下所有书吗？"],
+    ["esports","1","五个陌生的声音","公开赛抽签刚结束，队里五个人还叫不全彼此的名字。你发现两个人连地图上同一座桥的叫法都不一样。","voice chat","语音聊天","Can everyone join voice chat at eight?","八点大家都能上语音吗？","practice match","训练赛","Yes, let's agree on names for each spot before the practice match.","能，训练赛前先把各个地点的叫法统一起来吧。","callout","简短报点","How about “blue bridge” as the callout for this spot?","这个位置报点时就叫蓝桥，怎么样？"],
+    ["esports","2","蓝桥还有三秒","首场比赛进入最后一分钟，你在蓝桥附近与队友走散了。对手正从两个方向逼近，耳机里传来熟悉的声音。","support player","辅助位选手","Our support player is already at the bridge.","我们的辅助位已经到桥边了。","regroup","重新集结","Good, let's regroup behind the blue wall.","好，咱们到蓝墙后面重新集结。","shield ability","护盾技能","My shield ability will be ready in three seconds.","我的护盾技能还有三秒冷却完。"],
+    ["esports","3","赛后那段回放","护盾及时亮起，你们守住蓝桥，却以一分之差输掉比赛。赛后频道里有人辱骂辅助队员，大家等你拿主意。","chat log","聊天记录","Should we save the chat log first?","我们先保存聊天记录吗？","report form","举报表单","Yes, I'll attach it to the report form.","好，我把它附在举报表单里。","match replay","比赛回放","Then let's watch the match replay with our support player.","然后我们一起陪辅助队员看比赛回放吧。"],
+    ["ranger","1","一串泥脚印","学生们带着一本空白图册来到保护中心。玻璃窗外的竹丛沙沙作响，地上只有一串新鲜的泥脚印，谁也没看到动物。","paw print","爪印","Could that paw print belong to a panda?","那个爪印会是熊猫的吗？","camera trap","红外触发相机","Let's check the camera trap by the bamboo.","我们看看竹丛边红外触发相机拍到的画面吧。","wildlife footage","野生动物影像","The wildlife footage shows a cub following its mother!","影像里有只大熊猫幼崽跟在妈妈后面！"],
+    ["ranger","2","竹林缺了一角","孩子们把镜头里的母子画进图册，却没画身后的山林。你摊开两张不同年份的航拍图，指着消失的一角。","bamboo forest","竹林","Was this whole hillside once a bamboo forest?","这整片山坡以前都是竹林吗？","habitat loss","栖息地丧失","Yes, the two photos show how much habitat loss there has been.","是的，两张照片能让我们看出栖息地减少了多少。","wildlife corridor","野生动物通道","Could a wildlife corridor connect the two patches of forest?","能用野生动物通道把这两片林子连起来吗？"],
+    ["ranger","3","给谁留下一页","图册最后只剩一页，孩子们想再画一只熊猫。你带他们来到保护展板前，指向一排不太有人认识的动物。","threatened species","受威胁物种","Can we draw a threatened species from our own area?","我们可以画一种本地受威胁的动物吗？","conservation project","保护项目","Yes, our conservation project follows these rare birds.","可以，我们的保护项目就在追踪这些珍稀鸟类。","population survey","种群调查","Could we include the numbers from your population survey?","我们能把你们种群调查的数据也放进去吗？"],
+    ["weathercaster","1","会转的小杯子","观测站开放日，一个小观众举着自制的纸杯风车站到镜头外。她想知道，塔顶那几个转个不停的小杯子在干什么。","anemometer","风速计","Is that spinning instrument an anemometer?","那个转动的仪器是风速计吗？","wind reading","风力测量读数","Yes, it sends a new wind reading to this screen every minute.","对，它每分钟向这块屏幕传送一次新的风力读数。","wind gust","阵风","Did that wind gust make the number jump?","刚才那阵风让数字一下子变大了吗？"],
+    ["weathercaster","2","十五秒讲清楚","导播决定把风车的画面剪进午间节目，但开场只剩十五秒。你翻着两张天气图，先得告诉他用哪一张。","weather map","天气图","Should I put the city weather map on screen now?","现在把本市天气图切到屏幕上吗？","wind direction","风向","Yes, these arrows show the wind direction by the coast.","好，这些箭头表示沿海的风向。","live feed","直播画面","Then I'll cut to the live feed from the tower.","然后我就切到观测塔的直播画面。"],
+    ["weathercaster","3","一张会变色的图","风车片段播出后，小观众又来信问，冬天的杯子会转得更快吗？你把过去几年的观测记录铺在晚间演播台上。","seasonal pattern","季节性规律","Can we show a seasonal pattern with these numbers?","我们能用这些数据展示季节性规律吗？","monthly average","月平均值","Let's plot each monthly average on the same chart.","我们把每个月的平均值画在同一张图上吧。","peak wind speed","最高风速","I'll mark the peak wind speed in a different color.","我用另一种颜色标出最高风速。"],
+    ["ecoguide","1","船尾的一道弧线","清晨出海，游客阿海一直低头调整镜头，错过了第一次跃出水面的身影。你请他抬头望向远处那片银光。","dorsal fin","背鳍","Is that a dorsal fin just above the water?","刚露出水面的那个是背鳍吗？","pod of dolphins","一群海豚","Yes, a small pod of dolphins is moving past the rocks.","是的，一小群海豚正从礁石旁游过。","zoom lens","变焦镜头","I'll use my zoom lens so we can stay back.","我用变焦镜头拍，这样咱们就能离远一点。"],
+    ["ecoguide","2","沙滩上的第二张照片","返航后，你们沿着退潮露出的沙滩做垃圾调查。阿海在镜头里看见另一道弧线，一长排瓶子卡在海草中。","tide line","潮水线","Did you count the ones along the tide line?","潮水线上的那些也算进去了吗？","litter survey","垃圾调查","Yes, our litter survey covers this whole stretch of sand.","算了，我们的垃圾调查覆盖这整段沙滩。","bottle caps","瓶盖","I'll record the loose bottle caps separately.","我把散落的瓶盖单独记下来。"],
+    ["ecoguide","3","镜头还能做什么","回到码头，阿海把两张照片放在一起，围观的游客久久没散。趁着大家都在，你打开周日净滩活动的报名册。","cleanup crew","清理小组","Can my family join the cleanup crew?","我家人能一起加入清理小组吗？","collection point","收集点","Yes, we'll meet at the collection point by the pier.","可以，我们在码头边的收集点见。","recycling bins","回收箱","I'll take photos of the recycling bins for our guide.","我来拍几张回收箱的照片，放进我们的活动指南。"],
+    ["birdwatcher","1","借来的一本图鉴","第一次观鸟的祖孙俩带着一本旧图鉴来到湿地。孩子把手指按在一幅插图上，正好有一队雁从头顶往南飞。","migratory birds","候鸟","Are those migratory birds following the river?","那些候鸟在沿着河飞吗？","migration route","迁徙路线","Yes, this river is part of their migration route.","是的，这条河是它们迁徙路线的一部分。","wintering grounds","越冬地","Can we find their wintering grounds on this map?","能在这张地图上找到它们的越冬地吗？"],
+    ["birdwatcher","2","树冠上那抹黄","雁群渐渐飞远，树顶却传来一串细碎的叫声。孩子举起望远镜转了半圈，只看见一团模糊的绿色。","focus wheel","调焦轮","Should I turn this focus wheel?","我该转动这个调焦轮吗？","come into focus","变得清晰","Yes, turn it slowly until the top branches come into focus.","对，慢慢转，直到树顶的枝条清晰起来。","wing bars","翼斑横纹","Now I can see two yellow wing bars!","现在我能看见两道黄色的翼斑横纹了！"],
+    ["birdwatcher","3","春天再回到这里","第二年春天，祖孙俩又带着图鉴来了。这回孩子先找到了树上的小鸟，发现它们每次回来嘴里都衔着东西。","nesting material","筑巢材料","Does dry grass count as nesting material?","枯草也算筑巢材料吗？","observation point","观察点","Yes, from this observation point we can see what else they bring.","算，我们就在这个观察点看看它们还会衔来什么。","field sketch","野外速写","I'll add a field sketch of that bird carrying a twig.","我要补一张小鸟衔着树枝的野外速写。"],
+    ["traveler","1","民宿里最早的灯","天还没亮，山村里最先亮灯的是民宿的厨房。你循着玉米饼的香气走进去，想在出发前替读者问清住宿费用。","room rate","客房价格","Yes, the room rate covers breakfast for two.","包含的，房价里含两人份早餐。","packed breakfast","打包早餐","Could I take a packed breakfast on my hike?","我能带一份打包早餐去徒步吗？","local specialty","当地特色美食","Of course, these corn cakes are a local specialty.","当然，这些玉米饼是当地特色美食。"],
+    ["traveler","2","石磨边的岔路","早餐纸袋上画着一座石磨。走到岔路口，你看见一模一样的图案，向导说这条老路通向给全村磨玉米的水磨坊。","round trip","往返行程","Three kilometers each way, so six for the round trip.","单程三公里，往返一共六公里。","trail marker","步道标记","Is that little mill on the sign a trail marker?","牌子上的小磨坊是步道标记吗？","scenic overlook","观景台","Yes, follow it to the scenic overlook above the mill.","对，跟着它就能到磨坊上方的观景台。"],
+    ["traveler","3","封面留给谁","征得房东同意后，你选了两张照片，一张是晨光中的山谷，一张是沾着玉米粉的手。搭档问你怎么做决定。","photo poll","照片投票","Will the photo poll go up tonight?","今晚会上线照片投票吗？","travel post","旅行帖","Yes, I'll put it at the end of my travel post.","会，我把它放在旅行帖的末尾。","photo caption","图片说明","Can each photo caption tell us a little about the mill?","每张图片的说明都能讲一点磨坊的故事吗？"],
+    ["author","1","背面写着一个站名","整理祖母的遗物时，你找到一张褪色的站台照。照片背面只写着一个早已停用的站名，姑婆却一眼认出了撑伞的女人。","family history","家族史","She's my aunt. Her story is missing from our family history.","她是我姑姑。她的故事在家族史里一直是空白。","oral history","口述史","May I record your memories for an oral history project?","我能把您的回忆录下来，做一个口述史项目吗？","station archive","车站档案室","Yes, and the station archive still has her letters.","可以，车站档案室里还留着她的信。"],
+    ["author","2","末班车的两封信","几个月后，你把撑伞女人写成了替人传递家书的站务员。新书分享会上，有读者指着封面的旧车站问起作品类型。","historical setting","历史背景","How did you choose the historical setting?","你是怎么选定故事的历史背景的？","archival research","档案研究","My archival research led me to the station's final winter.","查阅档案让我把故事定在车站关闭前的最后一个冬天。","fictional character","虚构人物","Is the young postman a fictional character?","那位年轻邮递员是虚构人物吗？"],
+    ["author","3","读者带来的旧邮戳","分享会散场前，一位读者拿出盖着旧站邮戳的信封。她猜末尾那封没写地址的信已经送达，后排立刻有人摇头。","spoiler warning","剧透提醒","Should we put a spoiler warning at the top?","要在帖子最上面加剧透提醒吗？","final chapter","最后一章","Yes, let's talk about the letter in the final chapter there.","好，咱们就在帖子里聊最后一章的那封信。","reader theory","读者推测","I'll share a reader theory about that missing address.","我会分享一个读者对地址缺失的推测。"],
+    ["illustrator","1","橱窗里的一盏灯","独立书店要办开张以来的第一场夜间活动。店主想让街对面等车的人也愿意走进来，你们站在橱窗前对照委托单。","design brief","设计需求说明","The design brief calls for a warm, intimate mood.","设计需求里写的是温暖、亲切的氛围。","focal point","视觉焦点","I'll make the reading lamp the focal point.","我会把阅读灯画成视觉焦点。","hand lettering","手绘字","Could we use hand lettering for the title?","标题能用手绘字吗？"],
+    ["illustrator","2","灯光里藏着一行诗","第二天，你带来一张铅笔稿。画上的灯光落在一本摊开的书上，细看才发现光束是由一行行小字组成的。","pencil lines","铅笔线条","I love the softness of these pencil lines.","我喜欢这些铅笔线条柔和的感觉。","color palette","配色方案","I'll keep them and use a color palette of gold and deep blue.","我会保留线条，用金色和深蓝色来配色。","top margin","上方页边距","Could we widen the top margin to make room for the date?","能加宽上方的留白，给日期腾个位置吗？"],
+    ["illustrator","3","印刷店最后一单","印刷店五点停止接单。四点四十，你把日期移到灯上方，核对好店名和尺寸，给等在电脑前的店主发去邮件。","print file","印刷文件","Is this the print file for the shop across the street?","这是发给街对面印刷店的文件吗？","bleed area","出血区域","Yes, I've added a bleed area around the edges.","对，我已经在四周加了出血区域。","proof copy","打样稿","I'll ask them for a proof copy before they print the rest.","我会请他们先出一份打样稿，再印其余的。"],
+    ["kid","1","照片里有只小狗","第一天上幼儿园，你从书包里拿出一张照片。旁边的小朋友指着一只戴红领巾的小狗，终于开口和你说话。","floppy ears","耷拉的耳朵","I like his floppy ears!","我喜欢他那对耷拉的耳朵！","wag his tail","摇尾巴","He likes to wag his tail when I sing.","我唱歌时他喜欢摇尾巴。","puppy song","小狗歌","Can you teach me your puppy song?","可以教我唱你的小狗歌吗？"],
+    ["kid","2","积木城堡缺一扇门","你们一边哼歌一边搭城堡。刚把屋顶搁好，小伙伴拿着一块圆圆的积木凑过来，想给豆豆留一扇门。","building blocks","玩具积木","Do you have any small building blocks?","你有小积木吗？","round door","圆形的门","Yes, let's make a round door for him.","有，我们给他做扇圆门吧。","big enough","足够大","It's big enough for my toy dog!","这门够大，我的小狗玩偶能进去！"],
+    ["kid","3","公园见面吧","放学时，你们舍不得拆掉城堡。爸爸提议明天带豆豆去公园，你想约新朋友来，一起唱那首小狗歌。","play date","小朋友一起玩的约会","Shall we invite your friend for a play date?","要不要约你朋友一起玩？","red scarf","红领巾","Yes, and Doudou can wear his red scarf.","好呀，豆豆可以戴上他的红领巾。","meet by","在某物旁会合","Let's meet by the swings.","我们在秋千旁会合吧。"],
+    ["primary","1","奶奶的笔记本","义卖的钱要用来给图书角添新书。同桌负责画海报，你想用奶奶最拿手的苹果派，吸引更多同学来。","recipe book","食谱本","Try the blue recipe book on the shelf.","找找架子上那本蓝色食谱吧。","pie filling","馅饼的馅料","May I help with the pie filling?","我能帮忙做馅饼的馅料吗？","pinch of cinnamon","一小撮肉桂粉","Sure, add a pinch of cinnamon.","当然，加一小撮肉桂粉。"],
+    ["primary","2","最后一班志愿者","上午课间，志愿者打来电话，问你几点能带着苹果派赶到操场。同桌还想请你接管收款的铁盒。","cash box","钱箱","Could you watch the cash box?","你能看一下钱箱吗？","price sign","标价牌","Sure. Where's the price sign for the pies?","好呀，苹果派的标价牌在哪儿？","two dollars each","每个两美元","It's under the box. They're two dollars each.","在盒子下面，每个两美元。"],
+    ["primary","3","铁盒里的五十元","义卖结束，一群同学围着铁盒等你宣布结果。图书角还缺两本恐龙图鉴，大家都想知道这次够不够。","book fund","购书基金","Is it all for the book fund?","这些钱都给购书基金吗？","picture books","图画书","Yes, we can finally buy both dinosaur picture books.","对，我们终于能买齐两本恐龙图画书了。","thank-you card","感谢卡","Let's send your grandma a thank-you card!","咱们给你奶奶寄张感谢卡吧！"],
+    ["teen","1","练习室门口的海报","校歌赛报名还剩一天。你在走廊听见同班的阿宁哼着自己喜欢的歌，第一次有了找人合唱的念头。","sign-up sheet","报名表","The sign-up sheet is on that door.","报名表就在那扇门上。","sing a duet","唱二重唱","Can my friend and I sing a duet?","我和朋友可以唱二重唱吗？","audition slot","试唱时段","Yes, pick an audition slot together.","可以，你们一起选个试唱时间吧。"],
+    ["teen","2","把彩排挪后一小时","阿宁四点还在参加社团活动。你抱着谱子跑到礼堂，想把时间调到五点，又担心错过最后一次试音。","final rehearsal","最后一次彩排","The final rehearsal starts at six.","最后一次彩排六点开始。","mic check","试音","Could we do a quick mic check at five?","我们能五点快速试一下音吗？","second microphone","第二支话筒","Yes, I'll set up a second microphone.","可以，我会架好第二支话筒。"],
+    ["teen","3","两个人的开场白","开场前，你们在侧幕候场。阿宁的手指还在跟着节拍发抖。主持人只念了你的名字，你向前一步，把话筒留在两人中间。","opening line","第一句歌词","Who has the opening line?","第一句谁唱？","in harmony","用和声","I do, and then we sing in harmony.","我先唱，接着我们唱和声。","take the stage","登台","Please take the stage together!","请两位一起登台！"],
+    ["university","1","一张被雨淋湿的地图","开学报到日，校区地图被雨水洇成了一团。你抱着行李在两栋相同的红砖楼间转圈，幸好有人向你招手。","welcome desk","迎新服务台","The welcome desk is just inside.","迎新服务台就在里面。","campus map","校园地图","Could I get a dry campus map there?","我能在那儿领张干的校园地图吗？","residence hall","学生宿舍楼","Sure. I'll mark your residence hall on it.","当然，我帮你标出宿舍楼。"],
+    ["university","2","寝室里的第一份公约","地图把你带到了三楼。室友小禾正愁寝室垃圾桶总是满着，你把地图翻了个面，拿起一支粗头马克笔。","chore chart","家务分工表","Is that a chore chart on the back?","背面那是家务分工表吗？","every other day","每隔一天","Yes, we'll take the rubbish out every other day.","对，我们每隔一天倒一次垃圾。","swap days","调换值日日期","We can swap days when we have exams.","有考试时我们可以调换日期。"],
+    ["university","3","一学期扔掉多少纸","小组作业要调查校园垃圾。你和小禾积累的值日记录正好能当素材，组员希望有人把这些数据画出来。","original figures","原始数字","Do you still have the original figures?","原始数字还在吗？","bar chart","条形图","Yes, I'll make a bar chart of our weekly totals.","在，我会把每周总数做成条形图。","label the axes","标注坐标轴","Please label the axes before we print it.","打印前请标注好坐标轴。"],
+    ["university","4","熄灯前的抽查","汇报拿到了好评，期末英语考试却迫在眉睫。小禾发现你把没背熟的单词又写到了那张旧地图的空白处。","flash cards","抽认卡","Shall I make some flash cards?","我来做些抽认卡好吗？","out loud","大声地","Just read the words out loud for me.","帮我把单词大声读出来就行。","one last round","最后一轮","All right, one last round before bed.","好，睡前最后一轮。"],
+    ["rookie","1","迟迟不来的回信","毕业典礼散场时，收件箱里依然没有动静。你借来室友的充电线，给最想去的那家设计工作室打了个电话。","email attachment","邮件附件","I can't open your email attachment.","你的邮件附件我打不开。","PDF copy","PDF 格式副本","Can I send a PDF copy instead?","我能改发一份 PDF 吗？","portfolio link","作品集链接","Please include your portfolio link too.","请把作品集链接也发来。"],
+    ["rookie","2","算得过来的房租","工作室看中了你的毕业作品。谈完入职日期，你翻到笔记本上列着通勤费和房租的那一页，想确认薪资口径。","gross pay","税前工资","Yes, that's your monthly gross pay.","是的，那是你的税前月薪。","pay date","发薪日","When is the first pay date?","第一次发薪是哪天？","last working day","最后一个工作日","It's the last working day of the month.","是当月的最后一个工作日。"],
+    ["rookie","3","窗边够放一张桌子","离工作室两站路的公寓有一扇朝东的窗。你量完桌子的宽度，发现租约里关于押金的那段字写得很小。","normal wear and tear","正常使用损耗","Yes, we allow for normal wear and tear.","可以退，我们会考虑正常使用损耗。","move-in checklist","入住检查清单","Can we fill out a move-in checklist together?","我们可以一起填入住检查清单吗？","existing damage","原有损坏","Sure. Let's note any existing damage.","可以，把已有的损坏都记下来吧。"],
+    ["rookie","4","第一张工牌","周一早晨，你从新家出发，早到了二十分钟。前台翻着访客名单，你从文件夹里取出了工作室寄来的邮件。","new hire","新员工","Are you the new hire on the design team?","你是设计组的新员工吗？","staff badge","员工证","Yes, where can I pick up my staff badge?","是的，我去哪儿领员工证？","desk by the window","靠窗的工位","Right here. You've got the desk by the window.","就在这儿。你的工位靠窗。"],
+    ["senior","1","众人盯着同一处空白","第一次带队给外地客户汇报，最后一页的交付日期却还空着。销售同事说下周，工程师昨天说的是下个月。","delivery estimate","预计交付时间","Who can confirm the delivery estimate?","谁能确认预计交付时间？","technical lead","技术负责人","I'll ask the technical lead to join us.","我请技术负责人加入讨论。","open question","待解决的问题","Good. That's our last open question.","好，这是最后一个待解决的问题。"],
+    ["senior","2","提前一天出发","交期终于敲定，客户却临时更换了会议地点。你决定早一天到场，先替团队把演示设备从头到尾试一遍。","venue change","场地变更","Did you get the venue change notice?","你收到场地变更通知了吗？","test run","试运行","Yes, I've booked the room for a test run.","收到了，我订了会议室做试运行。","backup projector","备用投影仪","I'll bring a backup projector just in case.","我会带台备用投影仪，以防万一。"],
+    ["senior","3","最后一页不再空白","第二天，团队用上了备用投影仪。你把写着交付日期的最后一页留在屏幕上，客户指向其中一个小小的标记。","pilot batch","试产批次","Is this the date for the pilot batch?","这是试产批次的日期吗？","confirmed date","已确认的日期","Yes, the confirmed date is circled in blue.","对，蓝圈里是已经确认的日期。","written summary","书面摘要","Could you send us a written summary today?","今天可以给我们发一份书面摘要吗？"],
+    ["parent","1","添两把折叠椅","孩子画了一张野餐示意图，草地上却只有三把椅子。你刚挂断外婆的电话，赶紧告诉孩子还有两位客人。","folding chairs","折叠椅","Do we need two more folding chairs?","我们还需要两把折叠椅吗？","picnic blanket","野餐垫","Yes, and let's pack the picnic blanket.","要，再带上野餐垫吧。","shady spot","阴凉处","I'll find a shady spot for everyone.","我来给大家找个阴凉处。"],
+    ["parent","2","孩子当导演","午饭吃完，外公讲起小时候演木偶戏的故事。孩子把野餐篮倒了个底朝天，神神秘秘地要你帮忙。","puppet show","木偶戏","Can we put on a puppet show?","我们能演一出木偶戏吗？","paper bags","纸袋","Sure. We can make puppets out of paper bags.","好呀，可以用纸袋做木偶。","front row","第一排","Grandma gets a seat in the front row!","给外婆留个第一排的座位！"],
+    ["parent","3","照片里多了两张脸","演出结束，外婆把两个纸袋木偶也举进了全家福。孩子舍不得拆掉临时搭的舞台，你想到一个留念的办法。","photo print","照片冲印件","What size photo print should we get?","我们把照片洗成多大？","picture frame","相框","One that fits Grandma's old picture frame.","要一张能放进外婆旧相框的。","write on the back","在背面写字","Can I write on the back of the photo?","我可以在照片背面写字吗？"],
+    ["retired","1","把闹钟留在抽屉里","办公室最后一天，同事们送你一本没有日期的日历。你把古镇的车票夹在第一页，准备和老搭档一起出发。","farewell lunch","欢送午餐","Did you enjoy your farewell lunch?","欢送午餐还喜欢吗？","retirement gift","退休礼物","I loved it. Thank you for the retirement gift.","很喜欢。谢谢你们送的退休礼物。","stay in touch","保持联系","Promise you'll stay in touch!","说好了要保持联系呀！"],
+    ["retired","2","不填满每一分钟","古镇客栈的老板递来一沓景点介绍。你只问了窗外的河什么时候最安静，打算花两天等一场薄雾。","river view","河景","Would you like a room with a river view?","想要一间能看到河景的房间吗？","early riser","习惯早起的人","Yes, I'm an early riser and love the mist.","想要，我起得早，喜欢看晨雾。","at daybreak","拂晓时","Try the stone bridge at daybreak.","天蒙蒙亮时可以去石桥看看。"],
+    ["retired","3","终于等到桥上的雾","第二个清晨，河面终于起雾。你和老搭档走到桥中间，路人举起相机，你们想把彼此都留在这张照片里。","stand closer","站近一点","Could you stand closer together?","你们能站得近一点吗？","in the background","在背景里","Sure. Can you get the river in the background?","好。能把河也拍进背景吗？","one more shot","再拍一张","Let's take one more shot while the mist lasts.","趁雾还没散，我们再拍一张吧。"]
+  ];
+  const DAILY21 = [
+    ["home","合租室友轮流倒垃圾","cleaning rota","清洁轮值表","Whose turn is it on the cleaning rota?","清洁轮值表上轮到谁了？","take out the trash","把垃圾拿出去","I'll take out the trash if you do the dishes.","你洗碗的话我就去倒垃圾。","recycling bin","可回收物垃圾桶","Deal, the recycling bin is full too.","行，可回收物垃圾桶也满了。"],
+    ["home","深夜练琴吵到楼下","piano practice","钢琴练习","Could you finish your piano practice before ten?","你能在十点前结束钢琴练习吗？","digital piano","数码钢琴","Sorry, I'll switch to my digital piano and use headphones.","抱歉，我换成数码钢琴，戴耳机弹。","night shift","夜班","Thanks, I need some sleep before my night shift.","谢谢，我上夜班前得睡一会儿。"],
+    ["home","自助洗衣机吞了硬币","coin slot","投币口","Is there a coin stuck in the coin slot?","投币口卡了一枚硬币吗？","wash cycle","洗涤程序","I put in four coins, but the wash cycle never started.","我投了四枚硬币，洗涤程序却没启动。","out of order","发生故障，暂停使用","I'll mark this machine as out of order and refund you.","我会给这台机器挂上故障牌，再把钱退给你。"],
+    ["home","出门前托人照看阳台","hanging basket","悬挂式花篮","Which hanging basket needs watering?","哪个吊篮里的花需要浇水？","balcony railing","阳台栏杆","Just the one on the balcony railing, please.","只要浇阳台栏杆上的那个，谢谢。","garden hose","花园浇水软管","Great, I see the garden hose under the bench.","好，我看见长凳下面的浇水软管了。"],
+    ["home","亲友留宿铺一张临时床","stay overnight","留宿一晚","Could my sister stay overnight too?","我妹妹也能在这里住一晚吗？","sofa bed","沙发床","Of course, I can set up the sofa bed.","当然，我可以把沙发床铺好。","spare blanket","备用毯子","Is there a spare blanket in this cupboard?","这个柜子里有备用毯子吗？"],
+    ["home","邻里交换闲置物品","swap meet","闲置物品交换会","Are you bringing anything to the swap meet?","你准备带什么东西去交换会吗？","folding chair","折叠椅","I'd like to trade this folding chair for a small lamp.","我想拿这把折叠椅换一盏小灯。","desk lamp","台灯","I've got a desk lamp I hardly use!","我有一盏几乎没用过的台灯！"],
+    ["food","奶茶店选甜度和冰量","sugar level","甜度","What sugar level would you like?","您想要几分甜？","half sugar","半糖","Half sugar and just a little ice, please.","请给我半糖少冰。","tapioca pearls","珍珠粉圆","Would you like to add tapioca pearls?","您要加珍珠吗？"],
+    ["food","和朋友凑一桌百家宴","potluck dinner","各带一道菜的聚餐","What are you bringing to the potluck dinner?","聚餐你打算带什么？","fruit platter","水果拼盘","I'll bring a fruit platter for dessert.","我带一份水果拼盘做甜点。","serving tongs","公用取餐夹","Could you bring the serving tongs too?","能把取餐夹也带上吗？"],
+    ["food","在柜台核对过敏原信息","sesame seeds","芝麻粒","Are you asking about the sesame seeds on top?","您是问面包上面的芝麻粒吗？","ingredient list","配料表","I'd like to read the full ingredient list, please.","我想看一下完整的配料表。","allergen information","过敏原信息","Here it is, with the allergen information in bold.","在这里，过敏原信息用粗体标出来了。"],
+    ["food","自助餐台现做一份蛋卷","omelette station","现做蛋卷的餐台","Is this your first time at our omelette station?","您是第一次来我们的蛋卷餐台吗？","diced peppers","甜椒丁","Yes, could I have diced peppers and mushrooms?","是的，能放点甜椒丁和蘑菇吗？","grated cheese","磨碎的奶酪","Sure, would you like grated cheese on top?","可以，上面要撒点奶酪碎吗？"],
+    ["food","扫码点单想把辣酱分开","special requests","特殊要求","Did you see the box for special requests?","你看到填特殊要求的框了吗？","on the side","另放一旁","Yes, I asked for the chilli sauce on the side.","看到了，我备注了辣酱另放。","table number","桌号","Great, check our table number before you send it.","好，提交前再确认一下我们的桌号。"],
+    ["food","带着自己的饭盒打饭","reusable container","可重复使用的餐盒","Is that your own reusable container?","这是您自带的可重复使用餐盒吗？","portion size","每份的分量","Yes, is it big enough for the regular portion size?","是的，能装下常规分量吗？","rice bowl","盖饭","It should fit one rice bowl with room to spare.","装一份盖饭应该还有富余。"],
+    ["shop","自助结账重复扫码","self-checkout","自助结账机","Did you need help at the self-checkout?","您在自助结账机这边需要帮忙吗？","scanned twice","被扫了两次","Yes, this carton of milk got scanned twice.","是的，这盒牛奶被扫了两次。","remove an item","删除一件商品","I can remove an item before you pay.","我可以在您付款前删掉一件商品。"],
+    ["shop","试衣间想换条短一点的长裤","trouser length","裤长","How does the trouser length feel?","您觉得裤长合适吗？","shorter pair","更短的一条","The waist fits, but do you have a shorter pair?","腰围合适，不过有短一点的吗？","inside leg","裤腿内长","I'll look for a pair with a 28-inch inside leg.","我去找一条裤腿内长二十八英寸的。"],
+    ["shop","送礼需要不显示金额的小票","gift wrapping","礼品包装","Would you like gift wrapping for the scarf?","这条围巾需要礼品包装吗？","gift receipt","不显示金额的礼品小票","Yes, and could I get a gift receipt?","需要，可以再给我一张礼品小票吗？","exchange period","换货期限","Certainly, it shows the exchange period but no prices.","当然，上面会写换货期限，不显示价格。"],
+    ["shop","二手相机当面验货","second-hand camera","二手相机","What would you like to check on the second-hand camera?","这台二手相机你想检查什么？","shutter count","快门次数","Could you show me the shutter count?","能给我看一下快门次数吗？","test photo","试拍照片","Sure, let's take a test photo as well.","可以，我们再试拍一张吧。"],
+    ["shop","限量球鞋登记到货通知","sold out","售罄","That colour is sold out in your size.","您穿的尺码这个颜色已经卖完了。","restock alert","补货提醒","Could I sign up for a restock alert?","我可以登记接收补货提醒吗？","email address","电子邮箱地址","Yes, just type your email address here.","可以，在这里填上您的电子邮箱地址就好。"],
+    ["shop","核对超市货架和收银台价格","shelf label","货架价签","What did the shelf label say?","货架价签上写的多少钱？","checkout price","结账价格","It said five pounds, but the checkout price is seven.","写着五英镑，但结账价格是七英镑。","price check","价格核查","I'll ask a colleague to do a price check.","我请同事核查一下价格。"],
+    ["shop","租一条礼服参加毕业舞会","dress rental","礼服租赁","Is the dress rental for this weekend?","您想这周末租礼服吗？","return date","归还日期","Yes, can I set the return date for Monday?","对，能把归还日期定在周一吗？","garment bag","衣物防尘袋","Sure, just bring it back in this garment bag.","可以，还回来时请装在这只衣物防尘袋里。"],
+    ["beauty","在自然光下试粉底色号","shade match","匹配肤色的色号","How does this shade match look to you?","您觉得这个色号和肤色搭吗？","natural light","自然光","Can I check it in natural light by the window?","我可以去窗边借自然光看一下吗？","warm undertone","偏暖的底色","Of course, this one has a slightly warm undertone.","当然，这款底色略偏暖。"],
+    ["beauty","剪刘海前确认长度","haircut appointment","剪发预约","Are you here for your haircut appointment?","您预约了今天来剪头发吗？","trim my fringe","修剪我的刘海","Yes. Could you just trim my fringe today?","对，今天能只帮我修一下刘海吗？","eyebrow length","齐眉长度","Shall we keep it at eyebrow length?","要留到齐眉的长度吗？"],
+    ["beauty","给空粉盒换替芯","refillable compact","可换芯粉盒","Is this the refillable compact you bought last month?","这是您上个月买的可换芯粉盒吗？","replacement pan","替换粉芯","Yes, I only need a replacement pan this time.","对，这次我只需要替换粉芯。","shade number","色号编号","Let me check the shade number on the back.","我看一下背面的色号编号。"],
+    ["beauty","美甲预约改成短圆甲","nail shape","指甲形状","Have you picked a nail shape yet?","您选好甲形了吗？","rounded tips","圆弧形甲尖","I'd like short nails with rounded tips.","我想留短甲，指尖修圆。","colour chart","色卡","Take a look at the colour chart while I file them.","我修甲时您可以看看色卡。"],
+    ["beauty","出差精简洗漱包","toiletry bag","洗漱包","How will all that fit in your toiletry bag?","这些东西怎么都装得进你的洗漱包？","travel size","旅行装","I bought the travel size of my usual cleanser.","我买了常用洁面产品的旅行装。","makeup wipes","卸妆湿巾","There's even room for your makeup wipes.","这样连卸妆湿巾都装得下了。"],
+    ["beauty","毕业照前处理衣领褶皱","shirt collar","衬衫领口","Your shirt collar looks a little creased.","你的衬衫领口有点皱。","garment steamer","挂烫机","Could I borrow the garment steamer before the photo?","拍照前我能借一下挂烫机吗？","clothes hanger","衣架","Sure, there's a clothes hanger behind the door.","当然，门后还有个衣架。"],
+    ["beauty","挑一副不遮眉的镜框","glasses frames","眼镜框","What kind of glasses frames are you looking for?","您想找什么样的眼镜框？","thin rims","细边框","I'd like thin rims that sit below my eyebrows.","我想要不挡眉毛的细边框。","nose pads","鼻托","We can adjust the nose pads on these.","这副的鼻托可以调。"],
+    ["beauty","香水柜台留一张试香纸","floral scent","花香调","Do you prefer a floral scent?","您更喜欢花香调吗？","woody notes","木质香调","I usually go for woody notes.","我一般更喜欢木质香调。","scent strip","试香纸","I'll write the name on this scent strip for you.","我把名字写在这张试香纸上给您。"],
+    ["health","在线问诊听不见声音","video consultation","视频问诊","Can you hear me in the video consultation now?","现在视频问诊时能听见我吗？","audio settings","音频设置","Yes, I just changed my audio settings.","能，我刚调整了音频设置。","video feed","视频画面","Great, your video feed is clear too.","好，您的视频画面也很清晰。"],
+    ["health","为就诊预约口译员","interpreter service","口译服务","Would you like to use our interpreter service?","您需要使用我们的口译服务吗？","Mandarin interpreter","普通话口译员","Yes, can I request a Mandarin interpreter?","需要，我可以申请普通话口译员吗？","booking request","预约申请","I'll add that to your booking request.","我会把这项需求添到您的预约申请里。"],
+    ["health","医院里的轮椅借用点","wheelchair loan","轮椅借用","Are you looking for the wheelchair loan desk?","您在找轮椅借用处吗？","outpatient clinic","门诊部","Yes, my dad needs one to get to the outpatient clinic.","是的，我爸爸需要坐轮椅去门诊部。","main lobby","主大厅","The desk is in the main lobby near the lifts.","借用处就在主大厅里，靠近电梯。"],
+    ["health","申请一份纸质收费明细","payment receipt","付款收据","Would a payment receipt be enough?","给您一张付款收据就够了吗？","itemised bill","费用明细单","Could I get an itemised bill for my records?","可以给我一份费用明细单留存吗？","billing office","收费处","The billing office can print one for you.","收费处可以为您打印一份。"],
+    ["health","换一副备用眼镜","eye test","视力检查","Are you here for an eye test today?","您今天是来检查视力的吗？","spare pair","备用的一副","I had one last week. I need a spare pair of glasses.","上周查过了，我想配一副备用眼镜。","lens prescription","配镜处方","Did you bring your lens prescription with you?","您带配镜处方了吗？"],
+    ["health","调低睡前提醒的声音","bedtime reminder","就寝提醒","Was that your bedtime reminder?","刚才是你的就寝提醒吗？","alarm volume","提醒音量","Yes, I'm trying to lower the alarm volume.","对，我正想把提醒音量调低。","silent mode","静音模式","Would you rather use silent mode with vibration?","你会不会更喜欢静音模式下的振动提醒？"],
+    ["health","给久坐办公设休息闹钟","standing desk","升降办公桌","How do you like the new standing desk?","你觉得新升降办公桌怎么样？","stretch break","伸展休息时间","I like it, but I keep forgetting my stretch break.","挺好，就是我老忘了停下来伸展一下。","hourly reminder","每小时提醒","Would an hourly reminder help?","设个每小时提醒会有用吗？"],
+    ["health","探病前问清访客规定","visiting hours","探视时间","Did you see our visiting hours online?","您在网上看到探视时间了吗？","visitor badge","访客胸牌","Yes, where can I get a visitor badge?","看到了，请问去哪里领取访客胸牌？","information desk","咨询台","Please stop at the information desk downstairs.","麻烦先去楼下的咨询台。"],
+    ["pets","给怕水的小狗预约洗护","grooming appointment","宠物洗护预约","Is this your dog's first grooming appointment?","这是您的狗第一次预约洗护吗？","bath time","洗澡时间","Yes, he gets nervous at bath time.","对，它一到洗澡时间就紧张。","short visit","短时间到访","Let's start with a short visit so he can meet us.","先让它短暂来一趟，和我们熟悉一下吧。"],
+    ["pets","住酒店前核对宠物政策","pet-friendly room","允许携宠入住的客房","Would you like a pet-friendly room?","您想要一间可带宠物入住的客房吗？","pet fee","宠物附加费","Yes, how much is the pet fee for two nights?","对，住两晚的宠物附加费是多少？","per stay","每次入住","It's twenty dollars per stay, regardless of the number of nights.","每次入住收二十美元，住几晚都一样。"],
+    ["pets","给猫咪选一个出行包","cat carrier","猫咪外出包","Do you want a hard or soft cat carrier?","您想要硬壳还是软质的猫咪外出包？","mesh window","网眼透气窗","I'd like a soft one with a mesh window.","我想要带网眼透气窗的软包。","shoulder strap","肩带","This one comes with a shoulder strap too.","这款还配有肩带。"],
+    ["pets","出差前交接喂猫安排","pet sitter","上门宠物照看员","What should I know as your new pet sitter?","我第一次上门照看宠物，要注意什么？","feeding schedule","喂食时间表","I've left the feeding schedule on the fridge.","我把喂食时间表贴在冰箱上了。","water bowl","水碗","Got it. Is that her water bowl by the sink?","明白了，她的水碗是水槽旁边那个吗？"],
+    ["pets","小区狗公园里找球","dog park","狗狗公园","Did you lose something at the dog park?","你在狗狗公园丢东西了吗？","tennis ball","网球","My dog dropped a blue tennis ball near the gate.","我的狗把一个蓝网球落在门口附近了。","patch of grass","一小片草地","I saw one on that patch of grass.","我在那块草地上见过一个。"],
+    ["pets","给仓鼠装扮新家","hamster enclosure","仓鼠饲养箱","What's that wooden box in the hamster enclosure?","仓鼠饲养箱里的木盒是什么？","hiding place","藏身处","It's a hiding place shaped like a tiny house.","是一个小屋形状的藏身处。","exercise wheel","跑轮","I love the little exercise wheel next to it.","我喜欢旁边那个小跑轮。"],
+    ["pets","水族馆里认领一条鱼","adoption programme","认养计划","Are you interested in our fish adoption programme?","您对我们的鱼类认养计划感兴趣吗？","clownfish","小丑鱼","Yes, can I sponsor the clownfish in that tank?","有兴趣，我能资助那个水箱里的小丑鱼吗？","adoption certificate","认养证书","Of course, we'll send you an adoption certificate.","当然，我们会寄给您一张认养证书。"],
+    ["sports","出差期间暂停健身会籍","gym membership","健身房会籍","Are you planning to cancel your gym membership?","您打算取消健身房会籍吗？","put it on hold","把它暂时停用","I'd like to put it on hold while I'm away for work.","我想在出差期间先暂停会籍。","start date","开始日期","What start date would you like for the freeze?","暂停从哪天开始算呢？"],
+    ["sports","和搭档订羽毛球场","badminton court","羽毛球场","Did you manage to book a badminton court?","你订到羽毛球场了吗？","time slot","时间段","Yes, I got the six o'clock time slot.","订到了，我抢到了六点那一档。","shuttlecocks","羽毛球","Great, I'll bring some extra shuttlecocks.","太好了，我多带几个羽毛球。"],
+    ["sports","泳池里找慢速泳道","lane swimming","分泳道游泳","Are you here for lane swimming?","您来参加分泳道游泳吗？","slow lane","慢速泳道","Yes, which one is the slow lane?","是的，请问哪条是慢速泳道？","pool wall","池壁","It's the one beside the far pool wall.","远处贴着池壁的那条就是。"],
+    ["sports","攀岩馆第一次租鞋","climbing shoes","攀岩鞋","Do you need to rent climbing shoes?","您需要租攀岩鞋吗？","half a size","半个鞋码","Yes, can I go up half a size from these?","对，能换一双比这双大半码的吗？","rental counter","租借柜台","I'll check at the rental counter for you.","我去租借柜台给您看看。"],
+    ["sports","球赛改期后转票","rescheduled match","改期的比赛","Can you make it to the rescheduled match?","改期后的比赛您能来吗？","season ticket","赛季套票","I can't. Can I transfer my seat to another season ticket holder?","来不了，我能把座位转给另一位赛季套票持有人吗？","ticket transfer","球票转让","Yes, there's a ticket transfer option in the app.","可以，应用里有球票转让选项。"],
+    ["sports","滑冰场找不到储物柜","ice skates","冰鞋","Have you picked up your ice skates yet?","您已经领到冰鞋了吗？","locker room","储物间","Yes, but where's the locker room for my bag?","领到了，请问存包的储物间在哪里？","ice rink","溜冰场","It's through the blue doors beside the ice rink.","就在溜冰场旁边的蓝色门后面。"],
+    ["sports","报名社区接力赛","relay team","接力队","Does your relay team still need a runner?","你们接力队还缺人吗？","second leg","第二棒","Yes, can you run the second leg?","缺，你能跑第二棒吗？","baton exchange","交接棒","Sure, let's practise the baton exchange tomorrow.","行，我们明天练练交接棒吧。"],
+    ["sports","骑行途中约好集合点","group ride","集体骑行","Are you joining the group ride on Sunday?","你周日参加集体骑行吗？","starting point","集合点","Yes, is the old bridge still our starting point?","参加，集合点还是老桥吗？","cycle path","自行车道","We've moved it to the start of the cycle path.","我们把集合点改到自行车道起点了。"],
+    ["family","临时换人接孩子","school pickup","放学接孩子","Can you handle school pickup this afternoon?","今天下午你能去接孩子放学吗？","authorised list","授权名单","Sure, is my name on the authorised list?","可以，我的名字在授权名单上吗？","photo ID","带照片的身份证件","Yes, just bring your photo ID.","在的，带上有照片的身份证件就好。"],
+    ["family","压岁钱存多少","gift money","收到的礼金","What are you doing with your gift money?","你打算怎么用收到的礼金？","savings goal","储蓄目标","I'm putting half towards my savings goal.","我准备把一半存起来，凑够我的储蓄目标。","bike fund","买自行车的专款","How much is in your bike fund now?","你现在攒了多少钱买自行车了？"],
+    ["family","兄妹轮流陪外婆","family rota","家庭轮值表","Who has Saturday on the family rota?","按家庭轮值表，周六轮到谁？","switch shifts","交换班次","It's my turn, but could we switch shifts?","轮到我，不过咱俩能换一天吗？","Sunday lunch","周日午餐","Sure, you can take Gran out for Sunday lunch.","行，那你周日带外婆出去吃午饭吧。"],
+    ["family","第一次搬离父母家","moving van","搬家货车","Is the moving van big enough for your desk?","搬家货车装得下你的书桌吗？","take it apart","把它拆开","It will fit if we take it apart.","把它拆开就能装下。","spare screws","备用螺丝","I'll pack the spare screws in a little bag.","我把备用螺丝装进一个小袋子里。"],
+    ["family","给爸爸藏好生日蛋糕","surprise party","惊喜派对","Does Dad know about the surprise party?","爸爸知道这场惊喜派对吗？","bottom shelf","最下层搁板","No, I hid the cake on the bottom shelf.","不知道，我把蛋糕藏在了最下面一层。","party decorations","派对装饰品","Then I'd better hide the party decorations too.","那我也得把派对装饰品藏起来。"],
+    ["family","冰箱上的家务分工表","household duties","家务分工","Why is my name down for two household duties?","家务分工表上怎么有两处写着我的名字？","washing up","洗碗","You picked both the washing up and the laundry.","洗碗和洗衣服都是你选的呀。","take turns","轮流","Can we take turns doing the dishes instead?","洗碗能不能改成咱俩轮流来？"],
+    ["family","跨时区哄孩子入睡","time difference","时差","Did you remember the time difference this time?","你这次记着时差了吧？","bedtime story","睡前故事","Yes, I'm calling just in time for her bedtime story.","记着呢，我打来正赶上给她讲睡前故事。","speakerphone","免提通话模式","I'll put you on speakerphone so she can hear.","我把免提打开，让她听得到。"],
+    ["family","写给十年后的家人","time capsule","时光胶囊","What shall we put in our time capsule?","咱们的时光胶囊里放点什么好？","handwritten note","手写便条","Let's each add a handwritten note to our future selves.","我们每人放一张写给未来自己的手写便条吧。","family reunion","家庭团聚","We'll open it at our family reunion in ten years.","十年后家人团聚时再打开吧。"],
+    ["travel","夜班火车想换下铺","sleeper train","卧铺列车","Have you found your bunk on the sleeper train?","你找到卧铺列车上的铺位了吗？","lower berth","下铺","Yes, but could I switch to a lower berth?","找到了，不过我能换成下铺吗？","next carriage","下一节车厢","I'll check for a free one in the next carriage.","我去看看下一节车厢有没有空下铺。"],
+    ["travel","转机只剩四十分钟","departure gate","登机口","Do you know the departure gate for your next flight?","你知道下一班飞机的登机口了吗？","terminal transfer","航站楼之间的转乘","It's B12, but how long is the terminal transfer?","是B12，可换航站楼要多久？","shuttle train","接驳列车","The shuttle train gets you there in ten minutes.","乘接驳列车十分钟就到。"],
+    ["travel","传送带上少了一只箱子","baggage carousel","行李转盘","Has the baggage carousel stopped moving?","行李转盘已经停了吗？","blue suitcase","蓝色行李箱","Yes, and I'm missing a blue suitcase I checked in.","是的，我托运的蓝色箱子还没到。","claim tag","行李认领凭条","May I see your claim tag so I can trace it?","能让我看看行李凭条吗？我帮您查一下。"],
+    ["travel","酒店窗外在施工","street noise","街道噪声","Is the street noise keeping you awake?","外面街道的噪声吵得您睡不着吗？","courtyard view","庭院景观","Yes, could I move to a room with a courtyard view?","是的，能换到一间朝向庭院的房间吗？","room key","房卡或房门钥匙","Certainly, I'll have your new room key ready by six.","可以，六点前我会备好您的新房卡。"],
+    ["travel","柜台换汇想要小面额英镑","pounds sterling","英镑","How much would you like in pounds sterling?","您想换多少英镑？","small notes","小面额纸币","Fifty pounds in small notes, please.","请给我换五十英镑，要小面额的。","exchange fee","兑换手续费","There's a flat exchange fee of two pounds.","兑换手续费每次固定收两英镑。"],
+    ["travel","游轮靠岸后几点回来","shore excursion","上岸游览","Are you joining the shore excursion today?","您今天参加上岸游览吗？","boarding deadline","登船截止时间","Yes, what's the boarding deadline this afternoon?","参加，今天下午最晚几点登船？","ship time","船上使用的时间","Be back by four, ship time.","请按船上时间在四点前回来。"],
+    ["travel","赶飞机前退还租车","rental car","租来的汽车","Are you returning your rental car before we open?","您打算在我们营业前还车吗？","after-hours return","非营业时间还车","Yes, where do I go for an after-hours return?","对，非营业时间要到哪里还车？","key drop box","钥匙投递箱","Park in row C and use the key drop box by the exit.","停在C排，把钥匙投进出口旁的投递箱。"],
+    ["city","推婴儿车找无障碍入口","accessible entrance","无障碍入口","Are you looking for the accessible entrance?","您是在找无障碍入口吗？","pushchair","婴儿推车","Yes, which entrance can I use with a pushchair?","是的，推婴儿车可以走哪个入口？","glass lift","玻璃电梯","Take the glass lift by the east entrance.","坐东入口旁边的玻璃电梯吧。"],
+    ["city","停车计时器快到点了","parking meter","路边停车计时收费器","How much time is left on the parking meter?","停车计时器还剩多长时间？","extend my stay","延长停车时间","Five minutes, can I extend my stay on the app?","五分钟，我能在应用里延长停车时间吗？","maximum stay","最长停留时间","Yes, but the maximum stay here is two hours.","能，不过这里最长只能停两小时。"],
+    ["city","广场的快递柜打不开","locker number","柜格编号","Can you read me the locker number?","能告诉我柜格编号吗？","collection code","取件码","It's 32, but my collection code isn't working.","是32号，可我的取件码用不了。","replacement code","补发的验证码","I'll send a replacement code to your phone.","我给您手机补发一个验证码。"],
+    ["city","在失物招领处认伞","lost property","失物招领处","Are you here for lost property?","您是来失物招领处找东西的吗？","curved handle","弯柄","Yes, I left a red umbrella with a curved handle on the tram.","对，我在电车上落了一把红色弯柄伞。","wrist strap","腕带","Does it have a name written on the wrist strap?","伞的腕带上有写名字吗？"],
+    ["city","骑共享单车碰上满桩","docking station","自行车停靠站","Is the docking station full again?","停靠站又满了吗？","free dock","空闲车桩","Yes, where's the nearest free dock?","对，最近的空车桩在哪儿？","bike share app","共享单车应用","The bike share app shows two around the corner.","共享单车应用上显示拐角那边有两个空位。"],
+    ["city","电动车排队充电","charging point","充电桩","Are you waiting for this charging point?","你在等这个充电桩吗？","fast charger","快速充电器","Yes, is this the only fast charger here?","是的，这里只有这一台快充设备吗？","underground car park","地下停车场","There's another one in the underground car park.","地下停车场还有一台。"],
+    ["city","渡轮上能带自行车吗","river crossing","渡河行程","Would you like a ticket for the next river crossing?","您要买下一班过河渡轮的票吗？","folding bike","折叠自行车","Yes, can I bring my folding bike on board?","要的，我能带折叠自行车上船吗？","bike rack","自行车停放架","Of course, there's a bike rack on the lower deck.","当然，下层甲板有自行车停放架。"],
+    ["fun","密室逃脱卡在最后一关","combination lock","密码锁","Did you get the combination lock open?","你把密码锁打开了吗？","hidden clue","隐藏线索","Not yet, I think we missed a hidden clue.","还没，我觉得我们漏了一条隐藏线索。","hint button","提示按钮","Let's press the hint button before time runs out.","趁时间还没到，我们按提示按钮吧。"],
+    ["fun","二手唱片店试听","vinyl record","黑胶唱片","Are you looking for a particular vinyl record?","你在找哪张特定的黑胶唱片吗？","listening booth","试听间","I'd like to try this one in the listening booth.","我想去试听间放一下这张。","record player","唱片机","Sure, the record player is right behind the curtain.","可以，唱片机就在帘子后面。"],
+    ["fun","抓娃娃机卡住了","claw machine","抓娃娃机","Did the claw machine take your money?","抓娃娃机吞了你的钱吗？","prize chute","奖品滑槽","No, my toy got stuck in the prize chute.","没有，我的玩偶卡在出奖口的滑槽里了。","arcade attendant","游乐厅工作人员","I'll get the arcade attendant to help.","我去请游乐厅的工作人员帮忙。"],
+    ["fun","拼图永远少一块","jigsaw puzzle","拼图玩具","Have you finished that huge jigsaw puzzle?","你那幅巨大的拼图拼完了吗？","corner piece","角上的拼片","Almost, I'm missing a corner piece.","快了，我少一块角上的拼片。","sofa cushions","沙发坐垫","Have you checked under the sofa cushions?","你找过沙发坐垫下面吗？"],
+    ["fun","朋友聚会抢麦克风","karaoke room","卡拉OK包间","How long have we got the karaoke room for?","我们的卡拉OK包间订了多久？","song queue","待唱歌曲列表","Another hour, can I add a duet to the song queue?","还有一小时，我能点一首对唱吗？","wireless microphone","无线麦克风","Sure, let me grab the other wireless microphone.","好啊，我去拿另一支无线麦克风。"],
+    ["fun","第一次参加即兴喜剧","improv class","即兴表演课","Is this your first improv class?","你是第一次上即兴表演课吗？","stage fright","怯场","Yes, and I'm getting stage fright already.","对，我已经开始怯场了。","warm-up game","热身游戏","Let's start with a warm-up game in pairs.","我们先两人一组玩个热身游戏吧。"],
+    ["fun","陶艺教室来取杯子","pottery class","陶艺课","Were you in last week's pottery class?","你上周来上过陶艺课吗？","glazed mug","上了釉的马克杯","Yes, I'm here to collect my glazed mug.","对，我来取我那只上了釉的杯子。","pottery kiln","陶窑","It just came out of the pottery kiln this morning.","它今天早上刚出窑。"],
+    ["culture","戏曲字幕跟不上唱段","opera subtitles","戏曲字幕","Can you see the opera subtitles from here?","从这里能看清戏曲字幕吗？","opening scene","开场戏","Yes, but they lagged behind the singing in the opening scene.","能，但开场戏的字幕慢了半拍。","plot summary","剧情梗概","There's a plot summary in the programme.","节目册里有剧情梗概。"],
+    ["culture","写春联的最后一笔","calligraphy brush","毛笔","Which calligraphy brush would you like to try?","你想试试哪一支毛笔？","fine tip","纤细的笔尖","The one with a fine tip, for the last stroke.","我想用那支细笔尖的写最后一笔。","inkstone","砚台","There's more ink in the inkstone if you need it.","需要的话，砚台里还有墨汁。"],
+    ["culture","请老街坊录一段方言","voice recording","人声录音","Who will hear this voice recording?","这段录音会给谁听？","local dialect","当地方言","Students studying the local dialect, with your permission.","经您同意后，会给研究当地方言的学生听。","recording session","录音场次","Can my sister join the recording session too?","我妹妹能和我一起参加这次录音吗？"],
+    ["culture","茶席上分辨两种香气","tea tasting","品茶活动","Which sample did you prefer at the tea tasting?","品茶时你更喜欢哪一款茶样？","floral aroma","花香","The first one had a lovely floral aroma.","第一款有一股很好闻的花香。","sweet aftertaste","甘甜的回味","Try it again and notice the sweet aftertaste.","再尝一口，感受一下回甘。"],
+    ["culture","修复家传的皮影","shadow puppet","皮影戏偶","How old is this shadow puppet?","这个皮影戏偶有多少年了？","leather joint","皮革关节","About eighty years old, and one leather joint has torn.","大约八十年了，有一个皮革关节裂开了。","restoration studio","文物修复工作室","Our restoration studio can take a closer look.","我们修复工作室可以仔细检查一下。"],
+    ["culture","第一次在寄宿家庭吃饭","host family","寄宿家庭","How was dinner with your host family?","你和寄宿家庭一起吃饭感觉怎么样？","table manners","餐桌礼仪","Lovely, but I was nervous about my table manners.","很愉快，但我一直担心自己的餐桌礼仪。","second helping","第二份食物","Did you ask for a second helping of that pie?","你后来又要了一份那个派吗？"],
+    ["nature","退潮后寻找小螃蟹","rock pool","岩岸潮池","Did you see anything in that rock pool?","那边岩岸潮池里有什么发现吗？","hermit crab","寄居蟹","A tiny hermit crab just peeked out of a shell.","一只小寄居蟹刚从壳里探出头来。","low tide","低潮","I love coming here at low tide.","我最喜欢退潮时来这里了。"],
+    ["nature","给窗台上的花做访客记录","pollinator count","传粉昆虫计数","Have you started your pollinator count?","你开始统计传粉昆虫了吗？","flower patch","一小片花丛","Yes, I'm watching the flower patch by the window.","开始了，我在观察窗边那片花。","bumblebee","熊蜂","Look, a bumblebee just landed on the lavender.","看，一只熊蜂刚落在薰衣草上。"],
+    ["nature","在湿地听蛙声辨方向","wooden boardwalk","木栈道","Can you hear that sound from the wooden boardwalk?","站在木栈道上能听见那个声音吗？","frog calls","蛙鸣","Yes, those frog calls seem to come from the left.","能，蛙鸣像是从左边传来的。","reed bed","芦苇荡","That's where the reed bed starts.","那边正是芦苇荡的边缘。"],
+    ["nature","识别雨后泥地上的脚印","animal tracks","动物足迹","Did you spot any animal tracks after the rain?","雨后你看见动物足迹了吗？","hoof mark","蹄印","I found a hoof mark next to the stream.","我在溪边发现了一个蹄印。","field guide","野外识别手册","Let's compare it with the pictures in our field guide.","拿它和野外识别手册里的图片比一比吧。"],
+    ["nature","跟护林员数树桩上的圈","tree stump","树桩","Why are you looking so closely at that tree stump?","你为什么凑这么近看那个树桩？","growth rings","生长轮、年轮","I'm counting the growth rings to estimate its age.","我在数年轮，估一估树龄。","magnifying glass","放大镜","Would a magnifying glass help with the narrow ones?","那些窄一点的年轮要用放大镜看吗？"],
+    ["space","天文馆选哪场放映","planetarium show","天文馆放映节目","Which planetarium show would you like to see?","你想看天文馆的哪个节目？","solar system","太阳系","The one about the solar system, please.","我想看讲太阳系的那场。","dome screen","球幕","That starts at two on the dome screen.","那场两点开始，在球幕上放映。"],
+    ["space","露营地等一场流星雨","meteor shower","流星雨","Where should we watch the meteor shower tonight?","今晚我们到哪里看流星雨好？","light pollution","光污染","The campsite has less light pollution than the town.","营地的光污染比镇上少。","clear skies","晴朗的夜空","Let's hope for clear skies after midnight.","希望午夜后夜空晴朗。"],
+    ["space","用星图找到北斗七星","star chart","星图","Can you find the Big Dipper on this star chart?","你能在这张星图上找到北斗七星吗？","handle of the dipper","斗柄","Yes, these three stars form the handle of the dipper.","能，这三颗星组成了斗柄。","North Star","北极星","Now can you point out the North Star?","现在你能指出北极星吗？"],
+    ["space","模拟太空餐厅点午饭","space food","太空食品","Which space food would you like to try?","你想尝尝哪种太空食品？","freeze-dried fruit","冻干水果","I'll try the freeze-dried fruit first.","我先试试冻干水果。","drink pouch","饮料袋","Would you like a drink pouch with that?","要不要再来一袋饮料？"],
+    ["space","等火星基地回消息","Mars base","火星基地","Has our message reached the Mars base in the simulation?","模拟任务里，我们的消息到火星基地了吗？","signal delay","信号延迟","Not yet, the signal delay is eight minutes each way.","还没，信号单程要延迟八分钟。","return signal","返回信号","So the return signal takes at least sixteen minutes from when we send the message!","所以从发出消息算起，至少十六分钟才能收到返回信号！"],
+    ["space","给月球车挑一条路","lunar rover","月球车","Which route should our lunar rover take?","我们的月球车该走哪条路线？","crater rim","环形山边缘","Let's follow the crater rim in the simulator.","我们在模拟器里沿着环形山边缘走吧。","rocky terrain","多岩石的地形","That avoids the rocky terrain on the left.","这样就绕开了左边那片碎石地。"],
+    ["space","太空舱模型里试穿航天服","space capsule","太空舱","Can I sit inside the model space capsule?","我能坐进这个太空舱模型里吗？","replica spacesuit","仿制航天服","Sure, would you like to try on a replica spacesuit first?","可以，要先试试仿制航天服吗？","helmet visor","头盔面罩","Yes, can I lift the helmet visor for a photo?","好啊，拍照时可以掀起头盔面罩吗？"],
+    ["space","拍下月食的全过程","lunar eclipse","月食","Did you film the entire lunar eclipse?","你拍下整个月食过程了吗？","time-lapse video","延时视频","I made a time-lapse video from my balcony.","我在阳台上拍了一段延时视频。","copper colour","铜红色","I love the copper colour of the Moon in the middle.","我好喜欢中间那段月亮呈现的铜红色。"],
+    ["campus","选修课和必修课撞车了","timetable clash","课程时间冲突","Do you have a timetable clash on Tuesdays?","你周二有课撞在一起了吗？","required course","必修课","Yes, film studies overlaps with a required course.","对，电影研究和一门必修课时间重叠了。","afternoon section","下午班","There's still a seat in the afternoon section of film studies.","电影研究的下午班还有一个名额。"],
+    ["campus","学生卡掉在校车上","lost and found","失物招领处","Did you check the lost and found at the bus depot?","你问过校车站的失物招领处了吗？","temporary pass","临时通行证","Yes, but I'll need a temporary pass to get into the dorm tonight.","问过了，可今晚回宿舍还得办张临时通行证。","campus security","校园保卫处","Let's ask campus security for one.","我们去校园保卫处申请一张吧。"],
+    ["campus","给小组展示重新分工","group presentation","小组展示","Who's going to open our group presentation?","谁来给我们的小组展示开场？","case study","案例分析","I'll introduce the case study if you explain the chart.","你来讲图表的话，我就介绍案例分析。","closing remarks","结束语","Deal, and Sam can handle the closing remarks.","说定了，结束语可以交给萨姆。"],
+    ["campus","食堂没刷出套餐余额","meal plan","校园餐饮套餐","Are you still on the weekly meal plan?","你还在用按周计费的校园餐饮套餐吗？","meal credits","剩余用餐额度","Yes, but the screen says I have no meal credits left.","对，屏幕却显示我的用餐额度用完了。","dining office","餐饮服务办公室","The dining office can look up your balance.","餐饮服务办公室可以查你的余额。"],
+    ["campus","约助教讲解作业批注","drop-in session","无需预约的答疑时段","Can you come to my drop-in session on Friday?","你周五能在我的答疑时间过来吗？","written feedback","书面评语","Yes, I'd like to ask about your written feedback on my essay.","能，我想问问您给我这篇文章写的评语。","second draft","第二稿","Bring your second draft so we can compare the two versions.","把第二稿带来，我们可以对照着看。"],
+    ["work","临时换班去看首演","evening shift","晚班","Are you still on the evening shift this Friday?","这周五你还上晚班吗？","swap shifts","互换班次","Yes, could we swap shifts so I can see my son's play?","对，能跟你换班让我去看儿子的戏吗？","shift supervisor","值班主管","Sure, I'll let the shift supervisor know.","没问题，我告诉值班主管一声。"],
+    ["work","客户临时想多做一页","extra page","附加页面","Can we add an extra page to the website by Monday?","周一前能给网站加一页吗？","project scope","项目范围","That's outside the project scope, but I can estimate the extra work.","这超出了项目范围，不过我能估算一下额外的工作量。","revised quote","修订后的报价","Please send us a revised quote before you start.","请先发来修订后的报价，再开始做。"],
+    ["work","休假前交接待办","annual leave","年假","Who will handle orders during your annual leave?","你休年假期间谁负责订单？","handover notes","交接记录","I've left handover notes for Priya in the shared folder.","我在共享文件夹里给普里娅留了交接记录。","open orders","尚未完成的订单","Great, I'll walk her through the open orders this afternoon.","好，我下午带她过一遍还没完成的订单。"],
+    ["work","申请在家等维修工","remote work","远程办公","Did you put in a remote work request for tomorrow?","你提交明天远程办公的申请了吗？","work from home","居家办公","Yes, I need to work from home while I wait for the repair crew.","提交了，明天得在家办公，等维修人员上门。","core hours","核心工作时段","That's fine, just stay online during core hours.","可以，只要在核心工作时段保持在线就好。"],
+    ["work","补交差旅报销凭证","expense claim","费用报销申请","Your expense claim is missing a train receipt.","你的报销申请少了一张火车票收据。","digital receipt","电子收据","Can I upload a digital receipt from the rail app?","我能上传铁路软件里的电子收据吗？","travel dates","出差日期","Yes, as long as it shows your travel dates.","可以，只要上面列出了你的出差日期。"],
+    ["money","周末集市摊位涨价","stall fee","摊位费","Did you see the new stall fee for the weekend market?","你看到周末集市新的摊位费了吗？","shared stall","合租摊位","Yes, would you consider a shared stall this time?","看到了，这次你愿意合租一个摊位吗？","rental cost","租赁成本","Sure, we could cut the rental cost in half.","好啊，这样每人的租赁成本能减半。"],
+    ["money","小批量订制帆布袋","minimum order","最低订购量","What's your minimum order for printed tote bags?","印花帆布袋最少要订多少个？","bulk discount","批量折扣","It's fifty bags, with a bulk discount at two hundred.","五十个起订，满两百个有批量折扣。","sample fee","打样费","How much is the sample fee for one bag?","做一个样品要收多少打样费？"],
+    ["money","二手平台谈运费","asking price","卖方开价","Does the asking price include shipping?","你的开价包括运费吗？","local pickup","本地自提","No, but I can offer free local pickup.","不包括，不过可以免费本地自提。","counteroffer","还价","Then my counteroffer is forty dollars if I collect it today.","那我今天自己来拿，出四十美元怎么样？"],
+    ["money","周末快闪店盘点","remaining stock","剩余库存","How much of our remaining stock is blue?","我们的剩余库存里有多少是蓝色款？","inventory count","库存盘点","The inventory count shows eight blue scarves and two red ones.","盘点结果是八条蓝围巾、两条红围巾。","best seller","畅销品","Red was our best seller again this weekend.","这个周末红色款又卖得最好。"],
+    ["money","面包店调整价签","ingredient costs","原料成本","Have rising ingredient costs affected the bakery?","原料成本上涨对面包店有影响吗？","retail price","零售价","Yes, we raised the retail price of each loaf by ten cents.","有，我们把每条面包的零售价上调了十美分。","price tags","价格标签","I'll update the price tags before we open.","我开店前把价签换好。"],
+    ["money","异国市集确认标价币种","Mexican pesos","墨西哥比索","Are these prices in Mexican pesos?","这些价格是用墨西哥比索标的吗？","exchange rate","汇率","Yes, the booth over there displays today's exchange rate.","对，那边的柜台显示着今天的汇率。","service fee","服务费","I'll ask whether they charge a service fee too.","我再去问问他们是否另收服务费。"],
+    ["money","预售门票差几张回本","advance sales","预售收入","Will advance sales cover the cost of the hall?","门票预售收入够付场地费吗？","sales target","销售目标","Almost, we're just five tickets short of our sales target.","快了，还差五张票就能达到销售目标。","ticket revenue","票房收入","I'll update the ticket revenue figure after lunch.","午饭后我来更新票房收入的数据。"],
+    ["science","检索论文排除同名作者","search results","检索结果","Why do the search results include papers on music?","检索结果里为什么有音乐论文？","author affiliation","作者所属机构","Two authors share a name, so check the author affiliation.","两位作者同名，得看作者所属机构。","research institute","研究所","Right, we want the one at the marine research institute.","对，我们找的是海洋研究所那一位。"],
+    ["science","论文引用页码错位","page range","页码范围","Why does this page range differ from the one in your notes?","这里的页码范围怎么跟你笔记里的不同？","print edition","印刷版","My notes refer to the print edition of the journal.","我的笔记用的是这本期刊印刷版的页码。","reference list","参考文献表","Let's check which edition appears in the reference list.","我们看看参考文献表里列的是哪一版。"],
+    ["science","问卷回收不均衡","response rate","问卷回收率","Why is the response rate so low among commuters?","走读生的问卷回收率为什么这么低？","survey link","问卷链接","We only shared the survey link in the dorms.","我们只在宿舍里发了问卷链接。","sampling bias","抽样偏差","That could explain the sampling bias in our study.","这或许能解释我们研究里的抽样偏差。"],
+    ["science","向审稿人解释样本量","peer reviewer","同行评审人","What did the second peer reviewer ask about?","第二位审稿人问了什么？","sample size","样本量","They want to know how we chose the sample size.","对方想知道我们如何确定样本量。","methods section","研究方法部分","Let's add our reasoning to the methods section.","把我们的理由补进研究方法部分吧。"],
+    ["science","海报展示遇到色盲读者","poster session","学术海报展示环节","Is your chart ready for the poster session?","你的图表准备好在海报环节展示了吗？","line style","线型","Almost, I'm giving each group a different line style.","快了，我在给每组换不同的线型。","color vision","色觉","That should help readers with limited color vision.","这样应该能方便色觉受限的读者看图。"],
+    ["science","核对可重复的计算结果","random seed","随机种子","Why did you save the random seed for the simulation?","你为什么要保存仿真的随机种子？","reproduce the results","复现结果","It helps other teams reproduce the results.","这有助于其他团队复现结果。","software version","软件版本","I'll record the software version too.","我也会把软件版本记下来。"],
+    ["science","观星夜辨认月面地形","lunar crater","月球陨石坑","Is that dark circle a lunar crater?","那个暗色的圆圈是月球陨石坑吗？","telescope eyepiece","望远镜目镜","Yes, look through the telescope eyepiece to see its rim.","是的，透过望远镜目镜可以看到它的边缘。","magnification","放大倍数","What magnification are we using now?","我们现在放大了多少倍？"],
+    ["science","查找图表里重叠的数据点","scatter plot","散点图","Why does this scatter plot show fewer points than expected?","这张散点图上的点怎么比预期少？","duplicate entries","重复条目","Some duplicate entries sit exactly on top of each other.","有些重复条目对应的点完全重叠了。","measurement log","测量记录","Let's check the measurement log before removing anything.","删除数据前先核对一下测量记录吧。"],
+    ["engineering","零件图上少了一个公差","shaft diameter","轴径","Is the shaft diameter exactly twenty millimeters?","轴径正好是二十毫米吗？","nominal size","公称尺寸","That's the nominal size, but the drawing is incomplete.","那是公称尺寸，但这张图纸还不完整。","dimensional tolerance","尺寸公差","I'll ask the designer to add the dimensional tolerance.","我请设计师把尺寸公差补上。"],
+    ["engineering","把模型导入仿真环境","robot model","机器人模型","Why does the robot model fall over in the simulation?","机器人模型在仿真里为什么会倒下？","center of mass","质心","The center of mass looks much higher than expected.","质心看起来比预期高得多。","mass distribution","质量分布","Let's compare its mass distribution with the real robot's.","我们把模型的质量分布和真实机器人的对照一下吧。"],
+    ["engineering","装配时螺栓碰到外壳","interference check","干涉检查","What did the interference check find?","干涉检查发现了什么？","bolt head","螺栓头","This bolt head sticks out and hits the cover.","这颗螺栓的头部凸出来，碰到了盖板。","assembly drawing","装配图","Can you mark that spot on the assembly drawing?","能在装配图上标出那个位置吗？"],
+    ["engineering","打印的模型底角翘起","test print","试打印件","Did the test print come out flat?","试打印件底面平整吗？","build plate","打印平台","One corner lifted off the build plate.","有个角翘起来，离开了打印平台。","first layer","首层","Let's look at the photo of the first layer.","看看打印首层时拍的照片吧。"],
+    ["engineering","传送带上的漏检品","inspection station","检测工位","How did this box get past the inspection station?","这个箱子怎么通过检测工位的？","barcode scanner","条码扫描器","The barcode scanner missed the label on the side.","条码扫描器漏掉了侧面的标签。","conveyor belt","传送带","I'll check how the boxes sit on the conveyor belt.","我去看看箱子在传送带上是怎么摆放的。"],
+    ["engineering","数字孪生比产线慢半拍","digital twin","数字孪生体","Why is the digital twin still showing the previous batch?","数字孪生体为什么还显示上一批产品？","data delay","数据延迟","There's a data delay between the line and the display.","生产线和显示端之间有数据延迟。","refresh interval","刷新间隔","What's the refresh interval on this display?","这个显示屏的刷新间隔是多少？"],
+    ["engineering","薄支架能不能承受同样的力","load test","载荷试验","Did both brackets pass the load test?","两个支架都通过载荷试验了吗？","permanent deformation","永久变形","No, the thinner one showed permanent deformation.","没有，薄的那个出现了永久变形。","material thickness","材料厚度","So material thickness matters in this design.","看来材料厚度在这个设计里很重要。"],
+    ["tech","演讲字幕总把人名听错","live captions","实时字幕","Why do the live captions keep getting my name wrong?","实时字幕为什么总把我的名字写错？","speech recognition","语音识别","The speech recognition software struggles with unusual names.","这款语音识别软件不太擅长辨认少见的人名。","custom dictionary","自定义词典","Can we add my name to the custom dictionary?","能把我的名字加进自定义词典吗？"],
+    ["tech","找不到左边的无线耳机","left earbud","左耳耳机","Have you seen my left earbud?","你看到我的左耳耳机了吗？","play a sound","播放提示音","Can you use the app to make it play a sound?","你能用软件让它播放提示音吗？","charging case","充电盒","I hear it under the cushion next to the charging case!","我听见了，就在充电盒旁边那个靠垫下面！"],
+    ["tech","离线地图少了一个村庄","offline map","离线地图","Why won't the offline map show this village?","离线地图上为什么看不到这个村庄？","download area","下载区域","The village is just outside your download area.","这个村庄刚好在你下载的区域外面。","mobile data","移动数据流量","I'll use mobile data to download the next section.","我用移动数据流量再下载旁边那一块。"],
+    ["tech","照片空间怎么又满了","storage space","存储空间","Why am I already out of storage space again?","我的存储空间怎么又用完了？","duplicate photos","重复照片","There are hundreds of duplicate photos in this album.","这个相册里有几百张重复照片。","backup drive","备份硬盘","I'll check my backup drive before I delete any.","我先检查备份硬盘，再删照片。"],
+    ["tech","有声书切换设备续听","playback position","播放位置","Did the app save your playback position?","软件保存了你的播放位置吗？","audio bookmark","有声书书签","No, but I left an audio bookmark at the start of this chapter.","没有，但我在这章开头留了有声书书签。","playback speed","播放速度","Great, I'll set the playback speed back to normal.","好，我把播放速度调回正常。"],
+    ["tech","视频会议总有背景杂音","background noise","背景噪声","Can you hear the background noise from the street?","你听得见街上的背景噪声吗？","noise suppression","噪声抑制","A little, could you turn on noise suppression?","有一点，你能打开降噪功能吗？","microphone settings","麦克风设置","Found it under microphone settings. How's that now?","在麦克风设置里找到了，现在怎么样？"],
+    ["tech","智能手表换一只手戴","wrist detection","腕部检测","Does wrist detection still work on your right arm?","换到右手后，腕部检测还能用吗？","watch settings","手表设置","Yes, I changed the wrist option in the watch settings.","能，我在手表设置里改了佩戴手腕选项。","screen orientation","屏幕方向","Did you change the screen orientation too?","你也改了屏幕方向吗？"],
+    ["tech","核对自动翻译的菜单","machine translation","机器翻译","Why does the machine translation say “lion head”?","机器翻译怎么把菜名译成了狮子的头？","dish name","菜名","It's a dish name that refers to large meatballs.","这是个菜名，说的是大肉丸。","literal translation","直译","Let's add a description next to the literal translation.","我们在直译旁边补一句说明吧。"],
+    ["social","群聊里错过了集合通知","muted chat","已静音的聊天","Did you miss the new address in the muted chat?","你是不是没看到静音群聊里的新地址？","tag me","提及我","Yes, could you tag me when the plan changes?","对，计划有变时能在群里提一下我吗？","pinned message","置顶消息","Of course, I'll update the pinned message too.","当然，我还会更新置顶消息。"],
+    ["social","给旅行照片写无障碍描述","alt text","图片替代文本","Have you added alt text to this photo?","这张照片加了替代文本吗？","screen reader","屏幕阅读器","Yes, a screen reader can read the description aloud.","加了，屏幕阅读器能把描述读出来。","image description","图片描述","Does the image description mention the rainbow?","图片描述里提到彩虹了吗？"],
+    ["social","把误发的草稿改回私密","public post","公开帖子","Was that meant to be a public post?","那条帖子本来就打算公开吗？","save as draft","保存为草稿","No, I meant to tap “save as draft.”","没有，我本来想点保存为草稿。","audience settings","可见范围设置","You can change the audience settings while you edit it.","你可以一边编辑一边调整可见范围。"],
+    ["social","断网前约好定时发布","scheduled post","定时发布的帖子","Will the scheduled post go out while we're on the train?","我们在火车上时，那条定时帖子会发出去吗？","publishing queue","发布队列","Yes, it's already in the publishing queue.","会，它已经在发布队列里了。","launch time","上线时间","Let's make sure it matches the launch time of the new episode.","确认一下它跟新一集的上线时间一致吧。"],
+    ["social","朋友的梗图看不懂","inside joke","圈内笑话","Is that photo of an empty chair an inside joke?","那张空椅子照片是你们圈子里的梗吗？","running gag","反复出现的笑梗","Yes, it's a running gag about our friend who's always late.","对，是我们经常拿那位总迟到的朋友开的玩笑。","reaction image","表情图","Now I get why you use it as a reaction image.","这下我懂你们为什么拿它当表情图了。"],
+    ["social","合编歌单误删了朋友的推荐","shared playlist","共享歌单","What happened to my picks on the shared playlist?","我在共享歌单里选的歌怎么不见了？","remove by mistake","误删","Which tracks did I remove by mistake?","我误删了哪几首？","recent activity","最近动态","Let's check the recent activity to find their titles.","翻翻最近动态，找出歌名吧。"],
+    ["social","回复问题时只引用一段","discussion thread","讨论串","Which part of the discussion thread are you replying to?","你在回复讨论串里的哪一部分？","quote block","引用区块","I put the original question in a quote block.","我把原来的问题放在了引用区块里。","direct link","直达链接","Could you include a direct link to the answer too?","能顺便附上直达答案的链接吗？"],
+    ["gaming","队友听见了回声","open mic","常开麦克风","Is anyone using an open mic?","有人一直开着麦吗？","push to talk","按键说话","I'll switch to push to talk.","我换成按键说话。","echo","回声","Great, the echo is gone.","好了，回声没了。"],
+    ["gaming","约定跨时区开黑","time zone","时区","What time zone are you in?","你在哪个时区？","hours ahead","快几个小时","I'm eight hours ahead of you. It's midnight here.","我比你快八个小时。我这里已经是午夜了。","weekend session","周末一起玩的一局","Let's plan a weekend session instead.","那我们改到周末一起玩吧。"],
+    ["gaming","给新手安排位置","full squad","满员的小队","Do we have a full squad yet?","我们小队人满了吗？","support role","辅助位","My friend can play a support role.","我朋友可以打辅助位。","practice round","练习局","Let's start with a practice round.","咱们先来一局练习吧。"],
+    ["gaming","存档换到新设备","save file","游戏存档文件","Did you copy your save file?","你复制存档文件了吗？","cloud sync","云同步","I turned on cloud sync yesterday.","我昨天开了云同步。","load game","加载游戏","Choose Load Game to pick up where you left off.","选择“加载游戏”就可以接着玩了。"],
+    ["gaming","晕动时调整视角","camera shake","镜头抖动","Does the camera shake bother you?","镜头抖动让你难受吗？","motion blur","动态模糊","Yes, and I'd like to turn off motion blur.","是的，我还想关掉动态模糊。","graphics settings","画面设置","Both options are in the graphics settings.","这两项都在画面设置里。"],
+    ["gaming","找回联机进度","connection lost","连接中断","Did you get a Connection Lost message too?","你也收到连接中断的提示了吗？","rejoin","重新加入","Yes, can I rejoin the match?","对，我还能重新加入比赛吗？","reconnect button","重连按钮","Use the reconnect button on the main menu.","点主菜单里的重连按钮。"],
+    ["gaming","拼图卡关求提示","puzzle room","谜题房间","Are you stuck in the puzzle room?","你被困在谜题房间了吗？","small hint","一点提示","Can I get a small hint without the answer?","能给一点提示但不直接说答案吗？","hidden switch","隐藏开关","Look for a hidden switch near the clock.","去钟附近找个隐藏开关。"],
+    ["gaming","试玩版到期之前","free trial","免费试用","When does the free trial end?","免费试用什么时候到期？","full version","完整版","Tonight. Will the full version keep my progress?","今晚。换到完整版会保留进度吗？","carry over","保留下来","Yes, your unlocked levels will carry over.","会的，你解锁的关卡都会保留下来。"],
+    ["gaming","和朋友共享游戏画面","screen sharing","屏幕共享","Can you start screen sharing for the group?","能给大家共享一下屏幕吗？","game window","游戏窗口","I'll share just the game window.","我只共享游戏窗口。","game audio","游戏声音","We can see it, but we can't hear the game audio.","我们看得到画面，却听不到游戏声音。"],
+    ["mind","面试前大脑一片空白","freeze up","紧张得僵住","Do you freeze up during interviews?","你面试时会紧张得说不出话吗？","lose my train of thought","突然忘了自己说到哪","I sometimes lose my train of thought halfway through.","我有时说到一半就忘了后面要说什么。","take a moment","稍稍停一下","It's fine to take a moment before answering.","回答前稍微停一下也没关系。"],
+    ["mind","朋友想倾诉还是想听建议","rough day","不顺心的一天","It sounds like you've had a rough day.","听起来你今天过得很不顺心。","get it off my chest","把心里话说出来","I just need to get it off my chest.","我只是想把心里话说出来。","all ears","洗耳恭听","Go ahead, I'm all ears.","说吧，我听着呢。"],
+    ["mind","拒绝周末临时加活","take on","接下任务","Can you take on one more task this weekend?","这周末还能再接一件活吗？","at capacity","已经满负荷","I'm at capacity until Monday.","周一前我的安排都满了。","reassign","重新分配","I'll reassign it to someone who's free.","我会把它转给有空的人。"],
+    ["mind","承认自己的小进步","give yourself credit","肯定自己的付出","Do you ever give yourself credit for finishing a draft?","写完初稿时，你会肯定一下自己吗？","pick apart","逐一挑毛病","I tend to pick apart every sentence.","我总爱逐句挑毛病。","small win","小小的胜利","Finishing the first page is a small win too.","写完第一页也是一次小小的胜利。"],
+    ["mind","搬家后突然想家","feel homesick","感到想家","Do you feel homesick tonight?","今晚你想家了吗？","familiar face","熟悉的面孔","Yes, I wish I could see a familiar face.","是啊，真想见到一张熟悉的面孔。","video call","视频通话","Shall we have a video call with your sister?","要不要跟你姐姐视频聊聊？"],
+    ["mind","同伴获奖时的复杂心情","mixed feelings","复杂的心情","Do you have mixed feelings about the results?","看到结果时你心情很复杂吗？","happy for her","为她高兴","I'm happy for her, but I wanted that prize too.","我替她高兴，但我也想拿那个奖。","feel left out","感到被冷落","You can be proud of her and still feel left out.","你可以为她骄傲，同时也觉得自己被冷落了。"],
+    ["mind","临睡前放下待办清单","switch off","放松下来","Do you find it hard to switch off after work?","你下班后很难放松下来吗？","on my mind","在我脑海里萦绕","Tomorrow's deadlines are still on my mind.","我还惦记着明天到期的任务。","jot them down","把它们随手记下","Shall we jot them down for tomorrow?","要不先记下来，留到明天再处理？"],
+    ["mind","把复盘变成可执行的一步","setback","挫折","How are you handling the setback?","遇到这次挫折，你打算怎么应对？","start over","重新开始","I want to start over with a simpler plan.","我想用一个简单点的计划重新开始。","first step","第一步","What would be a manageable first step?","你觉得先做哪一步比较容易？"],
+    ["people","记错了新同事的名字","name tag","姓名牌","Did you get a name tag at the door?","进门时你领姓名牌了吗？","mix up","弄混","Yes. Sorry, I always mix up your name and May's.","领了。抱歉，我总把你和梅的名字弄混。","go by","平时叫作","No worries. I go by Lou at work.","没关系，上班时大家都叫我卢。"],
+    ["people","委婉拒绝朋友的婚礼邀请","save-the-date card","婚礼预告卡","Did you get our save-the-date card?","你收到我们的婚礼预告卡了吗？","prior commitment","之前已有的安排","Yes, but I have a prior commitment that day.","收到了，但那天我已经有安排了。","catch up","叙旧","Let's catch up when we're back from our honeymoon.","等我们蜜月回来再聚一聚吧。"],
+    ["people","借来的书不小心打湿了","water damage","水渍损坏","Is that water damage on the cover?","封面上是水渍吗？","replace it","赔一本新的","I'm so sorry. Can I replace it?","真抱歉，我能赔你一本新的吗？","paperback edition","平装版","Sure, the paperback edition would be fine.","好呀，平装本就行。"],
+    ["people","聚餐时有人想分开付款","split the bill","分摊账单","Should we split the bill evenly?","我们要平摊账单吗？","pay for my own","自己付自己的","Could I pay for my own meal this time?","这次我能自己付我那份吗？","separate checks","分开的账单","Of course. Let's ask for separate checks.","当然可以。我们请服务员分开结账吧。"],
+    ["people","把新朋友带进聊天圈","met before","以前见过","Have you two met before?","你们以前见过吗？","in person","当面","We've chatted online but never met in person.","我们在网上聊过，但没当面见过。","in common","共同拥有","You both love climbing. That's one thing in common!","你们都喜欢攀岩，这就是一个共同点！"],
+    ["people","打字语气引起了误会","come across","给人某种印象","Did my message come across as rude?","我的消息听起来是不是有点不礼貌？","read it wrong","理解错了","I think I read it wrong at first.","我想我一开始理解错了。","clear that up","把那件事说清楚","I'm glad we could clear that up.","很高兴我们能把这事说清楚。"],
+    ["people","合照发上网前先问一声","post this photo","发布这张照片","May I post this photo from dinner?","我能发这张晚饭时拍的照片吗？","crop me out","把我裁掉","Sure, could you crop me out first?","可以，能先把我从照片里裁掉吗？","double-check","再确认","Of course. I'll double-check with you before I post it.","当然，发布前我会再找你确认一下。"]
+  ];
+
+  // 每段短课和每一幕对话有稳定 ID，存档仅记录已有 ID、选择与进度。
+  const packs21=new Map(),terms21=new Map();
+  for(const t of TOPICS20)t.shorts=[];
+  for(const [id,title,ending] of STORIES21)Object.assign(rs20.get(id),{title,ending,chapters:[]});
+  function register21(id,name,lead,topic,role,data){
+    const p={id,name,lead,topic,role,words:[]};
+    for(let i=0;i<3;i++){
+      const [en,cn,ex,zh]=data.slice(i*4,i*4+4);
+      const w={id:id+'.'+i,en,cn,ex,zh,i,deck:id};
+      p.words.push(w);terms21.set(w.id,w);
+    }
+    packs21.set(id,p);
+    if(role)role.chapters.push(p);else topic.shorts.push(p);
+  }
+  for(const [id,index,title,lead,...data] of CAREERS21){
+    const r=rs20.get(id),i=Number(index)-1;
+    register21(id+':'+i,title,lead,byUnit20.get(r.steps[i].unit).topic,r,data);
+  }
+  for(const [topic,title,...data] of DAILY21){
+    const t=tMap20.get(topic);
+    register21('short-'+topic+'-'+(t.shorts.length+1),title,'',t,null,data);
+  }
+  function fieldData21(input,strict=false){
+    const out={done:[],miss:[],pins:[],last:'',runs:{}};
+    const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+    function check(ok){if(!ok&&strict)throw Error('invalid short lesson data');return ok}
+    function shape(o,keys){return obj(o)&&Object.keys(o).length===keys.length&&keys.every(key=>Object.hasOwn(o,key))}
+    if(!check(shape(input,Object.keys(out))))return out;
+    for(const k of ['done','miss','pins']){
+      const map=k==='done'?packs21:terms21;
+      if(!check(Array.isArray(input[k])&&input[k].length<=map.size))continue;
+      out[k]=[...new Set(input[k].filter(x=>map.has(x)))];
+      check(out[k].length===input[k].length);
+    }
+    if(check(input.last===''||packs21.has(input.last)))out.last=input.last;
+    if(check(obj(input.runs)&&Object.keys(input.runs).length<=packs21.size)){
+      const choice=n=>Number.isInteger(n)&&n>=0&&n<3;
+      for(const [key,r] of Object.entries(input.runs)){
+        if(!check(packs21.has(key)&&shape(r,['a','pos','order'])&&choice(r.pos)&&Array.isArray(r.a)&&r.a.every(choice)&&
+          [r.pos,r.pos+1].includes(r.a.length)&&Array.isArray(r.order)&&r.order.length===3&&r.order.every(choice)&&new Set(r.order).size===3))continue;
+        out.runs[key]={a:r.a.slice(),pos:r.pos,order:r.order.slice()};
+      }
+    }
+    return out;
+  }
+  const view21={active:'',mode:'miss',filter:'',page:0,returnTab:'',translate:true,top:0};
+  function reset21(){Object.assign(view21,{active:'',mode:'miss',filter:'',page:0,returnTab:'',top:0})}
+  function hit21(p,q){
+    return (p.name+' '+p.lead+' '+p.words.map(w=>[w.en,w.cn,w.ex,w.zh].join(' ')).join(' ')).toLowerCase().includes(q);
+  }
+  function n21(arr){return arr.filter(p=>save.field.done.includes(p.id)).length}
+  function source21(p){return p.role?p.role.name:p.topic.name}
+  function earned21(p){
+    const j=save.journey;
+    if(!p.role||!j.ready.includes(p.id))return;
+    addUnique20(j.done,p.id);
+    const next=p.role.chapters.find(x=>!j.done.includes(x.id));
+    j.current=next?.id||'';
+  }
+
 
   function learningSave(base, data = {}) {
     const p=data.preferences || {};
@@ -8467,7 +9039,8 @@
     if (Object.hasOwn(DIFFICULTIES,p.difficulty)) base.preferences.difficulty=p.difficulty;
     base.preferences.untimed=p.untimed===true;
     base.sessions = Array.isArray(data.sessions) ? data.sessions.filter(validSession).slice(0,12) : [];
-    base.version=20;
+    base.version=21;
+    base.field=fieldData21(data.field);
     base.journey=journeyData20(data.journey);
     base.migrated=!!data.migrated;
     const now=Date.now();
@@ -9397,9 +9970,16 @@
     fields(file,'format version exportedAt muted data');
     check(file.format==='WordQuest'&&file.version===1&&stamp(file.exportedAt)&&typeof file.muted==='boolean');
     const d=file.data;
-    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history'+(d.version===20?' journey':''));
-    if(d.version===20)journeyData20(d.journey,true);
-    check((d.version===14||d.version===20)&&typeof d.migrated==='boolean');
+    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history'+(d.version===21?' journey field':d.version===20?' journey':''));
+    if(d.version===20||d.version===21)journeyData20(d.journey,true);
+    if(d.version===21){
+      const f=fieldData21(d.field,true);
+      for(const id of [...f.done,...Object.keys(f.runs),f.last].filter(Boolean)){
+        if(packs21.get(id).role)check(d.journey.ready.includes(id));
+      }
+      for(const id of f.done)if(packs21.get(id).role)check(d.journey.done.includes(id));
+    }
+    check([14,20,21].includes(d.version)&&typeof d.migrated==='boolean');
     const {stats,preferences:p,books,defaultBookId,progress,words}=d;
     fields(stats,'answered correct streak lastDay'); counts(stats,'answered correct streak');
     check(stats.correct<=stats.answered&&(stats.lastDay===''||day(stats.lastDay)));
@@ -9493,7 +10073,7 @@
     const keys=new Set();
     for(const s of d.sessions){
       fields(s,'mode sceneId reviewBookId title color idx score combo maxCombo correct wrong phase fb timer timerMax difficulty untimed sessionKey scope ms questions wrongWords dialogue spell ticket');
-      check(!s.ticket||d.version===20&&d.journey.ready.includes(s.ticket));
+      check(!s.ticket||d.version>=20&&d.journey.ready.includes(s.ticket));
       settings(s);counts(s,'idx score combo maxCombo correct wrong');
       check(stamp(s.ms)&&Number.isFinite(s.timer)&&s.timer>=0&&s.timer<=s.timerMax&&nat(s.timerMax,40)&&s.timerMax>0);
       check(['scene','story','random','review','daily','due','errors','stubborn','retry'].includes(s.mode));
@@ -9536,7 +10116,7 @@
     try{sessionStorage.removeItem(UNDO_KEY);}catch{}
   }
   function backupSummary(d){
-    return Object.keys(d.words).length+' 个已学词 · '+d.stats.answered+' 次答题 · '+d.books.length+' 本生词本 · '+d.sessions.length+' 轮未完成 · '+d.journey.done.length+' 幕已完成 · '+d.journey.pins.length+' 条表达收藏';
+    return Object.keys(d.words).length+' 个已学词 · '+d.stats.answered+' 次答题 · '+d.books.length+' 本生词本 · '+d.sessions.length+' 轮未完成 · '+d.journey.done.length+' 幕已完成 · '+d.journey.pins.length+' 条表达收藏 · '+d.field.done.length+' 段对话 · '+Object.keys(d.field.runs).length+' 段待续 · '+d.field.pins.length+' 条情境收藏';
   }
   function renderBackup(){
     ++backupRead;backupPending=null;
@@ -9545,11 +10125,11 @@
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V2.0</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V2.1</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
-          <p>包含记忆等级、复习安排、闯关记录、错题、生词本、报告与打卡记录、练习进度、身份任务、表达收藏和设置。支持恢复 V1.4 和 V2.0 的备份。</p>
+          <p>包含记忆等级、复习安排、闯关记录、错题、生词本、报告与打卡记录、练习进度、身份任务、表达收藏和设置。还包含情境短课、专属对话、情境错词与收藏。支持恢复 V1.4、V2.0 和 V2.1 的备份。</p>
           <button class="btn" data-act="backup-export">导出备份文件</button>
           <p id="backup-download" role="status"></p>
         </section>
@@ -9649,7 +10229,7 @@
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V2.0</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V2.1</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -9659,7 +10239,7 @@
             <p>到期复习覆盖所有学过的单词，切换词库也不会漏掉。</p>
           </section>
           <section class="wq-panel"><h2>主题学习偏好</h2>
-            <div class="wq-grid wq-diff">${Object.entries(focuses20).map(([k,v])=>`<label class="wq-option"><input type="radio" name="focus20" value="${k}" ${save.journey.focus===k?'checked':''}><span><strong>${v}</strong><small>${{balanced:'先学核心词，再选学表达',exam:'主题页只展示核心关卡',practical:'优先展示拓展词和地道表达'}[k]}</small></span></label>`).join('')}</div>
+            <div class="wq-grid wq-diff">${Object.entries(focuses20).map(([k,v])=>`<label class="wq-option"><input type="radio" name="focus20" value="${k}" ${save.journey.focus===k?'checked':''}><span><strong>${v}</strong><small>${{balanced:'核心关卡和情境短课都可选',exam:'优先练习核心关卡，短课默认折叠',practical:'优先展示拓展词和地道表达'}[k]}</small></span></label>`).join('')}</div>
             <p>拓展内容独立收藏和练习，不计入核心词库进度。</p></section>
           <section class="wq-panel">
             <h2>答题难度</h2>
@@ -10034,9 +10614,9 @@
 
   function go(page) {
     closeModal();
-    if(state.page==='play'||state.page==='story')stopClock14();
+    if(['play','story','fill'].includes(state.page))stopClock14();
     state.page = page;
-    if(page==='play'||page==='story')active14();
+    if(['play','story','fill'].includes(page))active14();
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
     chrome20();
     window.scrollTo(0, 0);
@@ -10371,7 +10951,7 @@
   const info20=(act,id,icon,title,sub,n=0)=>`<button class="v-row" ${tag20(act,id)}><span class="v-sq c${n%5}">${ico20(icon,23)}</span><span class="v-grow"><strong>${title}</strong><small>${sub}</small></span>${ico20('right',17)}</button>`;
   function show20(page,html){
     $('page-'+page).innerHTML=html;go(page);
-    if((page==='step'||page==='phrase')&&window.matchMedia?.('(max-width:760px)').matches){
+    if((page==='step'||page==='phrase'||page==='fill')&&window.matchMedia?.('(max-width:760px)').matches){
       requestAnimationFrame(()=>{
         if(state.page!==page)return;
         const panel=$('page-'+page), feedback=panel.querySelector('.v-feedback, .v-dialog [role="status"] p');
@@ -10383,11 +10963,11 @@
     }
   }
   function chrome20(){
-    const p=state.page,hidden=['story','play','step'].includes(p)||(p==='phrase'&&!!document.querySelector('#page-phrase .v-dialog'));
+    const p=state.page,hidden=['story','play','step','short','fill'].includes(p)||(p==='phrase'&&!!document.querySelector('#page-phrase .v-dialog'));
     $('nav20').hidden=hidden;
     $('tools20').hidden=hidden;
     $('app').classList.toggle('v-reading',hidden);
-    const active=['mine','records','backup','settings','gallery'].includes(p)?'mine':['review','mistakes','book','phrase'].includes(p)?'review':p==='home'?'home':'library';
+    const active=['mine','records','backup','settings','gallery'].includes(p)?'mine':['review','mistakes','book','phrase','shelf'].includes(p)?'review':p==='home'?'home':'library';
     for(const btn of document.querySelectorAll('#nav20 button')){
       if(btn.dataset.id===active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
     }
@@ -10410,7 +10990,7 @@
         r.title,r.detail,coverAction20('resume','继续','继续学习'),false,r.pct);
     }
     const ref=stepMap20.get(j.current);
-    if(ref)return hero20(byUnit20.get(ref.step.unit).topic.id,'人生体验馆 · 第 '+(ref.i+1)+' 幕',ref.role.name,ref.step.task,coverAction20('v-step',j.current,'继续体验'));
+    if(ref&&j.current!==save.field.last)return hero20(byUnit20.get(ref.step.unit).topic.id,'人生体验馆 · 第 '+(ref.i+1)+' 幕',ref.role.name,ref.step.task,coverAction20(ref.role.chapters?'v-chapter21':'v-step',j.current,'继续体验'));
     const a=Object.keys(SCENE_BY_ID).filter(k=>match20(k,save.preferences.scope));
     const last=a.includes(j.last)?j.last:'';
     const near=last?listed20(byUnit20.get(last).topic,save.preferences.scope):[];
@@ -10436,7 +11016,7 @@
     const picks=['engineer','university','coffee','creator','vet','pilot'].map(k=>rs20.get(k)).filter(Boolean);
     for(const r of ROLES20)if(!picks.includes(r)&&picks.length<6)picks.push(r);
     const sample=[...picks.slice(xp20.sample),...picks.slice(0,xp20.sample)].slice(0,3);
-    $('page-home').innerHTML=`${recommended20()}
+    $('page-home').innerHTML=`${recommended20()}${current21()}
       <div class="v-twin">
         <article class="v-box v-goal">${head20('今日任务',link20('settings','调整计划'))}
           <div class="v-stats">
@@ -10463,6 +11043,10 @@
       ${info20('errors','','error','错题本',d.wrong+' 词 · '+pending+' 词待巩固',1)}
       ${info20('stubborn','','target','顽固生词',d.stubborn+' 词 · 连续错答两次',2)}
       ${info20('mastered-list','','check','已掌握',d.mastered+' 词 · Lv.6',3)}
+    </div>${head20('情境练习',link20('v-shelf21','全部词汇','all'))}<div class="v-links">
+      ${info20('v-shelf21','miss','error','情境错词',save.field.miss.length+' 条待巩固 · 练对后移出',1)}
+      ${info20('v-shelf21','pins','pin','情境收藏',save.field.pins.length+' 条 · 短课和身份专属词汇',2)}
+      ${Object.keys(save.field.runs).length?info20('v-shelf21','paused','path','继续练习',Object.keys(save.field.runs).length+' 段情境对话待续',3):''}
     </div>${head20('专项练习')}<div class="v-links">
       ${info20('random-start','','lightning','随机挑战',d.scopeName+' · 随机 10 词',2)}
       ${info20('v-mix','','path','综合练习','优先抽取新词、到期词和错词',3)}
@@ -10472,12 +11056,13 @@
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>progress20(r)===r.steps.length).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V2.0</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V2.1</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
       ${info20('reports','','report','学习报告','趋势、题型与主题掌握程度')}
       ${info20('calendar','','calendar','打卡日历','逐日记录与全年热力图',3)}
+      ${info20('v-shelf21','all','chat','情境词汇','已练 '+save.field.done.length+' / '+packs21.size+' 段对话 · 收藏 '+save.field.pins.length+' 条',3)}
       ${info20('v-gallery','','star','体验纪念章','已收集 '+medals+' 枚 · 查看所有旅程',2)}
       ${info20('v-extra-list','','chat','表达收藏夹','已收藏 '+j.pins.length+' 条表达',1)}
     </div>${head20('偏好与数据')}<div class="v-links">
@@ -10497,7 +11082,7 @@
     const tabs=[['themes','compass','主题学习'],['roles','mine','人生体验馆'],['fast','lightning','快速背词']];
     show20('library',`<div class="v-title"><h1>词库</h1>${link20('settings',scopes20[save.preferences.scope]+' · 每天 '+save.preferences.goal+' 词')}</div>
       <div class="v-tabs">${tabs.map(([id,ic,name])=>chip20('v-tab',id,ico20(ic)+name,id===tab)).join('')}</div>
-      ${tab==='themes'?`<div class="v-tools">${chipBar20('v-scope',scopes20,xp20.scope)}${search20('find20','搜主题、关卡或单词',xp20.search)}</div>
+      ${tab==='themes'?`<div class="v-tools">${chipBar20('v-scope',scopes20,xp20.scope)}${search20('find20','搜场景、关卡或词汇',xp20.search)}</div>
       <div class="v-filters">${chipBar20('v-group',{'-1':'全部主题',...GROUPS20},xp20.group)}</div>
       <div id="topicList20">${topicsHtml20()}</div>`:tab==='roles'?rolesHtml20():fast20()}`);
     if(restore)window.scrollTo(0,xp20.scroll||0);
@@ -10505,12 +11090,18 @@
   function topicsHtml20(){
     const {scope,search,group}=xp20;
     const q=search.trim().toLowerCase(), hit=v=>v.toLowerCase().includes(q);
-    const rows=TOPICS20.filter(t=>group===-1||group===t.group).map(t=>({t,ids:listed20(t,scope)})).filter(x=>x.ids.length);
+    const rows=TOPICS20.filter(t=>group===-1||group===t.group).map(t=>({t,ids:listed20(t,scope)})).filter(x=>x.ids.length||scope==='life'&&x.t.shorts.length);
     const total=rows.reduce((n,r)=>n+words20(r.ids).length,0);
+    const sceneCount=t=>t.scenes.filter(sc=>sc.ids.some(id=>match20(id,scope))).length+(scope==='ielts'?0:t.shorts.length);
+    const count=rows.reduce((n,x)=>n+sceneCount(x.t),0);
     if(q){
       const found=[];
       for(const {t,ids} of rows){
-        if(hit(t.name+t.desc))found.push(info20('v-topic',t.id,'compass',t.name,'主题 · '+ids.length+' 关',t.group));
+        if(hit(t.name+t.desc))found.push(info20('v-topic',t.id,'compass',t.name,'主题 · '+sceneCount(t)+' 个场景',t.group));
+        if(scope!=='ielts')for(const p of t.shorts)if(hit21(p,q)){
+          const w=p.words.find(w=>hit(w.en)||hit(w.cn)||hit(w.zh)||hit(w.ex));
+          found.push(info20('v-read21',p.id,'chat',safe20(p.name),t.name+' · '+(w?safe20(w.en+' '+w.cn):'情境短课'),t.group));
+        }
         for(const id of ids){
           const u=SCENE_BY_ID[id],sc=byUnit20.get(id).sc, w=u.words.find(w=>hit(w.en)||hit(w.cn));
           if(w||hit(u.name+title20(u)+sc.name+u.story.title+(u.story.en||'')))found.push(info20('v-unit',id,'book',safe20(title20(u)),safe20(t.name+' · '+(w?w.en+' '+w.cn:sc.name)),t.group));
@@ -10518,14 +11109,14 @@
       }
       return found.length?head20('搜索结果','<small>'+found.length+' 项</small>')+'<div class="v-links">'+found.join('')+'</div>':no20('这个范围内没有找到，换个关键词或切换词库试试。');
     }
-    return `<div class="v-caption">${rows.length} 个主题 · ${total} 个词 ${group===-1&&scope!=='all'&&scope!==save.preferences.scope?link20('v-plan', '设为每日词库',scope):''}</div>`+
+    return `<div class="v-caption"><span>${rows.length} 个主题 · ${total} 个词 · ${count} 个场景</span> ${group===-1&&scope!=='all'&&scope!==save.preferences.scope?link20('v-plan', '设为每日词库',scope):''}</div>`+
       (rows.length?GROUPS20.map((name,i)=>{
         const block=rows.filter(x=>x.t.group===i);
         return block.length?`<section class="v-group">${head20(name)}<div class="v-grid">${block.map(({t,ids})=>{
           const ws=words20(ids),n=learned20(ws);
           return `<button class="v-tile" ${tag20('v-topic',t.id)}>${pic20(t.id)}
             <span class="v-tile-info"><strong>${t.name}</strong>
-            <small>${ids.length} 关 · 已学 ${n} / ${ws.length} 词</small>${meter20(pct20(n,ws.length))}</span></button>`;
+            <small>${sceneCount(t)} 个场景 · ${ws.length?'已学 '+n+' / '+ws.length+' 词':'短课 '+n21(t.shorts)+' / '+t.shorts.length}</small>${ws.length?meter20(pct20(n,ws.length)):meter20(pct20(n21(t.shorts),t.shorts.length))}</span></button>`;
         }).join('')}</div></section>`:'';
       }).join(''):no20('这个词库在此板块暂无关卡，请切换到全部词库。'));
   }
@@ -10563,14 +11154,18 @@
     const first=ids.find(k=>!done20(k))||ids[0],n=ids.filter(done20).length;
     const x=EXTRAS20.filter(v=>v.topic===id);
     const f=save.journey.focus;
+    const shorts=scope==='ielts'?'':f==='exam'&&ids.length?`<details class="v-box v-further"><summary>选学情境短课 · ${t.shorts.length} 个场景</summary>${shortList21(t)}</details>`:shortList21(t);
     const extras=`<details class="v-box v-further" ${f==='practical'?'open':''}><summary>表达加餐 · ${x.length} 条</summary><p>场景拓展与地道表达单独收藏，不计入核心词库。</p>${extraCards20(x)}
         <button class="v-soft" ${tag20('v-extra-test',id)}>练习本主题表达</button></details>`;
     const trip=id==='travel'?`<div class="v-journey">${info20('v-branch','','path','旅行支线 · 初到伦敦','地铁、打车还是先充电？选一条路线体验。',2)}</div>`:'';
     let i=0;
     show20('topic',`${back20('v-alltopics','主题学习')}
-      ${hero20(id,scopes20[scope]+' · '+GROUPS20[t.group],t.name,`${t.desc} · 已学 ${learned20(ws)} / ${ws.length} 词`,first?coverAction20('v-unit',first,n===ids.length?'重温关卡':n?'继续学习':'进入首关'):'',true)}
-      ${f==='practical'?extras:''}${trip}
-      ${head20('场景与关卡','<small>已完成 '+n+' / '+ids.length+' 关</small>')}
+      ${hero20(id,scopes20[scope]+' · '+GROUPS20[t.group],t.name,ws.length?`${t.desc} · 已学 ${learned20(ws)} / ${ws.length} 词`:t.desc,first?coverAction20('v-unit',first,n===ids.length?'重温关卡':n?'继续学习':'进入首关'):coverAction20('v-read21',t.shorts[0].id,'开始短课'),true)}
+      ${trip}
+      ${shorts?`<div class="q-headline"><span class="q-count">${t.shorts.length} 个短课场景 · ${t.shorts.length*3} 条词汇</span>${ids.length?link20('v-core21','跳至核心关卡',id):''}</div>`:scope==='ielts'?`<div class="q-headline">${link20('v-show21','查看全部场景，含 '+t.shorts.length+' 个短课',id)}</div>`:''}
+      ${shorts}
+      ${f==='practical'?extras:''}
+      ${ids.length?`<div id="core21">${head20('核心场景与关卡','<small>已完成 '+n+' / '+ids.length+' 关</small>')}</div>`:''}
       ${t.scenes.map(sc=>{
         const a=sc.ids.filter(k=>ids.includes(k));
         return !a.length?'':`<section class="v-box v-station"><h3>${sc.name}</h3>${a.map(k=>{
@@ -10630,7 +11225,7 @@
   }
   function rolesHtml20(){
     const groups=Array.from(new Set(ROLES20.map(r=>r.group)));
-    return `<div class="v-tools"><div><h2>今天体验谁的一天？</h2><p>${ROLES20.filter(r=>r.group!=='人生阶段').length} 种职业 · 8 个人生阶段 · 跨词库故事</p></div>${search20('rolefind20','搜索身份或工作内容',xp20.roleSearch)}</div>
+    return `<div class="v-tools"><div><h2>今天体验谁的一天？</h2><p>${ROLES20.filter(r=>r.group!=='人生阶段').length} 种职业 · 8 个人生阶段 · 独立剧情</p></div>${search20('rolefind20','搜身份、剧情或专属词汇',xp20.roleSearch)}</div>
       <div class="v-filters"><div class="v-chips">${['全部','进行中','已完成',...groups].map(g=>chip20('v-rgroup',g,g,xp20.rg===g)).join('')}</div></div>
       <div id="roleList20">${roleList20()}</div>`;
   }
@@ -10639,7 +11234,7 @@
     const rows=ROLES20.filter(r=>{
       const n=progress20(r),started=n||r.steps.some((_,i)=>save.journey.ready.includes(r.id+':'+i))||save.journey.current.startsWith(r.id+':');
       return (g==='全部'||r.group===g||g==='进行中'&&started&&n<r.steps.length||g==='已完成'&&n===r.steps.length)&&
-      (r.name+r.intro+r.group+r.steps.map(s=>s.task).join(' ')).toLowerCase().includes(q);
+      ((r.name+r.intro+r.title+r.group+r.steps.map(s=>s.task).join(' ')).toLowerCase().includes(q)||r.chapters.some(p=>hit21(p,q)));
     }).sort((a,b)=>Number(b.group==='人生阶段')-Number(a.group==='人生阶段'));
     return rows.length?`<div class="v-rolegrid">${rows.map(r=>roleCard20(r)).join('')}</div>`:no20('没有符合条件的身份，试试其他筛选。');
   }
@@ -10647,6 +11242,7 @@
     const r=rs20.get(id);if(!r)return;
     if(state.page==='library')xp20.roleScroll=window.scrollY;
     else if(state.page==='home')xp20.roleScroll=0;
+    if(r.chapters)return rolePage21(r);
     const j=save.journey,n=progress20(r),first=r.steps.findIndex((_,i)=>!j.done.includes(id+':'+i));
     const london=r.group==='旅行支线';
     show20('role',`${back20(london?'v-branch':'v-role-back',london?'初到伦敦':'人生体验馆')}
@@ -10668,16 +11264,17 @@
     const picked=xp20.picked,ok=picked===s.answer;
     if(ok){addUnique20(j.ready,key);persist()}
     const ready=j.ready.includes(key);
-    const u=SCENE_BY_ID[s.unit];
+    const u=SCENE_BY_ID[s.unit],p=packs21.get(key);
     show20('step',`${back20('v-role',r.name,r.id)}
       <section class="v-box v-dialog">
         <div class="v-between"><strong>${r.icon} ${r.name}</strong><small>第 ${i+1} / ${r.steps.length} 幕</small></div>
         ${meter20(pct20(i+1,r.steps.length))}
+        ${p?`<p class="q-intro"><b>${safe20(p.name)}</b> · ${safe20(p.lead)}</p>`:''}
         <h2>${safe20(s.task)}</h2><div class="v-question" lang="en">${safe20(s.prompt)}<button data-act="v-prompt" class="v-link" aria-label="朗读问题">${ico20('volume',22)}</button></div>
         <p>选择符合任务的回答</p>
         ${s.options.map((t,k)=>`<button class="v-option ${k===picked?ok?'yes':'no':''}" ${tag20('v-answer',k)} ${ok?'disabled':''}><i>${'AB'[k]}</i>${safe20(t)}</button>`).join('')}
         <div aria-live="polite">${picked===null?'':`<div class="v-feedback ${ok?'yes':'no'}"><strong>${ok?'回答正确':'再试一次'}</strong> ${safe20(s.why)}</div>`}</div>
-        ${ready?`<button class="v-main v-full" ${tag20('v-link-unit',key)}>进入关联课 · ${safe20(title20(u))} ${ico20('arrow',17)}</button>`:'<small>情境应答用于热身，关联课中的作答才计入学习报告。</small>'}
+        ${p?ready?`<button class="v-main v-full" ${tag20('v-read21',key)}>进入专属对话 · 3 个词汇 ${ico20('arrow',17)}</button><div class="q-related">${link20('v-link-unit','进入关联课（选学）',key)}</div>`:'<small>答对后解锁本幕专属对话。</small>':ready?`<button class="v-main v-full" ${tag20('v-link-unit',key)}>进入关联课 · ${safe20(title20(u))} ${ico20('arrow',17)}</button>`:'<small>情境应答用于热身，关联课中的作答才计入学习报告。</small>'}
       </section>`);
   }
   function gallery20(){
@@ -10778,7 +11375,7 @@
       case 'v-alltopics':library20('themes',true);break;
       case 'v-topic':
         if(state.page==='records'){a.scope=rpt14.scope;a.search='';a.group=-1;a.scroll=0}
-        if(!listed20(tMap20.get(id),a.scope).length)a.scope='all';
+        if(!listed20(tMap20.get(id),a.scope).length&&a.scope!=='life')a.scope='all';
         topic20(id);break;
       case 'v-topic-back':topic20(id,true);break;
       case 'v-unit':lesson20(id);break;
@@ -10822,6 +11419,8 @@
     $('set20').innerHTML=ico20('settings',20);
   }
   function hash20(h){
+    if(h.startsWith('short=')&&packs21.has(h.slice(6))){open21(h.slice(6));return true}
+    if(h==='situations'){shelf21('all');return true}
     if(h==='library')library20('themes');
     else if(h==='roles')library20('roles');
     else if(h==='fast')library20('fast');
@@ -10836,6 +11435,238 @@
     return true;
   }
 
+
+  function shortList21(t){
+    const sub=t.shorts,n=n21(sub);
+    if(!sub.length)return '';
+    return `<section class="q-shorts">${head20('情境短课','<small>已完成 '+n+' / '+sub.length+' 个场景</small>')}
+      <div class="v-links">${sub.map((p,i)=>{
+        const run=save.field.runs[p.id],done=save.field.done.includes(p.id);
+        return `<button class="v-row" ${tag20('v-read21',p.id)}><span class="v-sq c${(t.group+i)%5}">${ico20(done?'check':'chat',22)}</span>
+        <span class="v-grow"><strong>${safe20(p.name)}</strong><small>${run?'继续第 '+(run.pos+1)+' 题':done?'已完成':'3 句对话'} · ${safe20(p.words[1].en)}</small></span>${ico20('right',16)}</button>`;
+      }).join('')}</div></section>`;
+  }
+  function rolePage21(r){
+    const j=save.journey,chap=r.chapters,n=progress20(r),k=n21(chap),all=chap.length;
+    const next=chap.find(p=>save.field.runs[p.id])||chap.find(p=>p.id===j.current&&!j.done.includes(p.id))||chap.find(p=>!j.done.includes(p.id))||chap.find(p=>!save.field.done.includes(p.id))||chap[0];
+    const label=r.group==='人生阶段'?'身份':'职业';
+    show20('role',`${back20('v-role-back','人生体验馆')}
+      ${hero20(roleArt20(r),r.group+' · '+n+' / '+all+' 幕',r.name,r.title+' · '+r.intro,
+        coverAction20('v-chapter21',next.id,n===all?'重温故事':n||j.ready.includes(next.id)?'继续体验':'开始体验'),true)}
+      ${n===all?`<div class="v-note">${r.icon} 已获得「${r.name}」纪念章 · ${link20('v-gallery','查看收藏')}</div>`:''}
+      ${k===all?ending21(r):''}
+      ${head20('故事路线',link20('v-lex21','专属词汇 · '+(all*3)+' 条',r.id))}
+      <p>每幕先用英语回应，再读双语对话，完成 3 道${label}词汇题。原有关联课仍可选学。</p>
+      <div class="v-box v-steps">${chap.map((p,i)=>{
+        const done=save.field.done.includes(p.id),started=save.field.runs[p.id],credit=j.done.includes(p.id);
+        const status=started?'继续第 '+(started.pos+1)+' 题':done?'专属词汇已练':credit?'原关卡已过 · 新对话待练':j.ready.includes(p.id)?'待练习':'情境应答';
+        return `<button class="v-unitline" ${tag20('v-chapter21',p.id)}><span class="v-index ${done?'checked':''}">${done?ico20('check',18):i+1}</span>
+          <span class="v-grow"><small>第 ${i+1} 幕 · ${status}</small><strong>${safe20(p.name)}</strong><small>${safe20(r.steps[i].task)}</small></span>${ico20('right',16)}</button>`;
+      }).join('')}</div>
+      <section class="q-epilogue"><small>${label}专属对话 · 已练 ${k} / ${all} 幕</small>${meter20(pct20(k,all))}
+      ${k<all?'完成全部专属对话后，解锁故事结局。':'可在专属词汇里回听每句对话。'}</section>`);
+  }
+  function ending21(r){
+    return `<article class="q-ending"><small>${r.icon} 故事结局</small><h2>${safe20(r.title)}</h2><p>${safe20(r.ending)}</p></article>`;
+  }
+  function chapter21(id){
+    const p=packs21.get(id);
+    if(!p?.role)return;
+    if(save.field.runs[id])run21(id);
+    else if(save.journey.ready.includes(id))open21(id);
+    else step20(id);
+  }
+  function jump21(p){
+    if(view21.returnTab==='shelf')return back20('v-quit21','情境词汇',p.id);
+    if(p.role)return back20('v-role',p.role.name,p.role.id);
+    return back20('v-quit21',view21.returnTab==='search'?'搜索结果':p.topic.name,p.id);
+  }
+  function mark21(w){
+    const pin=save.field.pins.includes(w.id);
+    return `<button class="v-link q-save" ${tag20('v-save21',w.id)} aria-pressed="${pin}">${pin?'✓ 已收藏':'＋ 收藏'}</button>`;
+  }
+  function phrase21(w,withPin=true){
+    return `<div class="q-phrase"><button class="v-link" ${tag20('v-voice21',w.id)}><span lang="en">${safe20(w.en)}</span> ${ico20('volume',16)}</button>
+      <span>${safe20(w.cn)}</span>${withPin?mark21(w):''}</div>`;
+  }
+  function targetText21(w,blank){
+    const start=w.ex.toLowerCase().indexOf(w.en.toLowerCase()),end=start+w.en.length;
+    return safe20(w.ex.slice(0,start))+(blank?'<span class="q-gap">_____</span>':'<mark>'+safe20(w.ex.slice(start,end))+'</mark>')+safe20(w.ex.slice(end));
+  }
+  function line21(w,i){
+    return `<div class="q-speech ${i===1?'q-you':''}"><small>${i===1?'你':'对方'}</small><div class="q-bubble">
+       <button lang="en" class="q-audio" ${tag20('v-line21',w.id)}><span>${targetText21(w,false)}</span>${ico20('volume',18)}</button>
+       <div class="q-translation" ${view21.translate?'':'hidden'}>${safe20(w.zh)}</div>${phrase21(w)}</div></div>`;
+  }
+  function open21(id){
+    const p=packs21.get(id);if(!p)return;
+    const run=save.field.runs[id],done=save.field.done.includes(id),r=p.role;
+    if(!['shelf','fill','summary'].includes(state.page)){view21.returnTab='';view21.top=0}
+    if(state.page==='summary'&&id!==view21.active){view21.returnTab='';view21.top=0}
+    if(r&&!save.journey.ready.includes(id))return step20(id);
+    if(!r&&['library','topic'].includes(state.page)){view21.returnTab=state.page==='library'?'search':'topic';view21.top=window.scrollY||0}
+    view21.active=id;
+    if(!done||run){save.field.last=id;persist()}
+    show20('short',`<div class="q-frame">${jump21(p)}
+      <div class="q-top">${pic20(r?roleArt20(r):p.topic.id,'q-thumb')}<div><small>${r?safe20(r.title)+' · 第 '+(stepMap20.get(id).i+1)+' 幕':'情境短课 · '+p.topic.name}</small>
+      <h1>${safe20(p.name)}</h1></div></div>
+      ${r?`<p class="q-lead">${safe20(p.lead)}</p>`:''}
+      <div class="v-heading"><h2>${r?'专属对话':'跟读对话'}</h2><button class="v-link" data-act="v-trans21" aria-pressed="${view21.translate}">${view21.translate?'隐藏译文':'显示译文'}</button></div>
+      <div class="q-talk">${p.words.map(line21).join('')}</div>
+      ${r?`<div class="q-related">${link20('v-step','重温情境应答',id)}${link20('v-link-unit','选学原关联课',id)}</div>`:''}
+      <div class="q-dock"><button class="v-main v-full" ${tag20('v-run21',id)}>${run?'继续练习 · '+(run.pos+1)+' / 3':done?'再练一次 · 3 题':'开始练习 · 3 题'} ${ico20('arrow',17)}</button></div></div>`);
+  }
+  function run21(id){
+    const p=packs21.get(id),f=save.field;
+    if(!p)return;
+    if(state.page==='shelf'){view21.returnTab='shelf';view21.top=window.scrollY||0}
+    else if(!['short','summary'].includes(state.page)){view21.returnTab='';view21.top=0}
+    if(p.role&&!save.journey.ready.includes(id))return step20(id);
+    view21.active=id;
+    if(!f.runs[id])f.runs[id]={a:[],pos:0,order:shuffle([0,1,2])};
+    f.last=id;persist();ask21(p);
+  }
+  function ask21(p){
+    const run=save.field.runs[p.id],idx=run.pos,choice=run.a[idx],w=p.words[idx];
+    const locked=choice!==undefined,ok=choice===idx;
+    const buttons=run.order.map((k,i)=>`<button ${tag20('v-choice21',k)} data-key="${w.id}" class="v-option ${locked?k===idx?'yes':k===choice?'no':'':''}" ${locked?'disabled':''}>
+      <i>${'ABC'[i]}</i><span lang="en">${safe20(p.words[k].en)}</span></button>`).join('');
+    show20('fill',`${back20('v-read21','查看对话',p.id)}<section class="v-box v-dialog q-fill">
+      <div class="v-between"><strong>${safe20(p.name)}</strong><small>${idx+1} / 3</small></div>${meter20(pct20(idx+1,3))}
+      <p>${idx===1?'你':'对方'} · 选词补全对话</p>
+      <div class="v-question" lang="en"><span>${targetText21(w,!locked)}</span>${locked?`<button class="v-link" ${tag20('v-line21',w.id)} aria-label="朗读整句">${ico20('volume',20)}</button>`:''}</div>
+      <p>${safe20(w.zh)}</p>${buttons}
+      ${locked?`<div class="v-feedback ${ok?'yes':'no'}" role="status"><strong>${ok?'回答正确':'已加入情境错词'}</strong> ${safe20(w.en+' · '+w.cn)}
+      ${ok?'':'<div>你选了 '+safe20(p.words[choice].en+' · '+p.words[choice].cn)+'</div>'}${mark21(w)}</div>
+      <button class="v-main v-full" ${tag20('v-advance21',w.id)}>${idx===2?'查看结果':'继续'} ${ico20('arrow',17)}</button>`:''}
+      </section>`);
+  }
+  function pick21(k,key){
+    const p=packs21.get(view21.active),f=save.field,r=f.runs[view21.active];
+    if(state.page!=='fill'||!p||!r||r.pos!==r.a.length||!p.words[k])return;
+    const w=p.words[r.pos];if(!w||w.id!==key)return;
+    r.a.push(k);
+    const ok=r.pos===k;
+    if(ok){f.miss=f.miss.filter(id=>id!==key);save.stats.correct++}
+    else addUnique20(f.miss,key);
+    logAnswer14({type:'context'},ok,false,false,todayStr());
+    save.stats.answered++;touchStreak();persist();ask21(p);
+  }
+  function advance21(key){
+    const f=save.field,p=packs21.get(view21.active),r=f.runs[view21.active];
+    if(state.page!=='fill'||!p||!r||r.pos+1!==r.a.length||p.words[r.pos].id!==key)return;
+    if(r.pos<2){r.pos++;r.order=shuffle([0,1,2]);persist();ask21(p);return}
+    const score=r.a.filter((k,i)=>k===i).length;
+    delete f.runs[p.id];addUnique20(f.done,p.id);
+    f.last=Object.keys(f.runs).at(-1)||'';
+    earned21(p);persist();
+    finish21(p,score);
+  }
+  function finish21(p,score){
+    const r=p.role,t=p.topic,arr=r?r.chapters:t.shorts;
+    const n=n21(arr),i=arr.indexOf(p),next=[...arr.slice(i+1),...arr.slice(0,i)].find(x=>!save.field.done.includes(x.id));
+    const end=r&&n===arr.length;
+    const target=next?(r?'v-chapter21':'v-read21'):r?'v-role':'v-topic';
+    show20('summary',`<div class="q-frame">${jump21(p)}
+      ${hero20(r?roleArt20(r):t.id,source21(p)+' · 已练 '+n+' / '+arr.length,p.name,
+        '答对 '+score+' / 3 题，已计入答题和打卡记录。'+(score<3?'错词可在「复习」中重练。':''),
+        coverAction20(target,next?.id||r?.id||t.id,next?r?'继续第 '+(arr.indexOf(next)+1)+' 幕':'下一场':'返回'+(r?'故事':'主题')),true)}
+      ${end?ending21(r)+'<div class="v-note">已获得「'+r.name+'」纪念章。'+link20('v-gallery','查看纪念章')+'</div>':''}
+      ${head20('本次词汇',link20('v-run21','再练一次',p.id))}
+      <section class="v-box">${p.words.map(w=>phrase21(w)).join('')}</section>
+      <div class="q-related">${link20('v-read21','重听对话',p.id)}${r?link20('v-link-unit','选学原关联课',p.id):link20('v-shelf21','查看情境词汇','pins')}</div></div>`);
+  }
+
+  function shelf21(mode='miss',stay=false){
+    const f=save.field,isRole=!!rs20.get(mode)?.chapters,r=isRole?rs20.get(mode):null;
+    if(!stay)Object.assign(view21,{filter:'',page:0});
+    view21.mode=mode;
+    show20('shelf',`${isRole?back20('v-role',r.name,r.id):back20('v-review','复习中心')}
+       <div class="v-title"><h1>${isRole?'专属词汇':'情境词汇'}</h1><small>${isRole?r.title:'已练 '+f.done.length+' 段对话'}</small></div>
+       ${isRole?'':`<div class="v-chips q-chips">${[['miss','错词 '+f.miss.length],['pins','收藏 '+f.pins.length],['paused','续学 '+Object.keys(f.runs).length],['all','全部']].map(([k,label])=>chip20('v-shelf21',k,label,mode===k)).join('')}</div>`}
+       ${mode==='paused'?'':search20('lookup21','搜词汇、释义、场景或身份',view21.filter)}
+       <div id="q-results">${shelfRows21()}</div>`);
+  }
+  function shelfRows21(){
+    const {mode,filter,page}=view21,f=save.field,role=rs20.get(mode);
+    if(mode==='paused'){
+      const keys=Object.keys(f.runs).reverse();
+      return !keys.length?no20('没有中断的情境练习。'):`<div class="v-links">${keys.map(id=>{
+        const p=packs21.get(id);
+        return info20('v-run21',id,'chat',safe20(p.name),source21(p)+' · 第 '+(f.runs[id].pos+1)+' / 3 题');
+      }).join('')}</div>`;
+    }
+    const q=filter.trim().toLowerCase();
+    const data=role?role.chapters.flatMap(p=>p.words):mode==='all'?[...terms21.values()]:f[mode].map(key=>terms21.get(key));
+    const items=data.filter(w=>{
+      const p=packs21.get(w.deck);
+      return !q||[w.en,w.cn,w.ex,w.zh,source21(p),p.name].join(' ').toLowerCase().includes(q);
+    });
+    const pages=Math.ceil(items.length/12),n=view21.page=Math.min(page,Math.max(0,pages-1));
+    const tip=mode==='miss'?'重练时答对的词会移出错词列表。':'点英文听发音，点场景名回到对话。';
+    if(!items.length)return no20(q?'没有找到相关内容。':mode==='miss'?'暂时没有情境错词。':'点对话中「＋ 收藏」即可在这里重温。');
+    return `<p class="q-help">${items.length} 条 · ${tip}</p>
+      <div class="v-links">${items.slice(n*12,n*12+12).map(w=>{
+        const p=packs21.get(w.deck);
+        return `<article class="v-box q-tile">${link20('v-fromshelf21',safe20(source21(p)+' · '+p.name),p.id)}
+          ${phrase21(w)}<button class="q-audio" lang="en" ${tag20('v-line21',w.id)}><span>${targetText21(w,false)}</span>${ico20('volume',16)}</button><p>${safe20(w.zh)}</p>
+          ${mode==='miss'?`<button class="v-soft" ${tag20('v-drill21',p.id)}>重练这段对话</button>`:''}</article>`;
+      }).join('')}</div>
+      ${pages<=1?'':`<div class="v-between q-pager"><button class="v-soft" ${tag20('v-page21',-1)} ${n===0?'disabled':''}>上一页</button><small>${n+1} / ${pages}</small><button class="v-soft" ${tag20('v-page21',1)} ${n===pages-1?'disabled':''}>下一页</button></div>`}`;
+  }
+  function current21(){
+    const f=save.field,p=packs21.get(f.last);
+    if(!p)return '';
+    const run=f.runs[p.id];
+    return `<div class="q-resume">${info20(run?'v-run21':'v-read21',p.id,'chat','继续 · '+safe20(p.name),source21(p)+' · '+(run?'第 '+(run.pos+1)+' / 3 题':'双语对话'),1)}</div>`;
+  }
+  function action21(act,el){
+    const id=el.dataset.id||'',w=terms21.get(id),f=save.field;
+    switch(act){
+      case 'v-core21':$('core21')?.scrollIntoView({block:'start'});break;
+      case 'v-chapter21':chapter21(id);break;
+      case 'v-read21':open21(id);break;
+      case 'v-voice21':if(w)speakUser(w.en);break;
+      case 'v-line21':if(w)speakUser(w.ex);break;
+      case 'v-trans21':
+        view21.translate=!view21.translate;
+        el.setAttribute('aria-pressed',String(view21.translate));el.textContent=view21.translate?'隐藏译文':'显示译文';
+        document.querySelectorAll('#page-short .q-translation').forEach(node=>node.hidden=!view21.translate);break;
+      case 'v-save21':{
+        if(!w)return;
+        const pin=f.pins.includes(id);
+        if(pin)f.pins=f.pins.filter(k=>k!==id);else f.pins.unshift(id);
+        persist();el.textContent=pin?'＋ 收藏':'✓ 已收藏';el.setAttribute('aria-pressed',String(!pin));
+        if(state.page==='shelf'&&view21.mode==='pins'){
+          const y=window.scrollY;shelf21('pins',true);window.scrollTo(0,y);
+        }
+        break;
+      }
+      case 'v-run21':run21(id);break;
+      case 'v-choice21':pick21(Number(id),el.dataset.key);break;
+      case 'v-advance21':advance21(id);break;
+      case 'v-lex21':case 'v-shelf21':shelf21(id);break;
+      case 'v-page21':view21.page+=Number(id);shelf21(view21.mode,true);break;
+      case 'v-fromshelf21':case 'v-drill21':
+        view21.returnTab='shelf';view21.top=window.scrollY||0;
+        if(act==='v-drill21')run21(id);else open21(id);
+        break;
+      case 'v-quit21':{
+        const p=packs21.get(id);if(!p)return;
+        if(view21.returnTab==='search')library20('themes');
+        else if(view21.returnTab==='shelf')shelf21(view21.mode,true);
+        else topic20(p.topic.id);
+        window.scrollTo(0,view21.top||0);break;
+      }
+      case 'v-show21':xp20.scope='all';topic20(id);break;
+    }
+  }
+  document.addEventListener('input',e=>{
+    if(e.target.id==='lookup21'){
+      view21.filter=e.target.value;view21.page=0;
+      $('q-results').innerHTML=shelfRows21();
+    }
+  });
 
   function renderLifePage() {
     const sceneCards = SCENES.map(s => {
@@ -12320,7 +13151,7 @@
   /* =====================================================================
    *  事件委托（点击）
    * ===================================================================== */
-  const SILENT_ACTS = ['opt', 'spell-tile', 'spell-slot', 'spell-back', 'spell-clear', 'word-speak', 'spell-listen', 'listen-replay', 'dlg-word', 'dlg-say'];
+  const SILENT_ACTS = ['v-line21','v-voice21','opt', 'spell-tile', 'spell-slot', 'spell-back', 'spell-clear', 'word-speak', 'spell-listen', 'listen-replay', 'dlg-word', 'dlg-say'];
 
   document.addEventListener('click', e => {
     const tgt = e.target instanceof Element ? e.target : null;
@@ -12337,7 +13168,7 @@
     ensureAudio();
     if (SILENT_ACTS.indexOf(act) < 0) sfxClick();
 
-    if(act.startsWith('v-')){if(el.disabled)return;suspendRound();action20(act,el);return;}
+    if(act.startsWith('v-')){if(el.disabled)return;suspendRound();if(act.endsWith('21'))action21(act,el);else action20(act,el);return;}
     if(act.startsWith('cal-')){calendarAction(act,el);return;}
     if(act.startsWith('rpt-')){rptAction14(act,el);return;}
     switch (act) {
