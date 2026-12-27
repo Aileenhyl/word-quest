@@ -1663,6 +1663,88 @@
     #page-story .dlg-card .opt{font-size:14px;padding:8px 9px;line-height:1.25;gap:6px}
     #page-story .dlg-card .opt-key,#page-story .dlg-card .opt-mark:empty{display:none}
   }
+  /* First-use guide. Keep navigation visible when the feature list scrolls. */
+  body:has(#tour41[open]){overflow:hidden}
+  #tour41{--pad:clamp(16px,5.4vw,28px);--symbol:39px;--shift:calc(var(--symbol) + 14px);border:none;margin:auto;padding:0;width:min(464px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 14px));background:white;color:var(--ink);border-radius:25px;overflow:hidden;overscroll-behavior:contain;box-shadow:0 18px 80px #17144942;font-size:1rem;line-height:1.5}
+  #tour41:not([open]){display:none}
+  #tour41[open]{display:flex;flex-direction:column}
+  #tour41::backdrop{background:#18173775;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #tour41 button{border:none;background:none;padding:0;font:inherit;font-weight:650;cursor:pointer;color:inherit;touch-action:manipulation}
+  #tour41 :is(button,input,[role=tabpanel]):focus-visible{outline:3px solid #8271ed;outline-offset:2px}
+  #tour41 .guide-banner{position:relative;display:flex;align-items:center;background:#5947bf;color:white;isolation:isolate;overflow:hidden;flex:none;min-height:clamp(106px,18vh,148px);padding:17px var(--pad)}
+  #tour-art41,#tour-art41:after{position:absolute;inset:0;z-index:-1}
+  #tour-art41 img{display:block;position:absolute;right:0;height:100%;width:61%;object-fit:cover;object-position:center 48%}
+  #tour-art41:after{content:"";z-index:0;background:linear-gradient(102deg,#4e3db3 0%,#6451ce 33%,#6452d0 40%,transparent 70%),linear-gradient(90deg,#604fcb 40%,transparent 69%)}
+  #tour41 .guide-copy{width:72%;color:white}
+  #tour41 .guide-kicker{display:inline-flex;outline:none;align-items:center;font-size:.875rem;gap:10px;font-weight:600;color:white}
+  #tour-step41{line-height:1;padding-left:10px;border-left:1px solid #ffffff82;font-variant-numeric:tabular-nums;font-weight:500}
+  #tour41 #tour-title41{margin:8px 0 0;color:white;font-size:clamp(1.28rem,5.9vw,1.7rem);line-height:1.35;font-weight:800;letter-spacing:.012em}
+  #tour41 #tour-skip41{position:absolute;top:10px;right:12px;color:white;min-height:39px;padding:6px 15px;border-radius:24px;border:1px solid #ffffff4d;background:#27215f99;backdrop-filter:blur(6px);font-size:.875rem}
+  #tour41 #tour-skip41:focus-visible{outline-color:white}
+  #tour-tabs41{display:grid;grid-template-columns:repeat(4,1fr);flex:none;border-bottom:1px solid #ececf6;padding:0 10px}
+  #tour41 [role=tab]{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:59px;color:#626885;font-size:.97rem;outline-offset:-4px;border-radius:9px}
+  #tour41 [role=tab][aria-selected=true]{color:var(--violet);font-weight:760}
+  #tour41 [role=tab][aria-selected=true]:after{content:"";position:absolute;bottom:0;width:65%;height:3px;background:currentColor;border-radius:4px}
+  #tour-content41{display:grid;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:5px 0}
+  #tour41 [role=tabpanel]{grid-area:1/1;padding:0 var(--pad);outline-offset:-4px}
+  #tour41 [role=tabpanel][aria-hidden=true]{visibility:hidden}
+  #tour41 dl{margin:0;display:grid;height:100%;grid-auto-rows:auto}
+  #tour41 dl>div{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:13px 0 13px var(--shift)}
+  #tour41 dl>div+div:after{content:"";position:absolute;inset:0 0 auto var(--shift);height:1px;background:#eeeff6}
+  #tour41 dt{font-size:1.04rem;font-weight:740;line-height:1.45}
+  #tour41 dt span{position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--symbol);height:var(--symbol);border-radius:13px;display:grid;place-items:center;background:#efeaff;color:#5945c9}
+  #tour41 dl>div:nth-child(2) span{color:#138379;background:#dbf6f0}
+  #tour41 dl>div:nth-child(3) span{color:#ab5d0d;background:#fff1d9}
+  #tour41 dl>div:nth-child(4) span{color:#bf4161;background:#ffe9f0}
+  #tour41 dd{margin:0;color:#5c6380;font-size:.93rem;line-height:1.5;text-wrap:pretty}
+  #tour41 .guide-footer{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid #ececf6;padding:16px var(--pad) 18px;flex:none}
+  #tour41 .guide-footer label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;color:#4c526e;font-size:.92rem;font-weight:500}
+  #tour41 input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--violet);cursor:pointer}
+  #tour41 #tour-next41{min-height:46px;color:#fff;background:linear-gradient(108deg,#6956de,#5743c6);border-radius:14px;width:43%;font-weight:700}
+  #tour-warning41{padding:6px var(--pad);font-size:.875rem;color:#974809}
+  @media(hover:hover){
+    #tour41 [role=tab]:hover{color:var(--violet)}
+    #tour41 #tour-next41:hover,#tour41 #tour-skip41:hover{filter:brightness(.93)}
+  }
+  @media(max-width:425px){
+    #tour41{--symbol:35px;--shift:calc(var(--symbol) + 11px);border-radius:21px}
+    #tour-tabs41{padding:0 5px}
+    #tour41 [role=tab]{min-height:54px;font-size:.94rem;gap:5px}
+    #tour41 dd{font-size:.875rem}
+    #tour41 dt{font-size:1rem}
+    #tour41 dl>div{padding-block:10px}
+    #tour41 .guide-footer{padding-block:12px 14px}
+  }
+  @media(max-width:355px){
+    #tour41{--pad:15px;--symbol:32px;--shift:42px}
+    #tour41 [role=tab]{font-size:.9rem;gap:3px}
+    #tour41 [role=tab] svg{width:17px}
+    #tour41 .guide-footer label{font-size:.875rem}
+    #tour41 #tour-skip41{top:7px;right:8px;padding-inline:12px}
+  }
+  @media(max-height:620px){
+    #tour41 .guide-banner{min-height:88px;padding-block:12px}
+    #tour41 #tour-title41{margin-top:4px;font-size:1.27rem}
+    #tour41 [role=tab]{min-height:48px}
+    #tour41 dl>div{padding-block:7px;gap:1px}
+    #tour41 .guide-footer{padding-block:9px 11px}
+    #tour41 #tour-next41{min-height:44px}
+  }
+  @media(max-height:460px){
+    #tour41 .guide-banner{min-height:54px;padding-block:9px}
+    #tour41 #tour-skip41{top:6px;min-height:40px}
+    #tour41 #tour-title41{display:none}
+    #tour41 .guide-footer{padding-block:6px}
+    #tour41 [role=tab]{min-height:44px}
+    #tour-content41{padding:0}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #tour41[open]{animation:guide-in .16s ease-out}
+    #tour41 [role=tabpanel][aria-hidden=false]{animation:guide-panel .16s ease-out}
+    @keyframes guide-in{from{opacity:0;transform:translateY(7px)}}
+    @keyframes guide-panel{from{opacity:.65;transform:translateY(3px)}}
+  }
+
 </style>
 <link rel="preload" as="script" href="careers-v31.js">
 <link rel="preload" as="script" href="daily1-v31.js">
@@ -1721,6 +1803,24 @@
 </main>
 
 <div class="toast" role="status" id="toast"></div>
+<dialog id="tour41" aria-label="新手导览" aria-describedby="tour-step41">
+  <header class="guide-banner">
+    <div id="tour-art41" aria-hidden="true"></div>
+    <div class="guide-copy">
+      <div class="guide-kicker" id="tour-intro41" tabindex="-1" autofocus>新手导览 <span id="tour-step41">1 / 4</span></div>
+      <h2 id="tour-title41"></h2>
+    </div>
+    <button type="button" id="tour-skip41">跳过</button>
+  </header>
+  <div id="tour-tabs41" role="tablist" aria-label="查看各页面功能"></div>
+  <div id="tour-content41"></div>
+  <div id="tour-warning41" role="status" hidden></div>
+  <footer class="guide-footer">
+    <label><input type="checkbox" id="tour-hide41">以后不再出现</label>
+    <button type="button" id="tour-next41">下一页</button>
+  </footer>
+</dialog>
+
 <dialog id="switch33" aria-labelledby="bank-head33"></dialog>
 <div class="modal" id="modal"><div class="modal-card" id="modal-card"></div></div>
 
@@ -10112,6 +10212,7 @@
       },d);
     } catch (e) { return base; }
   }
+  const wasLearner41=!!storeGet(KEY_SAVE,'');
   let save = loadSave();setUser32(save.custom);
   function persist() {
     personal32=null;
@@ -12036,6 +12137,7 @@
       ${info20('v-extra-list','','chat','表达收藏夹','已收藏 '+j.pins.length+' 条表达',1)}
     </div>${head20('偏好与数据')}<div class="v-links">
       ${info20('settings','','settings','学习设置',d.scopeName+' · 每天 '+d.goal+' 个新词')}
+      ${info20('tour-open','','compass','新手导览','查看四个页面的功能和导览设置',3)}
       ${info20('backup','','backup','数据备份','本机导出、恢复与撤销',4)}
     </div>${save.sessions.length?`<section class="v-box v-further"><h2>未完成的练习</h2>${roundRows()}</section>`:''}`);
   }
@@ -14681,6 +14783,7 @@
     }
     const act = el.dataset.act;
 
+    if (act === 'tour-open'){tour41.open(true,el);return;}
     if (act === 'opt' && el.disabled) return;
     if ((act === 'spell-tile' || act === 'spell-slot' || act === 'play-continue' || act === 'book-review' || act === 'spell-back' || act === 'spell-clear') && el.disabled) return;
 
@@ -14957,6 +15060,7 @@
   }
 
   window.addEventListener('keydown', e => {
+    if($('tour41').open)return;
     // 输入框里正常打字，不触发游戏快捷键；弹窗打开时只响应 Esc
     const tgtTag = (e.target && e.target.tagName) || '';
     if (tgtTag === 'INPUT' || tgtTag === 'TEXTAREA') {
@@ -15057,6 +15161,126 @@
     return false;
   }
 
+  // Onboarding is independent of the app router, vocabulary selection and study data.
+  const tour41=(()=>{
+    const dialog=$('tour41'),key='wordquest-guide',dismissed=key+'-dismissed';
+    const hide=$('tour-hide41'),next=$('tour-next41'),skip=$('tour-skip41'),warning=$('tour-warning41');
+    const tabs=$('tour-tabs41'),content=$('tour-content41');
+    const pages=[
+      ['home','首页','travel','开始今天的学习',[
+        ['book','继续学习','开始新课，或继续上次的内容。'],
+        ['target','今日任务','学新词、复习单词，或调整计划。'],
+        ['calendar','最近七天','点日期查看记录，或打开打卡日历。']
+      ]],
+      ['library','词库','city','挑选学习内容',[
+        ['library','切换词库','点右上角切换，勾选后才改每日词库。'],
+        ['compass','主题学习','按场景选对话，逐句接话、学词汇。'],
+        ['mine','人生体验馆','选个身份，在剧情里用英语接话。'],
+        ['lightning','快速背词','学新词、做综合练习或随机挑战。']
+      ]],
+      ['review','复习','campus','巩固学过的词',[
+        ['review','到期复习','各词库一起复习，先练最早到期的词。'],
+        ['book','我的词表','查看生词本、错题本、顽固生词和已掌握的词。'],
+        ['report','学习报告','查看学习趋势和各主题的掌握情况。']
+      ]],
+      ['mine','我的','mind','管理学习记录',[
+        ['calendar','学习记录','查看报告、打卡日历和体验纪念章。'],
+        ['chat','对话记录与收藏','重温对话、情境词汇和收藏的表达。'],
+        ['settings','学习设置','选择每日词库，设置新词目标。'],
+        ['backup','数据备份','导出学习记录，或从备份恢复。']
+      ]]
+    ];
+    let index=0,returnTo=null,ready=false;
+    const preference=()=>storeGet(key,wasLearner41?'hide':'ask');
+    function remember(){
+      const value=hide.checked?'hide':'ask';
+      try{
+        localStorage.setItem(key,value);
+        if(localStorage.getItem(key)!==value)throw Error();
+        warning.hidden=true;
+      }catch{
+        warning.hidden=false;
+        warning.textContent='浏览器未能保存导览偏好，下次打开时可能会再次显示。';
+      }
+    }
+    const tabId=i=>'tour-tab-'+pages[i][0],panelId=i=>'tour-panel-'+pages[i][0];
+    function init(){
+      if(ready)return;
+      tabs.innerHTML=pages.map(([id,name],i)=>
+        `<button type="button" role="tab" id="${tabId(i)}" aria-controls="${panelId(i)}" data-guide="${i}">${ico20(id,20)}${name}</button>`).join('');
+      content.innerHTML=pages.map(([,,,,items],i)=>
+        `<section role="tabpanel" tabindex="0" aria-labelledby="${tabId(i)}" id="${panelId(i)}">
+           <dl>${items.map(([icon,label,detail])=>`<div><dt><span>${ico20(icon,21)}</span>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
+         </section>`).join('');
+      ready=true;
+    }
+    function show(i,focus=true){
+      if(!pages[i])return;
+      index=i;
+      pages.forEach((_,k)=>{
+        const tab=$(tabId(k)),panel=$(panelId(k)),active=k===i;
+        tab.tabIndex=active?0:-1;
+        tab.setAttribute('aria-selected',String(active));
+        panel.setAttribute('aria-hidden',String(!active));
+        panel.tabIndex=active?0:-1;
+      });
+      $('tour-art41').innerHTML=pic20(pages[i][2]);
+      $('tour-title41').textContent=pages[i][3];
+      $('tour-step41').textContent=(i+1)+' / '+pages.length;
+      const last=i===pages.length-1;
+      skip.textContent=last?'关闭':'跳过';
+      next.textContent=last?'完成':'下一页';
+      content.scrollTop=0;
+      if(focus)$(tabId(i)).focus({preventScroll:true});
+    }
+    function close(){
+      if(!dialog.open)return;
+      try{sessionStorage.setItem(dismissed,'yes')}catch{}
+      dialog.close();
+      if(returnTo?.isConnected)returnTo.focus({preventScroll:true});
+    }
+    function open(manual=false,trigger=null){
+      if(dialog.open||!['home','mine'].includes(state.page))return;
+      if(typeof dialog.showModal!=='function'){
+        if(manual)location.assign('./guide/');
+        return;
+      }
+      const hidden=preference()==='hide';
+      if(!manual){
+        if(hidden||location.hash)return;
+        try{if(sessionStorage.getItem(dismissed)==='yes')return}catch{}
+      }
+      returnTo=trigger;warning.hidden=true;hide.checked=hidden;
+      init();show(0,false);
+      dialog.showModal();$('tour-intro41').focus({preventScroll:true});
+      if(!manual&&storeGet(key,'')==='')remember();
+    }
+    dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+    dialog.addEventListener('keydown',e=>{
+      e.stopPropagation();
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+      const n=pages.length;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();show((index+(e.key==='ArrowLeft'?-1:1)+n)%n);
+      }else if(e.target.dataset?.guide!==undefined&&(e.key==='Home'||e.key==='End')){
+        e.preventDefault();show(e.key==='Home'?0:n-1);
+      }
+    });
+    dialog.addEventListener('change',e=>{if(e.target===hide)remember()});
+    dialog.addEventListener('click',e=>{
+      const button=e.target.closest('button');
+      if(!button)return;
+      if(button===skip||button===next&&index===pages.length-1){close();return}
+      if(button===next){show(index+1);return}
+      if(button.dataset.guide!==undefined)show(Number(button.dataset.guide));
+    });
+    return {open};
+  })();
+
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#guide')tour41.open(true);
+  });
+
   // 调试句柄（自动化测试用，不影响游戏逻辑）
   window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg, banks: () => IELTS_BANKS };
 
@@ -15064,7 +15288,10 @@
   updateSoundBtn();
   updateNav();
   if(save.migrated){ save.migrated=false; persist(); }
-  if (!routeFromHash()) { renderHome(); go('home'); }
+  if (!routeFromHash()) {
+    renderHome(); go('home');
+    tour41.open(location.hash==='#guide');
+  }
 })();
 </script>
 </body>
