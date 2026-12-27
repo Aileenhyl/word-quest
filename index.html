@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V3.1</title>
+<title>词游世界 · WordQuest V3.2</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 <style>
@@ -1379,7 +1379,58 @@
   #q-matches31{scroll-margin-top:86px}
   .v-rolecard .q-count31{display:block;margin-top:7px;font-weight:650}
   .v2 .v-steps .v-grow{overflow-wrap:anywhere}
+  /* Unified vocabulary and examples */
+  .v2 .v-bank-filter>div[role=group]{width:100%}
+  .v2 .v-bank-filter .v-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  .v2 .v-bank-filter .v-chips button{padding:11px 1px;white-space:nowrap}
+  .v2 .v-bank-filter .v-search,#b32-panel .v-search{flex:1 1 100%;max-width:none}
+  .b32-core{color:#676d92;font-size:14px;margin:0 0 13px}
+  .b32-core .v-link{margin-left:6px}
+  .b32-note{gap:12px;margin:0 0 12px}
+  .b32-note .v-link,.b32-brow .v-link,#b32-panel .b32-state{flex:none}
+  #b32-panel{scroll-margin-top:82px;margin:28px 0 16px}
+  #b32-panel .v-tools{margin:8px 0 13px}
+  #b32-panel .v-unitline{width:100%;text-align:left;overflow-wrap:anywhere}
+  #b32-panel .v-grow{min-width:0}
+  #b32-panel .v-grow small{margin-top:4px}
+  #b32-panel .b32-brow{margin:10px 0}
+  .b32-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .b32-tags span{font-size:12px;font-weight:700;color:#5645c0;border-radius:7px;padding:4px 8px;background:#efecff}
+  .b32-example{padding:11px 0;line-height:1.5;overflow-wrap:anywhere;border-bottom:1px solid #ededfa}
+  .b32-example:last-child{border:0}
+  .b32-example>div,.b32-example p{font-size:13px;color:#646b86;margin:0 0 4px}
+  .b32-example strong{display:block;font-size:15px}
+  .b32-example button,.b32-example .v-link{background:none;border:none;font:inherit;display:inline-block;color:#5645c0;text-align:left;padding:6px 0;font-size:14px;font-weight:650}
+  .b32-example button[lang=en]{color:#2b3457;font-size:16px;font-weight:540}
+  .b32-example svg{vertical-align:middle;color:#674fd4}
+  #modal-card summary{color:#5544be;font-size:14px;padding:10px 0;cursor:pointer}
+  #b32-add label{display:block;font-size:14px;font-weight:700;margin:17px 0 8px}
+  #b32-add input{width:100%;display:block;padding:12px;background:#f7f8fe;border:1px solid #d4d9ed;border-radius:12px;font:inherit;font-weight:400;font-size:16px;margin-top:8px}
+  #b32-err{color:#ac3041;font-size:14px}
+  #r14-scopes .r14-tabs,#r14-scopes .r14-between{flex-wrap:wrap}
+  @media(max-width:760px){
+    .v2 .v-bank-filter .v-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .v2 .v-bank-filter .v-chips button{flex:1 1 22%;font-size:13px}
+    #b32-kinds .v-chips button{padding:9px 7px}
+    .b32-note small{font-size:12px}
+    .b32-note .v-link{font-size:13px}
+    #wq-plan .wq-grid:not(.wq-diff) .wq-option span{font-size:13px}
+  }
+  @media(max-width:355px){.v2 .v-bank-filter .v-chips button{font-size:12px}#b32-kinds .v-chips button{padding:8px 5px}}
+  .b32-other{border:0;background:none;color:#5742bf;font-weight:700;padding:8px 0 14px;cursor:pointer}
+  .prompt-word,.fb-word b{overflow-wrap:anywhere}
+  .v-link.b32-detail{white-space:nowrap}
+  .b32-practice{width:100%;font:inherit;font-size:15px;font-weight:700;background:#5d48d1;color:white;border:0;border-radius:12px;padding:12px;cursor:pointer;margin:4px 0}
+  .mw-top .mw-word{font-size:clamp(20px,5.45vw,30px);letter-spacing:0;min-width:0;overflow-wrap:anywhere;word-break:normal}
+  .mw-top .speak-btn{flex:none}
+  @media(max-width:380px){.mw-top{padding-right:26px;gap:6px}.mw-top .speak-btn{width:32px;height:32px;font-size:15px}.modal-card>.mw-word{font-size:21px}}
 </style>
+<link rel="preload" as="script" href="careers-v31.js">
+<link rel="preload" as="script" href="daily1-v31.js">
+<link rel="preload" as="script" href="daily2-v31.js">
+<link rel="preload" as="script" href="dialogues-v3.js">
+<link rel="preload" as="script" href="ielts-data.js">
+<link rel="preload" as="script" href="wordbank-v32.js">
 </head>
 <body>
 
@@ -1438,6 +1489,7 @@
 <script src="careers-v31.js"></script>
 <script src="daily1-v31.js"></script>
 <script src="daily2-v31.js"></script>
+<script src="wordbank-v32.js"></script>
 <script>
 (() => {
   'use strict';
@@ -1447,7 +1499,7 @@
    *  每条：en 单词 / ph 音标 / cn 词性+中文 / ex 例句 / exCn 例句翻译
    *  ext 词义延伸：[类型, 内容]
    * ===================================================================== */
-  if(window.CAREERS31?.length!==620||window.DAILY131?.length!==410||window.DAILY231?.length!==382||!window.WQ30||!window.FRESH30||!window.INTRO30||!Array.isArray(window.IELTS_BANKS)||!window.IELTS_BANKS.length){
+  if(!window.WQB32||window.CAREERS31?.length!==620||window.DAILY131?.length!==410||window.DAILY231?.length!==382||!window.WQ30||!window.FRESH30||!window.INTRO30||!Array.isArray(window.IELTS_BANKS)||!window.IELTS_BANKS.length){
     const root=document.getElementById('app');
     root.innerHTML='<div class="v-box" role="alert"><h2>课程数据暂未载入</h2><p>本次没有写入学习记录。请检查网络后重试。</p><button class="btn" id="d-reload">重新载入</button></div>';
     document.getElementById('d-reload').addEventListener('click',()=>location.reload());
@@ -8280,7 +8332,7 @@
     SCENE_BY_ID[s.id] = s;
     s.words.forEach(w => { w.sceneId = s.id; ALL_WORDS.push(w); });
   });
-  const WORD_BY_EN = {};
+  const WORD_BY_EN = Object.create(null);
   ALL_WORDS.forEach(w => { WORD_BY_EN[w.en] = w; });
   const LIFE_WORD_COUNT = ALL_WORDS.length;
 
@@ -8323,6 +8375,10 @@
   });
   function findSub(subId) { return IELTS_SUB_BY_ID[subId] || null; }
   function sceneOf(w) {
+    if(!SCENE_BY_ID[w.sceneId]||w.via){
+      const a=sources32.get(w.via)||lookup32(w.en)?.uses[0];
+      return {emoji:a?.c?.p?.role?.icon||a?.c?.topic?.icon||'📘',color:'#6554cf',name:sourceLabel32(a)};
+    }
     const u = SCENE_BY_ID[w.sceneId];
     if (u && u.isIelts) return { emoji: u.emoji, name: '雅思 · ' + IELTS_SUB_BY_ID[u.subId].sub.name, color: u.color };
     return u;
@@ -8337,7 +8393,7 @@
   const MINUTE = 60000, DAY = 86400000;
   const LEVEL_NAMES = ['待认识','陌生','有印象','初步熟悉','比较熟悉','熟练','已掌握'];
   const INTERVALS = [10*MINUTE, 10*MINUTE, DAY, 3*DAY, 7*DAY, 15*DAY, 30*DAY];
-  const SCOPES = {life:'生活英语', ielts:'雅思词库', all:'全部词库'};
+  const SCOPES = {all:'全部词库',base:'基础英语',life:'生活英语',spoken:'地道口语',ielts:'雅思词库',pro:'职业英语',mine:'我的词库',core:'雅思核心'};
   const DIFFICULTIES = {auto:'智能分级',easy:'简单',normal:'普通',hard:'困难',master:'大师'};
   const PLAN_TITLES = {daily:'今日新词',due:'到期复习',errors:'错词专练',stubborn:'顽固生词',retry:'本局错词重练'};
   const ERROR_NAMES = {en2cn:'英选中',cn2en:'中选英',listen:'听音辨义',spell:'字母拼写',story:'对话填空',context:'语境选择',write:'自主拼写',dictation:'听写'};
@@ -8537,7 +8593,7 @@
     {"id":"illustrator","group":"自由职业","name":"插画师","icon":"🎨","intro":"为独立书店完成一张活动海报。","steps":[{"unit":"ielts-trend-arts-09","task":"跟店主确认海报的主题是诗歌之夜。","prompt":"What's the poster for?","options":["It's for our poetry night.","It's for a sports tournament."],"answer":0,"why":"poetry night 指诗歌主题晚会。"},{"unit":"ielts-trend-arts-11","task":"向店主介绍手绘草图。","prompt":"Is this the finished artwork?","options":["Yes, it's the final print.","It's a sketch I drew by hand."],"answer":1,"why":"sketch 是草图，by hand 指手工完成。"},{"unit":"ielts-work-interview-09","task":"通过邮件发送最终文件。","prompt":"Where can I find the finished poster?","options":["I'll start drawing it tomorrow.","It's attached to this email."],"answer":1,"why":"attached to this email 表示作为邮件附件发送。"}]}
   ];
 
-  // 场景拓展与地道表达采用独立 ID，不计入核心词汇的掌握率。
+  // 场景拓展与地道表达保留来源 ID，学习记录按词条共享。
   const EXTRAS20 = [
     {"id":"home-1","topic":"home","kind":"场景拓展","en":"spare key","cn":"备用钥匙","ex":"I left a spare key with my neighbor.","zh":"我在邻居那里留了一把备用钥匙。"},
     {"id":"home-2","topic":"home","kind":"地道表达","en":"make yourself at home","cn":"别拘束，就当在自己家","ex":"Come in and make yourself at home!","zh":"快进来，别拘束！"},
@@ -8646,7 +8702,7 @@
   function progress20(role){return role.steps.filter((_,i)=>save.journey.done.includes(role.id+':'+i)).length}
   function title20(u){return u.isIelts?u.desc:u.story.title}
   function bank20(u){return u.isIelts?'雅思词库':'生活英语'}
-  function match20(id,scope){return scope==='all'||!!SCENE_BY_ID[id].isIelts===(scope==='ielts')}
+  function match20(id,scope){return courseIn32(courses30.get(id),scope)}
   function words20(ids){return ids.flatMap(id=>SCENE_BY_ID[id].words)}
   function learned20(ws){return ws.filter(w=>save.words[w.en]).length}
   function listed20(t,scope){return t.ids.filter(id=>match20(id,scope))}
@@ -9323,6 +9379,236 @@
   function hit30(id,q){return courses30.get(id)?.text.includes(q)}
   function speak30(s){if(audio.muted){toast('声音已关闭，点顶部喇叭可开启');return} speakUser(s)}
 
+  // Each lexical entry has one durable spelling in save.words. Usages keep the wording of the source.
+  const lex32=new Map(), sources32=new Map(), pools32={}, scoped32={}, userKeys32=new Set();
+  const clean32=s=>String(s).normalize('NFKC').replace(/[‘’]/g,"'").trim().replace(/\s+/g,' ');
+  const key32=s=>clean32(s).toLowerCase();
+  const lookup32=en=>lex32.get(key32(en));
+  const professional32=new Set(['work','money','engineering','science','tech']);
+  const coreN32=ALL_WORDS.length;
+  function addUsage32(en,cn,ex,zh,id,c,tags,original=null){
+    const key=key32(en);
+    let node=lex32.get(key);
+    if(!node){
+      const display=original?.en||(/^[A-Z0-9-]+$/.test(en)&&en.length>=2?en:id.startsWith('mine/')?key:key.replace(/\bi\b/g,'I'));
+      const w=original||{en:display,cn,ex,exCn:zh,ph:'',ext:[],sceneId:c?.id||id};
+      node={w,uses:[],tags:new Set(),meanings:new Set()};
+      lex32.set(key,node);
+      if(!original){ALL_WORDS.push(w);WORD_BY_EN[w.en]=w}
+    }
+    const a={id,cn,ex,zh,c,node,tags};
+    node.uses.push(a);node.meanings.add(cn);
+    for(const tag of tags)node.tags.add(tag);
+    sources32.set(id,a);
+    return a;
+  }
+  for(const w of ALL_WORDS){
+    const c=courses30.get(w.sceneId);
+    const tags=SCENE_BY_ID[w.sceneId].isIelts?['ielts','core']:['life'];
+    if(professional32.has(c.topic.id))tags.push('pro');
+    addUsage32(w.en,w.cn,w.ex,w.exCn,'u/'+w.en,c,tags,w);
+  }
+  for(const c of courses30.values()){
+    const r=c.p?.role,job=r&&r.group!=='人生阶段';
+    const tags=job?['pro']:['life'];
+    if(!r&&professional32.has(c.topic.id))tags.push('pro');
+    for(const l of c.vocab){
+      if(c.u&&l.word){
+        l.ref32=sources32.get('u/'+l.word.en);
+        continue;
+      }
+      const a=addUsage32(l.en,l.cn,l.s,l.z,c.id+'#'+l.i,c,tags);
+      l.ref32=a;
+      if(l.first)l.first.ref32=a;
+    }
+  }
+  for(const x of EXTRAS20)x.ref32=addUsage32(x.en,x.cn,x.ex,x.zh,'x/'+x.id,null,['spoken','life']);
+  const bankData32=window.WQB32;
+  for(const tag of ['base','spoken','pro','ielts']){
+    for(const rec of bankData32[tag]){
+      if(typeof rec==='string'){
+        const node=lookup32(rec);
+        if(!node)throw Error('词条不存在 '+rec);
+        node.tags.add(tag);
+      }else{
+        const [en,cn,ex,zh]=rec,c=courses30.get(ex),l=c?.lines[zh];
+        addUsage32(en,cn,l?.s||ex,l?.z||zh,tag+'/'+key32(en),c,[tag]);
+      }
+    }
+  }
+  // Alternate sources so that dialogue-only words appear from day one.
+  function interleave32(groups){
+    const out=[],seen=new Set();
+    for(let i=0;groups.some(g=>g.length>i);i++)for(const g of groups){
+      const w=g[i];if(w&&!seen.has(w.en)){out.push(w);seen.add(w.en)}
+    }
+    return out;
+  }
+  function makePools32(){
+    const lists={};
+    for(const k of Object.keys(SCOPES))lists[k]=[];
+    for(const {w,tags} of lex32.values()){
+      for(const tag of tags)lists[tag].push(w);
+    }
+    for(const [k,ws] of Object.entries(lists)){
+      const buckets=new Map();
+      for(const w of ws){
+        const x=lookup32(w.en),s=x.uses.find(a=>a.tags.includes(k))||x.uses[0],c=s.c;
+        const origin=c?.p?.role?'roles':c?.p?(c.p.new31?'daily':'extra'):c?.u?(s.tags.includes('core')?'exam':'course'):'phrases';
+        const cat=origin+(x.uses[0].id.startsWith('u/')?'':'-fresh');
+        if(!buckets.has(cat))buckets.set(cat,[]);
+        buckets.get(cat).push(w);
+      }
+      pools32[k]=interleave32([...buckets.values()]);
+    }
+    const fresh=p=>p.filter(w=>lookup32(w.en).uses[0].c?.p?.new31);
+    const daily=fresh(pools32.life).filter(w=>!lookup32(w.en).uses[0].c.p.role);
+    const jobs=fresh(pools32.pro).filter(w=>{const r=lookup32(w.en).uses[0].c.p.role;return r&&r.group!=='人生阶段'});
+    pools32.life=interleave32([pools32.life,daily]);
+    pools32.pro=interleave32([jobs,pools32.pro]);
+    pools32.all=interleave32([pools32.life,daily,pools32.pro,jobs,pools32.spoken,pools32.ielts,pools32.base,ALL_WORDS]);
+    for(const [k,ws] of Object.entries(pools32))scoped32[k]=new Set(ws.map(w=>w.en));
+  }
+  makePools32();
+  const builtin32=ALL_WORDS.length;
+  const defaultOrder32=pools32.all;
+  let personal32=null;const favorite32=new Map();
+  function mine32(){
+    if(personal32)return personal32;
+    const ids=new Set();
+    favorite32.clear();
+    function keep(a){if(a){ids.add(a.node.w.en);favorite32.set(a.node.w.en,a.id)}}
+    for(const b of save.books)for(const w of b.words)ids.add(w.en);
+    for(const k of save.lab.pins)keep(sources32.get(k)||bySlot30(k)?.[1]?.ref32);
+    for(const k of save.field.pins)keep(terms21.get(k)?.ref32);
+    for(const k of save.journey.pins)keep(extraMap20.get(k)?.ref32);
+    for(const [k,m] of Object.entries(save.words))if(m.w&&!m.err?.fixed)ids.add(k);
+    scoped32.mine=ids;
+    return personal32=[...ids].map(k=>WORD_BY_EN[k]).filter(Boolean);
+  }
+  function inBank32(w,k){
+    if(!w)return false;
+    if(k==='all')return true;
+    if(k==='mine')mine32();
+    return !!scoped32[k]?.has(w.en);
+  }
+  function studyPool(k=save.preferences.scope){return k==='mine'?mine32():pools32[k]||pools32.all}
+  function scopeNames32(w){
+    return Object.keys(SCOPES).filter(k=>k!=='all'&&k!=='core'&&inBank32(w,k)).map(k=>SCOPES[k]);
+  }
+  function sourceLabel32(a){
+    if(a?.c)return (a.c.p?.role?.name||a.c.topic.name)+' · '+a.c.name;
+    return a?.id.startsWith('x/')?'表达加餐':a?.id.startsWith('mine/')?'我的词库':SCOPES[a?.tags[0]]||'重点表达';
+  }
+  function contextual32(w,via){
+    const a=sources32.get(via);
+    if(!a||a.node.w.en!==w.en)return w;
+    return {...a.node.w,cn:a.cn,ex:a.ex,exCn:a.zh,via:a.id};
+  }
+  function chooseUse32(w,scope,review){
+    if(w.via)return w;
+    const node=lookup32(w.en),m=save.words[w.en],last=sources32.get(m?.via);
+    if(!node)return w;
+    if(scope==='mine'){
+      mine32();
+      if(m?.w&&!m.err?.fixed&&last)return contextual32(w,last.id);
+      if(favorite32.has(w.en))return contextual32(w,favorite32.get(w.en));
+    }
+    if(review&&last)return contextual32(w,last.id);
+    const a=node.uses.find(u=>u.tags.includes(scope))||last||node.uses[0];
+    return a&&!a.id.startsWith('u/')?contextual32(w,a.id):node.w;
+  }
+  function courseWords32(c){
+    if(!c)return [];
+    if(!c.pool32)c.pool32=c.u?c.u.words:[...new Set(c.vocab.map(l=>l.ref32.node.w))];
+    return c.pool32;
+  }
+  function courseIn32(c,k){
+    if(!c)return false;
+    if(k==='all')return true;
+    if(k==='core'&&c.u)return !!c.u.isIelts;
+    if(k==='life'&&!c.p?.role&&(c.p||!c.u?.isIelts))return true;
+    return courseWords32(c).some(w=>inBank32(w,k));
+  }
+  function shorts32(t,k){return t.shorts.filter(p=>courseIn32(courses30.get(p.id),k))}
+  function topicWords32(t,k){
+    const set=new Set();
+    for(const id of [...t.ids,...t.shorts.map(p=>p.id)]){
+      const c=courses30.get(id);if(!courseIn32(c,k))continue;
+      for(const w of courseWords32(c))if(inBank32(w,k))set.add(w);
+    }
+    return [...set];
+  }
+  function oldProgress32(base,data){
+    // Older dialogue history has no answer dates. Keep scores intact and schedule a first check.
+    if(!data.version||data.version>=32)return;
+    const seen=new Map(),missed=new Set(),covered=new Set();
+    function note(a,miss=false){
+      const en=a?.node.w.en;if(!en)return;
+      if(base.words[en]&&!miss)return;
+      if(miss)missed.add(en);
+      if(miss||!seen.has(en))seen.set(en,a.id);
+    }
+    function slot(k,miss){const p=k.split('#');note(courses30.get(p[0])?.lines[+p[1]]?.ref32,miss)}
+    for(const k of base.lab.complete){
+      const [c,m]=unpack30(k);if(!c)continue;
+      for(const i of positions30(c,m))note(c.lines[i].ref32);
+      if(m==='gap'||m==='hear'||m==='role'||[0,1,2,3].every(n=>base.lab.complete.includes(c.id+'/p'+n)))covered.add(c.id);
+    }
+    for(const [k,r] of Object.entries(base.lab.runs)){
+      const [c]=unpack30(k);r.a.forEach((v,j)=>note(c.lines[r.seq[j]].ref32,v!==r.seq[j]));
+    }
+    for(const k of base.field.done)if(!covered.has(k))for(const w of packs21.get(k).words)note(w.ref32);
+    for(const [k,r] of Object.entries(base.field.runs))r.a.forEach((v,j)=>note(packs21.get(k).words[j].ref32,v!==j));
+    for(const k of base.journey.practiced)note(extraMap20.get(k)?.ref32);
+    for(const k of base.lab.miss)slot(k,true);
+    for(const k of base.field.miss)note(terms21.get(k)?.ref32,true);
+    for(const [en,via] of seen){
+      const m=base.words[en]||(base.words[en]={r:0,w:0,level:0,due:0,via});
+      if(missed.has(en)){
+        m.w++;m.via=via;
+        const err=m.err||(m.err={counts:{},consecutive:0,hard:false,at:0});
+        err.counts.context=(err.counts.context||0)+1;err.fixed=false;err.clean=0;
+      }
+    }
+  }
+  function dialogueRecord32(a,type,ok,chosen){
+    if(!a){
+      logAnswer14({type},ok,false,false,todayStr());
+      save.stats.answered++;if(ok)save.stats.correct++;touchStreak();
+      return;
+    }
+    const w=contextual32(a.node.w,a.id);
+    recordAttempt({type,word:w,options:[String(chosen||'')]},ok,0);
+  }
+  function userData32(arr,strict=false){
+    const out=[],seen=new Set();
+    if(!Array.isArray(arr)||arr.length>10000){if(strict)throw Error('custom list');return out}
+    for(const rec of arr){
+      if(Array.isArray(rec)&&rec.length===2&&typeof rec[0]==='string'&&typeof rec[1]==='string'){
+        const [en,cn]=rec,k=key32(en);
+        if(k===en&&/^[a-z][a-z0-9' -]{0,46}[a-z0-9]$/.test(k)&&!Object.hasOwn(Object.prototype,k)&&!seen.has(k)&&(!lex32.has(k)||userKeys32.has(k))&&cn.length<=80&&cn.trim()&&!/[<>&"\x00-\x1f]/.test(cn)){
+          seen.add(k);out.push([en,cn]);continue;
+        }
+      }
+      if(strict)throw Error('custom entry');
+    }
+    return out;
+  }
+  function setUser32(list){
+    for(const k of userKeys32){lex32.delete(k);delete WORD_BY_EN[k];sources32.delete('mine/'+k)}
+    userKeys32.clear();ALL_WORDS.length=builtin32;
+    for(const [en,cn] of list){
+      userKeys32.add(en);
+      addUsage32(en,cn,'','','mine/'+en,null,['mine']);
+    }
+    pools32.all=defaultOrder32.concat(ALL_WORDS.slice(builtin32));personal32=null;
+  }
+  function checkBackup32(raw){
+    if(!Array.isArray(save.custom))throw Error('invalid state');
+    try{return parseBackup32(raw)}finally{setUser32(save.custom)}
+  }
+
   function learningSave(base, data = {}) {
     const p=data.preferences || {};
     base.preferences=NEW_SETTINGS();
@@ -9331,7 +9617,7 @@
     if (Object.hasOwn(DIFFICULTIES,p.difficulty)) base.preferences.difficulty=p.difficulty;
     base.preferences.untimed=p.untimed===true;
     base.sessions = Array.isArray(data.sessions) ? data.sessions.filter(validSession).slice(0,12) : [];
-    base.version=31;
+    base.version=32;base.custom=userData32(data.custom);
     base.lab=lab30(data.lab);
     base.field=fieldData21(data.field);
     base.journey=journeyData20(data.journey);
@@ -9349,12 +9635,11 @@
       m.level=clamp(m.level,0,6);
       if(!Number.isFinite(m.due)) m.due=now;
     }
+    oldProgress32(base,data);
     initHistory14(base,data);
     return base;
   }
-  function studyPool(scope=save.preferences.scope) {
-    return scope==='all' ? ALL_WORDS : scope==='life' ? ALL_WORDS.slice(0,LIFE_WORD_COUNT) : ALL_WORDS.slice(LIFE_WORD_COUNT);
-  }
+
   function dueLabel(at){
     const ms=at-Date.now(), d=new Date(at);
     if(ms<=0) return '现在复习';
@@ -9374,6 +9659,10 @@
     logAnswer14(q,ok,!old,!!old && ready && m.reviewDay!==today,today);
     if(old && ready) m.reviewDay=today;
     m.lastAt=now;
+    if(!ok||!m.err||m.err.fixed||!m.via){
+      if(q.word.via)m.via=q.word.via;else if(!ok)m.via=lookup32(en).uses[0].id;else delete m.via;
+    }
+    personal32=null;
     save.stats.answered++;
     touchStreak();
     if(ok){
@@ -9388,7 +9677,7 @@
         m.err.consecutive=0;
         if(!q.hinted && ready) {
           m.err.clean=(m.err.clean||0)+1;
-          if(m.err.clean>=2){ m.err.hard=false; m.err.fixed=true; }
+          if(m.err.clean>=2){ m.err.hard=false; m.err.fixed=true;if(q.word.via)m.via=q.word.via;else delete m.via; }
         }
       }
     }else{
@@ -9419,7 +9708,7 @@
       return m.w>0;
     });
     return items.sort(([,a],[,b])=>kind==='due'?a.due-b.due:kind==='mastered-list'?b.lastAt-a.lastAt:
-      Number(!!a.err?.fixed)-Number(!!b.err?.fixed) || (b.err?.at||0)-(a.err?.at||0) || b.w-a.w).map(([en])=>WORD_BY_EN[en]);
+      Number(!!a.err?.fixed)-Number(!!b.err?.fixed) || (b.err?.at||0)-(a.err?.at||0) || b.w-a.w).map(([en,m])=>contextual32(WORD_BY_EN[en],m.via));
   }
   function dashboard(){
     const now=Date.now(), t=todayStr(), all=Object.values(save.words), st=save.stats, p=save.preferences;
@@ -9454,6 +9743,7 @@
       if (!raw) return base;
       const d = JSON.parse(raw);
       if (!d || typeof d !== 'object') return base;
+      setUser32(userData32(d.custom));
       const cleanWords = arr => (Array.isArray(arr) ? arr.filter(b => b && WORD_BY_EN[b.en]).map(b => ({ en: b.en, addedAt: b.addedAt || Date.now(), right: b.right | 0, wrong: b.wrong | 0 })) : []);
       // 生词本：多本结构；兼容旧版单生词本存档 { book: [...] }
       let books = [];
@@ -9483,8 +9773,9 @@
       },d);
     } catch (e) { return base; }
   }
-  let save = loadSave();
+  let save = loadSave();setUser32(save.custom);
   function persist() {
+    personal32=null;
     try {localStorage.setItem(KEY_SAVE,JSON.stringify(save)); clock14.dirty=false; $('wq-warning').hidden=true;}
     catch(e){$('wq-warning').hidden=false; $('wq-warning').textContent='当前浏览器无法保存进度。请检查网站存储权限与可用空间，关闭页面可能丢失本次记录。';}
   }
@@ -10007,8 +10298,8 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
   }
-  function openWordModal(en, resumeText) {
-    const w = WORD_BY_EN[en];
+  function openWordModal(en,resumeText,via){
+    const base=WORD_BY_EN[en],w=base&&contextual32(base,via||save.words[en]?.via);
     if (!w) return;
     state.pickerWord = null;
     state.resumeSpeak = resumeText || null;     // 仅对话里的高亮词会带：关掉释义卡后接着读当前这句
@@ -10020,20 +10311,12 @@
         <div class="mw-word">${w.en}</div>
         <button type="button" class="speak-btn" data-act="word-speak" data-en="${w.en}" title="发音">🔊</button>
       </div>
-      <div class="mw-ph">${w.ph} · ${w.cn}</div>
+      <div class="mw-ph">${w.ph?w.ph+" · ":""}${safe20(w.cn)}</div>
       ${memoryBadge(w.en)}
-      <div class="mw-tag" style="background:${sc.color}1c;color:${sc.color}">${sc.emoji} ${sc.name}</div>
-      <div class="mw-block">
-        <div class="mw-label">例句</div>
-        <div class="mw-ex">${w.ex}</div>
-        <div class="mw-ex-cn">${w.exCn}</div>
-      </div>
-      <div class="mw-block">
-        <div class="mw-label">词义延伸</div>
-        <div class="ext-list">${extHtml(w)}</div>
-      </div>
+      ${usesHtml32(w)}
       <button type="button" class="btn full ${on ? 'ghost' : ''}" data-act="word-book" data-book-en="${w.en}" data-book-text="1">${escapeHtml(bookBtnLabel(on))}</button>
     `;
+    $('modal-card').scrollTop=0;
     $('modal').classList.add('show');
     speakUser(w.en);
   }
@@ -10058,6 +10341,7 @@
   }
 
   function extHtml(w) {
+    if(!w.ext.length)return '<div class="ext-item">'+safe20(sourceLabel32(sources32.get(w.via)||lookup32(w.en).uses[0]))+'</div>';
     return w.ext.map(([type, text]) => `<div class="ext-item"><span class="ext-type" data-t="${type}">${type}</span><span>${text}</span></div>`).join('');
   }
   function starHtml(n) {
@@ -10177,7 +10461,7 @@
   function restoreSession(s){
     if(!validSession(s)){ toast('这轮学习已经结束'); return; }
     const data=JSON.parse(JSON.stringify(s)), unit=SCENE_BY_ID[data.sceneId];
-    const unpack=q=>q?{...q,word:WORD_BY_EN[q.word]}:null;
+    const unpack=q=>q?{...q,word:contextual32(WORD_BY_EN[q.word],q.via)}:null;
     const {questions,wrongWords,dialogue,spell:tiles,ms,...rest}=data;
     stopTimer(); stopSpeak(); resetPreloadQueue();
     Object.assign(quiz,{ticket:''},rest,{questions:questions.map(unpack),wrongWords:wrongWords.map(en=>WORD_BY_EN[en]).filter(Boolean),
@@ -10239,7 +10523,8 @@
   function backupSnapshot(){
     return JSON.stringify({format:'WordQuest',version:1,exportedAt:Date.now(),muted:audio.muted,data:save});
   }
-  function decodeBackup(raw){
+  function decodeBackup(raw){return checkBackup32(raw)}
+  function parseBackup32(raw){
     function check(ok){ if(!ok) throw new Error('invalid WordQuest backup'); }
     const nat=(v,max=2147483647)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
     const stamp=v=>nat(v,253402300799999);
@@ -10264,22 +10549,23 @@
     fields(file,'format version exportedAt muted data');
     check(file.format==='WordQuest'&&file.version===1&&stamp(file.exportedAt)&&typeof file.muted==='boolean');
     const d=file.data;
-    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history'+([30,31].includes(d.version)?' journey field lab':d.version===21?' journey field':d.version===20?' journey':''));
-    if([20,21,30,31].includes(d.version))journeyData20(d.journey,true);
-    if(d.version===30||d.version===31){
+    setUser32(d?.version===32?userData32(d.custom,true):[]);
+    fields(d,'version migrated stats progress books words defaultBookId sessions preferences history'+(d.version===32?' custom':'')+([30,31,32].includes(d.version)?' journey field lab':d.version===21?' journey field':d.version===20?' journey':''));
+    if([20,21,30,31,32].includes(d.version))journeyData20(d.journey,true);
+    if([30,31,32].includes(d.version)){
       const a=lab30(d.lab,true);
       for(const key of [...a.complete,...Object.keys(a.runs),...a.pins,...a.miss]){
         const id=key.split(/[\/#]/)[0];if(courses30.get(id)?.p?.role)check(d.journey.ready.includes(id));
       }
     }
-    if([21,30,31].includes(d.version)){
+    if([21,30,31,32].includes(d.version)){
       const f=fieldData21(d.field,true);
       for(const id of [...f.done,...Object.keys(f.runs),f.last].filter(Boolean)){
         if(packs21.get(id).role)check(d.journey.ready.includes(id));
       }
       for(const id of f.done)if(packs21.get(id).role)check(d.journey.done.includes(id));
     }
-    check([14,20,21,30,31].includes(d.version)&&typeof d.migrated==='boolean');
+    check([14,20,21,30,31,32].includes(d.version)&&typeof d.migrated==='boolean');
     const {stats,preferences:p,books,defaultBookId,progress,words}=d;
     fields(stats,'answered correct streak lastDay'); counts(stats,'answered correct streak');
     check(stats.correct<=stats.answered&&(stats.lastDay===''||day(stats.lastDay)));
@@ -10300,7 +10586,8 @@
       for(const [k,v] of Object.entries(item))check(nat(v,k.endsWith('tars')?3:2147483647));
     });
     entries(words,(en,m)=>{
-      check(word(en)); fields(m,'r w level due lastAt firstDay reviewDay err');
+      check(word(en)); fields(m,'r w level due lastAt firstDay reviewDay err via');
+      if(own(m,'via'))check(sources32.get(m.via)?.node.w.en===en);
       counts(m,'r w'); check(nat(m.level,6)&&stamp(m.due));
       if(own(m,'lastAt'))check(stamp(m.lastAt));
       for(const k of ['firstDay','reviewDay'])if(own(m,k))check(day(m[k]));
@@ -10335,9 +10622,10 @@
     }
     check(defaultBookId===null||ids.has(defaultBookId));
 
-    const meanings=new Set(ALL_WORDS.map(w=>w.cn));
+    const meanings=new Set([...sources32.values()].map(x=>x.cn));
     function question(q,story){
-      fields(q,'word type difficulty kind surface draft hinted memoryNote lineIdx options answer');
+      fields(q,'word type difficulty kind surface draft hinted memoryNote lineIdx options answer via');
+      if(own(q,'via'))check(sources32.get(q.via)?.node.w.en===q.word);
       check(word(q.word)&&own(ERROR_NAMES,q.type)&&story===(q.type==='story'));
       check(own(RQ_LEVELS,q.difficulty)&&q.kind===(q.difficulty==='hard'?'write':q.difficulty==='master'?'dictation':'choice'));
       check(str(q.surface,256)&&!/[<>]/.test(q.surface)&&str(q.draft,48)&&typeof q.hinted==='boolean');
@@ -10350,7 +10638,7 @@
       list(q.options,4);
       check(q.options.length===4&&new Set(q.options).size===4&&nat(q.answer,3));
       check(q.options.every(v=>cn?meanings.has(v):word(v)));
-      check(q.options[q.answer]===(cn?WORD_BY_EN[q.word].cn:q.word));
+      check(q.options[q.answer]===(cn?contextual32(WORD_BY_EN[q.word],q.via).cn:q.word));
     }
     function feedback(f,on){
       if(!on){check(f===null);return;}
@@ -10425,11 +10713,11 @@
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V3.1</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V3.2</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
-          <p>备份包含学习设置、记忆等级、复习安排、闯关和身份任务进度、学习报告与打卡记录，也包含完整对话和三题快练的进度、错题及收藏。支持恢复 V1.4、V2.0、V2.1 和 V3.0 的备份。</p>
+          <p>备份包含学习设置、记忆等级、复习安排、闯关和身份任务进度、学习报告与打卡记录，也包含完整对话和三题快练的进度、错题及收藏。包含共享词汇进度和自定义词条。支持恢复 V1.4、V2.0、V2.1、V3.0 和 V3.1 的备份。</p>
           <button class="btn" data-act="backup-export">导出备份文件</button>
           <p id="backup-download" role="status"></p>
         </section>
@@ -10512,7 +10800,7 @@
       try{sessionStorage.setItem(UNDO_KEY,previous);}catch{}
     }
     stopTimer();stopSpeak();resetPreloadQueue();
-    save=next.data;audio.muted=next.muted;state.bookViewId=null;
+    save=next.data;setUser32(save.custom);audio.muted=next.muted;state.bookViewId=null;
     clear20();
     clock14.carry=0;clock14.date='';clock14.dirty=false;
     $('wq-warning').hidden=true;
@@ -10529,13 +10817,14 @@
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V3.1</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V3.2</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
               <label><input type="number" name="goal" aria-label="每天新学词数" required min="1" max="100" step="1" value="${p.goal}" inputmode="numeric"> 词 / 天</label></div>
             <h2>新词与随机挑战范围</h2>
-            <div class="wq-grid">${items('scope',SCOPES,{life:LIFE_WORD_COUNT+' 词',ielts:(ALL_WORDS.length-LIFE_WORD_COUNT)+' 词',all:ALL_WORDS.length+' 词'})}</div>
+            <div class="wq-grid">${items('scope',SCOPES,Object.fromEntries(Object.keys(SCOPES).map(k=>[k,studyPool(k).length+' 词'])))}</div>
+            <p>同一个词跨场景共享进度，首次作答计入每日目标。雅思核心保留原词表，雅思词库另含本站拓展。</p>
             <p>到期复习覆盖所有学过的单词，切换词库也不会漏掉。</p>
           </section>
           <section class="wq-panel"><h2>翻译与发音</h2>
@@ -10859,11 +11148,11 @@
         <button data-act="rpt-review" class="btn small">重练这 ${list.length} 个词</button>`:'<p class="r14-blank">目前没有需要巩固的错词</p>'}</section>`;
   }
   function rptScopes14(){
-    const life=rpt14.scope==='life';
-    const units=TOPICS20.map(t=>({id:t.id,name:t.name,words:words20(listed20(t,rpt14.scope))})).filter(u=>u.words.length);
+    
+    const units=TOPICS20.map(t=>({id:t.id,name:t.name,words:topicWords32(t,rpt14.scope)})).filter(u=>u.words.length);
     return `<div class="r14-between"><h2>各主题学习进度</h2>
-      <div class="r14-tabs">${['life','ielts'].map(k=>`<button data-act="rpt-scope" data-s="${k}" aria-pressed="${k===rpt14.scope}">${SCOPES[k]}</button>`).join('')}</div></div>
-      <p class="r14-small">进度条表示已学比例，点选主题可以继续学习。</p>
+      <div class="r14-tabs">${Object.keys(SCOPES).map(k=>`<button data-act="rpt-scope" data-s="${k}" aria-pressed="${k===rpt14.scope}">${SCOPES[k]}</button>`).join('')}</div></div>
+      <p class="r14-small">当前词库已学 ${learned20(studyPool(rpt14.scope))} / ${studyPool(rpt14.scope).length} 词。下方按主题列出对话重点词，跨主题共享进度。</p>
       <div class="r14-areas">${units.map(u=>{
         const seen=u.words.filter(w=>save.words[w.en]), mastered=seen.filter(w=>save.words[w.en].level===6).length;
         return `<button data-act="v-topic" data-id="${escapeHtml(u.id)}"><strong>${escapeHtml(u.name)}</strong><span>${seen.length} / ${u.words.length} · 掌握 ${mastered}</span><span class="r14-track"><i style="width:${100*seen.length/u.words.length}%"></i></span></button>`;
@@ -10884,7 +11173,7 @@
   function rptView14(which){
     const isCal=which==='calendar';
     if(isCal)resetCalendar();
-    else {rpt14.date=todayStr();rpt14.scope=save.preferences.scope==='ielts'?'ielts':'life';}
+    else {rpt14.date=todayStr();rpt14.scope=save.preferences.scope;}
     $('page-records').innerHTML=`<button class="back-btn" data-act="v-mine">← 返回我的</button>${learningNav14(which)}
       ${isCal?'<h1 class="r14-cal-title">打卡日历</h1><div id="wq-calendar">'+calendarHtml()+'</div>':'<div id="r14-overview">'+rptSummary14()+'</div>'+rptCurrent14()}`;
     go('records');
@@ -11299,6 +11588,11 @@
     const ref=stepMap20.get(j.current);
     if(ref&&j.current!==save.field.last)return hero20(byUnit20.get(ref.step.unit).topic.id,'人生体验馆 · 第 '+(ref.i+1)+' 幕',ref.role.name,ref.step.task,coverAction20(ref.role.chapters?'v-chapter21':'v-step',j.current,'继续体验'));
     const a=Object.keys(SCENE_BY_ID).filter(k=>match20(k,save.preferences.scope));
+    const current=save.preferences.scope;
+    if(!a.length||['pro','base','spoken','mine'].includes(current)){
+      const ws=studyPool(current);
+      return hero20(current==='pro'?'work':'campus','每日词库 · 已学 '+learned20(ws)+' / '+ws.length+' 词',SCOPES[current],notes32[current],coverAction20('b32-fast',current,'浏览词库'));
+    }
     const last=a.includes(j.last)?j.last:'';
     const near=last?listed20(byUnit20.get(last).topic,save.preferences.scope):[];
     const id=near.find(k=>!done20(k))||a.find(k=>!done20(k))||a[0];
@@ -11368,7 +11662,7 @@
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V3.1</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V3.2</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -11384,22 +11678,163 @@
     </div>${save.sessions.length?`<section class="v-box v-further"><h2>未完成的练习</h2>${roundRows()}</section>`:''}`);
   }
 
-  const scopes20={all:'全部词库',life:'生活英语',ielts:'雅思词库'};
+  const scopes20=SCOPES;
 
   function search20(id,placeholder,value){
     return `<label class="v-search">${ico20('search',19)}<input id="${id}" type="search" autocomplete="off" maxlength="55" placeholder="${placeholder}" aria-label="${placeholder}" value="${safe20(value)}"></label>`;
   }
   const chipBar20=(act,opts,cur)=>`<div class="v-chips">${Object.entries(opts).sort(([a],[b])=>Number(b==='-1')-Number(a==='-1')).map(([id,t])=>chip20(act,id,t,''+cur===id)).join('')}</div>`;
-  function scopeBar211(tab){
+  const notes32={
+    all:'各词库合并去重，同一个词只记录一次进度。',
+    base:'从站内课程精选的常用单词和实用短语。',
+    life:'涵盖生活核心课、主题对话、人生阶段和表达加餐。',
+    spoken:'日常对话中的固定搭配、短句和自然回应。',
+    pro:'覆盖 54 种职业、工作场景与专业主题。',
+    ielts:'原有 3,495 个核心词，加上本站选编的 2,505 个拓展词与短语。',
+    core:'只学习原雅思词库的 3,495 个核心词。',
+    mine:'汇集生词本、收藏的重点表达和待巩固错词，可自行添加词条。'
+  };
+  const list32={q:'',kind:'all',p:0,ws:[]};
+  function resetList32(){Object.assign(list32,{q:'',kind:'all',p:0,ws:[]})}
+  function bankSwitcher32(tab){
+    const k=xp20.scope;
+    const opts={...SCOPES};delete opts.core;
     const search=tab==='themes'?search20('find20','搜场景、关卡或词汇',xp20.search):
       tab==='roles'?search20('rolefind20','搜身份、剧情或专属词汇',xp20.roleSearch):'';
-    return `<div class="v-tools v-bank-filter"><div role="group" aria-label="选择词库">${chipBar20('v-scope',scopes20,xp20.scope)}</div>${search}</div>`;
+    return `<div class="v-tools v-bank-filter"><div role="group" aria-label="选择词库">${chipBar20('v-scope',opts,k==='core'?'ielts':k)}</div>${search}</div>
+      ${k==='ielts'||k==='core'?`<div class="b32-core">${k==='core'?'当前仅看雅思核心词': '雅思词库含核心与拓展'} ${link20('v-scope',k==='core'?'包含拓展词':'仅看核心词',k==='core'?'ielts':'core')}</div>`:''}`;
   }
+  function level32(w){
+    const m=save.words[w.en];
+    return !m?'未学':m.due<=Date.now()?'待复习':m.level===6?'已掌握':'Lv.'+m.level;
+  }
+  function wordLink32(a){
+    if(!a)return '';
+    const w=a.node.w,m=save.words[w.en];
+    return `<button class="v-link b32-detail" ${tag20('b32-word',a.id)}>${m?level32(w)+' · ':''}词条详情 ${ico20('right',13)}</button>`;
+  }
+  function usesHtml32(w){
+    const node=lookup32(w.en),all=node.uses;
+    const shown=all.find(a=>a.id===w.via)||all[0];
+    const distinct=[shown,...all.filter(a=>a!==shown)];
+    const buttons=distinct.filter(a=>a.ex).map((a,i)=>`<div class="b32-example"><div>${safe20(sourceLabel32(a))}</div>
+      <strong>${safe20(a.cn)}</strong><button lang="en" class="v-link" ${tag20('b32-say',a.id)}>${safe20(a.ex)} ${ico20('volume',16)}</button>
+      <p>${safe20(a.zh)}</p>${a.c&&['library','review','mistakes','book','records'].includes(state.page)?link20('b32-go','进入对话',a.c.id):''}</div>`);
+    return `<div class="b32-tags">${scopeNames32(w).map(t=>`<span>${t}</span>`).join('')}</div>
+      ${state.page==='library'&&xp20.tab==='fast'?`<button type="button" class="b32-practice" ${tag20('b32-one',shown.id)}>练习这个词</button>`:''}
+      ${buttons.length?`<div class="mw-block"><div class="mw-label">场景用法 · ${buttons.length} 处</div>${buttons.slice(0,2).join('')}
+        ${buttons.length>2?`<details><summary>其余 ${buttons.length-2} 处用法</summary>${buttons.slice(2).join('')}</details>`:''}</div>`:''}
+      ${w.ext.length?`<div class="mw-block"><div class="mw-label">词义延伸</div><div class="ext-list">${extHtml(w)}</div></div>`:''}`;
+  }
+  function matches32(w,q){
+    if(!q)return true;
+    return key32(w.en).includes(q)||lookup32(w.en).uses.some(u=>u.cn.includes(q));
+  }
+  function bankRows32(){
+    const k=xp20.scope,ws=studyPool(k),q=key32(list32.q),now=Date.now();
+    const found=ws.filter(w=>{
+      const m=save.words[w.en],f=list32.kind;
+      if(f==='new'&&m||f==='seen'&&!m||f==='due'&&(!m||m.due>now)||f==='miss'&&(!m?.w||m.err?.fixed))return false;
+      return matches32(w,q);
+    });
+    if(q)found.sort((a,b)=>Number(key32(b.en)===q)-Number(key32(a.en)===q)||Number(key32(b.en).startsWith(q))-Number(key32(a.en).startsWith(q)));
+    const pages=Math.ceil(found.length/12),p=list32.p=Math.max(0,Math.min(list32.p,pages-1));
+    const items=list32.ws=found.slice(p*12,p*12+12).map(w=>{
+      const node=lookup32(w.en),variant=chooseUse32(w,k,k==='mine');
+      const id=(q&&!variant.cn.includes(q)&&node.uses.find(u=>u.cn.includes(q))?.id)||variant.via||node.uses[0].id;
+      return contextual32(w,id);
+    });
+    if(!items.length)return no20(ws.length?'没有匹配的词条，换个关键词或学习状态试试。':'收藏重点表达或添加自定义词条后，就能在这里练习。');
+    return `<div class="v-between b32-brow"><small role="status">共 ${found.length} 个词条</small>
+       ${link20('b32-train','练习这 '+items.length+' 个')}</div><div class="v-box b32-items">${items.map(w=>{
+      const node=lookup32(w.en),cn=w.cn;
+      return `<button class="v-unitline" data-act="b32-entry" data-en="${safe20(w.en)}">
+        <span class="v-grow"><strong lang="en">${safe20(w.en)}</strong><small>${safe20(cn)}${node.uses.length>1?' · '+node.uses.length+' 处用法':''}</small></span>
+        <small class="b32-state">${level32(w)}</small>${ico20('right',16)}</button>`;
+    }).join('')}</div>${pages>1?`<div class="v-between q-pager"><button class="v-soft" ${tag20('b32-page',-1)} ${p?'':'disabled'}>上一页</button><small>${p+1} / ${pages}</small><button class="v-soft" ${tag20('b32-page',1)} ${p+1===pages?'disabled':''}>下一页</button></div>`:''}`;
+  }
+  function vocabPanel32(){
+    return `<div id="b32-panel">${head20('浏览词条',link20('b32-custom','＋ 添加词条'))}
+    <div class="v-tools">${search20('b32-search','查英文、短语或中文释义',list32.q)}</div>
+    <div class="v-filters" id="b32-kinds">${chipBar20('b32-kind',{all:'全部',new:'未学',seen:'已学',due:'到期',miss:'待巩固'},list32.kind)}</div>
+    <div id="b32-results">${bankRows32()}</div></div>`;
+  }
+  function customDialog32(){
+    $('modal-card').innerHTML=`<button type="button" class="modal-x" data-act="modal-close" aria-label="关闭">✕</button>
+      <div class="mw-word">添加到我的词库</div>
+      <p>已有词条会沿用原来的释义和进度。</p>
+      <form id="b32-add"><label>英文单词或短语<input id="b32-en" name="en" maxlength="48" required autocomplete="off" placeholder="例如 boarding pass"></label>
+      <label>中文释义<input name="cn" maxlength="80" placeholder="新词必填，已有词可留空"></label>
+      <p id="b32-err" role="alert"></p>
+      <button class="btn full" type="submit">加入我的词库</button></form>`;
+    $('modal').classList.add('show');$('b32-en')?.focus();
+  }
+  function addCustom32(en,cn){
+    const k=key32(en),v=cn.trim();
+    let w=lex32.get(k)?.w;
+    if(!w){
+      if(!v)return '请为这个新词填写中文释义。';
+      if(!userData32([[k,v]]).length)return '请输入 2～48 位英文、数字、空格、连字符或撇号，释义请用普通文字。';
+      if(save.custom.length>=10000)return '自定义词库已满。';
+      save.custom.push([k,v]);setUser32(save.custom);w=lookup32(k).w;
+    }
+    const book=effectiveDefaultBook()||save.books[0];
+    if(!isInBook(book,w.en))addToBook(book,w.en,false);
+    persist();return '';
+  }
+  document.addEventListener('submit',e=>{
+    if(e.target.id!=='b32-add')return;
+    e.preventDefault();const fd=new FormData(e.target);
+    const msg=addCustom32(fd.get('en')||'',fd.get('cn')||'');
+    if(msg){$('b32-err').textContent=msg;return}
+    closeModal();resetList32();xp20.scope='mine';xp20.group=-1;xp20.rg='全部';library20('fast');toast('已加入我的词库');
+  });
+  document.addEventListener('input',e=>{
+    if(e.target.id!=='b32-search')return;
+    list32.q=e.target.value;list32.p=0;$('b32-results').innerHTML=bankRows32();
+  });
+  function actions32(act,el){
+    const x=el.dataset.id;
+    switch(act){
+      case 'b32-kind':
+        list32.kind=x;list32.p=0;
+        $('b32-kinds').innerHTML=chipBar20('b32-kind',{all:'全部',new:'未学',seen:'已学',due:'到期',miss:'待巩固'},x);
+        $('b32-results').innerHTML=bankRows32();break;
+      case 'b32-page':
+        list32.p+=+x;$('b32-results').innerHTML=bankRows32();
+        $('b32-panel').scrollIntoView({block:'start'});break;
+      case 'b32-entry':{
+        const w=list32.ws.find(w=>w.en===el.dataset.en);if(w)openWordModal(w.en,null,w.via);break;
+      }
+      case 'b32-word':{
+        const a=sources32.get(x);if(a)openWordModal(a.node.w.en,null,x);break;
+      }
+      case 'b32-say':if(sources32.has(x))speakUser(sources32.get(x).ex);break;
+      case 'b32-custom':customDialog32();break;
+      case 'b32-go':
+        closeModal();xp20.filteredRole='';xp20.scope='all';xp20.group=-1;xp20.rg='全部';xp20.search='';xp20.roleSearch='';
+        if(courses30.get(x)?.p?.role)chapter21(x);
+        else if(courses30.has(x)){library20('themes');topic20(courses30.get(x).topic.id);start30(x)}
+        break;
+      case 'b32-one':{
+        const a=sources32.get(x);if(!a)break;
+        closeModal();startPlay({mode:'retry',scope:xp20.scope,words:[contextual32(a.node.w,a.id)],title:'词表练习'});break;
+      }
+      case 'b32-train':
+        if(list32.ws.length)startPlay({mode:'retry',scope:xp20.scope,words:list32.ws.slice(),title:'词表练习'});
+        break;
+      case 'b32-fast':if(Object.hasOwn(SCOPES,x)&&xp20.scope!==x){resetList32();xp20.scope=x}library20('fast');break;
+      case 'b32-browse':$('b32-panel')?.scrollIntoView({block:'start'});break;
+    }
+  }
+
+  function scopeBar211(tab){return bankSwitcher32(tab)}
   function dailyLink211(scope){
     return save.preferences.scope===scope?
       `<small class="v-daily-tag">${ico20('check',15)} 每日词库</small>`:link20('v-plan','设为每日词库',scope);
   }
   function library20(tab=xp20.tab,restore=false){
+    if(xp20.tab!==tab)resetList32();
     xp20.tab=tab;xp20.filteredRole='';if(!restore){ui30.results=0;ui30.rolePage=0}ui30.fromRoleSearch='';
     const tabs=[['themes','compass','主题学习'],['roles','mine','人生体验馆'],['fast','lightning','快速背词']];
     show20('library',`<div class="v-title"><h1>词库</h1>${link20('settings',scopes20[save.preferences.scope]+' · 每天 '+save.preferences.goal+' 词')}</div>
@@ -11409,9 +11844,9 @@
       <div id="topicList20">${topicsHtml20()}</div>`:tab==='roles'?rolesHtml20():fast20()}`);
     if(restore)window.scrollTo(0,xp20.scroll||0);
   }
-  // 按每幕关联的核心课归类。原有幕次、故事结局和纪念章始终属于完整故事。
+  // 按剧情重点词归类。原有幕次、故事结局和纪念章始终属于完整故事。
   function chapters211(r,scope=xp20.filteredRole===r.id?xp20.scope:'all'){
-    return scope==='all'?r.chapters:r.chapters.filter(p=>match20(stepMap20.get(p.id).step.unit,scope));
+    return scope==='all'?r.chapters:r.chapters.filter(p=>courseIn32(courses30.get(p.id),scope));
   }
   function rolesInScope211(){
     return ROLES20.map(r=>({r,chap:chapters211(r,xp20.scope)})).filter(row=>row.chap.length);
@@ -11443,15 +11878,17 @@
     const stages=rows.filter(x=>x.r.group==='人生阶段').length,total=rows.reduce((n,x)=>n+x.chap.length,0);
     const caption=[rows.length>stages?(rows.length-stages)+' 种职业':'',stages?stages+' 个人生阶段':'',total+' 幕',total*4+' 个分段任务'].filter(Boolean).join(' · ');
     return `<div class="v-caption v-bank-caption"><span aria-live="polite">${caption}</span>${dailyLink211(xp20.scope)}</div>
-      ${xp20.scope==='all'?'':'<small class="v-bank-tip">按每幕关联的词库筛选，进入身份后可查看完整故事。</small>'}`+
+      ${xp20.scope==='all'?'':'<small class="v-bank-tip">只显示含所选词库重点词的剧情，进入身份后可查看完整故事。</small>'}`+
       (rows.length?`<div class="v-rolegrid">${rows.map(({r,chap})=>roleCard20(r,false,chap)).join('')}</div>`:no20('没有匹配的身份，试试其他词库或关键词。'));
   }
   function fast20(){
     const d=dashboard(),scope=xp20.scope,name=scopes20[scope],ws=studyPool(scope);
+    if(!ws.length)return `<div class="v-caption v-bank-caption"><span>${name} · 0 词</span>${dailyLink211(scope)}</div><p>${notes32[scope]}</p>${vocabPanel32()}`;
     const n=learned20(ws),left=Math.ceil(Math.max(0,ws.length-n-Math.max(0,d.goal-d.todayNew))/d.goal);
     const has=mode=>save.sessions.some(s=>s.mode===mode&&s.scope===scope);
-    const finished=n===ws.length&&!has('daily'),pending=wordList('due').filter(w=>match20(w.sceneId,scope)).length;
-    return `<div class="v-caption v-bank-caption"><span>${name} · ${ws.length} 个词</span>${dailyLink211(scope)}</div>
+    const finished=n===ws.length&&!has('daily'),pending=wordList('due').filter(w=>inBank32(w,scope)).length;
+    return `<div class="v-caption v-bank-caption"><span>${name} · ${ws.length} 个词条</span>${dailyLink211(scope)}</div>
+    <div class="v-between b32-note"><small>${notes32[scope]}</small>${link20('b32-browse','浏览词条')}</div>
     <section class="v-box v-fast-progress">
       <div class="v-between"><strong>已学 ${n} / ${ws.length} 词</strong><small>${pct20(n,ws.length)}%</small></div>${meter20(pct20(n,ws.length))}
       <div class="v-between"><small>${n===ws.length?'已学完':left?'按计划约 '+left+' 天后学完':'预计今天学完'}</small><small>${pending} 词待复习</small></div>
@@ -11459,15 +11896,15 @@
     <div class="v-box v-quick"><div><h2>今日新词 · ${d.todayNew} / ${d.goal}</h2><p>各词库共用今日进度，每轮最多 10 词。</p></div><div class="v-btns">
     <button class="v-main" ${tag20('daily-new',scope)} ${finished?'disabled':''}>${has('daily')?'继续新词':finished?'新词已学完':d.todayNew>=d.goal?'加练新词':'学习新词'}</button><button class="v-soft" ${tag20('v-mix',scope)}>综合练习</button></div></div>
     ${head20('按自己的节奏练习',link20('settings','学习设置'))}<div class="v-links">
-      ${info20('random-start',scope,'lightning',has('random')?'继续随机挑战':'随机挑战',name+' · 10 词',2)}
+      ${info20('random-start',scope,'lightning',has('random')?'继续随机挑战':'随机挑战',name+' · '+Math.min(ws.length,10)+' 词',2)}
       ${info20('v-review','','review','复习中心','全部词库的到期复习、错题与生词本',3)}
-    </div><p>综合练习优先选取 6 个新词、3 个到期词和 1 个错词，数量不足时从当前词库补齐。</p>`;
+    </div><p>综合练习优先选取 6 个新词、3 个到期词和 1 个错词，数量不足时从当前词库补齐。</p>${vocabPanel32()}`;
   }
   function mix20(scope=save.preferences.scope){
     const pool=studyPool(scope),list=[],seen=new Set();
     const pick=(a,n)=>{for(const w of a)if(!seen.has(w.en)){list.push(w);seen.add(w.en);if(!--n)break}};
-    pick(wordList('pending').filter(w=>match20(w.sceneId,scope)),1);
-    pick(wordList('due').filter(w=>match20(w.sceneId,scope)),3);
+    pick(wordList('pending').filter(w=>inBank32(w,scope)),1);
+    pick(wordList('due').filter(w=>inBank32(w,scope)),3);
     pick(shuffle(pool.filter(w=>!save.words[w.en])),6);
     if(list.length<10)pick(shuffle(pool.slice()),10-list.length);
     startPlay({mode:'retry',words:shuffle(list),title:'综合练习',scope});
@@ -11480,16 +11917,16 @@
   function topicsHtml20(){
     const {scope,search,group}=xp20;
     const q=search.trim().toLowerCase(), hit=v=>v.toLowerCase().includes(q);
-    const rows=TOPICS20.filter(t=>group===-1||group===t.group).map(t=>({t,ids:listed20(t,scope)})).filter(x=>x.ids.length||scope==='life'&&x.t.shorts.length);
-    const total=rows.reduce((n,r)=>n+words20(r.ids).length,0);
-    const sceneCount=t=>listed20(t,scope).length+(scope==='ielts'?0:t.shorts.length);
-    const count=rows.reduce((n,x)=>n+sceneCount(x.t),0);
-    const quick=scope==='ielts'?0:rows.reduce((n,x)=>n+x.t.shorts.length,0);
+    const rows=TOPICS20.filter(t=>group===-1||group===t.group).map(t=>({t,ids:listed20(t,scope),sub:shorts32(t,scope),ws:topicWords32(t,scope)})).filter(x=>x.ids.length||x.sub.length);
+    const total=new Set(rows.flatMap(x=>x.ws)).size;
+    const sceneCount=t=>listed20(t,scope).length+shorts32(t,scope).length;
+    const count=rows.reduce((n,x)=>n+x.ids.length+x.sub.length,0);
+    const quick=rows.reduce((n,x)=>n+x.sub.length,0);
     if(q){
       const found=[];
       for(const {t,ids} of rows){
         if(hit(t.name+t.desc))found.push(info20('v-topic',t.id,'compass',t.name,'主题 · '+sceneCount(t)+' 段完整对话',t.group));
-        if(scope!=='ielts')for(const p of t.shorts)if(hit21(p,q)){
+        for(const p of shorts32(t,scope))if(hit21(p,q)){
           const w=p.words.find(w=>hit(w.en)||hit(w.cn)||hit(w.zh)||hit(w.ex));
           found.push(info20('v-read21',p.id,'chat',safe20(p.name),t.name+' · '+(w?safe20(w.en+' '+w.cn):'完整对话'),t.group));
         }
@@ -11500,11 +11937,11 @@
       }
       return results31(found);
     }
-    return `<div class="v-caption v-bank-caption"><span>${rows.length} 个主题 · ${total} 个核心词 · ${count} 段完整对话${quick?' · '+quick+' 个三题快练':''}</span> ${dailyLink211(scope)}</div>`+
+    return `<div class="v-caption v-bank-caption"><span>${rows.length} 个主题 · ${total} 个重点词 · ${count} 段完整对话${quick?' · '+quick+' 个三题快练':''}</span> ${dailyLink211(scope)}</div>`+
       (rows.length?GROUPS20.map((name,i)=>{
         const block=rows.filter(x=>x.t.group===i);
         return block.length?`<section class="v-group">${head20(name)}<div class="v-grid">${block.map(({t,ids})=>{
-          const ws=words20(ids),n=learned20(ws);
+          const ws=topicWords32(t,scope),n=learned20(ws);
           return `<button class="v-tile" ${tag20('v-topic',t.id)}>${pic20(t.id)}
             <span class="v-tile-info"><strong>${t.name}</strong>
             <small>${sceneCount(t)} 段对话 · ${ws.length?'已学 '+n+' / '+ws.length+' 词':'已练 '+n21(t.shorts)+' / '+t.shorts.length}</small>${ws.length?meter20(pct20(n,ws.length)):meter20(pct20(n21(t.shorts),t.shorts.length))}</span></button>`;
@@ -11525,16 +11962,17 @@
     return `<button class="v-unitline" ${tag20('v-read21',p.id)}>
       <span class="v-index ${done?'checked':''}">${ico20(done?'check':'chat',19)}</span>
       <span class="v-grow"><strong>${safe20(p.name)}</strong>
-      <small>${c.lines.length} 句 · ${safe20(c.goals[0])} → ${safe20(c.goals[3])}</small></span>
+      <small>${c.lines.length} 句 · 已学 ${learned20(courseWords32(c))} / ${courseWords32(c).length} 词 · ${safe20(c.goals[0])} → ${safe20(c.goals[3])}</small></span>
       ${state?`<small>${state}</small>`:''}${ico20('right',16)}</button>`;
   }
   function topic20(id,back=false){
     const t=tMap20.get(id);if(!t)return;
     if(state.page==='library')xp20.scroll=window.scrollY;
     xp20.theme=id;
-    const scope=xp20.scope,ids=listed20(t,scope),ws=words20(ids),life=scope!=='ielts',sub=life?t.shorts:[];
+    const scope=xp20.scope,ids=listed20(t,scope),ws=topicWords32(t,scope),sub=shorts32(t,scope),life=!!sub.length;
+    if(!ids.length&&!life&&scope!=='all'){xp20.scope='all';return topic20(id)}
     const first=ids.find(k=>!done20(k))||ids[0],n=ids.filter(done20).length,x=EXTRAS20.filter(v=>v.topic===id);
-    const sections=life?groups30(t).map(([label,arr])=>({label,arr,life:true})):[];
+    const sections=life?groups30(t).map(([label,arr])=>({label,arr:arr.filter(p=>sub.includes(p)),life:true})).filter(s=>s.arr.length):[];
     for(const sc of t.scenes){
       const arr=sc.ids.filter(k=>ids.includes(k));
       if(arr.length)sections.push({label:sc.name,arr});
@@ -11561,7 +11999,7 @@
         <p>${sel?'每段对话都能分开练习。':sub.length+' 段完整对话 · 每段另有三题快练'}</p>${body(other)}`:''}
       ${!life?`<div class="d-more">${link20('v-show21','切换至全部词库，查看 '+t.shorts.length+' 段生活对话',id)}</div>`:''}
       ${id==='travel'?`<div class="v-journey">${info20('v-branch','','path','旅行支线 · 初到伦敦','地铁、打车还是先充电？选一条路线体验。',2)}</div>`:''}
-      ${x.length?`<details class="v-box v-further"><summary>表达加餐 · ${x.length} 条</summary><p>拓展表达单独收藏，不计入核心词库。</p>${extraCards20(x)}
+      ${x.length?`<details class="v-box v-further"><summary>表达加餐 · ${x.length} 条</summary><p>这些表达也能在地道口语中练习，记忆进度与快速背词共享。</p>${extraCards20(x)}
       <button class="v-soft" ${tag20('v-extra-test',id)}>练习本主题表达</button></details>`:''}`);
     if(back)window.scrollTo(0,xp20.unitScroll||0);
   }
@@ -11724,7 +12162,7 @@
       ${ref?`<small>${safe20(ref.ph||'')}</small>`:''}
       <span>${safe20(l.cn)}</span>${pin30(c,l)}</div>
       ${playLine30(l)}<p>${safe20(l.z)}</p>
-      ${ref?`<button class="v-link" data-act="d-detail" data-en="${safe20(ref.en)}">单词详情 ${ico20('right',15)}</button>`:''}
+      ${wordLink32(l.ref32)}
       </article>`;
   }
   function tasks30(c){
@@ -11740,7 +12178,7 @@
         const sep=(!i||j!==c.lines[i-1].part)?`<div class="d-break" id="turn30-${j}"><b>0${j+1} · ${c.u?'第 '+(j+1)+' 段':safe20(c.goals[j])}</b>${link20('d-go','练这一段','p'+j)}</div>`:'';
         return sep+`<div class="q-speech ${l.who===0?'q-you':''}"><small>${safe20(l.label)}</small><div class="q-bubble">
         ${playLine30(l)}${translation30(l)}
-        ${l.en?`<div class="q-phrase"><button class="v-link" ${tag20('d-voice',i)} lang="en">${safe20(l.en)} ${ico20('volume',14)}</button>${trans==='on'?`<span>${safe20(l.cn)}</span>`:''}${pin30(c,l)}</div>`:''}
+        ${l.en?`<div class="q-phrase"><button class="v-link" ${tag20('d-voice',i)} lang="en">${safe20(l.en)} ${ico20('volume',14)}</button>${trans==='on'?`<span>${safe20(l.cn)}</span>`:''}${pin30(c,l)}${wordLink32(l.ref32)}</div>`:''}
         </div></div>`;
       }).join('')}</div>`;
   }
@@ -11818,7 +12256,7 @@
       <p class="d-task">${m==='role'?'':safe20(l.label)+' · '}${instr}</p>${prompt}
       <div class="d-options">${buttons}</div>
       ${locked?`<div class="d-explain ${ok?'right':''}" role="status"><b>${ok?'回答正确':'再听听这句'}</b>
-      ${playLine30(l)}<p>${safe20(l.z)}</p><div class="v-between"><span>${l.en?safe20(l.en+' · '+l.cn):''}</span>${pin30(c,l)}</div></div>
+      ${playLine30(l)}<p>${safe20(l.z)}</p><div class="v-between"><span>${l.en?safe20(l.en+' · '+l.cn):''}</span>${pin30(c,l)}</div>${wordLink32(l.ref32)}</div>
       <button class="v-main v-full" data-act="d-next" data-key="${safe20(stamp)}">${r.pos+1===r.seq.length?'查看结果':'继续'} ${ico20('arrow',18)}</button>`:''}
       </section></div>`);
     if(!locked&&m==='hear')speak30(l.s);
@@ -11833,10 +12271,10 @@
       if(!r.opts.includes(a)||r.a.length!==r.pos)return;
       r.a.push(a);
       const ok=a===i;
-      if(ok){save.stats.correct++;lab.miss=lab.miss.filter(s=>s!==target)}
+      if(ok){lab.miss=lab.miss.filter(s=>s!==target)}
       else addUnique20(lab.miss,target);
-      logAnswer14({type:m==='hear'?'listen':m==='gap'?'story':m==='lex'?'en2cn':'context'},ok,false,false,todayStr());
-      save.stats.answered++;touchStreak();persist();ask30();return;
+      dialogueRecord32(l.ref32,m==='hear'?'listen':m==='gap'?'story':m==='lex'?'en2cn':'context',ok,option30(c.lines[a],m));
+      persist();ask30();return;
     }
     if(r.a.length!==r.pos+1)return;
     stopSpeak();
@@ -11986,12 +12424,15 @@
   function quizExtra20(pick=null){
     const a=xp20,x=a.extras[a.index],n=a.extras.length;
     const back=tMap20.has(a.source)?back20('v-topic','返回主题',a.source):back20('v-extra-list','表达收藏夹',a.source==='all'?'all':'');
-    if(!x)return show20('phrase',back+hero20('social','表达小测','答对 '+a.score+' / '+n+' 题','表达练习单独记录，不影响核心词的掌握率。',coverAction20('v-extra-test',a.source,'再练一次'),true));
+    if(!x)return show20('phrase',back+hero20('social','表达小测','答对 '+a.score+' / '+n+' 题','已更新这些表达的记忆进度和复习时间。',coverAction20('v-extra-test',a.source,'再练一次'),true));
     if(pick===null){a.choice=null;a.shuffle=shuffle([x,...shuffle(EXTRAS20.filter(v=>v.id!==x.id)).slice(0,2)])}
     else if(a.choice!==null)return;
     else{
       a.choice=pick;
-      if(a.shuffle[pick]===x){a.score++;addUnique20(save.journey.practiced,x.id);persist()}
+      if(!a.shuffle[pick])return;
+      const ok=a.shuffle[pick]===x;
+      if(ok){a.score++;addUnique20(save.journey.practiced,x.id)}
+      dialogueRecord32(x.ref32,'en2cn',ok,a.shuffle[pick].cn);persist();
     }
     show20('phrase',`${back}<section class="v-box v-dialog"><div class="v-between"><b>${x.kind}</b><small>${a.index+1} / ${n}</small></div>
       ${meter20(pct20(a.index+1,n))}<button class="v-say" ${tag20('v-say',x.id)}>${safe20(x.en)} ${ico20('volume')}</button>
@@ -12041,6 +12482,7 @@
       case 'v-tab':library20(id);break;
       case 'v-scope':
         if(!Object.hasOwn(scopes20,id)||a.scope===id)break;
+        resetList32();
         a.scope=id;a.group=-1;a.rg='全部';a.scroll=0;a.roleScroll=0;
         library20(a.tab);break;
       case 'v-group':a.group=Number(id);library20('themes');break;
@@ -12052,7 +12494,7 @@
       case 'v-alltopics':library20('themes',true);break;
       case 'v-topic':
         if(state.page==='records'){a.scope=rpt14.scope;a.search='';a.group=-1;a.scroll=0}
-        if(!listed20(tMap20.get(id),a.scope).length&&a.scope!=='life')a.scope='all';
+        if(!listed20(tMap20.get(id),a.scope).length&&!shorts32(tMap20.get(id),a.scope).length)a.scope='all';
         topic20(id);break;
       case 'v-topic-back':topic20(id,true);break;
       case 'v-unit':lesson20(id);break;
@@ -12143,7 +12585,7 @@
         const done=save.field.done.includes(p.id),started=save.field.runs[p.id],credit=j.done.includes(p.id);
         const status=started?'快练第 '+(started.pos+1)+' 题':paused(p)?'对话可续练':done?'已练':credit?'关联课已过 · 对话待练':j.ready.includes(p.id)?'待练习':'情境应答';
         return `<button class="v-unitline" ${tag20('v-chapter21',p.id)}><span class="v-index ${done?'checked':''}">${done?ico20('check',18):i+1}</span>
-          <span class="v-grow"><small>第 ${i+1} 幕 · ${bank20(SCENE_BY_ID[r.steps[i].unit])} · ${status}</small><strong>${safe20(p.name)}</strong><small>${safe20(courses30.get(p.id).goals.join(' · '))}</small></span>${ico20('right',16)}</button>`;
+          <span class="v-grow"><small>第 ${i+1} 幕 · ${p.new31?'独立故事':'主线'} · 已学 ${learned20(courseWords32(courses30.get(p.id)))} / ${courseWords32(courses30.get(p.id)).length} 词 · ${status}</small><strong>${safe20(p.name)}</strong><small>${safe20(courses30.get(p.id).goals.join(' · '))}</small></span>${ico20('right',16)}</button>`;
       }).join('')}</div>`;
     }
     show20('role',`${back20('v-role-back','人生体验馆')}
@@ -12182,7 +12624,7 @@
   }
   function phrase21(w,withPin=true){
     return `<div class="q-phrase"><button class="v-link" ${tag20('v-voice21',w.id)}><span lang="en">${safe20(w.en)}</span> ${ico20('volume',16)}</button>
-      <span>${safe20(w.cn)}</span>${withPin?mark21(w):''}</div>`;
+      <span>${safe20(w.cn)}</span>${withPin?mark21(w):''}${wordLink32(w.ref32)}</div>`;
   }
   function targetText21(w,blank){return marked30({s:w.ex,en:w.en},blank)}
   function line21(w,i){
@@ -12230,7 +12672,7 @@
       <div class="v-question" lang="en"><span>${targetText21(w,!locked)}</span>${locked?`<button class="v-link" ${tag20('v-line21',w.id)} aria-label="朗读整句">${ico20('volume',20)}</button>`:''}</div>
       <p>${safe20(w.zh)}</p>${buttons}
       ${locked?`<div class="v-feedback ${ok?'yes':'no'}" role="status"><strong>${ok?'回答正确':'已加入情境错词'}</strong> ${safe20(w.en+' · '+w.cn)}
-      ${ok?'':'<div>你选了 '+safe20(p.words[choice].en+' · '+p.words[choice].cn)+'</div>'}${mark21(w)}</div>
+      ${ok?'':'<div>你选了 '+safe20(p.words[choice].en+' · '+p.words[choice].cn)+'</div>'}${mark21(w)}${wordLink32(w.ref32)}</div>
       <button class="v-main v-full" ${tag20('v-advance21',w.id)}>${idx===2?'查看结果':'继续'} ${ico20('arrow',17)}</button>`:''}
       </section>`);
   }
@@ -12240,10 +12682,9 @@
     const w=p.words[r.pos];if(!w||w.id!==key)return;
     r.a.push(k);
     const ok=r.pos===k;
-    if(ok){f.miss=f.miss.filter(id=>id!==key);save.stats.correct++}
+    if(ok){f.miss=f.miss.filter(id=>id!==key)}
     else addUnique20(f.miss,key);
-    logAnswer14({type:'context'},ok,false,false,todayStr());
-    save.stats.answered++;touchStreak();persist();ask21(p);
+    dialogueRecord32(w.ref32,'context',ok,p.words[k].en);persist();ask21(p);
   }
   function advance21(key){
     const f=save.field,p=packs21.get(view21.active),r=f.runs[view21.active];
@@ -12256,7 +12697,7 @@
     finish21(p,score);
   }
   function finish21(p,score){
-    const r=p.role,t=p.topic,arr=r?chapters211(r):t.shorts;
+    const r=p.role,t=p.topic,arr=r?chapters211(r):shorts32(t,xp20.scope);
     const n=n21(arr),i=arr.indexOf(p),next=[...arr.slice(i+1),...arr.slice(0,i)].find(x=>!save.field.done.includes(x.id));
     const end=r&&n21(r.chapters)===r.chapters.length;
     const target=next?(r?'v-chapter21':'v-read21'):r?'v-role':'v-topic';
@@ -12628,7 +13069,7 @@
       </div>`;
     } else {
       items = `<div class="book-list">${list.map(b => {
-        const w = WORD_BY_EN[b.en];
+        const w = contextual32(WORD_BY_EN[b.en],save.words[b.en]?.via);
         if (!w) return '';
         const sc = sceneOf(w);
         return `<div class="book-item">
@@ -12696,6 +13137,7 @@
     if ($('modal').classList.contains('show') && state.pickerWord) renderPickerModal(state.pickerWord);
   }
   function refreshAfterWordBookChange(en) {
+    if(state.page==='library'&&xp20.tab==='fast')library20('fast');
     updateBookButtons(en, isWordMarked(en));
     updateNav();
     if (state.page === 'book') renderBookPage();
@@ -12809,11 +13251,11 @@
   function pickDistractors(word, pool, count) {
     const samePos = shuffle(pool.filter(p => p.en !== word.en && posOf(p) === posOf(word)));
     const others = shuffle(pool.filter(p => p.en !== word.en && posOf(p) !== posOf(word)));
-    const cands = samePos.concat(others);
+    const cands = samePos.concat(others,ALL_WORDS.slice(0,60));
     const out = [];
     for (const p of cands) {
       if (out.length >= count) break;
-      if (p.cn === word.cn || RQ_VARIANTS.get(word.en) === p.en ||
+      if (p.en===word.en||out.some(o=>o.en===p.en)||lookup32(word.en)?.meanings.has(p.cn)||lookup32(p.en)?.meanings.has(word.cn)||p.cn === word.cn || RQ_VARIANTS.get(word.en) === p.en ||
           out.some(o => o.cn === p.cn || RQ_VARIANTS.get(o.en) === p.en)) continue;
       out.push(p);
     }
@@ -12863,16 +13305,23 @@
     const [a,b] = pair.split(' ');
     RQ_VARIANTS.set(a,b); RQ_VARIANTS.set(b,a);
   }
+  const answer32=s=>key32(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.!?]+$/,'');
   function rqExample(w) {
-    const direct = new RegExp('\\b' + w.en + '\\b', 'gi');
-    // log / login、influence / influencers 可同时出现。优先遮蔽完整的目标词。
-    if (w.ex.search(direct) !== -1) return direct;
-    return new RegExp('\\b' + w.en + '[a-z]*\\b', 'gi');
+    const esc=clean32(w.en).replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&').replace(/'/g,"['’‘]").replace(/ /g,'\\s+');
+    const expr=s=>new RegExp('(?<![A-Za-zÀ-ÿ0-9])'+s+'(?![A-Za-zÀ-ÿ0-9])','gi');
+    const direct=expr(esc);
+    return w.ex.search(direct)!==-1?direct:expr(esc+'[a-z]*');
+  }
+  function hasContext32(w){
+    return w.ex&&w.ex.search(rqExample(w))!==-1&&w.ex.replace(rqExample(w),'').replace(/[^a-z]/ig,'').length>=2;
   }
   function rqCloze(w) {
-    return escapeHtml(w.ex).replace(rqExample(w), '<span class="blank">_____</span>');
+    if(!hasContext32(w))return escapeHtml(w.cn)+' · <span class="blank">_____</span>';
+    return w.ex.split(rqExample(w)).map(escapeHtml).join('<span class="blank">_____</span>');
   }
+
   function rqPrepare(q, surface) {
+    if(q.word.via)q.via=q.word.via;
     q.difficulty = rqLevel(q.word);
     q.kind = q.difficulty === 'hard' ? 'write' : q.difficulty === 'master' ? 'dictation' : 'choice';
     q.surface = surface || q.word.en;
@@ -12893,8 +13342,9 @@
         const memory = save.words[w.en]?.level || 0;
         t = memory === 1 ? 'cn2en' : memory === 2 ? 'context' : i % 2 === 0 ? 'spell' : 'listen';
       }
-      if (t === 'spell' && w.en.length > 10) t = 'context';
+      if (t === 'spell' && (w.en.length > 10||/[^a-z]/i.test(w.en))) t = 'context';
       if (t === 'listen' && audio.muted) t = 'context';
+      if(t==='context'&&!hasContext32(w))t='cn2en';
       const q = makeQuestion(w, t, pool);
       return rqPrepare(q, w.ex.match(rqExample(w))?.[0]);
     });
@@ -12914,7 +13364,7 @@
   function rqEntry(q) {
     return `<div class="rq-form">
       <input type="text" data-rq-entry lang="en" autocorrect="off" spellcheck="false" autocomplete="off"
-        autocapitalize="none" maxlength="48" enterkeyhint="done" placeholder="输入英文单词" aria-label="输入英文单词" value="${escapeHtml(q.draft || '')}">
+        autocapitalize="none" maxlength="48" enterkeyhint="done" placeholder="输入英文或短语" aria-label="输入英文或短语" value="${escapeHtml(q.draft || '')}">
       <button type="button" class="btn" data-act="rq-submit">提交</button>
     </div>`;
   }
@@ -12923,7 +13373,7 @@
     const meaning = q.type === 'en2cn' || q.type === 'listen';
     let clue = '';
     if (q.hinted) {
-      const hint = meaning ? w.ex : (w.en[0].toUpperCase() + ' 开头 · ' + w.en.length + ' 个字母');
+      const hint=meaning?(w.ex||w.cn.slice(0,1)+'…'):(w.en[0].toUpperCase()+' 开头 · '+w.en.length+' 个字符');
       const detail = rqFree(q) || q.type === 'context' || q.type === 'story' ? w.cn + '  ·  ' : '';
       clue = `<div class="rq-hint" role="status">${escapeHtml(detail + hint)}<br><small>本题已用提示，答对后不升级</small></div>`;
     }
@@ -12957,10 +13407,10 @@
     const guess = input.value.trim().slice(0, 48);
     if (!guess) { toast('请先输入答案，或点「想不起来」'); input.focus(); return; }
     q.draft = guess;
-    const normalized = guess.toLowerCase();
+    const normalized=answer32(guess);
     // 语境题接受实际词形。听写按所读的原形判分，两者都允许常用英美拼写。
-    const base = q.word.en.toLowerCase(), alt = RQ_VARIANTS.get(base);
-    const actual = q.surface.toLowerCase();
+    const base=answer32(q.word.en), alt = RQ_VARIANTS.get(base);
+    const actual=answer32(q.surface);
     const ok = normalized === base || normalized === alt ||
       (q.kind === 'write' && (normalized === actual ||
         (alt && actual.startsWith(base) && normalized === alt + actual.slice(base.length)) ||
@@ -12990,10 +13440,7 @@
       e.preventDefault(); rqSubmit();
     }
   }
-  function blankEx(w) {
-    return escapeHtml(w.ex).replace(rqExample(w), `<span class="blank">${'＿'.repeat(w.en.length)}</span>`);
-  }
-
+  function blankEx(w){return rqCloze(w)}
   /* =====================================================================
    *  答题引擎
    * ===================================================================== */
@@ -13028,6 +13475,7 @@
     quiz.mode = opts.mode;
     quiz.sceneId = opts.sceneId || null;
     quiz.title = title; quiz.color = color;
+    if(opts.mode!=='scene')words=words.map(w=>chooseUse32(w,['due','errors','stubborn'].includes(opts.mode)||opts.title==='专项巩固'?'all':quiz.scope,!['daily','random'].includes(opts.mode)&&opts.title!=='综合练习'));
     quiz.questions = buildQuestions(words, pool);
     quiz.idx = 0; quiz.score = 0; quiz.combo = 0; quiz.maxCombo = 0;
     quiz.correct = 0; quiz.wrong = 0; quiz.wrongWords = []; quiz.mastered = [];
@@ -13144,7 +13592,7 @@
     }
     if (q.type === 'context' || q.kind === 'write') {
       return `<div class="q-prompt"><div class="rq-line">${rqCloze(w)}</div>
-        <div class="prompt-sub">${rqFree(q) ? '填入目标词，原形或句中词形均可' : '根据例句，选择对应的单词原形'}</div></div>`;
+        <div class="prompt-sub">${rqFree(q) ? '填入目标词，原形或句中词形均可' : '根据例句，选出对应的单词或短语'}</div></div>`;
     }
     if (q.type === 'en2cn') {
       return `<div class="q-prompt">
@@ -13155,7 +13603,7 @@
     if (q.type === 'cn2en') {
       return `<div class="q-prompt">
         <div class="prompt-cn">${w.cn}</div>
-        <div class="prompt-sub">选出对应的英文单词</div>
+        <div class="prompt-sub">选出对应的英文单词或短语</div>
       </div>`;
     }
     if (q.type === 'listen') {
@@ -13270,15 +13718,14 @@
         <div class="fb-note">${escapeHtml(q.memoryNote||'')}</div>
         ${fb.note ? `<div class="fb-note">${fb.note}</div>` : ''}
       </div>
-      <div class="fb-ex">
-        <div class="fb-label">例句</div>
-        <div class="ex-en">${w.ex}</div>
-        <div class="ex-cn">${w.exCn}</div>
-      </div>
-      <div class="fb-ext">
-        <div class="fb-label">词义延伸</div>
-        <div class="ext-list">${extHtml(w)}</div>
-      </div>
+      ${w.ex?`<div class="fb-ex">
+        <div class="fb-label">${safe20(sourceLabel32(sources32.get(w.via)||lookup32(w.en).uses[0]))}</div>
+        <div class="ex-en">${safe20(w.ex)}</div>
+        <div class="ex-cn">${safe20(w.exCn)}</div>
+      </div>`:''}
+      ${w.ext.length?`<div class="fb-ext"><div class="fb-label">词义延伸</div>
+        <div class="ext-list">${extHtml(w)}</div></div>`:''}
+      ${lookup32(w.en).uses.length>1?`<button class="b32-other" ${tag20('b32-word',w.via||lookup32(w.en).uses[0].id)}>查看其他场景用法 ›</button>`:''}
       <div class="wq-forward"><button type="button" class="btn full" data-act="${btnAct}">${btnLabel}</button></div>
     </div>`;
   }
@@ -13514,6 +13961,7 @@
     const action = (act, label, id = '', primary = false, tip = '') =>
       `<button type="button" class="btn${primary ? '' : ' ghost'}" data-act="${act}" data-id="${escapeHtml(id)}"${tip ? ' title="' + escapeHtml(tip) + '"' : ''}>${escapeHtml(label)}</button>`;
     const home = action('nav-home', '返回首页');
+    if(quiz.title==='词表练习')return action('b32-fast','返回词表',quiz.scope,true)+home;
     const unit = SCENE_BY_ID[quiz.sceneId];
     if(unit&&['story','scene'].includes(quiz.mode))return after20(action,unit);
     if (quiz.mode === 'review') return action('book-review', '再复习一轮', '', true) + action('nav-book', '返回生词本');
@@ -13867,6 +14315,7 @@
     ensureAudio();
     if (SILENT_ACTS.indexOf(act) < 0) sfxClick();
 
+    if(act.startsWith('b32-')){if(!el.disabled)actions32(act,el);return}
     if(act.startsWith('d-')){if(!el.disabled)action30(act,el);return}
     if(act.startsWith('v-')){if(el.disabled)return;suspendRound();if(act.endsWith('21'))action21(act,el);else action20(act,el);return;}
     if(act.startsWith('cal-')){calendarAction(act,el);return;}
@@ -14103,7 +14552,7 @@
       case 'reset-all':
         if (window.confirm('确定重置全部学习数据吗？\n进度、生词本和统计数据都会被清空，且无法恢复。')) {
           forgetBackup();
-          save = defaultSave();
+          setUser32([]);save = defaultSave();
           clear20();
           clock14.carry=0;clock14.date='';clock14.dirty=false;
           persist();
