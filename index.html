@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V5.3</title>
+<title>词游世界 · WordQuest V6.0</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 <style>
@@ -1963,6 +1963,131 @@
     #switch33 .pickRows33:has(input[value="net"]){grid-template-columns:minmax(0,1fr)}
   }
 
+
+  /* Earned progress and learning trends share one compact report. */
+  #r60-panel button{font-family:inherit}
+  #r60-panel .r14-top h2{font-size:18px;margin:0}
+  #r60-panel .r14-card{border:1px solid #ebeef7}
+  #r60-panel .r14-pad p.r14-small{margin-top:10px}
+  #r60-panel .r60-diff{margin-top:13px}
+  #r14-scopes{scroll-margin-top:82px}
+  .r60-hero,.r60-empty{color:white;background:radial-gradient(110% 230% at 112% -130%,#fbb6c4 0%,#b79be67a 66%,transparent 66.3%),radial-gradient(85% 350% at 115% 330%,#8a80e5 0%,#9185eb66 75%,transparent 75.3%),linear-gradient(118deg,#4b3db4,#7057dc);border-radius:21px;padding:26px 30px;overflow:hidden;position:relative}
+  .r60-hero,.r60-fig,.r60-next,.r60-legend div,.r60-cta,.r60-options,.r60-meter small,.r60-meter-name,.r60-nav,.r60-weak,.r60-link,.r60-expand,.r60-more summary,.r60-mini{display:flex;align-items:center}
+  .r60-hero,.r60-fig,.r60-next{gap:clamp(18px,3vw,42px)}
+  .r60-next,.r60-options,.r60-meter-name,.r60-more summary,.r60-mini{justify-content:space-between}
+  .r60-fig{display:grid;grid-template-columns:auto 1fr;flex:1 1 44%;min-width:295px}
+  .r60-donut{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;width:116px;height:116px;flex:none;font-size:12px;color:#f3f1ff;gap:2px}
+  .r60-donut svg{position:absolute;width:100%;height:100%;transform:rotate(-90deg)}
+  .r60-donut strong{font-size:23px;line-height:1.2;color:white;letter-spacing:-.4px}
+  .r60-legend{flex:1;display:grid;gap:12px;font-size:14px;font-weight:700}
+  .r60-legend div{display:grid;grid-template-columns:9px auto 1fr auto;gap:8px}
+  .r60-legend i{width:9px;height:9px;border-radius:50%}
+  .r60-legend small{font-size:12px;font-weight:500;color:#efedff}
+  .r60-legend b{margin-left:auto;font-size:16px}
+  .r60-next{flex:1 1 56%;min-height:96px;gap:14px;flex-wrap:wrap;border-left:1px solid #ffffff38;padding-left:clamp(18px,3vw,42px)}
+  .r60-next div{min-width:0}
+  .r60-next b{font-size:17px;display:block}
+  .r60-next span{color:#f5f2ff;font-size:13px;display:block;line-height:1.6;margin-top:6px}
+  .r60-cta{justify-content:center;gap:6px;border:none;border-radius:12px;color:#523fb8;background:white;min-height:42px;font-size:14px;padding:10px 15px;font-weight:750}
+  .r60-cta:hover{background:#f0eeff}
+  .r60-empty{padding:38px 32px;isolation:isolate}
+  .r60-art{position:absolute;z-index:-2;right:0;top:0;width:64%;height:100%;object-fit:cover;object-position:68% 50%}
+  .r60-empty:before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(100deg,#4f40b6 0%,#6654d4 40%,transparent 80%);z-index:-1}
+  .r60-empty div{max-width:51%}
+  .r60-empty small{font-size:14px;font-weight:650}
+  .r60-empty h2{margin:10px 0;font-size:26px}
+  .r60-empty p{font-size:14px;line-height:1.7;color:#f3f2ff;margin:0 0 18px;max-width:385px}
+  .r60-alt{text-align:center;padding-top:10px}
+  .r60-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;align-items:start}
+  .r60-pair.r60-single{grid-template-columns:1fr}
+  .r60-perf{display:grid;grid-template-columns:5.4em minmax(16px,1fr) auto 4.2em;align-items:center;gap:7px;margin:15px 0;font-size:13px}
+  .r60-perf span{font-weight:650}
+  .r60-perf b{text-align:right}
+  .r60-perf small,.r60-word small,.r60-meter small{color:#656c8a;font-size:12px}
+  .r60-perf .r14-track{height:7px}
+  .r60-retain strong{font-size:20px;color:#127f75}
+  .r60-mini{margin-top:16px;padding-top:13px;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+  .r60-mini b{color:var(--ink)}
+  .r60-weak{gap:12px;margin-top:8px}
+  .r60-weak+.r60-weak{border-top:1px solid #eff0f6}
+  .r60-word,.r60-link,.r60-chip,.r60-nav button,.r60-meter{border:none;text-align:left;background:transparent;color:var(--ink)}
+  .r60-word{flex:1;min-width:0;overflow-wrap:anywhere;padding:7px 0;font-size:14px}
+  .r60-word b{font-size:16px;margin-right:6px}
+  .r60-word small{display:block;margin-top:4px}
+  .r60-chip,.r60-link{color:var(--violet);font-size:13px;font-weight:750;gap:4px}
+  .r60-chip{background:var(--surf);border-radius:10px;padding:9px 12px;min-height:39px}
+  .r60-link{padding:11px 0 6px}
+  .r60-word:hover,.r60-link:hover{color:#8061db}
+  .r60-expand{gap:23px;justify-content:center}
+  .r60-options{flex-wrap:wrap;gap:8px;margin-top:10px}
+  .r60-nav{display:grid;grid-template-columns:auto auto;gap:18px}
+  .r60-nav button{font-size:17px;color:var(--sub);font-weight:750;padding:8px 0;border-bottom:3px solid transparent}
+  .r60-nav button[aria-pressed=true]{border-bottom-color:var(--violet);color:var(--violet)}
+  #r60-pick{max-width:100%;font:inherit;font-size:14px;font-weight:700;color:var(--ink);border:1px solid #dce0f3;padding:9px 12px;background:white;border-radius:12px}
+  .r60-grid{margin:15px 0 7px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .r60-meter{padding:15px;border-radius:14px;background:#f7f8fd;display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+  .r60-meter:hover,.r60-chip:hover{background:#ebe9fc}
+  .r60-meter-name,.r60-meter small,.r60-meter .r14-track{width:100%}
+  .r60-meter-name{gap:5px;flex-wrap:wrap;font-size:15px}
+  .r60-meter-name strong{min-width:0}
+  .r60-meter-name em{margin-left:5px;color:var(--violet);font-style:normal;font-size:11px;vertical-align:middle}
+  .r60-meter-name b{font-size:13px;color:var(--violet)}
+  .r60-meter .r14-track{height:6px;background:#e5e6f3;position:relative}
+  .r60-meter .r14-track i{position:absolute;height:100%;min-width:0;background:#8874ef}
+  .r60-meter .r14-track i+i{background:#2ab2a1}
+  .r60-meter .r14-track i:not([style="width:0%"]){min-width:3px}
+  .r60-meter small svg{margin-left:auto;flex:none}
+  .r60-more{margin-top:16px;padding:0 22px}
+  .r60-more summary{min-height:54px;cursor:pointer;font-weight:750;color:#4d5472;font-size:15px}
+  .r60-more summary::-webkit-details-marker{display:none}
+  .r60-more[open] summary svg{transform:rotate(180deg)}
+  .r60-more[open]{padding-bottom:20px}
+  @media(max-width:850px){
+    .r60-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .r60-hero{padding:22px}
+    .r60-next{gap:8px}
+    .r60-next b{font-size:15px}
+    .r60-next span{font-size:12px}
+  }
+  @media(max-width:680px){
+    .r60-pair{grid-template-columns:1fr;gap:12px;margin:12px 0}
+    .r60-hero{display:block;padding:19px 20px}
+    .r60-fig{min-width:0;gap:22px}
+    .r60-next{border:0;border-top:1px solid #ffffff38;margin-top:15px;padding:14px 0 0;min-height:0}
+    .r60-next div{flex:1 1 145px}
+    .r60-next span{margin-top:3px}
+    .r60-legend{font-size:13px;gap:9px}
+    .r60-legend b{font-size:15px}
+    .r60-donut{width:99px;height:99px}
+    .r60-donut strong{font-size:19px}
+    .r60-empty{padding:24px 19px}
+    .r60-empty div{max-width:76%}
+    .r60-empty h2{font-size:21px}
+    .r60-empty p{font-size:13px}
+    .r60-art{width:90%;object-position:68% 60%}
+    .r60-empty:before{background:linear-gradient(85deg,#4f40b6 0%,#5b4acddd 56%,#5743c52b 100%)}
+    .r60-meter{padding:13px 11px;gap:8px}
+    .r60-more{padding:0 16px;margin-top:12px}
+  }
+  @media(max-width:530px){
+    .r60-grid{grid-template-columns:1fr;gap:8px}
+    .r60-meter{padding:13px 15px}
+    .r60-nav button{font-size:16px}
+    .r60-cta{padding:9px 12px;font-size:13px}
+    .r60-hero{border-radius:17px}
+    .r60-perf{font-size:12px}
+    #r14-scopes>.r14-between>.r14-small{display:none}
+    #r60-pick{width:100%}
+  }
+  @media(max-width:370px){
+    .r60-fig{gap:14px}
+    .r60-donut{width:86px;height:86px}
+    .r60-donut strong{font-size:16px}
+    .r60-legend div{gap:5px}
+    .r60-empty div{max-width:90%}
+    .r60-hero{padding:17px 14px}
+  }
+
 </style>
 <link rel="preload" as="script" href="careers-v31.js">
 <link rel="preload" as="script" href="daily1-v31.js">
@@ -2016,6 +2141,185 @@
 <link rel="preload" as="script" href="w53-net-lines.js">
 <link rel="preload" as="script" href="w53-net-index.js">
 <link rel="preload" as="script" href="w53-directories.js">
+<style>
+
+  /* 今日安排与试用版 */
+  #page-home .p-link60{display:flex;gap:6px;justify-content:space-between;align-items:center;width:100%;font:inherit;border:0;background:#f4f2ff;color:#5644b9;border-radius:13px;min-height:48px;padding:11px 12px;margin:16px 0 0;transition:background .2s}
+  #page-home .p-link60 span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:760;white-space:nowrap}
+  #page-home .p-link60 small{flex:1;min-width:0;color:#6557a1;text-align:right;overflow-wrap:anywhere}
+  #page-home .report60{background:#eef8f7;color:#147469}
+  #page-home .report60 small{color:#41766f}
+  #page-home .v-foot{margin:14px 0 2px}
+  #page-home .v-goal,#page-home .v-week{justify-content:space-between}
+  #page-home .v-goal .v-btns{margin-top:auto}
+  #page-home .v-week .v-days{margin-block:auto}
+  #page-home .v-hero h1{font-size:clamp(27px,3.2vw,36px);text-wrap:balance}
+  #page-home .v-hero-copy{padding-right:12px}
+  #page-home .v-hero p{overflow-wrap:anywhere;text-wrap:pretty}
+  .topbar #sample60{color:#5942bc;background:#f1efff;border-radius:32px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+  .topbar #sample60:before{content:'';width:7px;height:7px;background:#8871e2;border-radius:50%}
+  .topbar #sample60.live60{background:#fff0dd;color:#a0500c}
+  .topbar #sample60.live60:before{background:#e28a21}
+  #sample60+.v-streak{display:none}
+  .sample-open60 .v-brand small{font-size:0}
+  .sample-open60 .v-brand small:after{content:'示例模式';font-size:13px;color:#aa5e1b}
+  .sample-open60 #page-settings .wq-data{display:none}
+  .sample-open60 .topbar:has(#tools20[hidden]) .v-brand small{display:inline-block}
+  .sample-open60 #page-story .storyTop35 h1:after{content:'示例';display:inline-block;font-size:11px;font-weight:600;color:#a35014;background:#fff0d6;margin-left:6px;border-radius:6px;padding:2px 5px}
+  #edit60{margin:auto;max-width:none;width:min(490px,calc(100vw - 28px));padding:24px;border:none;border-radius:24px;box-shadow:0 30px 90px #1d155442;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;color:var(--ink)}
+  #edit60::backdrop{background:#1f1d485f;backdrop-filter:blur(4px)}
+  body:has(#edit60[open]){overflow:hidden}
+  #edit60 header,#edit60 footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #edit60 header button{display:grid;place-items:center;border:none;background:#f3f4fa;border-radius:50%;width:34px;height:34px;color:#545875;font-size:23px;line-height:1}
+  #edit60 h1{font-size:21px}
+  #edit60 footer{margin-top:23px}
+  #edit60 footer button{flex:1}
+  #edit60 footer .v-main{flex:1.4}
+  .p-fields60{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(100px,1fr);gap:14px;margin:21px 0}
+  .p-fields60 label{position:relative;display:block;font-size:14px;font-weight:700;color:var(--ink)}
+  .p-fields60 select,.p-fields60 input{display:block;background:white;width:100%;border:1px solid #d9dbed;font:inherit;color:#342d6a;font-weight:600;font-size:16px;height:46px;padding:9px 11px;border-radius:12px;margin-top:8px}
+  .p-fields60 input{padding-right:30px}
+  .p-fields60 small{position:absolute;bottom:12px;right:12px}
+  #edit60 .p-interests60 h2,.wq-panel .p-interests60 h2{font-size:15px;font-weight:700;margin:0 0 12px}
+  .p-interests60 h2 span{font-weight:500;font-size:13px;color:var(--sub)}
+  .p-choices60{display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));gap:8px}
+  #edit60 .p-choices60{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .p-choices60 label{display:block;position:relative}
+  .p-choices60 label input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer;margin:0}
+  .p-choices60 span{display:grid;place-items:center;font-weight:630;color:#535a78;min-height:41px;font-size:13.5px;border-radius:12px;background:#f4f5fa;border:1.5px solid transparent}
+  .p-choices60 input:checked+span{background:#eeebff;color:#5744c6;border-color:#7c6ade}
+  .p-choices60 input:focus-visible+span{outline:3px solid #f19a3c}
+  #edit60 .p-interests60 p{margin:14px 0 8px;color:#656e88;font-size:13px;line-height:1.7}
+  .p-sub60{font-size:14px;color:#64698c;margin:-6px 0 20px;line-height:1.75;overflow-wrap:anywhere}
+  .p-sub60 b{color:var(--violet);margin-right:10px}
+  .p-layout60{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .p-work60{display:grid;min-width:0;gap:14px}
+  .v2 .p-part60{padding:21px 20px}
+  .p-line60{display:flex;align-items:center;gap:12px}
+  .p-line60>div{flex:1;min-width:0}
+  .p-line60 small{font-size:13px;margin-top:4px}
+  .p-line60 .v-soft{font-size:13.5px;min-height:40px;padding:9px 15px}
+  .p-recall60 .v-sq{background:#fff0df;color:#b6691e}
+  .p-alt60 .v-sq{background:#ddf6f3;color:#14776e}
+  .p-list60{margin-top:15px;border-top:1px solid var(--line);padding-top:11px}
+  .p-list60 summary,.p-logic60 summary{cursor:pointer;color:var(--violet);font-size:13.5px;font-weight:700}
+  .p-list60 summary{display:flex;align-items:center;justify-content:space-between;min-height:27px;list-style:none}
+  .p-list60 summary::-webkit-details-marker{display:none}
+  .p-list60[open] summary svg{transform:rotate(90deg)}
+  .p-list60>div{display:grid;max-height:min(390px,53vh);overflow:auto;overscroll-behavior:contain}
+  .p-word60,.p-sense60,.p-story60{display:flex;gap:9px;align-items:center;width:100%;min-width:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;border:0;border-top:1px solid var(--line);padding:12px 0;line-height:1.5;overflow-wrap:anywhere}
+  .p-word60:first-child{border-top:none}
+  .p-word60 b,.p-sense60 b{font-weight:710}
+  .p-word60>b,.p-sense60>b{width:30%}
+  .p-word60>span,.p-sense60>span{flex:1;font-size:13.5px;color:#565c7d}
+  .p-sense60>span b{color:#126d67}
+  .p-sense60 svg,.p-story60 svg{color:#999eba}
+  .p-sense60 small,.p-word60 small{font-size:12px;text-align:right;max-width:25%}
+  .p-sense60:last-child{padding-bottom:0}
+  .p-line60+.p-sense60{margin-top:14px}
+  .p-logic60{padding:5px 6px 10px}
+  .p-logic60 summary{color:var(--sub)}
+  .p-logic60 p{font-size:13px;line-height:1.75}
+  .v2 .p-picks60{padding:16px 21px 9px}
+  .p-picks60 .v-heading{margin:0 0 7px}
+  .p-picks60 .v-heading h2{font-size:18px}
+  .p-stories60{min-width:0}
+  .p-story60{padding:15px 0;gap:13px}
+  .p-story60:first-child{border-top:0;padding-top:6px}
+  .p-body60{flex:1;min-width:0;display:grid;gap:2px}
+  .p-body60 strong{font-size:16px;line-height:1.45}
+  .p-body60 em{font-style:normal;font-size:13.5px;color:#5645b4}
+  .p-body60 .p-alert60{color:#a5591e}
+  .p-img60{width:23%;max-width:94px;height:86px;object-fit:cover;object-position:64% 50%;border-radius:13px}
+  @media(hover:hover){
+    #page-home .p-link60:hover{background:#eeebff}
+    #page-home .report60:hover{background:#e0f6f2}
+    .p-story60:hover strong,.p-word60:hover b,.p-sense60:hover>b{color:var(--violet)}
+    .p-choices60 label:hover span{border-color:#a298e8}
+  }
+  @media(max-width:960px){
+    .p-layout60{gap:12px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+    .v2 .p-part60,.v2 .p-picks60{padding:16px}
+    .p-line60 .v-sq{width:38px;height:38px;border-radius:12px}
+    .p-line60{gap:9px}
+    .p-line60 .v-soft{padding:8px 11px}
+    .p-story60{gap:10px}
+    .p-body60 strong{font-size:15px}
+    .p-body60 small{font-size:12px}
+  }
+  @media(max-width:760px){
+    .p-layout60{grid-template-columns:minmax(0,1fr)}
+    .p-work60{display:contents}
+    .p-logic60{order:5}
+    .p-img60{height:78px}
+    #page-home .p-link60{min-height:42px;margin-top:13px;padding:9px 10px;gap:4px}
+    #page-home .p-link60 span{font-size:13px;gap:6px}
+    #page-home .v-hero-copy{max-width:78%;padding-right:0}
+    #page-home .v-hero h1{font-size:clamp(22px,6vw,26px);max-width:12em}
+    #page-home .v-hero p{max-width:19em;font-size:12.5px}
+    #page-home .v-hero .v-acts{gap:8px;flex-wrap:nowrap}
+    #page-home .v-hero .v-acts button{font-size:13.5px;white-space:nowrap;gap:5px;min-height:40px;padding:9px 13px}
+    .p-sub60{font-size:13px;margin:-5px 0 14px}
+    .p-story60:last-child{padding-bottom:0}
+    .topbar #sample60{font-size:12px;padding:7px 10px}
+  }
+  @media(max-width:445px){
+    #edit60{padding:19px}
+    #edit60 .p-choices60{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #edit60 footer{margin-top:16px}
+    .p-sense60,.p-word60{gap:6px}
+    .p-sense60 small{max-width:25%;font-size:11px}
+  }
+  @media(max-width:360px){
+    #page-home .p-link60 small{font-size:11px}
+    .p-line60 .v-sq{display:none}
+    .p-fields60{gap:10px}
+    #page-home .v-hero .v-acts button{padding:9px}
+    #edit60{padding:16px}
+    .p-choices60 span{font-size:12px}
+    .p-fields60 select{padding:8px 5px;font-size:14px}
+  }
+
+  /* Older WebViews without the low-specificity :where selector or logical inset. */
+  @supports not (inset:0){
+    .v-hero:after,.p-choices60 label input,.cover53:before,#start50{top:0;right:0;bottom:0;left:0}
+    .topbar button,.v2 button,.v-chips button,.v-tabs button,.v-choose button{border:none}
+    .topbar button{background:none;color:inherit;padding:0}
+    .v2 button.v-link,.v2 button.v-back,.v-chips button,.v-tabs button{background:transparent}
+    .v-btns>*+*,.v-acts>*+*,.v-line60>*+*,.p-line60>*+*,.p-fields60>*+*,.p-story60 .p-body60,#quick60 footer button+button{margin-left:9px}
+    .v2 button svg,.topbar button svg{margin-right:4px}
+    #nav20 button+button{margin-left:6px}
+    .p-stories60 .p-img60{margin-right:6px}
+    #edit60[open]{position:fixed;left:0;right:0;top:5%;max-height:90vh}
+  }
+  @media(max-width:760px){
+    #nav20{top:auto;left:0;right:0;bottom:0}
+    #page-home .v-panorama{object-position:66% 50%}
+    #page-home .v-hero p{max-width:17em;text-shadow:0 1px 5px #241b6766}
+    #page-home .v-hero .v-acts .v-glass{background:#45369255;border:1px solid #ffffff50}
+  }
+  @media(min-width:761px) and (max-width:850px){
+    #nav20 button{padding:9px}
+    .topbar #sample60{font-size:12px;padding:7px 10px}
+  }
+  @media(max-width:760px){
+    #page-home .v-hero h1{font-size:clamp(19px,5.55vw,26px);letter-spacing:.02em;text-shadow:0 1px 4px #2f24784a}
+    #page-home .v-hero p{max-width:18em}
+    #page-home .v-hero:after{background:linear-gradient(97deg,#4c3ca9 0%,#5948c8 34%,#5143b6d9 56%,#6254c300 85%),linear-gradient(0deg,#221d5880,transparent 58%)}
+  }
+  @supports not (inset:0){
+    .v-brand small{margin-left:8px}
+    .topbar #sample60:before{margin-right:5px}
+    .topbar .v-brand svg{margin-right:6px}
+    .v2 .v-acts button svg{margin-left:4px}
+    .p-word60,.p-sense60{justify-content:space-between}
+    .p-sense60>span,.p-word60>span{margin-left:6px}
+    .p-word60 small{margin-right:6px}
+    .v2 button.p-link60 svg{margin-right:7px}
+    .topbar button.v-brand{font-weight:900}
+  }
+
+</style>
 </head>
 <body>
 <div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在打开学习词库…</span></div></div>
@@ -2038,6 +2342,8 @@
 <div role="alert" id="wq-warning" hidden></div>
 <main id="app">
   <section class="page v2" id="page-home"></section>
+<section class="page v2" id="page-plan60"></section>
+<dialog id="edit60" class="v2" aria-labelledby="plan-heading60"></dialog>
   <section class="page" id="page-life"></section>
   <section class="page" id="page-banks"></section>
   <section class="page" id="page-scene"></section>
@@ -9068,7 +9374,7 @@
         for(const k of ['a','c','n','r','sec','goal'])copy[k]=day[k];
         if(day.legacy===true)copy.legacy=true;
         for(const [type,count] of Object.entries(day.types||{})){
-          if(Object.hasOwn(ERROR_NAMES,type) && validInt(count?.a) && validInt(count?.c) && count.c<=count.a)
+          if(Object.prototype.hasOwnProperty.call(ERROR_NAMES,type) && validInt(count?.a) && validInt(count?.c) && count.c<=count.a)
             copy.types[type]={a:count.a,c:count.c};
         }
       }
@@ -9323,7 +9629,7 @@
     const out={};
     const fields=['focus','pins','practiced','ready','done','current','last'];
     expect(Object.keys(v).every(k=>fields.includes(k)));
-    if(Object.hasOwn(v,'focus'))expect(study20.includes(v.focus)); // V2 backup only
+    if(Object.prototype.hasOwnProperty.call(v,'focus'))expect(study20.includes(v.focus)); // V2 backup only
     for(const [key,map] of [['pins',extraMap20],['practiced',extraMap20],['ready',stepMap20],['done',stepMap20]]){
       const list=expect(Array.isArray(v[key])&&v[key].length<=map.size)?v[key]:[];
       out[key]=Array.from(new Set(list.filter(k=>map.has(k))));
@@ -9820,7 +10126,7 @@
     const out={done:[],miss:[],pins:[],last:'',runs:{}};
     const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
     function check(ok){if(!ok&&strict)throw Error('invalid short lesson data');return ok}
-    function shape(o,keys){return obj(o)&&Object.keys(o).length===keys.length&&keys.every(key=>Object.hasOwn(o,key))}
+    function shape(o,keys){return obj(o)&&Object.keys(o).length===keys.length&&keys.every(key=>Object.prototype.hasOwnProperty.call(o,key))}
     if(!check(shape(input,Object.keys(out))))return out;
     for(const k of ['done','miss','pins']){
       const map=k==='done'?packs21:terms21;
@@ -10012,14 +10318,14 @@
         (r.a.length===r.pos||r.opts.includes(r.a[r.pos]))&&(!['lex','gap'].includes(m)||r.opts.every(i=>c.lines[i].en))))continue;
       lab.runs[key]=r;
     }
-    if(ok(typeof input.recent==='string'&&(!input.recent||Object.hasOwn(lab.runs,input.recent))))lab.recent=input.recent;
+    if(ok(typeof input.recent==='string'&&(!input.recent||Object.prototype.hasOwnProperty.call(lab.runs,input.recent))))lab.recent=input.recent;
     return lab;
   }
   const ui30={id:'',tab:'read',key:'',mode:'',returnTo:'',shelf:'',pg:0,group:'',topic:'',translations:null};
 
   function groups30(t){
     const b={};
-    for(const p of t.shorts)(b[section30(p)]??=[]).push(p);
+    for(const p of t.shorts)(b[section30(p)]=b[section30(p)]??[]).push(p);
     return Object.entries(b);
   }
   function hit30(id,q){return courses30.get(id)?.text.includes(q)}
@@ -10149,7 +10455,7 @@
       const p=packs21.get(id);p.v40=true;
       let wi=0;
       const lines=ls.map(([s,z,en,cn],i)=>({s,z,who:i%2?0:1,label:i%2?'你':partner,part:Math.floor(i*3/ls.length),en,cn,first:en?p.words[wi++]:null}));
-      const c={id,topic:t,group:sub,name,p,goals:[sub,ls[1][1],ls[5][1],ls.at(-1)[1]],lines,lead,partner,art,v40:true,bank40:bank};
+      const c={id,topic:t,group:sub,name,p,goals:[sub,ls[1][1],ls[5][1],ls[ls.length-1][1]],lines,lead,partner,art,v40:true,bank40:bank};
       index30(c);
       for(const l of c.vocab){
         const a=addUsage32(l.en,l.cn,l.s,l.z,id+'#'+l.i,c,[bank]);
@@ -10168,7 +10474,7 @@
   for(const [key,id,i] of [["a bit much","daily-money-23",3],["a bit steep","parent:0",3],["actually","ielts-work-office-08",10],["annual report","birdwatcher:12",1],["annual salary","ielts-work-interview-05",9],["any favorite colors","daily-shop-30",2],["any luck","short-sports-4",3],["any openings on friday","daily-health-1",7],["any other changes","daily-food-8",12],["any rooms available later","librarian:7",12],["any smaller ones","daily-shop-3",7],["any special requests","daily-money-27",12],["any upcoming offers","daily-shop-21",7],["any urgent questions","daily-work-9",0],["anything wrong","plus-engineering-3",0],["apparently","ai:1",10],["are there any alternatives","daily-beauty-18",5],["are they included","short-food-1",3],["are you feeling unwell","daily-family-33",2],["are you graduating soon","daily-campus-22",0],["are you heading downtown","daily-travel-16",0],["are you moving away","daily-sports-6",0],["are you my ride","driver:5",0],["are you still interested","rookie:4",0],["are you travelling alone","retired:10",2],["are you travelling together","daily-travel-4",0],["assembly checklist","daily-engineering-13",13],["at last","weathercaster:2",9],["at least","d4-spoken-699",6],["back together","volunteer:7",10],["bank account","ielts-trend-tech-04",1],["bank details","ielts-trend-tech-04",11],["before tax","ielts-work-interview-05",4],["blurred background","daily-tech-23",10],["book an appointment","plus-money-1",11],["booking receipt","daily-money-20",14],["bring back","editor:5",9],["bring in","photographer:6",14],["bring out","musician:7",8],["business plan","ielts-work-startup-02",0],["by the way","ielts-city-rent-07",5],["cad file","daily-engineering-2",3],["call out","plus-space-7",5],["call when you're ready","daily-health-33",6],["calm down","ielts-life-health-03",4],["can i get a reference number","plus-sports-4",13],["can i go first","daily-home-13",4],["can i pay by card","metro:0",0],["can i pet him","volunteer:7",2],["can i renew online","daily-city-24",11],["can i see your ticket","plus-health-2",0],["can i skip it","daily-food-31",7],["can i stay anonymous","hr:7",0],["can we get closer","ecoguide:6",0],["can we go inside","daily-culture-15",6],["can we speed up","photographer:6",0],["can you fix it","photographer:3",6],["can you hear me","short-health-1",0],["can you reply today","advisor:3",9],["can you see anything","beauty:11",9],["can you send a calendar invite","short-gaming-2",11],["can you tell them apart","product:0",5],["can you wait outside","primary:12",10],["can you zoom in","researcher:2",3],["carbon footprint","ielts-earth-eco-05",1],["carry on","daily-mind-20",14],["catch my breath","ielts-life-health-06",2],["catch on","architect:2",4],["check back","nurse:9",13],["check off","teacher:6",8],["check on","pilot:2",2],["check-in details","advisor:2",1],["cheer up","home",14],["clear up","plus-nature-6",13],["coffee break","ielts-work-office-05",11],["come by","daily-pets-21",13],["come here","ielts-trend-arts-08",5],["come inside","ielts-earth-climate-11",10],["come on","ielts-city-rent-07",3],["come out","ielts-earth-wildlife-07",11],["company account","ielts-work-interview-07",10],["computing time","daily-engineering-27",6],["constructive feedback","ielts-work-office-07",6],["contactless payment","ielts-trend-tech-07",3],["control center","ielts-earth-energy-09",0],["could i borrow it","daily-home-22",5],["could i join the waiting list","plus-health-3",7],["could we meet earlier","daily-work-25",4],["could we meet halfway","daily-travel-29",7],["could we pull over","driver:4",2],["could we sit together","flight:3",0],["could we take turns","short-health-8",5],["could we talk first","daily-social-23",4],["could you explain why","daily-social-14",8],["could you introduce us","plus-mind-6",9],["could you remove it","plus-beauty-6",7],["could you show me","d4-spoken-368",1],["could you slow down","daily-sports-30",7],["could you spell it for me","rookie:3",4],["customer service","daily-gaming-11",8],["customer support","daily-work-11",3],["cut costs","ielts-work-startup-09",8],["cutting plane","daily-engineering-1",8],["definitely","short-health-6",5],["delivery route","hr:1",12],["design department","ielts-work-interview-07",2],["design process","ielts-work-interview-04",5],["design skills","ielts-work-interview-02",5],["design studios","advisor:0",1],["designated stop","driver:12",13],["did you book online","accountant:8",3],["did you find it","daily-nature-24",10],["did you forget something","parent:8",0],["did you leave something behind","daily-pets-21",0],["did you lose something","short-pets-5",0],["distribution network","ielts-earth-energy-09",5],["do mornings suit you","dentist:2",7],["do those cost extra","short-sports-6",9],["do you have a booking","short-work-2",5],["do you have a screenshot","daily-shop-8",0],["do you have identification","esports:7",4],["do you have the receipt","daily-home-9",11],["do you need directions","daily-city-17",0],["do you need help","daily-shop-5",0],["do you take cards","short-money-6",6],["does that include postage","beauty:7",1],["does that include wrapping","daily-culture-5",5],["don't go down there","daily-home-27",3],["dress up","plus-culture-4",7],["drop in","ielts-trend-shopping-06",8],["drop off","daily-health-31",1],["end up","ielts-city-neighbour-09",6],["espresso machine","ielts-work-startup-04",1],["even if it rains","short-home-4",8],["exit interview","ielts-work-interview-11",12],["expansion plan","ielts-work-startup-10",2],["expense report","daily-money-12",9],["express shipping","daily-work-22",5],["fair enough","ielts-work-office-05",7],["fall over","short-engineering-2",0],["feedback box","marketing:2",1],["fill in","ielts-campus-clubs-01",7],["fill up","ecoguide:5",14],["final price","daily-money-31",1],["final report","ielts-campus-study-05",3],["find out","ielts-work-office-06",11],["follow along","daily-tech-13",9],["geothermal plants","ielts-earth-energy-04",5],["get along","ielts-city-rent-08",13],["get back","d4-spoken-919",9],["get here","short-travel-3",7],["get home","ielts-life-travel-08",14],["get in","short-tech-2",6],["get into","short-campus-2",1],["get off at","teacher:2",12],["get out","short-city-6",13],["get past","short-engineering-5",0],["get ready","makeup",0],["get there","plus-pets-2",7],["get through","daily-sports-25",5],["give away","ielts-trend-social-09",6],["give it a go","researcher:2",12],["give it a moment","daily-beauty-7",8],["give me a minute","ielts-work-office-05",4],["give me a second","plus-gaming-7",9],["give me two minutes","daily-gaming-6",9],["give up","ielts-campus-abroad-03",11],["go around","ielts-city-commute-04",12],["go back","ielts-trend-shopping-09",11],["go down","daily-home-27",3],["go home","supermarket",13],["go in","photographer:1",2],["go inside","ielts-earth-climate-02",13],["go off","daily-tech-6",0],["go outside","ielts-earth-climate-11",7],["go past","daily-food-3",4],["go straight","transport",2],["go up","ielts-city-rent-10",5],["go up one floor","daily-city-15",6],["go wrong","ielts-campus-study-08",6],["good point","ielts-work-interview-05",12],["good to know","campus",8],["grab a coffee","d4-spoken-204",1],["green building","ielts-earth-energy-08",0],["growing market","ielts-work-startup-03",4],["handle orders","short-work-3",0],["hang on","pilot:10",7],["have a pleasant ride","daily-pets-13",14],["have you checked in","daily-health-3",0],["have you got cash","daily-money-4",2],["have you met before","daily-social-10",2],["have you moved recently","daily-money-7",2],["have you unpacked yet","daily-travel-17",12],["head back","short-mind-6",12],["hold off","researcher:8",3],["hold on","ielts-city-commute-02",4],["hold up","coach:12",5],["home office","daily-home-6",9],["honestly","ielts-campus-abroad-07",10],["how about","d4-spoken-204",5],["how about the afternoon","daily-travel-25",5],["how can you tell","electrician:0",6],["how did that sound","pilot:12",9],["how do i get it back","ecoguide:5",6],["how do i start","daily-city-30",11],["how do they feel","kid:3",12],["how do they work","teacher:3",6],["how long are you staying","plus-travel-4",2],["how long is delivery","daily-shop-28",11],["how long is the journey","daily-travel-28",7],["how long is the wait","short-food-4",7],["how long will it take","plus-food-7",3],["how long will that take","waiter:5",10],["how many guests","chef:0",7],["how many people are coming","ecoguide:2",3],["how many slices","daily-food-10",5],["how much altogether","daily-home-14",4],["how much are they","plus-beauty-4",11],["how much extra","short-travel-1",9],["how much for that","daily-food-19",13],["how much is delivery","daily-money-30",6],["how much time do we have","short-health-8",9],["how was your haircut","daily-beauty-6",0],["how will i know it's done","daily-health-18",9],["how would that look","architect:6",8],["how would you like your steak","restaurant",8],["how's the fit","daily-sports-12",8],["how's the signal","daily-space-26",0],["how's your room","daily-travel-17",0],["hurry up","ielts-campus-study-02",1],["i agree","ielts-campus-study-09",7],["i can't promise that","flight:1",7],["i didn't know","product:5",10],["i didn't mean to","plus-mind-5",6],["i didn't realise","plus-people-7",5],["i don't know","ielts-campus-abroad-05",5],["i forgot","d4-spoken-644",8],["i get it","ecoguide:5",6],["i guess","ielts-campus-clubs-07",5],["i hope","ielts-life-food-02",2],["i mean","d4-spoken-93",5],["i meant","short-shop-5",5],["i promise","ielts-campus-clubs-06",5],["i remember","teacher:2",10],["i see","ielts-city-rent-02",12],["i suppose","daily-mind-15",1],["i think","d4-spoken-644",6],["i thought","d4-spoken-699",3],["i understand","ielts-trend-shopping-03",6],["i was hoping","ielts-work-interview-05",10],["i wonder","waiter:1",10],["i'd be happy to","plus-health-6",9],["i'd better","short-family-5",2],["i'd like","professor:1",4],["i'd love to","photographer:1",13],["i'd prefer","short-beauty-8",5],["i'd rather","ielts-campus-study-09",9],["i'd rather stay off camera","makeup:10",2],["i'll check the stockroom","plus-shop-4",4],["i'll pass","short-food-3",13],["i'll save you a seat","parent:0",10],["i'll set a reminder","plus-family-7",14],["i'll stay here with you","metro:12",9],["i'm a complete beginner","plus-fun-6",1],["i'm a little worried","daily-pets-23",1],["i'm afraid","ielts-campus-study-07",1],["i'm afraid it's broken","daily-fun-28",1],["i'm all ears","short-mind-2",2],["i'm already quite full","daily-food-18",12],["i'm away on business","doctor:11",2],["i'm feeling carsick","driver:4",0],["i'm glad","short-people-6",2],["i'm happy to wait","daily-health-3",7],["i'm in","short-gaming-6",7],["i'm interested in robotics","daily-campus-31",5],["i'm looking for","campus",2],["i'm not sure","ielts-campus-abroad-08",1],["i'm only halfway","daily-fun-29",1],["i'm ready to begin","doctor:6",14],["i'm really behind","daily-work-26",2],["i'm right behind you","daily-gaming-5",14],["i'm sorry","ielts-campus-clubs-07",9],["i'm starving","daily-family-2",0],["i'm trying to","reporter:0",1],["i'm used to","d4-spoken-149",7],["i'm waiting for approval","daily-work-12",2],["i'm worried","ielts-work-interview-02",6],["icebreaker","teacher:0",0],["imported data","daily-engineering-28",6],["in a hurry","ielts-work-office-04",11],["in no time","d4-spoken-368",2],["in other words","d4-spoken-1084",6],["in the middle of","nurse:7",1],["insurance card","daily-health-24",1],["interview etiquette","ielts-work-interview-03",10],["is another room available","daily-pets-19",5],["is everything all right","plus-travel-9",0],["is everything normal","ielts-life-health-04",2],["is it due today","daily-work-24",1],["is it my turn","daily-sports-11",11],["is it per person","daily-food-29",3],["is it still under warranty","plus-shop-3",2],["is it windy outside","daily-food-2",1],["is ten too early","kid:2",5],["is that any better","daily-tech-13",6],["is that by appointment","volunteer:12",12],["is that enough","daily-family-17",6],["is that included","daily-shop-17",13],["is that intentional","author:4",2],["is that local time","plus-money-5",7],["is that refundable","short-money-2",4],["is that to go","daily-food-9",12],["is that your carry-on","daily-travel-5",0],["is that your suitcase","daily-travel-7",0],["is the deposit refundable","ielts-city-rent-03",2],["is the flat furnished","ielts-city-rent-02",4],["is there a charge","short-health-3",5],["is there a deposit","short-shop-7",3],["is there a fee","plus-travel-5",9],["is this being recorded","daily-science-8",0],["it's a bit chilly","daily-city-12",1],["it's an hour ahead","birdwatcher:7",4],["it's available now","daily-tech-11",8],["it's charged separately","driver:8",3],["it's closed for maintenance","metro:4",1],["it's handmade","metro:7",8],["it's in the corner","daily-home-4",8],["it's loading","daily-gaming-9",13],["it's on standby","reporter:3",1],["it's on the receipt","waiter:5",4],["it's only a draft","accountant:7",10],["it's slightly different","accountant:12",6],["it's still under review","daily-science-22",1],["it's still valid","daily-fun-27",10],["it's stuck","flight:7",4],["it's your choice","daily-city-8",10],["joint project","ielts-work-office-03",13],["just before dawn","ranger:3",4],["just in time","makeup:1",14],["just introduce yourself briefly","daily-campus-31",10],["just one for now","daily-family-3",9],["just one more question","doctor:12",2],["just tap to pay","daily-food-30",14],["keep an eye on","plus-city-2",13],["keep it somewhere dry","daily-culture-28",12],["keep me posted","daily-work-33",14],["keep the tag attached","daily-shop-10",12],["keep up","coach:12",14],["kickoff meeting","ielts-work-office-03",7],["know about","short-family-5",0],["late check-in","ranger:7",13],["leave off","founder:12",9],["lecture hall","founder:1",6],["let me ask","ielts-work-interview-04",1],["let me check","ielts-city-rent-07",1],["let me check availability","short-health-2",6],["let me help","ielts-trend-shopping-04",7],["let me try","ai:4",10],["let's add it up","daily-campus-11",6],["let's ask her first","reception:4",13],["let's count it together","primary:11",3],["let's find somewhere quieter","waiter:6",3],["let's go with monday","daily-work-9",10],["let's keep it simple","waiter:9",12],["let's meet there then","daily-nature-4",8],["let's set a timer","daily-gaming-24",4],["let's share it then","daily-food-18",7],["let's step over here","nurse:3",3],["let's take another photo","daily-beauty-11",10],["let's try it for a week","founder:5",12],["let's walk over together","daily-sports-24",13],["lighting conditions","daily-engineering-10",13],["litter box","ielts-city-neighbour-07",10],["look after","ielts-life-family-08",0],["look around","ielts-earth-eco-06",12],["look at the screen","ielts-work-office-02",6],["look away","plus-mind-1",3],["look forward to","ielts-life-family-08",5],["look inside","courier:7",6],["look out","dentist:2",14],["look through","ielts-life-travel-09",9],["make room for","illustrator:1",2],["make sense","editor:1",3],["make up","d4-spoken-203",6],["makes sense","electrician:0",10],["marine research","short-science-1",2],["marketing team","ielts-work-office-03",0],["material certificate","daily-engineering-8",13],["may i clear these","daily-food-16",0],["meeting link","daily-work-3",11],["meeting notes","ai:0",0],["mobile payment","ielts-trend-tech-07",1],["monthly report","daily-work-24",3],["monthly salary","ielts-work-interview-05",4],["move back","daily-home-23",10],["move forward","dancer:12",9],["move in","ielts-city-rent-02",11],["move into","photographer:6",5],["move on","d4-spoken-699",0],["move over","plus-people-7",8],["move up","illustrator:12",7],["my address has changed","reception:3",4],["my calendar is packed","hr:8",0],["my flight got canceled","daily-pets-19",1],["my mistake","senior:11",7],["my phone is dead","waiter:3",4],["my phone's almost dead","short-campus-2",11],["my voice is hoarse","daily-health-7",1],["need a charger","daily-city-30",0],["net pay","ielts-work-interview-05",5],["nice to meet you","ielts-life-family-01",2],["niche market","ielts-work-startup-02",2],["no idea","daily-people-23",6],["no more","d4-spoken-699",10],["no need","esports:10",10],["no problem","fitness",3],["no thanks","plus-pets-7",7],["no wonder","ielts-life-health-13",4],["no worries","short-people-1",2],["not at all","daily-people-9",6],["not bad","ielts-city-commute-01",13],["not quite","daily-nature-29",6],["not sure","ielts-campus-abroad-08",1],["office space","ielts-work-startup-03",10],["office workers","ielts-work-startup-02",6],["onboarding team","daily-work-1",6],["one minute at most","pilot:9",4],["one moment","daily-mind-22",1],["one more round","daily-gaming-23",1],["one-off cost","daily-money-24",4],["only a little","daily-shop-8",8],["only if they agree","creator:4",3],["only if you want to","primary:10",10],["only if you're comfortable","daily-gaming-31",13],["only with your permission","doctor:6",3],["open early","short-sports-7",8],["open up","daily-food-1",6],["order page","founder:2",9],["pass on","baker:7",10],["passive design","ielts-earth-energy-08",9],["pay in cash","plus-food-2",11],["payment system","ielts-work-office-03",5],["pension plan","ielts-work-interview-05",8],["performance review","ielts-work-office-07",0],["place an order","daily-home-28",1],["please don't force it","daily-home-24",6],["please don't mention my name","property:1",12],["please knock before entering","daily-family-11",14],["please leave it unopened","daily-home-28",6],["please step over here","reception:3",3],["please write it here","plus-shop-6",6],["power station","ielts-earth-energy-03",12],["preview link","creator:2",13],["probably","founder:0",4],["production line","daily-work-21",0],["project lead","daily-engineering-18",9],["public catalogue","librarian:0",9],["public record","author:1",11],["put down","plus-health-1",4],["put in","ielts-city-rent-06",0],["put it away","ielts-campus-study-06",7],["put on","makeup",3],["put out","daily-family-24",12],["put up","ielts-city-rent-06",9],["recruitment team","ielts-work-interview-01",11],["recycled materials","ielts-earth-energy-08",4],["repeat measurements","daily-engineering-15",14],["retail customers","ielts-work-startup-05",8],["return address","daily-city-33",14],["return flight","librarian:5",14],["revised file","hr:0",12],["revised plan","architect:2",1],["right at the end","short-social-6",10],["right beside the window","teacher:12",2],["rounding rule","daily-science-16",13],["run away","ielts-earth-wildlife-06",14],["run into","d4-spoken-94",7],["run late","musician:1",9],["run out","ielts-earth-energy-07",1],["safe travels","daily-food-5",14],["sales team","ielts-work-office-03",3],["sample output","short-science-6",13],["save a copy","advisor:2",11],["see you at seven","plus-food-4",6],["see you shortly","plus-home-4",14],["see you there","short-money-3",14],["see you this evening","daily-food-28",14],["seed money","ielts-work-startup-03",6],["serve customers","ielts-work-startup-07",7],["service portal","daily-work-18",13],["set aside","founder:2",3],["set out","marketing:8",13],["settle up","daily-home-14",13],["shall i bring dessert","daily-food-16",6],["should i apologise first","daily-family-23",10],["should i bring notes","daily-campus-24",11],["should i exit here","metro:6",4],["should i start again","daily-travel-3",5],["should i stay nearby","nurse:3",12],["should i wait here","flight:9",6],["show up","short-campus-4",12],["sign here","ielts-city-rent-04",14],["sign up","ielts-city-neighbour-04",12],["signup sheet","founder:1",12],["small sample","ielts-trend-shopping-05",12],["sooner than expected","streamer:9",10],["sorry for the mess","daily-food-15",13],["sorry for the mix-up","plus-food-3",14],["sorry i'm late again","daily-sports-31",0],["sounds good","restaurant",7],["sounds great","travel",12],["sounds like","d4-spoken-203",10],["sounds like a winner","daily-mind-21",12],["speak into","ielts-campus-clubs-03",5],["speak up","senior:11",7],["staff handbook","ielts-work-interview-07",12],["staff meeting","senior:9",6],["staffed counter","metro:11",11],["staffing table","daily-work-10",5],["stamp card","ielts-work-startup-08",8],["start by","professor:0",11],["start from","ielts-campus-clubs-03",1],["station signage","daily-work-2",5],["stay away","ielts-earth-climate-04",8],["stay close","short-gaming-3",4],["stay here","ecoguide:0",11],["stay home","weather",12],["stay in","d4-spoken-424",5],["stay inside","ielts-earth-climate-03",8],["stay on","ielts-earth-climate-02",4],["stay open","founder:0",9],["stay out","plus-culture-1",7],["stay together","daily-pets-1",3],["step file","daily-engineering-20",3],["support page","daily-tech-1",6],["switch on","short-fun-5",8],["take a message","doctor:11",4],["take care","ielts-work-office-02",3],["take home","parent:4",11],["take off","daily-beauty-1",6],["take out","short-home-1",1],["take this ticket","daily-sports-23",14],["takeaway orders","ielts-work-startup-09",8],["talk about","ielts-city-rent-03",0],["team leader","ielts-work-interview-06",11],["team meeting","ielts-work-interview-08",0],["text me","plus-mind-5",9],["thank you so much","ielts-city-rent-07",11],["thanks for being considerate","musician:5",14],["thanks for being flexible","deliverycook:7",14],["thanks for being upfront","baker:7",14],["thanks for checking","short-food-3",14],["thanks for checking first","plus-gaming-3",14],["thanks for coming tonight","daily-people-11",12],["thanks for explaining","dentist:9",14],["thanks for remembering","short-people-1",14],["thanks for reminding me","plus-people-4",14],["thanks for spotting that","daily-space-22",14],["thanks for your help","librarian:0",14],["that was excellent timing","esports:2",9],["that works","ielts-work-interview-10",7],["that works for us","creator:2",10],["that would really help","dentist:2",6],["that'll do nicely","short-money-6",11],["that's a good approach","daily-work-31",10],["that's a lovely idea","daily-mind-13",12],["that's a lovely thought","ranger:12",3],["that's a relief","doctor",12],["that's above my budget","daily-shop-21",11],["that's absolutely fine","short-people-3",8],["that's almost identical","makeup:6",12],["that's better","short-fun-5",9],["that's brilliant","daily-mind-27",1],["that's cutting it close","driver:1",10],["that's easy to miss","deliverycook:8",8],["that's easy to remember","daily-people-12",14],["that's enough for me","daily-shop-5",9],["that's exactly what i wanted","waiter:5",14],["that's fair","daily-shop-29",13],["that's fine","weather",2],["that's fine with me","teen:8",13],["that's good","fitness",7],["that's just right","librarian:6",10],["that's much better","daily-work-3",9],["that's much clearer","musician:3",13],["that's my treat","daily-money-20",8],["that's okay","photographer:1",1],["that's perfect","plus-space-7",11],["that's plenty of time","daily-pets-18",13],["that's private","daily-family-11",0],["that's within my budget","short-health-5",11],["throw away","ielts-life-food-09",1],["throw in","short-shop-4",13],["throw up","daily-health-9",3],["tidy up","daily-health-32",12],["title card","daily-engineering-33",6],["transaction details","daily-money-12",10],["transcribe interviews","professor:1",4],["transparent background","illustrator:7",11],["travel insurance","ielts-campus-abroad-10",5],["travel light","ielts-life-travel-07",3],["trial period","ielts-work-interview-06",3],["try it on","dancer:0",11],["try on","short-space-7",1],["try one size up","daily-family-3",4],["try starting it again","daily-tech-5",10],["try this one","short-fun-2",1],["turn into","ielts-earth-climate-04",8],["turn off","ielts-earth-energy-06",6],["turn on","ielts-earth-climate-08",10],["turn out","daily-culture-25",0],["turn over","teacher:1",11],["turn up","plus-tech-3",5],["understood","doctor:4",12],["update the schedule","engineer:6",12],["updated drawing","daily-engineering-9",12],["user training","daily-work-23",1],["venue fee","musician:0",10],["wait for my signal","esports:8",14],["wait here","flight:9",6],["wait outside","primary:12",10],["wake up","ielts-life-health-01",2],["want another example","daily-culture-20",10],["watch out","ielts-city-rent-05",7],["we charge by weight","waiter:9",1],["we're falling behind","retired:4",1],["we're glad you're here","daily-work-5",14],["we're listening","ecoguide:4",7],["we're losing daylight","director:6",0],["we're on a break","esports:6",2],["we're on our way","short-social-1",13],["we're over budget again","architect:8",0],["we're right on time","runner:0",7],["we're through","daily-gaming-4",12],["weekly plan","ielts-work-office-01",10],["weekly report","rookie:6",5],["what a comeback","esports:12",0],["what a goal","plus-gaming-7",0],["what about","ielts-city-rent-01",3],["what about drinks","daily-fun-10",8],["what about mine","property:7",6],["what about the other","ielts-campus-abroad-07",8],["what about tomorrow morning","baker:3",10],["what about wednesday instead","daily-work-3",7],["what about weekends","short-health-6",11],["what are you bringing","short-food-2",0],["what are you studying","daily-campus-30",0],["what can we bring","plus-people-6",5],["what changed your mind","advisor:9",1],["what color is it","metro:7",1],["what did i miss","streamer:11",9],["what did they say","short-money-6",3],["what did you order","runner:10",2],["what did you say","short-culture-6",4],["what do you suggest","daily-work-11",6],["what does it mean","teen:9",4],["what does it say","tech",5],["what does yours look like","short-pets-5",4],["what else","doctor:2",11],["what flavours are available","short-space-4",3],["what if","d4-spoken-424",8],["what if it rains","volunteer:2",6],["what if nothing's available","advisor:12",12],["what if something's urgent","plus-social-5",6],["what needs changing","daily-shop-19",2],["what should i pack","daily-food-27",2],["what slots are left","daily-home-3",11],["what still needs work","daily-work-29",3],["what time is available","reception:9",4],["what time was that","ranger:0",9],["what time's your train","daily-family-22",2],["what upset you","daily-family-23",3],["what was your budget","daily-people-21",2],["what was your major","daily-campus-5",2],["what were you wearing","runner:7",2],["what's another option","chef:4",6],["what's bothering you today","daily-health-7",0],["what's holding it up","daily-work-12",1],["what's in your hand","kid:10",0],["what's it worth now","daily-money-22",6],["what's making that noise","dentist:8",6],["what's missing","property:9",4],["what's my cue","reporter:5",11],["what's on the agenda","daily-campus-31",3],["what's on this week","daily-space-17",7],["what's she looking for","ecoguide:10",6],["what's that for","short-family-8",4],["what's the cost","chef:3",9],["what's the daily special","daily-food-7",1],["what's the difference","university:3",4],["what's the difference then","short-shop-6",9],["what's the dress code","daily-beauty-29",0],["what's the earliest date","daily-city-28",5],["what's the emergency","plus-health-5",0],["what's the fastest route","driver:8",0],["what's the form for","daily-pets-27",0],["what's the hourly rate","plus-sports-7",7],["what's the limit","daily-home-2",5],["what's the occasion","daily-beauty-5",0],["what's the problem","doctor",1],["what's the rush then","daily-mind-10",4],["what's the spelling","weathercaster:6",1],["what's the wait like","metro:5",8],["what's the waiting time","volunteer:12",8],["what's the word limit","daily-science-19",1],["what's this charge","daily-food-29",1],["what's today's rate","waiter:9",2],["what's up","daily-culture-23",2],["what's worrying you most","daily-health-12",12],["what's wrong with it","director:4",3],["what's your destination","daily-city-1",2],["what's your favourite part","teacher:9",6],["what's your flight number","flight:1",9],["what's your main concern","dentist:5",1],["what's your order number","plus-food-6",2],["what's your preferred time","daily-health-22",12],["what's your reservation number","librarian:7",1],["what's your room number","daily-travel-20",0],["what's your usual pace","runner:11",8],["when are you going","daily-family-14",3],["when are you leaving","daily-nature-10",0],["when did it start","nurse:9",3],["when did you arrive","daily-sports-26",12],["when did you move","daily-home-10",0],["when do you close","traveler:10",9],["when do you leave","daily-home-13",1],["when do you start","university:4",10],["when does boarding close","flight:1",3],["when does it end","daily-tech-22",8],["when does it expire","daily-campus-3",6],["when does it finish","short-campus-1",3],["when should i check again","daily-health-15",7],["when should i follow up","daily-health-28",11],["when should we arrive","daily-pets-24",11],["when was it replaced","daily-engineering-18",2],["when was that","ranger:3",3],["when's the deadline","daily-campus-29",2],["when's the last bus","traveler:7",11],["when's your deadline","daily-health-26",0],["where are we heading","driver:11",9],["where are you headed","retired:0",4],["where can i transfer","daily-campus-19",5],["where did we stop","musician:6",12],["where did you find it","daily-social-32",3],["where did you park","daily-sports-26",4],["where do i sign","plus-travel-5",11],["where do we meet","dancer:6",8],["where do we regroup","ecoguide:7",12],["where does it come from","ielts-earth-climate-02",9],["where should i sit","director:0",11],["where should i start","traveler:5",9],["where should i wait","plus-city-5",11],["where's the main entrance","dancer:9",1],["where's the nearest restroom","daily-food-3",11],["which date is it","daily-science-17",1],["which day suits you","nurse:2",3],["which floor is that","daily-work-1",13],["which one is ours","daily-gaming-14",6],["which part is missing","daily-shop-28",0],["which pattern caught your eye","plus-culture-7",0],["which way from here","daily-home-27",8],["which way is it","daily-food-3",3],["who goes first","university:1",3],["wholesale prices","ielts-work-startup-05",4],["why not","d4-spoken-919",4],["why so early","teacher:9",8],["work around","makeup:0",7],["work late","plus-sports-6",3],["work on","dentist:2",8],["work order","daily-home-11",6],["work out","fitness",10],["worked overtime","office",2],["works for me","esports:0",3],["would a photo help","weathercaster:3",12],["would four suit you","musician:5",5],["would monday work instead","parent:3",12],["would the weekend work","daily-home-16",6],["would tomorrow morning work","plus-shop-5",11],["would you come along","daily-family-17",8],["would you like a break","plus-mind-2",2],["would you like some","driver:4",1],["written report","metro:11",9],["you don't owe anyone an explanation","daily-social-10",14],["you don't trust me","teen:6",4],["you look puzzled","daily-culture-22",0],["you made it yourself","daily-family-18",3],["you may keep it","runner:12",10],["you sound upset","plus-mind-3",4],["you'll get a confirmation shortly","daily-health-1",10],["you'll get a notification","daily-city-4",14],["you're all set","short-food-6",14],["you're early","courier:6",0],["you've got the idea","daily-culture-23",14],["you've made steady progress","daily-work-29",0]]){
     const c=courses30.get(id),l=c.lines[i],w=lookup32(key).w;
     const ref32=addUsage32(w.en,w.cn,l.s,l.z,'context40/'+key,c,[]);
-    (c.links40??=[]).push({...l,en:w.en,cn:w.cn,ref32,word:w});
+    (c.links40=c.links40??[]).push({...l,en:w.en,cn:w.cn,ref32,word:w});
   }
   delete window.WQ40;
   function folderLabel40(label,bank){
@@ -10341,7 +10647,7 @@
       if(['账户余额','余额'].includes(gloss))return '账户余额';
     }
     const k=key32(a.node.w.en),parts=glossParts50(a.cn),s=normMeaning50((parts.length>1?preferredGloss50(parts,a.zh):a.cn)||a.cn);
-    const tag=Object.hasOwn(specials50,k)&&specials50[k];
+    const tag=Object.prototype.hasOwnProperty.call(specials50,k)&&specials50[k];
     if(tag){
       const clue=specialHints50[k]?.exec(a.zh||'')?.[0]?.replace('最新一期','期刊的一期').replace('期刊的一期的一期','期刊的一期');
       for(const t of [clue,s,s.split('；')[0]])if(t){
@@ -10367,29 +10673,8 @@
     return out;
   }
   function senseRecall50(w,m,pending=false){
-    const rows=Object.values(m?.senses||{}).filter(x=>sources32.get(x.via)?.node.w.en===w.en&&(!pending||x.miss));
-    rows.sort((a,b)=>a.due-b.due||b.miss-a.miss);
-    return contextual32(w,rows[0]?.via||m?.via);
-  }
-  function noteSense50(q,m,ok,now){
-    const a=useFor50(q.word);
-    if(!a)return;
-    if(!m.senses)m.senses={};
-    const x=m.senses[senseId50(a)]??={r:0,w:0,level:0,miss:0,clean:0,due:0};
-    x.via=a.id;x.at=now;
-    if(ok){
-      x.r++;
-      if(now>=x.due&&!q.hinted){
-        x.level=Math.min(6,x.level+1);x.due=now+INTERVALS[x.level];
-        if(x.miss&&++x.clean>=2){x.miss=0;x.clean=0}
-      }else if(now>=x.due)x.due=now+10*MINUTE;
-    }else{
-      x.w++;x.miss=1;x.clean=0;x.level=Math.max(0,x.level-1);x.due=now+10*MINUTE;
-    }
-    const rows=Object.values(m.senses),missed=rows.filter(y=>y.miss).sort((a,b)=>a.due-b.due);
-    m.due=Math.min(...rows.map(y=>y.due));
-    if(missed.length&&m.err){m.err.fixed=false;m.err.clean=missed[0].clean;m.via=missed[0].via}
-    else if(m.err&&rows.some(y=>y.w)){m.err.fixed=true;m.err.hard=false}
+    const x=dueRowsRx60(w,m,pending,Date.now());
+    return contextual32(w,x?.via||m?.via);
   }
   function examPick50(node,scope){
     if(newBanks51.includes(scope)||fields52.includes(scope)||media53.includes(scope)){
@@ -10397,7 +10682,7 @@
       if(preferred)return preferred;
     }
     const k=key32(node.w.en);
-    if(Object.hasOwn(specials50,k))return node.uses.find(a=>a.id.startsWith('meaning/')&&a.tags.includes(scope));
+    if(Object.prototype.hasOwnProperty.call(specials50,k))return node.uses.find(a=>a.id.startsWith('meaning/')&&a.tags.includes(scope));
     return node.uses.find(a=>a.c?.bank40===scope&&a.tags.includes(scope))||
       node.uses.find(a=>a.tags.includes(scope)&&a.id.startsWith('meaning/'));
   }
@@ -10419,7 +10704,12 @@
   }
   function senseView50(w){
     const m=save.words[w.en],via=useFor50(w);
-    const groups=[...senses50(w)];
+    const allSenses60=senses50(w);
+    for(const [key,row] of Object.entries(m?.senses||{})){
+      const a=sources32.get(row.via);
+      if(!allSenses60.has(key)&&a?.node.w.en===w.en&&senseId50(a)===key)allSenses60.set(key,a);
+    }
+    const groups=[...allSenses60];
     const view51=new Map();
     const family52=media53.includes(xp20.scope)?media53:fields52.includes(xp20.scope)?fields52:newBanks51;
     if(family52.includes(xp20.scope)){
@@ -10433,7 +10723,7 @@
     }
     const top=groups.findIndex(([s])=>s===senseId50(via));
     if(top>0)groups.unshift(...groups.splice(top,1));
-    const canTrain=['library','mine','review','book','mistakes','records','home'].includes(state.page)||state.page==='topic'&&(isProject52(tMap20.get(xp20.theme))||feature53(tMap20.get(xp20.theme)));
+    const canTrain=['library','mine','review','book','mistakes','records','home','plan60'].includes(state.page)||state.page==='topic'&&(isProject52(tMap20.get(xp20.theme))||feature53(tMap20.get(xp20.theme)));
     const studied=groups.filter(([s])=>m?.senses?.[s]).length;
     const count=groups.length;
     if(count<2&&!studied)return '';
@@ -10526,6 +10816,23 @@
   }
   makePools32();
   sortExams50();
+
+  // Keep the original usage objects addressable for saved sessions and historical meanings.
+  // Only future lookups use these corrected glosses. False phrase boundaries are excluded.
+  for(const [id,cn] of Object.entries({"focus/pets#1": "看", "focus/engineer:3#2": "周期", "focus/coffee:2#2": "……点半", "focus/baker:1#1": "分量", "focus/dancer:0#3": "碰到", "focus/makeup:1#1": "少许", "focus/ecoguide:0#1": "移动", "focus/ecoguide:1#1": "一段", "focus/kid:0#4": "像", "focus/kid:2#8": "滑梯", "focus/short-beauty-7#1": "在……下方", "focus/short-culture-4#1": "宜人的", "focus/short-engineering-6#2": "间隔", "focus/plus-engineering-2#2": "查看器", "focus/plus-beauty-5#2": "妆效", "focus/vet:4#3": "单独的", "focus/engineer:11#3": "观看", "focus/stylist:7#1": "在……下面", "focus/beauty:11#1": "透明的", "focus/illustrator:5#2": "额外的", "focus/daily-money-21#3": "分开", "focus/daily-science-18#1": "开始", "focus/daily-tech-31#1": "分钟", "context40/a bit steep": "有点陡", "context40/at last": null, "context40/back together": "一起回来", "context40/bring back": "切回原来的镜头", "context40/clear up": "收拾干净", "context40/could you show me": null, "context40/do you have a booking": null, "context40/drop in": null, "context40/get back": "稍后回复（与 to 连用）", "context40/go in": "写入", "context40/hold on": "抓牢（与 to 连用）", "context40/i get it": null, "context40/i see": "我看到", "context40/i'm afraid": "我害怕", "context40/keep an eye on": "留意，注意看", "context40/let me check availability": "让我确认是否有空", "context40/make up": null, "context40/move on": null, "context40/move over": null, "context40/not quite": "还没呢", "context40/one moment": "某一个瞬间", "context40/one more round": "再来一轮", "context40/put on": "涂抹", "context40/put out": "摆出，放好", "context40/stay in": "留在指定范围内", "context40/switch on": null, "context40/take a message": "代为记下口信", "context40/that's okay": "这样可以", "context40/try it on": null, "context40/what's the cost": "成本是多少", "context40/what's the problem": "哪里不舒服", "context40/work on": null})){
+    const src=sources32.get(id),node=src.node,c=src.c;
+    const index=node.uses.indexOf(src),refs=id.startsWith('focus/')?c.extra40:c.links40;
+    const j=refs.findIndex(v=>v.ref32===src);
+    if(j<0||index<0||node.uses.length===1)throw Error('关联缺失 '+id);
+    if(cn===null){
+      node.uses.splice(index,1);refs.splice(j,1);continue;
+    }
+    const a={...src,id:'meaning60/'+id,cn,sense50:cn};
+    sources32.set(a.id,a);
+    node.uses[index]=a;
+    refs[j]={...refs[j],cn,ref32:a};
+  }
+
   const builtin32=ALL_WORDS.length;
   const defaultOrder32=pools32.all;
   let personal32=null;const favorite32=new Map();
@@ -10646,7 +10953,7 @@
     for(const rec of arr){
       if(Array.isArray(rec)&&rec.length===2&&typeof rec[0]==='string'&&typeof rec[1]==='string'){
         const [en,cn]=rec,k=key32(en);
-        if(k===en&&/^[a-z][a-z0-9' -]{0,46}[a-z0-9]$/.test(k)&&!Object.hasOwn(Object.prototype,k)&&!seen.has(k)&&(!legacy40.has(k)||userKeys32.has(k))&&cn.length<=80&&cn.trim()&&!/[<>&"\x00-\x1f]/.test(cn)){
+        if(k===en&&/^[a-z][a-z0-9' -]{0,46}[a-z0-9]$/.test(k)&&!Object.prototype.hasOwnProperty.call(Object.prototype,k)&&!seen.has(k)&&(!legacy40.has(k)||userKeys32.has(k))&&cn.length<=80&&cn.trim()&&!/[<>&"\x00-\x1f]/.test(cn)){
           seen.add(k);out.push([en,cn]);continue;
         }
       }
@@ -10679,9 +10986,10 @@
     const p=data.preferences || {};
     base.preferences=NEW_SETTINGS();
     if (Number.isInteger(p.goal) && p.goal>0 && p.goal<=100) base.preferences.goal=p.goal;
-    if (Object.hasOwn(SCOPES,p.scope)) base.preferences.scope=p.scope;
-    if (Object.hasOwn(DIFFICULTIES,p.difficulty)) base.preferences.difficulty=p.difficulty;
+    if (Object.prototype.hasOwnProperty.call(SCOPES,p.scope)) base.preferences.scope=p.scope;
+    if (Object.prototype.hasOwnProperty.call(DIFFICULTIES,p.difficulty)) base.preferences.difficulty=p.difficulty;
     base.preferences.untimed=p.untimed===true;
+    if (p.interests) base.preferences.interests=cleanLikes60(p.interests);
     base.sessions = Array.isArray(data.sessions) ? data.sessions.filter(validSession).slice(0,12) : [];
     base.version=32;base.custom=userData32(data.custom);
     base.lab=lab30(data.lab);
@@ -10690,7 +10998,7 @@
     base.migrated=!!data.migrated;
     const now=Date.now();
     for (const [en,m] of Object.entries(base.words)) {
-      if (!m || typeof m!=='object' || !Object.hasOwn(WORD_BY_EN,en)) { delete base.words[en]; continue; }
+      if (!m || typeof m!=='object' || !Object.prototype.hasOwnProperty.call(WORD_BY_EN,en)) { delete base.words[en]; continue; }
       m.r=Math.max(0,m.r|0); m.w=Math.max(0,m.w|0);
       if(!Number.isInteger(m.level)){
         // 原版已掌握的词保留称号，进入首次到期抽查。历史记录没有日期，不能算入今天。
@@ -10721,7 +11029,8 @@
   function recordAttempt(q, ok, chosen, guess) {
     const now=Date.now(), today=todayStr(), en=q.word.en;
     const old=save.words[en], m=old || (save.words[en]={r:0,w:0,level:0,firstDay:today});
-    const ready=!old || m.due<=now, prior=m.level;
+    const target60=rowRx60(q.word,m);
+    const ready=!old || (m.senses?!!target60&&target60.due<=now:m.due<=now), prior=m.level;
     logAnswer14(q,ok,!old,!!old && ready && m.reviewDay!==today,today);
     if(old && ready) m.reviewDay=today;
     m.lastAt=now;
@@ -10762,9 +11071,8 @@
         a.sort((x,y)=>y.n-x.n); a.length=Math.min(a.length,4);
       }
     }
-    noteSense50(q,m,ok,now);
-    q.memoryNote=!ok?'已记入错题本':q.hinted?'使用了提示，保留当前等级':
-      !ready?'提前练习，复习时间不变':m.level>prior?'记忆等级提升':'复习完成';
+    q.memoryNote=noteSense50(q,m,ok,now)||(!ok?'已记入错题本':q.hinted?'已用提示，保留当前等级':
+      !ready?'提前练习，复习时间不变':m.level>prior?'记忆等级提升':'复习完成');
   }
   function wordList(kind){
     const now=Date.now(), items=Object.entries(save.words).filter(([en,m])=>{
@@ -10774,7 +11082,8 @@
       if(kind==='pending')return m.w && !m.err?.fixed;
       return m.w>0;
     });
-    return items.sort(([,a],[,b])=>kind==='due'?a.due-b.due:kind==='mastered-list'?b.lastAt-a.lastAt:
+    if(kind==='due')return dueListRx60(items,now);
+    return items.sort(([,a],[,b])=>kind==='mastered-list'?b.lastAt-a.lastAt:
       Number(!!a.err?.fixed)-Number(!!b.err?.fixed) || (b.err?.at||0)-(a.err?.at||0) || b.w-a.w).map(([en,m])=>kind==='mastered-list'?contextual32(WORD_BY_EN[en],m.via):senseRecall50(WORD_BY_EN[en],m,kind!=='due'));
   }
   function dashboard(){
@@ -10790,7 +11099,7 @@
     const current=save.sessions.find(s=>s.mode===mode && (mode!=='daily'||s.scope===scope));
     if(current) return restoreSession(current);
     const d=dashboard();
-    const words=mode==='daily'?studyPool(scope).filter(w=>!save.words[w.en]).slice(0, Math.min(10, d.todayNew<d.goal ? d.goal-d.todayNew:10))
+    const words=mode==='daily'?plan60(scope).fresh.slice(0,10).map(item=>item.word)
       :wordList(mode).slice(0,12);
     if(!words.length) { toast(mode==='daily'?'这个词库的新词已学完，可在学习设置切换范围':'当前没有待复习的单词');renderHome();go('home');return; }
     startPlay({mode,words,scope});
@@ -10840,6 +11149,7 @@
       },d);
     } catch (e) { return base; }
   }
+  const trial60=false,demo60=false;
   const wasLearner41=!!storeGet(KEY_SAVE,'');
   let save = loadSave();setUser32(save.custom);
   function persist() {
@@ -11382,7 +11692,7 @@
         <button type="button" class="speak-btn" data-act="word-speak" data-en="${w.en}" title="发音">🔊</button>
       </div>
       <div class="mw-ph">${w.ph?w.ph+" · ":""}${safe20(w.cn)}</div>
-      ${memoryBadge(w.en)}
+      ${senseBadgeRx60(w)}
       ${note53(w)}
       ${senseView50(w)}
       ${usesHtml32(w)}
@@ -11468,11 +11778,11 @@
   // V1.1 | 保存题目顺序、选项、已给出的反馈和未提交的拼写。词库内容只保留英文索引。
   function validSession(s){
     if(s&&!ticketValid20(s))return false;
-    if(!s || !Array.isArray(s.questions) || !s.questions.length || !s.questions.every(q=>q && Object.hasOwn(WORD_BY_EN,q.word)))return false;
+    if(!s || !Array.isArray(s.questions) || !s.questions.length || !s.questions.every(q=>q && Object.prototype.hasOwnProperty.call(WORD_BY_EN,q.word)))return false;
     if(s.mode==='story'){
       const lines=storyScene35(s.sceneId,s.dialogue?.scope40)?.story?.lines, d=s.dialogue;
       return !!(lines && d && lines[d.revealed-1] && ['read','ask','feedback'].includes(d.phase) &&
-        (d.phase==='read'||(d.q && Object.hasOwn(WORD_BY_EN,d.q.word) && d.q.lineIdx===d.revealed-1)));
+        (d.phase==='read'||(d.q && Object.prototype.hasOwnProperty.call(WORD_BY_EN,d.q.word) && d.q.lineIdx===d.revealed-1)));
     }
     return !!(s.questions[s.idx] && ['asking','feedback'].includes(s.phase) && (s.mode!=='scene'||SCENE_BY_ID[s.sceneId]));
   }
@@ -11503,7 +11813,7 @@
     if(!['play','story'].includes(state.page)||!quiz.sessionKey)return;
     accountTime14();
     const isStory=state.page==='story';
-    const pack=q=>q?{...q,word:q.word.en,line:undefined}:null;
+    const pack=q=>q?{...q,...(q===activeRx60?{ms60:elapsedRx60(q)}:{}),word:q.word.en,line:undefined}:null;
     const snap={};
     if(quiz.ticket)snap.ticket=quiz.ticket;
     for(const k of ['mode','sceneId','reviewBookId','title','color','idx','score','combo','maxCombo','correct','wrong',
@@ -11560,7 +11870,11 @@
     restoreSession(s);return true;
   }
   function resumeByKey(key){
-    restoreSession(key ? save.sessions.find(s=>s.sessionKey===key) : save.sessions[0]);
+    const target=key?save.sessions.find(s=>s.sessionKey===key):save.sessions[0];
+    if(target?.mode==='story'&&state.page==='home'){
+      storyStart60.home=target.sceneId;storyStart60.scope=target.dialogue.scope40||courses30.get(target.sceneId)?.bank40;
+    }
+    restoreSession(target);
   }
   function roundRows(){
     return save.sessions.map(s=>{
@@ -11604,7 +11918,7 @@
     const nat=(v,max=2147483647)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
     const stamp=v=>nat(v,253402300799999);
     const str=(v,n)=>typeof v==='string'&&v.length<=n;
-    const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
+    const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
     const word=en=>own(WORD_BY_EN,en);
     const day=k=>str(k,10)&&/^\d{4}-\d\d-\d\d$/.test(k)&&dateStr(new Date(k+'T12:00:00'))===k;
     function fields(o,keys){
@@ -11647,7 +11961,7 @@
     function settings(x){
       check(own(SCOPES,x.scope)&&own(DIFFICULTIES,x.difficulty)&&typeof x.untimed==='boolean');
     }
-    fields(p,'goal scope difficulty untimed'); settings(p); check(nat(p.goal,100)&&p.goal>0);
+    fields(p,'goal scope difficulty untimed interests'); if(own(p,'interests')){list(p.interests,16);check(cleanLikes60(p.interests).length===p.interests.length)} settings(p); check(nat(p.goal,100)&&p.goal>0);
     entries(d.history,(date,h)=>{
       check(day(date)); fields(h,'a c n r sec goal types legacy');
       counts(h,'a c n r sec goal');
@@ -11663,7 +11977,28 @@
     entries(words,(en,m)=>{
       check(word(en)); fields(m,'r w level due lastAt firstDay reviewDay err via senses');
       if(own(m,'senses'))entries(m.senses,(key,x)=>{
-        fields(x,'r w level miss clean due via at');const a=sources32.get(x.via);
+        fields(x,'r w level miss clean due via at rx');
+        if(own(x,'rx')){
+          const r=x.rx;
+          fields(r,'by misses contexts reviews retained gap prev bins transfer firstPass first');
+          counts(r,'misses reviews retained');
+          check(stamp(r.gap)&&r.misses<=x.w&&r.retained<=r.reviews&&r.reviews<=x.r+x.w);
+          if(own(r,'first'))check(day(r.first));
+          list(r.contexts,8);check(r.contexts.every(id=>courses30.has(id))&&new Set(r.contexts).size===r.contexts.length);
+          if(own(r,'transfer'))check(typeof r.transfer==='boolean');
+          if(own(r,'firstPass'))check(courses30.has(r.firstPass));
+          list(r.bins,6);check(r.bins.length===6&&r.bins.every(v=>nat(v)));
+          const t=r.bins;
+          check(t[1]<=t[0]&&t[3]<=t[2]&&t[5]<=t[4]&&t[0]+t[2]+t[4]<=r.reviews&&t[1]+t[3]+t[5]<=r.retained);
+          let right=0,wrong=0;
+          entries(r.by,(k,b)=>{
+            check(own(ERROR_NAMES,k));fields(b,'a c h s ms n d');counts(b,'a c h s n');
+            check(nat(b.d,4)&&b.a>0&&b.n<=b.a&&b.c<=b.a&&b.h<=b.a&&b.s<=b.n&&stamp(b.ms)&&b.ms<=b.n*120000);
+            right+=b.c;wrong+=b.a-b.c;
+          });
+          check(own(r.by,r.prev)&&right<=x.r&&wrong<=x.w);
+        }
+        const a=sources32.get(x.via);
         check(a?.node.w.en===en&&key===senseId50(a));counts(x,'r w clean');
         check(nat(x.level,6)&&nat(x.miss,1)&&stamp(x.at)&&stamp(x.due));
       });
@@ -11704,7 +12039,8 @@
 
     const meanings=new Set([...sources32.values()].map(x=>x.cn));
     function question(q,story){
-      fields(q,'word type difficulty kind surface draft hinted memoryNote lineIdx options answer via');
+      fields(q,'word type difficulty kind surface draft hinted memoryNote lineIdx options answer via ms60');
+      if(own(q,'ms60'))check(nat(q.ms60,120001));
       if(own(q,'via'))check(sources32.get(q.via)?.node.w.en===q.word);
       check(word(q.word)&&own(ERROR_NAMES,q.type)&&story===(q.type==='story'));
       check(own(RQ_LEVELS,q.difficulty)&&q.kind===(q.difficulty==='hard'?'write':q.difficulty==='master'?'dictation':'choice'));
@@ -11794,7 +12130,7 @@
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V5.3</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V6.0</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -11894,20 +12230,21 @@
     const items=(name,labels,desc)=>Object.entries(labels).map(([key,label])=>
       `<label class="wq-option"><input type="radio" name="${name}" value="${key}" ${p[name]===key?'checked':''}>
         <span><strong>${label}</strong><small>${desc[key]}</small></span></label>`).join('');
-    const descriptions={auto:'从识词到听写，跟随每词等级变化',easy:'中英选择，保留对话翻译，不限时',normal:'选择、听音、语境和字母拼写',hard:'看英文语境，自主拼写目标词',master:'听发音写单词，可主动查看提示'};
+    const descriptions={auto:'按词义等级和薄弱题型安排练习',easy:'中英选择，保留对话翻译，不限时',normal:'选择、听音、语境和字母拼写',hard:'看英文语境，自主拼写目标词',master:'听发音写单词，可主动查看提示'};
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V5.3</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V6.0</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
               <label><input type="number" name="goal" aria-label="每天新学词数" required min="1" max="100" step="1" value="${p.goal}" inputmode="numeric"> 词 / 天</label></div>
-            <h2>新词与随机挑战范围</h2>
+            <h2>每日词库</h2>
             <div class="wq-grid">${items('scope',SCOPES,Object.fromEntries(Object.keys(SCOPES).map(k=>[k,studyPool(k).length+' 词'])))}</div>
             <p>同一个词跨场景共享进度，首次作答计入每日目标。雅思核心保留原词表，雅思词库另含本站拓展。</p>
             <p>到期复习覆盖所有学过的单词，切换词库也不会漏掉。</p>
           </section>
+          <section class="wq-panel">${interestsHtml60(p.interests)}</section>
           <section class="wq-panel"><h2>翻译与发音</h2>
           <div class="d-settings">${[
             ['translation','对话译文',[['on','始终显示'],['tap','点击显示'],['off','默认隐藏']]],
@@ -11920,9 +12257,9 @@
             <div class="wq-grid wq-diff">${items('difficulty',DIFFICULTIES,descriptions)}</div>
             <label class="wq-check"><input type="checkbox" name="untimed" ${p.untimed?'checked':''}>所有题型不限时</label>
             <details><summary>记忆等级与复习时间</summary>
-              <p>首次独立答对进入 Lv.1。到期后，独立答对升一级，使用提示答对保持原级，提前答对不重复升级。答错降一级，最低 Lv.0，10 分钟后再练。到期后使用提示也会在 10 分钟后再练。</p>
+              <p>每个词义单独安排。到期后独立答对升一级，提前答对不升级。答错降一级，使用提示答对保留等级，两种情况都会在 10 分钟内再练。</p>
               <div class="wq-ladder">${['10 分钟','10 分钟','1 天','3 天','7 天','15 天','30 天'].map((t,i)=>'<span>Lv.'+i+' '+LEVEL_NAMES[i]+' · '+t+'</span>').join('')}</div>
-              <p>同一天到期复习同一个词只计一次。旧版答对至少两次的词保留为 Lv.6，并加入首次复习。</p>
+              <p>以上是基准间隔。系统会结合正确率、用时、提示次数、复习间隔和跨场景表现调整时间。同一个词当天到期复习只计一次。</p>
             </details>
           </section>
           <div class="wq-actions"><button class="btn ghost" type="button" data-act="nav-home">取消</button><button type="submit" class="btn">保存设置</button></div>
@@ -11938,7 +12275,8 @@
     const form=new FormData(e.target);
     for(const key of ['accent','speed','translation'])if(form.get(key))save.lab[key]=form.get(key);
     const switched=save.preferences.scope!==form.get('scope');
-    save.preferences={goal:Number(form.get('goal')),scope:form.get('scope'),difficulty:form.get('difficulty'),untimed:form.has('untimed')};
+    save.preferences={...save.preferences,goal:Number(form.get('goal')),scope:form.get('scope'),difficulty:form.get('difficulty'),untimed:form.has('untimed')};
+    if(form.has('interest-edit'))save.preferences.interests=readLikes60(form);
     if(save.history[todayStr()])save.history[todayStr()].goal=save.preferences.goal;
     if(switched){xp20.scope=save.preferences.scope;xp20.group=-1;xp20.search='';remember33();resetList32()}
     persist(); renderHome(); go('home'); toast('学习设置已保存');
@@ -11946,22 +12284,23 @@
   function renderMistakes(kind='errors',page=0){
     const all=wordList(kind), n=all.length, start=page*12;
     const tabs={errors:'全部错词',pending:'待巩固',stubborn:'顽固生词','mastered-list':'已掌握'};
-    const subtitle={errors:'记录累计错误次数和最近一次错答。到期后两次独立答对，单词会标为已巩固。',pending:'优先练习尚未巩固的错词。',stubborn:'连续答错两次会进入这里。到期后两次独立答对即可移出。','mastered-list':'达到 Lv.6 的单词会在 30 天后再次抽查。'};
+    const subtitle={errors:'记录累计错误次数和最近一次错答。到期后两次独立答对，单词会标为已巩固。',pending:'优先练习尚未巩固的错词。',stubborn:'连续答错两次会进入这里。到期后两次独立答对即可移出。','mastered-list':'达到 Lv.6 后，按各词义的表现安排抽查。'};
     const rows=all.slice(start,start+12).map(w=>{
       const m=save.words[w.en], er=m.err||{}, counts=Object.entries(er.counts||{}).sort((a,b)=>b[1]-a[1]);
-      const best=counts[0]?.[0], rec=best==='listen'||best==='dictation'?'听写':best==='spell'||best==='write'?'拼写':'辨义';
+      const x=rowRx60(w,m),best=weakRx60(x)||x?.rx?.prev||counts[0]?.[0]||'en2cn';
+      const rec=ERROR_NAMES[drillTypeRx60(best)];
       return `<article class="wq-word">
-        <div class="wq-word-head"><button class="wq-open" data-act="word-open" data-en="${escapeHtml(w.en)}">${escapeHtml(w.en)}</button>
+        <div class="wq-word-head"><button class="wq-open" data-act="word-open" data-via="${safe20(w.via||'')}" data-en="${escapeHtml(w.en)}">${escapeHtml(w.en)}</button>
         <button class="speak-btn" title="发音" data-act="word-speak" data-en="${escapeHtml(w.en)}">🔊</button>
         <span class="wq-status ${er.fixed?'fixed':''}">${kind==='mastered-list'?'已掌握':er.fixed?'已巩固':er.hard?'顽固生词':'待巩固'}</span></div>
         <div class="wq-cn">${escapeHtml(w.cn)}</div>
-        ${memoryBadge(w.en)}
+        ${senseBadgeRx60(w)}
         ${kind==='mastered-list'?'':`<div class="wq-errors">累计错 ${m.w} 次${counts.length?' · '+counts.map(([k,v])=>(ERROR_NAMES[k]||'其他')+' '+v).join(' / '):' · 旧版记录'}
           ${er.last?'<div>上次错答 <b>'+escapeHtml(er.last)+'</b></div>':''}
           ${er.spellings?.length?'<div>常见误拼 <b>'+escapeHtml(er.spellings[0].v)+'</b>（'+er.spellings[0].n+' 次）</div>':''}
         </div>`}
         <div class="wq-card-actions"><button class="btn small ghost book-btn ${isWordMarked(w.en)?'on':''}" data-act="word-book" data-book-en="${escapeHtml(w.en)}" data-wq-mark="true">${isWordMarked(w.en)?'✓ 已收藏':'＋ 生词本'}</button>
-        <button class="btn small" data-act="word-drill" data-en="${escapeHtml(w.en)}" data-focus="${best||'en2cn'}">练${rec}</button></div>
+        <button class="btn small" data-act="word-drill" data-via="${safe20(w.via||'')}" data-en="${escapeHtml(w.en)}" data-focus="${best||'en2cn'}">练${rec}</button></div>
       </article>`;
     }).join('');
     const act=kind==='mastered-list'?'复习本页':'重练本页';
@@ -11974,8 +12313,7 @@
       ${n>12?`<div class="wq-pages"><button class="btn small ghost" data-act="list-page" data-kind="${kind}" data-num="${page-1}" ${page?'':'disabled'}>上一页</button>${page+1} / ${Math.ceil(n/12)}<button class="btn small ghost" data-act="list-page" data-kind="${kind}" data-num="${page+1}" ${start+12>=n?'disabled':''}>下一页</button></div>`:''}`;
   }
   function practiceFocus(w,kind){
-    const focus=kind==='listen'||kind==='dictation'?'master':kind==='write'||kind==='spell'?'hard':'easy';
-    startPlay({mode:'retry',words:[w],difficulty:focus,title:'专项巩固'});
+    startPlay({mode:'retry',words:[w],difficulty:'auto',focus60:kind,title:'专项巩固'});
   }
 
   // 打卡日历：选择日期只会切换视图，打卡由实际答题触发。
@@ -12181,17 +12519,6 @@
       <div class="r14-scroll"><div class="r14-bars r14-span${days.length}" role="group" aria-label="按日查看${rptMetrics14[k]}">${points}</div></div>
       <div id="r14-day" class="r14-day" aria-live="polite">${rptDetail14(chosen)}</div>`;
   }
-  function rptSkills14(days){
-    const skills=[['阅读辨义',['en2cn','cn2en','context','story'],'#7358da'],['听力辨义',['listen'],'#169d95'],['拼写与听写',['write','spell','dictation'],'#d77b32']];
-    const rows=skills.map(([name,types,color])=>{
-      let a=0,c=0;
-      for(const day of days)for(const key of types){const t=day.types[key];if(t){a+=t.a;c+=t.c;}}
-      const width=a?100*c/a:0;
-      return `<div class="r14-stat"><span>${name}</span><small>${a?'答对 '+c+' / '+a:'暂无练习'}</small><b>${r14Rate(c,a)}</b></div>
-        <div class="r14-track"><i style="width:${width}%;background:${color}"></i></div>`;
-    }).join('');
-    return `<div class="r14-pad"><h2>各题型正确率</h2>${rows}<p class="r14-small">按这 ${days.length} 天的实际答题数统计，听写计入拼写。</p></div>`;
-  }
   function rptSummary14(){
     const days=rptSeries14();
     const sum=k=>days.reduce((v,d)=>v+d[k],0), checked=days.filter(d=>d.a||d.legacy).length;
@@ -12199,64 +12526,21 @@
     const answers=partial?'旧版题数未知':(legacy?'新版已答 ':'共答 ')+sum('a')+' 题';
     const amount=(k,unit)=>partial&&!sum(k)?'—':sum(k)+unit;
     const cards=[['新学单词',amount('n',' 词')],['到期复习',amount('r',' 词次')],['练习时长',partial&&!sum('sec')?'—':r14Time(sum('sec'))],['答题正确率',r14Rate(sum('c'),sum('a'))]];
-    return `<div class="r14-top"><div><h1>学习报告</h1><p>近 ${days.length} 天打卡 ${checked} 天 · ${answers}</p></div>
+    return `<div class="r14-top"><div><h2>学习趋势</h2><p>近 ${days.length} 天打卡 ${checked} 天 · ${answers}</p></div>
       <div class="r14-tabs">${[7,30].map(n=>`<button type="button" data-act="rpt-range" data-n="${n}" aria-pressed="${days.length===n}">近 ${n} 天</button>`).join('')}</div></div>
       <section class="r14-summary">${cards.map(([t,v])=>`<div><span>${t}</span><b>${v}</b></div>`).join('')}</section>
-      <div class="r14-usedays">${legacy?'打卡和词数包含可确认的旧版记录。答题数、正确率和练习时长从 V1.4 开始统计。':!sum('a')?'完成第一道题后即可打卡并查看答题趋势。':''}</div>
+      ${r60Compare(days)}<div class="r14-usedays">${legacy?'打卡和词数包含可确认的旧版记录。答题数、正确率和练习时长从 V1.4 开始统计。':!sum('a')?'完成第一道题后即可打卡并查看答题趋势。':''}</div>
       <div class="r14-pair">
         <section class="r14-card r14-pad"><h2>每日趋势</h2><div id="r14-graph">${rptChart14(days)}</div></section>
         <section class="r14-card">${rptSkills14(days)}</section>
       </div>`;
   }
-  function rptLevel14(d){
-    const counts=LEVEL_NAMES.map(()=>0);
-    Object.values(save.words).forEach(m=>{counts[m.level]++;});
-    const seg=counts.map((n,i)=>n?`<i title="${LEVEL_NAMES[i]} ${n}" style="width:${100*n/d.learned}%;background:${rptColors14[i]}"></i>`:'').join('');
-    return `<section class="r14-card r14-pad"><div class="r14-between"><h2>记忆等级</h2><span class="r14-small">已学 ${d.learned} 词</span></div>
-      <div class="r14-level">${seg}</div><div class="r14-key">${LEVEL_NAMES.map((name,i)=>`<div><i style="background:${rptColors14[i]}"></i>Lv.${i} ${name}<b>${counts[i]}</b></div>`).join('')}</div>
-      <div class="r14-between r14-due"><span>当前待复习 <b>${d.due}</b> 词</span><button class="btn small" data-act="${d.due?'daily-review':'mastered-list'}">${d.due?'开始复习':'已掌握词表'}</button></div></section>`;
-  }
-  function rptHard14(){
-    return Object.keys(save.words).filter(en=>save.words[en].w&&!save.words[en].err?.fixed)
-      .sort((a,b)=>save.words[b].w-save.words[a].w || (save.words[b].err?.at||0)-(save.words[a].err?.at||0))
-      .slice(0,10);
-  }
-  function rptMistakes14(){
-    const list=rptHard14();
-    return `<section class="r14-card r14-pad"><div class="r14-between"><h2>高频错词</h2><button class="r14-text" data-act="errors">查看错题本</button></div>
-      <p class="r14-small">按累计错答次数排列，最多显示 10 个尚未巩固的词。</p>
-      ${list.length?`<div class="r14-chips">${list.map(en=>`<button data-act="word-open" data-en="${escapeHtml(en)}">${escapeHtml(en)} <span>错 ${save.words[en].w} 次</span></button>`).join('')}</div>
-        <button data-act="rpt-review" class="btn small">重练这 ${list.length} 个词</button>`:'<p class="r14-blank">目前没有需要巩固的错词</p>'}</section>`;
-  }
-  function rptScopes14(){
-    
-    const units=TOPICS20.map(t=>({id:t.id,name:t.name,words:topicWords32(t,rpt14.scope)})).filter(u=>u.words.length);
-    return `<div class="r14-between"><h2>各主题学习进度</h2>
-      <div class="r14-tabs">${Object.keys(SCOPES).map(k=>`<button data-act="rpt-scope" data-s="${k}" aria-pressed="${k===rpt14.scope}">${SCOPES[k]}</button>`).join('')}</div></div>
-      <p class="r14-small">当前词库已学 ${learned20(studyPool(rpt14.scope))} / ${studyPool(rpt14.scope).length} 词。下方按主题列出对话重点词，跨主题共享进度。</p>
-      <div class="r14-areas">${units.map(u=>{
-        const seen=u.words.filter(w=>save.words[w.en]), mastered=seen.filter(w=>save.words[w.en].level===6).length;
-        return `<button data-act="v-topic" data-id="${escapeHtml(u.id)}"><strong>${escapeHtml(u.name)}</strong><span>${seen.length} / ${u.words.length} · 掌握 ${mastered}</span><span class="r14-track"><i style="width:${100*seen.length/u.words.length}%"></i></span></button>`;
-      }).join('')}</div>`;
-  }
-  function rptCurrent14(){
-    const d=dashboard(),pool=studyPool(), remaining=Math.ceil(Math.max(0,d.available-Math.max(0,d.goal-d.todayNew))/d.goal);
-    const projection=remaining?r14Date(remaining).replace(/-/g,' / '):'今天';
-    return `<div class="r14-split-title">累计学习情况</div>
-      <div class="r14-plan"><div><b>${d.scopeName} · 已学 ${pool.length-d.available} / ${pool.length}</b>
-        <p>${d.available?'剩余 '+d.available+' 词。每天在本词库新学 '+d.goal+' 词，预计 '+projection+' 完成第一轮。':'本词库的单词都已学习，继续按记忆等级复习吧。'}</p></div>
-        <button data-act="settings" class="btn small ghost">调整计划</button></div>
-      <div class="r14-pair r14-equal">${rptLevel14(d)}${rptMistakes14()}</div>
-      <section class="r14-card r14-pad" id="r14-scopes">${rptScopes14()}</section>
-      <details class="r14-method"><summary>统计口径</summary><p>答题日期按设备本地时间记录。新词按首次作答统计。复习只统计已到期的单词，每个单词每天最多计一次。正确率为答对题数除以总答题数，包含使用提示的题，超时或选择想不起来计为错答。</p>
-        <p>时长只记录前台对话与答题页面。切换到后台或连续 90 秒没有操作会暂停，回来或再次操作后继续。记忆等级、错词和场景进度展示当前累计数据，不随上方时间范围切换。</p></details>`;
-  }
   function rptView14(which){
     const isCal=which==='calendar';
     if(isCal)resetCalendar();
-    else {rpt14.date=todayStr();rpt14.scope=save.preferences.scope;}
+    else {rpt14.date=todayStr();rpt14.scope=save.preferences.scope;r60Reset()}
     $('page-records').innerHTML=`<button class="back-btn" data-act="v-mine">← 返回我的</button>${learningNav14(which)}
-      ${isCal?'<h1 class="r14-cal-title">打卡日历</h1><div id="wq-calendar">'+calendarHtml()+'</div>':'<div id="r14-overview">'+rptSummary14()+'</div>'+rptCurrent14()}`;
+      ${isCal?'<h1 class="r14-cal-title">打卡日历</h1><div id="wq-calendar">'+calendarHtml()+'</div>':r60Report()}`;
     go('records');
     if(!isCal)rptScroll14();
   }
@@ -12279,15 +12563,12 @@
         $('r14-graph').querySelectorAll('[data-act="rpt-point"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
         $('r14-day').innerHTML=rptDetail14(day);break;
       }
-      case 'rpt-scope':rpt14.scope=el.dataset.s;$('r14-scopes').innerHTML=rptScopes14();break;
-      case 'rpt-review':{
-        const words=rptHard14().map(en=>WORD_BY_EN[en]);if(words.length)startPlay({mode:'errors',words});break;
-      }
+      default:r60Act(act,el);
     }
   }
 
-
   function go(page) {
+    if(['home','library','topic','role','plan60'].includes(page))storyStart60.home='';
     if(page==='home'){ui30.fromRoleSearch='';ui30.returnTo=''}
     if(state.page==='library'&&page!=='library')trackFolders34();
     if(['home','mine','records','review','role','library','settings','book','shelf','mistakes'].includes(page)){nav33.last='';nav33.from=''}
@@ -12650,7 +12931,7 @@
     $('tools20').hidden=hidden;
     $('app').classList.toggle('v-reading',hidden);
     const inRecords=(p==='phrase'||p==='shelf')&&document.querySelector('#page-'+p+' [data-act="v-mine"]');
-    const active=inRecords||['mine','records','backup','settings','gallery'].includes(p)?'mine':['review','mistakes','book'].includes(p)?'review':p==='home'?'home':'library';
+    const active=inRecords||['mine','records','backup','settings','gallery'].includes(p)?'mine':['review','mistakes','book'].includes(p)?'review':p==='home'||p==='plan60'?'home':'library';
     for(const btn of document.querySelectorAll('#nav20 button')){
       if(btn.dataset.id===active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
     }
@@ -12700,6 +12981,7 @@
     const options=[...recent34,['words',save.sessions[0]?.sessionKey],['role',j.current]];
     for(const [kind,key] of options){const card=continue34(kind,key);if(card)return card}
     const current=save.preferences.scope;
+    const story=cover60(current);if(story)return story;
     const all=Object.keys(SCENE_BY_ID).filter(k=>match20(k,current));
     if(!all.length&&current!=='mine'){
       const eligible=c=>!c.p?.role&&courseIn32(c,current);
@@ -12725,7 +13007,7 @@
         const date=new Date(k+'T12:00:00'),done=cal14Checked(save.history[k]);
         return `<button ${tag20('v-day',k)} aria-label="${k} ${done?'已打卡':'未打卡'}" class="${done?'done ':''}${i===6?'today':''}"><small>${i===6?'今天':'日一二三四五六'[date.getDay()]}</small><span>${done?ico20('check',17):date.getDate()}</span></button>`;
       }).join('')}</div>
-      <div class="v-foot"><span>连续学习 <b>${activeStreak()}</b> 天</span><span>近 7 天答题 <b>${days.reduce((n,k)=>n+(save.history[k]?.a||0),0)}</b> 次</span></div></article>`;
+      <div class="v-foot"><span>连续学习 <b>${activeStreak()}</b> 天</span><span>近 7 天答题 <b>${days.reduce((n,k)=>n+(save.history[k]?.a||0),0)}</b> 次</span></div>${reportLink60()}</article>`;
   }
   function renderHome(){
     lastClockKey=todayStr()+'|'+Object.values(save.words).filter(m=>m.due<=Date.now()).length;
@@ -12733,7 +13015,7 @@
     const has=save.sessions.some(s=>s.mode==='daily'&&s.scope===save.preferences.scope);
     $('page-home').innerHTML=`${recommended20()}
       <div class="v-twin">
-        <article class="v-box v-goal">${head20('今日任务',link20('settings','调整计划'))}
+        <article class="v-box v-goal">${head20('今日任务',link20('p60-edit','调整计划'))}
           <div class="v-stats">
             <div class="v-ring" style="--arc:${p*3.6}deg"><span>${p}%</span></div>
             <div><b>${d.todayNew}<em> / ${d.goal}</em></b><small>${p===100?'新词已达标':'已学新词'}</small></div>
@@ -12742,6 +13024,7 @@
           </div>
           <div class="v-btns"><button class="v-main" data-act="daily-new" ${d.available||has?'':'disabled'}>${ico20('book',18)}${has?'继续新词':!d.available?'新词已学完':p===100?'加练新词':'学习新词'}</button>
           <button class="v-soft" data-act="${due?'daily-review':'v-review'}">${ico20('review',18)}${due?'开始复习':'复习中心'}</button></div>
+          ${routeLink60(d)}
         </article>${week20()}
       </div>
     `;
@@ -12750,7 +13033,7 @@
     const d=dashboard(),pending=wordList('pending').length, due=d.due||save.sessions.some(s=>s.mode==='due');
     show20('review',`<div class="v-title"><h1>复习</h1>${link20('reports','学习报告')}</div>
     ${hero20('campus','所有词库 · 今天已复习 '+d.reviewed+' 词',d.due?d.due+' 个单词待复习':due?'有一轮复习待完成':d.reviewed?'已完成到期复习':'暂无到期单词',
-    due?'优先练习最早到期的单词，每轮最多 12 词。':pending?'还有 '+pending+' 个错词可以巩固。':'可以重温生词本，或参加一次随机挑战。',due?coverAction20('daily-review','','开始复习'):pending?coverAction20('pending','','巩固错词'):coverAction20('random-start',studyPool().length?save.preferences.scope:'all','随机挑战'),true)}
+    due?'先练薄弱或逾期较久的词义，每轮最多 12 词。':pending?'还有 '+pending+' 个错词可以巩固。':'可以重温生词本，或参加一次随机挑战。',due?coverAction20('daily-review','','开始复习'):pending?coverAction20('pending','','巩固错词'):coverAction20('random-start',studyPool().length?save.preferences.scope:'all','随机挑战'),true)}
     ${head20('我的词表')}<div class="v-links">
       ${info20('nav-book','','book','生词本',save.books.length+' 本 · 已收藏 '+totalBookWords()+' 条')}
       ${info20('errors','','error','错题本',d.wrong+' 词 · '+pending+' 词待巩固',1)}
@@ -12760,7 +13043,7 @@
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V5.3</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V6.0</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -12827,7 +13110,7 @@
     const unique40=distinct.filter(a=>{const k=a.ex+'\\n'+a.cn;if(displayed.has(k))return false;displayed.add(k);return true});
     const buttons=unique40.filter(a=>a.ex&&(!toneMap53.has(shown.id)||a!==shown)).map((a,i)=>`<div class="b32-example"><div>${safe20(sourceLabel32(a))}</div>
       <strong>${safe20(a.cn)}</strong><button lang="en" class="v-link" ${tag20('b32-say',a.id)}>${safe20(a.ex)} ${ico20('volume',16)}</button>
-      <p>${safe20(a.zh)}</p>${a.c&&['library','review','mistakes','book','records'].includes(state.page)?link20('b32-go','进入对话',a.c.id):''}</div>`);
+      <p>${safe20(a.zh)}</p>${a.c&&['library','review','mistakes','book','records','plan60','home'].includes(state.page)?link20('b32-go','进入对话',a.c.id):''}</div>`);
     return `<div class="b32-tags">${scopeNames32(w).map(t=>`<span>${t}</span>`).join('')}</div>
       ${state.page==='library'&&xp20.tab==='fast'?`<button type="button" class="b32-practice" ${tag20('b32-one',shown.id)}>练习这个词</button>`:''}
       ${buttons.length?`<div class="mw-block"><div class="mw-label">场景用法 · ${buttons.length} 处</div>${buttons.slice(0,2).join('')}
@@ -13065,7 +13348,7 @@
       case 'b32-train':
         if(list32.ws.length)startPlay({mode:'retry',scope:xp20.scope,words:list32.ws.slice(),title:'词表练习'});
         break;
-      case 'b32-fast':if(Object.hasOwn(SCOPES,x)&&xp20.scope!==x){resetList32();xp20.scope=x}library20('fast');break;
+      case 'b32-fast':if(Object.prototype.hasOwnProperty.call(SCOPES,x)&&xp20.scope!==x){resetList32();xp20.scope=x}library20('fast');break;
       case 'b32-browse':$('b32-panel')?.scrollIntoView({block:'start'});break;
     }
   }
@@ -13073,7 +13356,7 @@
   // The visible collection is independent of the saved daily plan.
   const nav33={topic:'',scope:'',label:'',query:'',from:'',last:'',mode:'themes',scroll:0,focusKey:''};
   const groups33=window.WQGroups53;delete window.WQGroups53;
-  for(const groups of Object.values(groups33))for(const row of groups)row[1]=row[1].filter(id=>!Object.hasOwn(moved40,id));
+  for(const groups of Object.values(groups33))for(const row of groups)row[1]=row[1].filter(id=>!Object.prototype.hasOwnProperty.call(moved40,id));
   for(const t of TOPICS20)if(t.art40){
     const groups=new Map();
     for(const p of t.shorts){
@@ -13093,7 +13376,7 @@
   titleOf33.set('ielts-campus-study-01','小萌报到与选课');
   const down33=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
   const lastScope33=KEY_SAVE+'-browsing';
-  try{const k=sessionStorage.getItem(lastScope33);if(Object.hasOwn(SCOPES,k))xp20.scope=k}catch{}
+  try{const k=sessionStorage.getItem(lastScope33);if(Object.prototype.hasOwnProperty.call(SCOPES,k))xp20.scope=k}catch{}
   function remember33(){try{sessionStorage.setItem(lastScope33,xp20.scope)}catch{}}
   function bankNote50(k){
     const ws=studyPool(k),n=learned20(ws),done=ws.filter(w=>save.words[w.en]?.level===6).length;
@@ -13157,7 +13440,7 @@
     e.preventDefault();
     const data=new FormData(e.target);
     const k=data.get('scope'),plan=data.has('daily'),goal=Number(data.get('goal'));
-    if(!Object.hasOwn(SCOPES,k)||plan&&(!Number.isInteger(goal)||goal<1||goal>100))return;
+    if(!Object.prototype.hasOwnProperty.call(SCOPES,k)||plan&&(!Number.isInteger(goal)||goal<1||goal>100))return;
     const changed=k!==xp20.scope,y=window.scrollY||0;
     if(changed){
       resetList32();Object.assign(xp20,{scope:k,group:-1,rg:'全部',roleScroll:0,scroll:0});
@@ -13382,7 +13665,7 @@
     startPlay({mode:'retry',words:shuffle(list),title:'综合练习',scope});
   }
   function selected211(id){
-    return Object.hasOwn(scopes20,id)?id:state.page==='library'&&xp20.tab==='fast'?xp20.scope:save.preferences.scope;
+    return Object.prototype.hasOwnProperty.call(scopes20,id)?id:state.page==='library'&&xp20.tab==='fast'?xp20.scope:save.preferences.scope;
   }
 
 
@@ -13665,7 +13948,7 @@
     return c.extra40||c.links40?[...c.vocab,...(c.extra40||[]),...(c.links40||[])].sort((a,b)=>a.i-b.i):c.vocab;
   }
   function originalScene40(id){
-    if(Object.hasOwn(SCENE_BY_ID,id))return SCENE_BY_ID[id];
+    if(Object.prototype.hasOwnProperty.call(SCENE_BY_ID,id))return SCENE_BY_ID[id];
     const c=courses30.get(id);
     if(!c?.p)return null;
     if(c.storyScene)return c.storyScene;
@@ -13707,7 +13990,7 @@
     }
     startStory(id);
   }
-  function leaveStory35(id){
+  function leaveStory35(id){ if(storyExit60(id))return;
     const c=courses30.get(id);
     if(!c){renderHome();go('home');return}
     if(ui30.returnTo==='shelf')return shelf30(ui30.shelf,ui30.pg);
@@ -13748,7 +14031,7 @@
   function storyActions35(action,id){
     const c=courses30.get(id),r=c?.p?.role;
     const next=r?chapters211(r).find(p=>!save.field.done.includes(p.id)):null;
-    const from=ui30.returnTo==='shelf'?'对话记录':ui30.returnTo==='terms'?'情境词汇':
+    const from=storyHome60(id)?'返回首页':ui30.returnTo==='shelf'?'对话记录':ui30.returnTo==='terms'?'情境词汇':
       r||quiz.ticket?'返回故事':nav33.last===id&&nav33.from==='library'?'返回搜索结果':'返回主题';
     return (next?action('v-chapter21','继续第 '+(stepMap20.get(next.id).i+1)+' 幕',next.id,true):'')+
       action('d-leave',from,id,!next)+action('d-words','学词汇',id)+action('story-start','再演一遍',id);
@@ -13859,7 +14142,7 @@
     if(ok){addUnique20(j.ready,key);persist()}
     const ready=j.ready.includes(key);
     const u=SCENE_BY_ID[s.unit],p=packs21.get(key);
-    show20('step',`${p?roleBack31(p):back20('v-role',r.name,r.id)}
+    show20('step',`${storyHome60(key)?back20('nav-home','首页'):p?roleBack31(p):back20('v-role',r.name,r.id)}
       <section class="v-box v-dialog">
         <div class="v-between"><strong>${r.icon} ${r.name}</strong><small>第 ${i+1} / ${r.steps.length} 幕</small></div>
         ${meter20(pct20(i+1,r.steps.length))}
@@ -13965,13 +14248,13 @@
       case 'v-roles':a.rg='全部';a.roleSearch='';library20('roles');break;
       case 'v-tab':library20(id);break;
       case 'v-scope':
-        if(!Object.hasOwn(scopes20,id)||a.scope===id)break;
+        if(!Object.prototype.hasOwnProperty.call(scopes20,id)||a.scope===id)break;
         resetList32();
         a.scope=id;a.group=-1;a.rg='全部';a.scroll=0;a.roleScroll=0;
         library20(a.tab);break;
       case 'v-group':a.group=Number(id);library20('themes');break;
       case 'v-plan':
-        if(!Object.hasOwn(scopes20,id))break;
+        if(!Object.prototype.hasOwnProperty.call(scopes20,id))break;
         save.preferences.scope=id;a.scope=id;
         persist();library20();toast('每日词库已切换为'+scopes20[id]);break;
       case 'v-mix':mix20(selected211(id));break;
@@ -14655,7 +14938,7 @@
   /* 每题固定档位。答完才更新记忆等级，刷新或续学时沿用原题难度。 */
   const RQ_LEVELS = { easy: '简单', normal: '普通', hard: '困难', master: '大师' };
   function rqLevel(w) {
-    if (Object.hasOwn(RQ_LEVELS, quiz.difficulty)) return quiz.difficulty;
+    if (Object.prototype.hasOwnProperty.call(RQ_LEVELS, quiz.difficulty)) return quiz.difficulty;
     const m=save.words[w.en],a=useFor50(w);
     const level=m?.senses&&a?(m.senses[senseId50(a)]?.level||0):m?.level||0;
     return level < 1 ? 'easy' : level < 4 ? 'normal' : level === 4 ? 'hard' : 'master';
@@ -14702,14 +14985,15 @@
   function rqPrepare(q, surface) {
     if(q.word.via)q.via=q.word.via;
     q.difficulty = rqLevel(q.word);
+    if(quiz.difficulty==='auto'&&audio.muted&&q.difficulty==='master')q.difficulty='hard';
     q.kind = q.difficulty === 'hard' ? 'write' : q.difficulty === 'master' ? 'dictation' : 'choice';
     q.surface = surface || q.word.en;
     q.draft = '';
     q.hinted = false;
     return q;
   }
-  function buildQuestions(words, pool) {
-    const ws = shuffle(words.slice());
+  function buildQuestions(words, pool, focus60) {
+    const ws = quiz.mode==='daily'||quiz.mode==='due'||quiz.title==='熟词新义'?words.slice():shuffle(words.slice());
     const types = buildTypes(ws.length);
     return ws.map((w, i) => {
       const difficulty = rqLevel(w);
@@ -14721,12 +15005,18 @@
         const memory = save.words[w.en]?.level || 0;
         t = memory === 1 ? 'cn2en' : memory === 2 ? 'context' : i % 2 === 0 ? 'spell' : 'listen';
       }
+      t=nextRx60(w,t,focus60);
       if (t === 'spell' && (w.en.length > 10||/[^a-z]/i.test(w.en))) t = 'context';
       if (t === 'listen' && audio.muted) t = 'context';
       if(t==='context'&&!hasContext32(w))t='cn2en';
       if(!w.ex&&lookup32(w.en)?.meanings.size>1&&['en2cn','listen'].includes(t))t='cn2en';
       const q = makeQuestion(w, t, pool);
-      return rqPrepare(q, w.ex.match(rqExample(w))?.[0]);
+      rqPrepare(q, w.ex.match(rqExample(w))?.[0]);
+      if(focus60||quiz.difficulty==='auto'){
+        q.kind=t==='write'||t==='dictation'?t:'choice';
+        q.difficulty=t==='write'?'hard':t==='dictation'?'master':difficulty==='easy'&&['en2cn','cn2en'].includes(t)?'easy':'normal';
+      }
+      return q;
     });
   }
 
@@ -14856,7 +15146,7 @@
     quiz.sceneId = opts.sceneId || null;
     quiz.title = title; quiz.color = color;
     if(opts.mode!=='scene')words=words.map(w=>chooseUse32(w,['due','errors','stubborn'].includes(opts.mode)||opts.title==='专项巩固'?'all':quiz.scope,!['daily','random'].includes(opts.mode)&&opts.title!=='综合练习'));
-    quiz.questions = buildQuestions(words, pool);
+    quiz.questions = buildQuestions(words, pool, opts.focus60);
     quiz.idx = 0; quiz.score = 0; quiz.combo = 0; quiz.maxCombo = 0;
     quiz.correct = 0; quiz.wrong = 0; quiz.wrongWords = []; quiz.mastered = [];
     quiz.startTime = Date.now(); quiz.elapsed = 0; quiz.fb = null; quiz.stars = 0; quiz.acc = 0;
@@ -14881,7 +15171,7 @@
       const dx = x.due <= now, dy = y.due <= now;
       return Number(dy) - Number(dx) || (dx && dy ? x.due - y.due : 0) || (x.lastAt || 0) - (y.lastAt || 0);
     }).slice(0, 12);
-    const words = shuffle(items.map(b => WORD_BY_EN[b.en]).filter(Boolean));
+    const words = shuffle(items.map(b => save.words[b.en]?senseRecall50(WORD_BY_EN[b.en],save.words[b.en]):WORD_BY_EN[b.en]).filter(Boolean));
     if (!words.length) { toast('这本生词本是空的～'); return; }
     startPlay({ mode: 'review', words });
   }
@@ -14917,16 +15207,18 @@
   }
   function startTimer(seconds) {
     stopTimer();
+    beginRx60();
     quiz.timer = seconds; quiz.timerMax = seconds; quiz.timerPaused = false;
     if (!isUntimed() && !document.hidden) quiz.timerInt = setInterval(tickTimer, 100);
     updateTimerUI();
   }
   function resumeTimer() {
-    stopTimer();
+    stopTimer();beginRx60();
     if (!isUntimed() && !document.hidden) quiz.timerInt = setInterval(tickTimer, 100);
     updateTimerUI();
   }
   function stopTimer() {
+    pauseRx60();
     if (quiz.timerInt) { clearInterval(quiz.timerInt); quiz.timerInt = null; }
   }
   function updateTimerUI() {
@@ -15095,7 +15387,7 @@
         ${fb.pickText ? `<div class="fb-pick">你的答案：${escapeHtml(fb.pickText)}</div>` : ''}
         <div class="fb-word"><b>${w.en}</b><span class="ph">${w.ph}</span><button type="button" class="speak-btn" data-act="listen-replay" title="发音">🔊</button></div>
         <div class="fb-cn">${w.cn}</div>
-        ${memoryBadge(w.en)}
+        ${senseBadgeRx60(w)}
         <div class="fb-note">${escapeHtml(q.memoryNote||'')}</div>
         ${fb.note ? `<div class="fb-note">${fb.note}</div>` : ''}
       </div>
@@ -15342,6 +15634,7 @@
     const action = (act, label, id = '', primary = false, tip = '') =>
       `<button type="button" class="btn${primary ? '' : ' ghost'}" data-act="${act}" data-id="${escapeHtml(id)}"${tip ? ' title="' + escapeHtml(tip) + '"' : ''}>${escapeHtml(label)}</button>`;
     const home = action('nav-home', '返回首页');
+    if(quiz.title==='熟词新义')return action('p60-plan','查看今日安排','',true)+home;
     if(quiz.title==='词表练习')return action('b32-fast','返回词表',quiz.scope,true)+home;
     if(quiz.mode==='story')return storyActions35(action,quiz.sceneId);
     const unit = SCENE_BY_ID[quiz.sceneId];
@@ -15440,7 +15733,7 @@
     if(continueIfSaved('story',sceneId,ticket))return;
     initRound('story',sceneId);
     quiz.ticket=ticket;
-    const scope40=xp20.scope==='core'&&courseIn32(course,'core')?'core':course.bank40;
+    const scope40=storyHome60(sceneId)?storyStart60.scope:xp20.scope==='core'&&courseIn32(course,'core')?'core':course.bank40;
     const scene = storyScene35(sceneId,scope40);
     if (!scene || !scene.story) { toast('这个场景还没有情景对话哦～'); return; }
     const story = scene.story;
@@ -15503,7 +15796,7 @@
     const fullBlank40=mode==='ask'&&parts.filter(p=>p.t==='txt').every(p=>!/[a-z]/i.test(p.text));
     const hideTranslation = mode === 'ask' && dlg.q.difficulty !== 'easy' && !dlg.q.hinted && !fullBlank40;
     const cnHtml = hideTranslation||save.lab.translation==='off'&&!fullBlank40 ? '' :save.lab.translation==='tap'?
-      `<details class="b-cn" data-act="d-hint"><summary>查看译文</summary>${line.cn}</details>`:`<div class="b-cn">${line.cn}</div>`;
+      `<details class="b-cn" data-act="d-hint" ${mode==='ask'&&!fullBlank40?'data-answer60="1"':''}><summary>${mode==='ask'&&!fullBlank40&&!dlg.q.hinted?'查看译文（计为提示）':'查看译文'}</summary>${line.cn}</details>`:`<div class="b-cn">${line.cn}</div>`;
     const enHtml = voiceOnly ? '🎧 听写这一句的关键词' : parts.map(p => {
       if (p.t === 'txt') {
         if (mode === 'ask') return escapeHtml(p.text).replace(rqExample(dlg.q.word), '<span class="dlg-blank">…</span>');
@@ -15719,8 +16012,15 @@
     ensureAudio();
     if (SILENT_ACTS.indexOf(act) < 0) sfxClick();
 
+    if(act.startsWith('p60-')){if(!el.disabled)action60(act,el);return}
     if(act.startsWith('s33-')){if(!el.disabled)action33(act,el);return}
     if(act.startsWith('b32-')){if(!el.disabled)actions32(act,el);return}
+    if(act==='d-hint'&&el.dataset.answer60&&state.page==='story'&&dlg.phase==='ask'&&!dlg.q.hinted){
+      e.preventDefault();
+      rqGiveHint();
+      $('page-story').querySelector('details[data-answer60]')?.setAttribute('open','');
+      return;
+    }
     if(act.startsWith('d-')){if(!el.disabled)action30(act,el);return}
     if(act.startsWith('v-')){if(el.disabled)return;suspendRound();if(act.endsWith('21'))action21(act,el);else action20(act,el);return;}
     if(act.startsWith('cal-')){calendarAction(act,el);return;}
@@ -15752,7 +16052,7 @@
         startPlay({mode:k==='stubborn'?'stubborn':k==='mastered-list'?'retry':'errors',words,title:k==='mastered-list'?'掌握抽查':null});
         break;
       }
-      case 'word-drill':practiceFocus(WORD_BY_EN[el.dataset.en],el.dataset.focus);break;
+      case 'word-drill':practiceFocus(contextual32(WORD_BY_EN[el.dataset.en],el.dataset.via),el.dataset.focus);break;
       case 'toggle-sound':
         toggleSound(); break;
       case 'scene-open':
@@ -15793,7 +16093,7 @@
         // 对话里点高亮词：读单词 + 弹释义卡；关掉卡片后接着把当前这句读完
         openWordModal(el.dataset.en, currentStoryLineText(),el.dataset.via); break;
       case 'word-open':
-        openWordModal(el.dataset.en); break;
+        openWordModal(el.dataset.en,null,el.dataset.via); break;
       case 'word-speak': {
         const w = WORD_BY_EN[el.dataset.en];
         if (w) speakUser(w.en);
@@ -16098,7 +16398,7 @@
     const pages=[
       ['home','首页','travel','开始今天的学习',[
         ['book','继续学习','开始新课，或继续上次的内容。'],
-        ['target','今日任务','学新词、复习单词，或调整计划。'],
+        ['target','今日任务','打开「今日安排」查看推荐的词义和剧情。'],
         ['calendar','最近七天','点日期查看记录，或打开打卡日历。']
       ]],
       ['library','词库','city','挑选学习内容',[
@@ -16108,14 +16408,14 @@
         ['lightning','快速背词','浏览词条，选择一个意思单独练习。']
       ]],
       ['review','复习','campus','巩固学过的词',[
-        ['review','到期复习','各词库一起复习，先练最早到期的词。'],
+        ['review','到期复习','各词库一起复习，优先巩固薄弱词义。'],
         ['book','我的词表','查看生词本、错题本、顽固生词和已掌握的词。'],
-        ['report','学习报告','查看学习趋势和各主题的掌握情况。']
+        ['report','学习报告','查看能力画像、薄弱词义和学习趋势。']
       ]],
       ['mine','我的','mind','管理学习记录',[
         ['calendar','学习记录','查看报告、打卡日历和体验纪念章。'],
         ['chat','对话记录与收藏','重温对话、情境词汇和收藏的表达。'],
-        ['settings','学习设置','选择每日词库，设置新词目标。'],
+        ['settings','学习设置','选择每日词库、新词目标和感兴趣的场景。'],
         ['backup','数据备份','导出学习记录，或从备份恢复。']
       ]]
     ];
@@ -16212,6 +16512,937 @@
       if($('switch33').open)$('switch33').close();closeModal();hash20(location.hash.slice(1));
     }
   });
+
+  // V6.0 每题只累计前台作答时间。会话只保存累计时长，离开页面的时间不计入。
+  let activeRx60=null, startRx60=0;
+  function elapsedRx60(q){
+    return Math.min(120001,(q.ms60||0)+(activeRx60===q?Math.max(0,Date.now()-startRx60):0));
+  }
+  function beginRx60(){
+    if(!document.hidden&&isAsking()){activeRx60=rqCurrent();startRx60=Date.now()}
+  }
+  function pauseRx60(){
+    if(activeRx60)activeRx60.ms60=elapsedRx60(activeRx60);
+    activeRx60=null;
+  }
+  function rowRx60(w,m=save.words[w.en]){
+    const a=m?.senses&&useFor50(w);
+    return a?m.senses[senseId50(a)]:null;
+  }
+  function weakRx60(x){
+    let best='',severity=0;
+    for(const [type,c] of Object.entries(x?.rx?.by||{})){
+      if(!c.d)continue;
+      const score=c.d+(type===x.rx.prev?0.2:0);
+      if(score>severity){best=type;severity=score}
+    }
+    return best;
+  }
+  // 对已到期义项，先安排需要巩固、上次答得吃力或逾期较久的。
+  function priorityRx60(x,now){
+    if(x.due>now)return -(x.due-now)/MINUTE;
+    const rx=x.rx;
+    return (now-x.due)/DAY + (x.miss?2:0) + Math.min(3,rx?.misses||0)*0.5+
+      (rx?.by?.[rx.prev]?.d||0)*0.25 + (6-x.level)/30;
+  }
+  function dueRowsRx60(w,m,pending,now){
+    const list=Object.values(m.senses||{}).filter(x=>sources32.get(x.via)?.node.w.en===w.en&&(!pending||x.miss));
+    let first,score=-Infinity;
+    for(const x of list){
+      const v=priorityRx60(x,now);
+      if(v>score){score=v;first=x}
+    }
+    return first;
+  }
+  function dueListRx60(items,now){
+    return items.map(([en,m])=>{
+      const w=WORD_BY_EN[en],x=dueRowsRx60(w,m,false,now);
+      return {w:contextual32(w,x?.via||m.via),score:priorityRx60(x||m,now),due:m.due};
+    }).sort((a,b)=>b.score-a.score||a.due-b.due).map(v=>v.w);
+  }
+  function noteSense50(q,m,ok,now){
+    const a=useFor50(q.word);
+    if(!a)return;
+    if(!m.senses)m.senses={};
+    const x=m.senses[senseId50(a)]=m.senses[senseId50(a)]??{r:0,w:0,level:0,miss:0,clean:0,due:0};
+    const oldAt=x.at, oldDue=x.due, due=now>=oldDue;
+    const rx=x.rx=x.rx??{by:{},misses:0,contexts:[],reviews:0,retained:0,gap:0,bins:[0,0,0,0,0,0]};
+    const kind=q.type==='story'&&q.kind&&q.kind!=='choice'?q.kind:q.type;
+    const b=rx.by[kind]=rx.by[kind]??{a:0,c:0,h:0,s:0,ms:0,n:0,d:0};
+    const ms=elapsedRx60(q),timed=ms>=200&&ms<=120000;
+    const threshold=({story:15000,write:19000,dictation:20000,context:14000,listen:11000,spell:16000}[kind]||9000)+Math.max(0,q.word.en.length-7)*360;
+    const slow=timed&&ms>threshold, quick=timed&&ms<threshold*.45;
+    if(x.r+x.w===0)rx.first=todayStr();
+    rx.prev=kind;
+    if(due&&oldDue){
+      rx.reviews++;
+      if(ok&&!q.hinted)rx.retained++;
+      if(oldAt&&now>=oldAt){
+        const days=(now-oldAt)/DAY,idx=days<1?0:days<7?2:4;
+        rx.bins[idx]++;
+        if(ok&&!q.hinted)rx.bins[idx+1]++;
+      }
+    }
+    const scene=q.type==='story'&&q===dlg.q?dlg.sceneId:null;
+    if(scene&&courses30.has(scene)){
+      rx.contexts=[scene,...rx.contexts.filter(id=>id!==scene)].slice(0,8);
+      if(ok&&!q.hinted&&rx.firstPass&&scene!==rx.firstPass)rx.transfer=true;
+      if(ok&&!q.hinted&&!rx.firstPass)rx.firstPass=scene;
+    }
+    b.a++; if(ok)b.c++; if(q.hinted)b.h++; if(slow)b.s++;
+    if(timed){b.n++;b.ms+=ms}
+    // 小额题型计分随独立答对逐次清除，防止很久以前的一次错误永久改变练习。
+    b.d=clamp(b.d+(!ok?2:q.hinted?1:slow&&due?1:-1),0,4);
+    if(kind==='context'&&rx.by.story&&ok&&!q.hinted)rx.by.story.d=Math.max(0,rx.by.story.d-1);
+    rx.misses=ok?0:rx.misses+1;
+    x.via=a.id;x.at=now;
+    const prior=x.level;
+    if(!ok){
+      x.w++;x.miss=1;x.clean=0;x.level=Math.max(0,x.level-1);
+      const wait=Math.max(3,10-3*(rx.misses-1))*MINUTE;
+      x.due=due?now+wait:Math.min(oldDue,now+wait);
+    }else{
+      x.r++;
+      if(q.hinted){
+        // 提示后安排短间隔。提前作答不推迟原有复习。
+        const wait=(b.h>=2?6:10)*MINUTE;
+        x.due=due?now+wait:Math.min(oldDue,now+wait);
+      }else if(due){
+        x.level=Math.min(6,x.level+1);
+        const accuracy=x.r/(x.r+x.w);
+        const hintRate=b.h/b.a;
+        const previous=rx.gap||INTERVALS[prior];
+        const late=oldDue?Math.min(1,Math.max(0,now-oldDue)/Math.max(previous,MINUTE)):0;
+        const factor=clamp(1-(1-accuracy)*.52-(x.miss ? .18:0)-Math.min(.24,hintRate*.36)
+          +(slow?-.28:quick ? .10:0)+(rx.transfer ? .12:0)+late*.09,.36,1.35);
+        const wait=Math.max(3*MINUTE,Math.round(INTERVALS[x.level]*factor/MINUTE)*MINUTE);
+        x.due=now+wait;
+        if(x.miss&&++x.clean>=2){x.miss=0;x.clean=0}
+      }
+    }
+    if(due||x.due!==oldDue)rx.gap=x.due-now;
+    const rows=Object.values(m.senses),missed=rows.filter(y=>y.miss).sort((a,b)=>a.due-b.due);
+    m.due=Math.min(...rows.map(y=>y.due));
+    if(missed.length&&m.err){
+      m.err.fixed=false;m.err.clean=missed[0].clean;m.via=missed[0].via;
+      if(missed.some(y=>y.rx?.misses>=2))m.err.hard=true;
+    }else if(m.err&&rows.some(y=>y.w)){m.err.fixed=true;m.err.hard=false}
+    if(!ok)return '已记入错题本 · '+(rx.misses>=2?'连续答错，提前复习':ERROR_NAMES[kind]+'待巩固');
+    if(q.hinted)return '已用提示 · 保留等级，稍后再练';
+    if(!due)return '提前练习，复习时间不变';
+    return slow?'这次思考较久，已缩短复习间隔':x.level>prior?'本义项升至 Lv.'+x.level:'已完成本义项复习';
+  }
+  function drillTypeRx60(type){
+    if(type==='story')return 'context';
+    if(audio.muted&&(type==='dictation'||type==='listen'))return type==='dictation'?'write':'context';
+    return type;
+  }
+  function nextRx60(w,current,focus){
+    if(focus)return drillTypeRx60(focus);
+    if(quiz.difficulty!=='auto')return current;
+    const x=rowRx60(w),m=save.words[w.en];
+    // V5 仅记录上个错答的题型。只在同一个义项上沿用，直至积累自己的诊断。
+    if(!x?.rx&&m?.err&&!m.err.fixed&&m.err.lastType&&(!m.senses||x?.miss&&x.via===m.via))
+      return drillTypeRx60(m.err.lastType);
+    if(!x)return drillTypeRx60(current);
+    const weak=weakRx60(x);
+    if(weak)return drillTypeRx60(weak);
+    const t=x.level===1?'cn2en':x.level===2?'context':current;
+    return drillTypeRx60(t);
+  }
+  function senseBadgeRx60(w){
+    const x=rowRx60(w);
+    if(!x&&save.words[w.en]?.senses)return '<div class="wq-memory"><b>本义项 · 未练</b><span>单词等级 Lv.'+save.words[w.en].level+'</span></div>';
+    if(!x)return memoryBadge(w.en);
+    return '<div class="wq-memory"><b>本义项 · Lv.'+x.level+' '+LEVEL_NAMES[x.level]+'</b><span>'+(x.due<=Date.now()?'已到期，待复习':'下次复习 · '+dueLabel(x.due))+'</span></div>';
+  }
+
+  // V6.0. Compute on entry only. Shared headwords feed coverage, individual
+  // senses feed diagnostics, and dated answer history feeds the trend charts.
+  function r60Reset(){
+    Object.assign(rpt14,{section:'profile',map:'banks',kind:'themes',limit:6,rows:null});
+  }
+  function r60Num(n){return n.toLocaleString('zh-CN')}
+  function r60Rate(a,b){
+    if(!b)return '—';
+    if(!a)return '0%';
+    if(a===b)return '100%';
+    const p=100*a/b;
+    return p<.1?'&lt;0.1%':p>99.9?'&gt;99.9%':Math.round(p*10)/10+'%';
+  }
+  function r60Stats(){
+    const levels=LEVEL_NAMES.map(()=>0),weak=[],bins=[0,0,0,0,0,0];
+    let meanings=0,multiple=0,retained=0,reviews=0,next=Infinity,hints=0,trials=0,multiContext=0;
+    for(const [en,m] of Object.entries(save.words)){
+      levels[m.level]++;
+      if(m.due<next)next=m.due;
+      const xs=Object.entries(m.senses||{});
+      if(xs.length>1)multiple++;
+      meanings+=xs.length;
+      if(!xs.length&&m.w&&!m.err?.fixed){
+        const a=sources32.get(m.via);
+        weak.push({en,via:a?.node.w.en===en?a.id:null,score:10+Math.min(40,m.w),at:m.err?.at||0,
+          label:'旧版错词',note:`答错 ${m.w} 次`});
+      }
+      for(const [sid,x] of xs){
+        const rx=x.rx;
+        retained+=rx?.retained||0;reviews+=rx?.reviews||0;
+        if(rx?.contexts?.length>1)multiContext++;
+        for(let j=0;j<bins.length;j++)bins[j]+=rx?.bins?.[j]||0;
+        let low='',strength=0;
+        for(const [k,v] of Object.entries(rx?.by||{})){
+          hints+=v.h||0;trials+=v.a||0;
+          if(v.d>strength&&Object.prototype.hasOwnProperty.call(ERROR_NAMES,k)){strength=v.d;low=k}
+        }
+        const a=sources32.get(x.via);
+        if(!a||a.node.w.en!==en||senseId50(a)!==sid)continue;
+        if(x.miss||strength>=2){
+          const kind=low||(x.miss&&m.err?.lastType&&m.via===x.via?m.err.lastType:'');
+          const v=rx?.by?.[kind];
+          const reasons=[Object.prototype.hasOwnProperty.call(ERROR_NAMES,kind)?ERROR_NAMES[kind]:''];
+          if(x.miss)reasons.push(`答错 ${x.w} 次`);
+          else if(v?.h)reasons.push(`提示 ${v.h} 次`);
+          else if(v?.s)reasons.push(`慢答 ${v.s} 次`);
+          else if(v)reasons.push(`答对 ${v.c} / ${v.a}`);
+          const score=(x.miss?100:0)+Math.min(20,x.w)+Math.min(10,rx?.misses||0)*2+strength*3;
+          weak.push({en,via:x.via,label:meaning50(a),at:x.at||0,note:reasons.filter(Boolean).join(' · '),score});
+        }
+      }
+    }
+    weak.sort((a,b)=>b.score-a.score||b.at-a.at);
+    return {levels,meanings,multiple,weak,retained,reviews,bins,next,hints,trials,multiContext};
+  }
+  function r60Start(d){
+    const [act,label]=d.due?['daily-review','复习 '+d.due+' 词']:d.available?['daily-new',d.todayNew>=d.goal?'加练新词':'学习新词']:['settings','调整计划'];
+    return `<button type="button" class="r60-cta" ${tag20(act)}>${label}${ico20('arrow',16)}</button>`;
+  }
+  function r60Header(d,p){
+    if(!d.learned)return `<section class="r60-empty">
+      ${pic20('campus','r60-art')}<div><small>${d.scopeName} · 每天 ${d.goal} 词</small>
+      <h2>从第一个词开始</h2><p>答完第一题，就能看到词汇熟练度和词库覆盖。遇到难记的词义，可以在这里单独重练。</p>${r60Start(d)}</div></section>
+      <p class="r14-small r60-alt">已经在其他设备学过？可从「数据备份」导入已有记录。</p>`;
+    const levels=p.levels,stages=[['学习中',levels[0]+levels[1]+levels[2],'#d8d0ff','0–2'],['熟悉',levels[3]+levels[4]+levels[5],'#ffcb91','3–5'],['已掌握',levels[6],'#80f0d6','6']];
+    let start=0;
+    const ring=stages.map(([,n,color])=>{
+      const gap=n===d.learned?0:Math.min(.9,n*12/d.learned),width=n*100/d.learned;
+      const seg=n?`<circle cx="56" cy="56" r="49" pathLength="100" fill="none" stroke="${color}" stroke-width="9" stroke-dasharray="${width-gap} ${100-width+gap}" stroke-dashoffset="${-start}" />`:'';
+      start+=width;return seg;
+    }).join('');
+    return `<section class="r60-hero"><div class="r60-fig">
+      <div class="r60-donut"><svg viewBox="0 0 112 112" aria-hidden="true">${ring}</svg><strong>${r60Num(d.learned)}</strong>已学词汇</div>
+      <div class="r60-legend">${stages.map(([label,n,col,lv])=>`<div><i style="background:${col}"></i>${label}<small>Lv.${lv}</small><b>${r60Num(n)}</b></div>`).join('')}</div></div>
+      <div class="r60-next"><div><b>${d.scopeName} · 每天 ${d.goal} 词</b><span>${p.meanings?`已练 ${r60Num(p.meanings)} 个词义${p.multiple?" · "+r60Num(p.multiple)+" 个词练过多种含义":""}`:'下次答题后开始记录不同词义'}</span></div>${r60Start(d)}</div></section>`;
+  }
+  function r60Weak(p){
+    const rows=p.weak;
+    if(!rows.length)return '';
+    return `<section class="r14-card r14-pad"><div class="r14-between"><h2>薄弱词义</h2><button class="r14-text" data-act="errors">错题本 ›</button></div>
+       ${rows.slice(0,4).map(x=>`<div class="r60-weak"><button type="button" class="r60-word" ${x.via?tag20('b32-word',x.via):`data-act="word-open" data-en="${safe20(x.en)}"`}>
+       <span><b lang="en">${safe20(x.en)}</b> ${safe20(x.label)}</span><small>${safe20(x.note)}</small></button>
+       ${x.via?`<button class="r60-chip" ${tag20('b32-one',x.via)} aria-label="练习 ${safe20(x.en)} · ${safe20(x.label)}">练一练</button>`:''}</div>`).join('')}
+      ${rows.length>1?`<button class="r60-link" data-act="rpt-review">集中重练 ${Math.min(rows.length,10)} 项 ${ico20('arrow',16)}</button>`:''}</section>`;
+  }
+  function r60Retention(d,p){
+    const rates=['不到 1 天','1 至 6 天','7 天及以上'].map((t,j)=>{
+      const a=p.bins[j*2],c=p.bins[j*2+1];
+      return a?r60Line(t,c,a,'#12a89a'):'';
+    }).join('');
+    const next=d.due?`已有 ${d.due} 个词到期`:Number.isFinite(p.next)?'下次复习 · '+dueLabel(p.next):'暂时没有到期词';
+    const tip=p.reviews?'按两次作答间隔分组，显示到期后不用提示就答对的比例。':'到期后再答一次，就能看到不同时间间隔下的独立回忆率。';
+    return `<section class="r14-card r14-pad r60-retain"><div class="r14-between"><h2>到期回忆率</h2>${p.reviews?`<strong>${r60Rate(p.retained,p.reviews)}</strong>`:''}</div>
+      <p class="r14-small">${p.reviews?`独立答对 ${p.retained} / ${p.reviews} 次 · `:''}${next}</p>${rates}
+      <p class="r14-small">${tip}</p>
+      ${p.trials?`<div class="r60-mini"><span>用过提示 <b>${p.hints} / ${p.trials} 次</b></span><span>跨对话练习 <b>${p.multiContext} 个词义</b></span></div>`:''}
+      </section>`;
+  }
+  function r60Line(name,c,a,color){
+    return `<div class="r60-perf"><span>${name}</span><span class="r14-track"><i style="width:${100*c/a}%;background:${color}"></i></span><small>${c} / ${a}</small><b>${r60Rate(c,a)}</b></div>`;
+  }
+  function r60Breakdown(d,p){
+    const remain=Math.ceil(Math.max(0,d.available-Math.max(0,d.goal-d.todayNew))/d.goal);
+    const eta=remain?r14Date(remain).replace(/-/g,' / '):'今天';
+    const note=d.available?`还剩 ${r60Num(d.available)} 个新词。每天在本库新学 ${d.goal} 词，预计 ${eta} 学完第一轮。`:studyPool().length?'已学完这个词库的新词。':'当前词库暂无新词。';
+    return `<details class="r60-more r14-card"><summary>记忆等级与学习计划 ${down33}</summary>
+      <div class="r14-key">${LEVEL_NAMES.map((name,i)=>`<div><i style="background:${rptColors14[i]}"></i>Lv.${i} ${name}<b>${r60Num(p.levels[i])}</b></div>`).join('')}</div>
+      <div class="r14-between r14-due"><b>${d.scopeName}</b><button class="r14-text" data-act="settings">调整计划</button></div><p class="r14-small">${note}</p>
+      ${d.mastered?'<button class="r60-link" data-act="mastered-list">查看已掌握词表 ›</button>':''}</details>`;
+  }
+  function r60Coverage(k){
+    const words=studyPool(k);
+    let n=0,m=0;
+    for(const w of words){
+      const item=save.words[w.en];if(!item)continue;
+      n++;if(item.level===6)m++;
+    }
+    return {id:k,name:SCOPES[k],n,m,total:words.length};
+  }
+  function r60Scenes(k,roles){
+    const topics=new Map(),set=new Set(studyPool(k).map(w=>w.en)),done=new Set(save.field.done);
+    for(const c of courses30.values()){
+      if(!!c.p?.role!==roles)continue;
+      if(k==='core'?c.bank40!=='ielts':k!=='all'&&k!=='mine'&&c.bank40!==k)continue;
+      const t=roles?c.p.role:c.topic;if(!t)continue;
+      let row;
+      for(const w of courseWords32(c)){
+        if(!set.has(w.en))continue;
+        if(!row){
+          row=topics.get(t.id);
+          if(!row){
+            row={id:t.id,name:t.name,n:0,m:0,total:0,completed:0,dialogues:0,all:new Set()};
+            topics.set(t.id,row);
+          }
+          row.dialogues++;
+          if(done.has(c.id)||save.progress[c.id]?.storyStars)row.completed++;
+        }
+        if(row.all.has(w.en))continue;
+        row.all.add(w.en);row.total++;
+        if(save.words[w.en])row.n++;
+        if(save.words[w.en]?.level===6)row.m++;
+      }
+    }
+    return [...topics.values()].map(({all,...r})=>r).sort((a,b)=>b.completed-a.completed||b.n/b.total-a.n/a.total);
+  }
+  function r60Rows(){
+    if(rpt14.rows)return rpt14.rows;
+    if(rpt14.map==='scenes')return rpt14.rows=r60Scenes(rpt14.scope,rpt14.kind==='roles');
+    const active=save.preferences.scope;
+    return rpt14.rows=Object.keys(SCOPES).map(r60Coverage).filter(x=>x.total||x.id===active)
+      .sort((a,b)=>Number(b.id===active)-Number(a.id===active)||b.m/b.total-a.m/a.total||b.n/b.total-a.n/a.total);
+  }
+  function r60MapHtml(){
+    const scenes=rpt14.map==='scenes',roles=rpt14.kind==='roles',rows=r60Rows();
+    const action=!scenes?'rpt-scope':roles?'rpt-role':'v-topic';
+    const opt=Object.entries(SCOPES).map(([k,t])=>`<option value="${k}" ${k===rpt14.scope?'selected':''}>${t}</option>`).join('');
+    const more=rows.length-rpt14.limit;
+    return `<div class="r14-between"><div class="r60-nav">
+      ${chip20('rpt-map','banks','词库覆盖',!scenes)}${chip20('rpt-map','scenes','场景熟悉度',scenes)}</div>
+      ${scenes?`<select id="r60-pick" aria-label="选择统计词库">${opt}</select>`:'<small class="r14-small">点击词库查看学习场景</small>'}</div>
+      ${scenes?`<div class="r60-options"><div class="r14-tabs">${chip20('rpt-kind','themes','主题学习',!roles)}${chip20('rpt-kind','roles','人生体验馆',roles)}</div><span class="r14-small">${rows.filter(x=>x.completed).length} / ${rows.length} 个${roles?'身份':'主题'}完成过对话</span></div>`:''}
+      <div class="r60-grid">${rows.slice(0,rpt14.limit).map(row=>`<button ${tag20(action,row.id)} data-s="${safe20(row.id)}" class="r60-meter">
+        <span class="r60-meter-name"><strong>${safe20(row.name)}${!scenes&&row.id===save.preferences.scope?'<em>每日</em>':''}</strong>
+        <b>${scenes?'完成 '+row.completed+' / '+row.dialogues+(roles?' 幕':' 段'):r60Rate(row.n,row.total)}</b></span>
+        <span class="r14-track"><i style="width:${row.total?100*row.n/row.total:0}%"></i><i style="width:${row.total?100*row.m/row.total:0}%"></i></span>
+        <small>已学 ${r60Num(row.n)} / ${r60Num(row.total)} 词 · 已掌握 ${r60Num(row.m)} ${ico20('right',14)}</small>
+        </button>`).join('')}</div>
+      ${!rows.length?`<p class="r14-small">暂无匹配的${roles?'身份':'主题'}。可以切换上方词库。</p>`:''}
+      ${more>0||rpt14.limit>6?`<div class="r60-expand">${more>0?`<button class="r60-link" data-act="rpt-more">${more>18?'再看 18 项':'展开其余 '+more+' 项'} ${down33}</button>`:''}${rpt14.limit>6?'<button class="r60-link" data-act="rpt-less">收起</button>':''}</div>`:''}
+      <p class="r14-small">${scenes?'按场景里的重点词统计，完成数只计完整走过的对话。':'按已学词条占比显示覆盖率，同一词在多个词库中共享进度。'}掌握按 Lv.6 计算。</p>`;
+  }
+  function rptCurrent14(){
+    const d=dashboard(),p=r60Stats();
+    if(!d.learned)return r60Header(d,p);
+    const weak=r60Weak(p);
+    return `${r60Header(d,p)}
+      <div class="r60-pair ${weak?'':'r60-single'}">${weak}${r60Retention(d,p)}</div>
+      <section class="r14-card r14-pad" id="r14-scopes">${r60MapHtml()}</section>
+      ${r60Breakdown(d,p)}
+      <details class="r14-method"><summary>画像如何统计？</summary>
+        <p>已学词汇按首次答题的词条去重。词义单独统计，同一词条可能有不同的薄弱点。薄弱词义优先展示尚未巩固的错义和近期表现不稳定的题型，点词条看详情。</p>
+        <p>回忆率、提示次数和跨对话练习从 V6.0 开始记录。回忆率按到期的词义作答次数计算，已知上次答题时间的记录才参与间隔分组。多段对话指同一个词义在至少两段对话里作答过。</p>
+        <p>画像使用全部学习记录，切换「学习趋势」的时间范围不影响累计结果。</p></details>`;
+  }
+  function r60Compare(days){
+    const n=days.length, prior=days.map((_,i)=>save.history[r14Date(1+i-2*n)]).filter(Boolean);
+    const sum=(items,k)=>items.reduce((acc,row)=>acc+row[k],0),was=sum(prior,'a'),now=sum(days,'a');
+    if(!now||!was||prior.some(d=>d.legacy)||days.some(d=>d.legacy))return '';
+    const change=Math.round((sum(days,'c')/now-sum(prior,'c')/was)*1000)/10,diff=sum(days,'n')-sum(prior,'n');
+    return `<p class="r14-small r60-diff">与前 ${n} 天相比，${diff?'新词'+(diff>0?'多学':'少学')+Math.abs(diff)+' 个':'新学词数持平'}，${change?'正确率'+(change>0?'提高':'下降')+Math.abs(change)+' 个百分点':'正确率持平'}。</p>`;
+  }
+  function rptSkills14(days){
+    const stats=Object.entries(ERROR_NAMES).map(([k,name])=>{
+      let a=0,c=0;
+      for(const d of days){const count=d.types[k];if(count){a+=count.a;c+=count.c}}
+      return {name,a,c};
+    }).filter(t=>t.a).sort((x,y)=>x.c/x.a-y.c/y.a||y.a-x.a);
+    return `<div class="r14-pad"><h2>各题型正确率</h2>
+      ${stats.map(({name,a,c})=>r60Line(name,c,a,c===a?'#10a28d':'#7862dc')).join('')}
+      <p class="r14-small">${stats.length?`近 ${days.length} 天，按答对题数 / 总题数计算。`:'这段时间暂无答题记录。'}</p></div>`;
+  }
+  function r60Report(){
+    return `<div class="r14-top"><h1>学习报告</h1><div class="r14-tabs" id="r60-tabs">${chip20('rpt-panel','profile','能力画像',true)}${chip20('rpt-panel','trend','学习趋势',false)}</div></div>
+      <div id="r60-panel">${rptCurrent14()}</div>`;
+  }
+  function r60Panel(){
+    if(rpt14.section==='profile')return rptCurrent14();
+    return `<div id="r14-overview">${rptSummary14()}</div>
+      <details class="r14-method"><summary>统计口径</summary><p>按设备本地时间统计。新词只计首次作答，到期复习按词条每天最多计一次。正确率计入使用提示的题目，超时或选择想不起来计为错答。</p>
+        <p>时长只记录前台对话与答题，切换到后台或连续 90 秒无操作会暂停计时。</p></details>`;
+  }
+  function r60Rerender(refresh=true,focus=''){
+    if(refresh){rpt14.limit=6;rpt14.rows=null}
+    const node=$('r14-scopes');node.innerHTML=r60MapHtml();
+    if(focus)node.querySelector(focus)?.focus({preventScroll:true});
+  }
+  function r60Act(act,el){
+    const id=el.dataset.id;
+    switch(act){
+      case 'rpt-panel':
+        if(id===rpt14.section)return;
+        rpt14.section=id;
+        $('r60-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+        $('r60-panel').innerHTML=r60Panel();rptScroll14();break;
+      case 'rpt-review':{
+        const words=r60Stats().weak.slice(0,10).map(r=>contextual32(WORD_BY_EN[r.en],r.via));
+        if(words.length)startPlay({mode:'retry',title:'薄弱词义',words});break;
+      }
+      case 'rpt-scope':
+        if(!Object.prototype.hasOwnProperty.call(SCOPES,el.dataset.s))break;
+        rpt14.scope=el.dataset.s;rpt14.map='scenes';rpt14.kind='themes';
+        r60Rerender(true,'#r60-pick');$('r14-scopes').scrollIntoView({block:'start'});break;
+      case 'rpt-map':
+        if(rpt14.map===id)return;
+        rpt14.map=id;r60Rerender(true,'[data-act="rpt-map"][aria-pressed="true"]');break;
+      case 'rpt-kind':
+        if(rpt14.kind===id)return;
+        rpt14.kind=id;r60Rerender(true,'[data-act="rpt-kind"][aria-pressed="true"]');break;
+      case 'rpt-role':{
+        if(!ROLES20.some(r=>r.id===id))return;
+        Object.assign(xp20,{filteredRole:id,scope:rpt14.scope,tab:'roles',roleSearch:'',rg:'全部',roleScroll:0});
+        role20(id);break;
+      }
+      case 'rpt-more':{
+        const n=rpt14.limit;rpt14.limit+=18;r60Rerender(false,`.r60-meter:nth-child(${n+1})`);break;
+      }
+      case 'rpt-less':
+        r60Rerender(true,'[data-act="rpt-more"]');$('r14-scopes').scrollIntoView({block:'start'});break;
+    }
+  }
+  document.addEventListener('change',e=>{
+    if(e.target?.id==='r60-pick'&&Object.prototype.hasOwnProperty.call(SCOPES,e.target.value)){
+      rpt14.scope=e.target.value;r60Rerender(true,'#r60-pick');
+    }
+  });
+
+  // Match interests against the named topic/identity, never incidental words in dialogue.
+  // No learner records are kept in the catalogue cache. It survives plan changes and imports.
+  function interests60(){
+    return {travel:'旅行',food:'美食',pets:'宠物',style:'美妆穿搭',film:'影视',net:'网络与游戏',
+      arts:'艺术创作',work:'职场商务',science:'科技科研',campus:'校园',health:'运动健康',life:'居家生活'};
+  }
+  function shelves60(){
+    if(shelves60.cache)return shelves60.cache;
+    const map=new Map(),rules={
+      travel:/旅行|旅游|住宿|旅店|酒店|旅馆|背包客|出差|度假|飞行员|航旅|航空|机场|空乘|海关|交通|问路|出行|城市探索|城市漫游|车站|向导|乘务/,
+      food:/饮食|餐|食堂|饮料|饮品|咖啡|厨师|烘焙|食物|面包|做饭|外卖|探店|西点/,
+      pets:/宠物|动物救助|兽医|动物收容/,
+      style:/穿搭|护肤|美妆|化妆|服装|衣服|时尚|美发|珠宝|造型师|橱窗/,
+      film:/电影|纪录片|影评|导演|动画|配音|摄影|视频剪辑|短片/,
+      net:/网络|互联网|社交媒体|数字媒体|数字娱乐|数字平台|数字生活|播客|直播|游戏|电竞|博主|主播|梗|短视频|视频剪辑|数字文化/,
+      arts:/艺术|摄影|舞台|绘图|文化|乐队|小说|插画|画手|编剧|舞蹈|舞者|小提琴|戏剧|策展|博物馆|非遗|动画|文学|音乐|合唱|手工|作家|写作|创作/,
+      work:/工作|简历|求职|面试|职场|就业|职业|实习|创业|经济|商务|商业|人力资源|会计|采购|财务|项目经理|产品经理|外贸|企业|运营|客户|品牌|市场|金融|投资|供应链|招聘|营销|管理培训|管理顾问|行政助理/,
+      science:/科技|技术|科学|科研|机械|工程|天文|宇宙|太空|化学|物理|电气|制造|光伏|实验|机器人|人工智能|算法|硬件|学术|研究|论文|仿真|开发|建模|数据|发明|软件|数字孪生|材料|计算机|科创/,
+      campus:/校园|大学|宿舍|室友|学校|报到|留学|选课|课堂|课业|学业|学习|教育|考试|考研|备考|教授|教师|图书|自习|社团|高中|高三|学生|班长|新生|开学|作业|助教|奖学金|交换生|毕业|迎新|校队|访学|读研|专业体验|考生|研究生|复试|讲师/,
+      health:/运动|健身|健康|足球|篮球|晨跑|长跑|医疗|体育|医院|药店|护理|康复|门诊|牙医|体检|护士|身心|心理|身体|病区|公共卫生|校队/,
+      life:/居家|租|房东|生活|家庭|家居|邻里|独居|日常|育儿|亲人|爸爸|妈妈|家长|父母|家务|搬家|房间|退休|超市|购物|水电|亲友|探亲|婚姻|新婚|作息/
+    };
+    const banks={film:'film',net:'net',eng:'science',res:'science',biz:'work'};
+    for(const c of courses30.values()){
+      const owner=c.p?.role||c.topic;
+      let entry=map.get(owner);
+      if(!entry){
+        const tags=Object.keys(rules).filter(k=>k===banks[c.bank40]||rules[k].test(owner.name));
+        map.set(owner,entry={tags,bank:c.bank40,items:[]});
+      }
+      entry.items.push(c);
+    }
+    return shelves60.cache=map;
+  }
+  function likedWords60(likes=[]){
+    if(!likes.length)return new Set();
+    const sig=likes.slice().sort().join('|');
+    if(likedWords60.last===sig)return likedWords60.result;
+    const out=new Set();
+    for(const {tags,items} of shelves60().values())if(tags.some(k=>likes.includes(k))){
+      for(const c of items)for(const l of c.vocab)if(l.ref32)out.add(l.ref32.node.w.en);
+    }
+    likedWords60.last=sig;
+    return likedWords60.result=out;
+  }
+  // Words sharing an actual course with the requested *sense*. Rank the target bank first.
+  function relatedWords60(words=[],scope='all'){
+    const found=new Set(),others=new Set(),seen=new Set();
+    for(const w of words){
+      const a=useFor50(w);if(!a)continue;
+      const sid=senseId50(a);
+      for(const u of a.node.uses){
+        const c=u.c;
+        if(!c||seen.has(c)||senseId50(u)!==sid)continue;
+        seen.add(c);
+        const out=c.bank40===scope?found:others;
+        for(const l of c.vocab){
+          const v=l.ref32?.node.w;
+          if(v&&inBank32(v,scope))out.add(v.en);
+        }
+      }
+    }
+    for(const x of others)found.add(x);
+    for(const w of words)found.delete(w.en);
+    return found;
+  }
+  // Recheck the exact playable lines: some course-level references are secondary examples
+  // that do not become tokens. For a saved lesson use its frozen version and question slots.
+  function playable60(c,scope,paused){
+    const k=paused?paused.dialogue.scope40:scope==='core'&&courseIn32(c,'core')?'core':c.bank40;
+    const cache=playable60.cache=playable60.cache??new Map(),key=c.id+'|'+(k||'');
+    if(cache.has(key))return cache.get(key);
+    const scene=storyScene35(c.id,k),tokens=[];
+    for(const line of scene.story.lines){
+      const parts=parseTokens(line.en).filter(t=>t.t==='tok');
+      for(const [i,t] of parts.entries()){
+        const w=WORD_BY_EN[t.en];if(!w)continue;
+        const a=useFor50(i===0?contextual32(w,line.via):w);
+        if(a)tokens.push({a,ask:Boolean(line.q&&i===0)});
+      }
+    }
+    if(cache.size>=360)cache.delete(cache.keys().next().value);
+    cache.set(key,tokens);
+    return tokens;
+  }
+  function storyRank60(scope,weak=[],fresh=[],likes=[],limit=9){
+    limit=Math.min(30,Math.max(0,Math.trunc(limit)));
+    if(!limit)return [];
+    const labels=interests60(),shelves=shelves60(),day=todayStr(),salt=Number(day.replace(/-/g,'')),
+      played=new Set(storyHistory35()),paused=new Map(save.sessions.filter(s=>s.mode==='story').map(s=>[s.sceneId,s])),
+      targets=new Map(),byCourse=new Map();
+    const hash=(id)=>{
+      let t=salt;
+      for(let i=0;i<id.length;i++)t=Math.imul(t^id.charCodeAt(i),16777619);
+      return ((Math.imul(t^(t>>>16),0x45d9f3b)>>>0)%1009)/1009;
+    };
+    const tagsFor=o=>shelves.get(o).tags.filter(k=>likes.includes(k)).map(k=>labels[k]);
+    const near=c=>scope==='all'||c.bank40===scope||(scope==='core'||scope==='mine')&&courseIn32(c,scope);
+    const beginner=['base','junior','life','spoken'].includes(scope);
+    const familiar=c=>['base','junior','life','spoken'].includes(c.bank40);
+    function put(c){
+      const owner=c.p?.role||c.topic,tags=tagsFor(owner),nearby=near(c);
+      const boost=(nearby?27:beginner&&familiar(c)?12:0)+(tags.length?30+Math.min(2,tags.length-1)*3:0)
+        +(paused.has(c.id)?21:played.has(c.id)?-18:0)+hash(c.id)*2;
+      const r={c,owner,tags,nearby,boost,base:boost};
+      byCourse.set(c,r);return r;
+    }
+    for(const [pool,miss] of [[weak,true],[fresh,false]])for(const [order,w] of pool.entries()){
+      const use=useFor50(w);if(!use)continue;
+      const sid=senseId50(use),key=w.en+'\0'+sid;
+      if(targets.has(key))continue;
+      const value=(miss?90:46)+14/(1+order/4);
+      targets.set(key,{miss,order,value});
+      const touched=new Set();
+      for(const u of use.node.uses){
+        const c=u.c;
+        if(!c||touched.has(c)||senseId50(u)!==sid)continue;
+        touched.add(c);
+        (byCourse.get(c)||put(c)).base+=value;
+      }
+    }
+    const ranked=[],queue=[...byCourse.values()].sort((a,b)=>b.base-a.base);
+    function check(r,allowEmpty=false){
+      const {c,owner,tags,boost}=r,all=playable60(c,scope,paused.get(c.id)),matches=new Map();
+      for(const {a,ask} of all){
+        const en=a.node.w.en,key=en+'\0'+senseId50(a),target=targets.get(key);
+        if(!target)continue;
+        const weight=target.value+(ask?31:0);
+        if((matches.get(en)?.weight||0)<weight)matches.set(en,{...target,key,weight,ask,word:contextual32(a.node.w,a.id)});
+      }
+      if(!matches.size&&!allowEmpty)return;
+      const hits=[...matches.values()].sort((a,b)=>b.value-a.value||a.order-b.order);
+      const item={id:c.id,title:titleOf33.get(c.id)||c.name,sub:owner.name,scope:c.bank40,kind:c.p?.role?'role':'theme',
+        lines:c.lines.length,likes:tags,weak:hits.filter(x=>x.miss).length,words:hits.map(x=>x.word),
+        practice:hits.filter(x=>x.ask).map(x=>x.word),paused:paused.get(c.id)?.dialogue.revealed||0,
+        core:scope==='core'&&courseIn32(c,'core')};
+      const stretch=beginner&&!familiar(c)&&!r.nearby;
+      ranked.push({item,hits,owner,boost,nearby:r.nearby,stretch});
+    }
+    // Keep the high-scoring candidates as well as at least one per goal. This avoids
+    // parsing thousands of full scripts for very frequent words on mobile.
+    const budget=Math.max(84,limit*8),checked=new Set();
+    function verify(r){
+      if(r&&!checked.has(r.c)){checked.add(r.c);check(r)}
+    }
+    for(let i=0;i<queue.length&&i<budget;i++)verify(queue[i]);
+    const reached=new Set(ranked.flatMap(r=>r.hits.map(z=>z.key)));
+    if(queue.length>budget){
+      for(const [key] of targets){
+        if(reached.has(key))continue;
+        const [en,sid]=key.split('\0'),u=lookup32(en)?.uses.find(a=>a.c&&!checked.has(a.c)&&senseId50(a)===sid);
+        if(u)verify(byCourse.get(u.c));
+      }
+      if(likes.length&&!ranked.some(r=>r.item.likes.length)){
+        for(const r of queue.filter(x=>x.tags.length&&!checked.has(x.c)).slice(0,8))verify(r);
+      }
+      if(!ranked.some(r=>r.nearby)){
+        for(const r of queue.filter(x=>x.nearby&&!checked.has(x.c)).slice(0,5))verify(r);
+      }
+    }
+    // Interest/goal-only suggestions are explicitly uncounted. Never claim a lexical match.
+    const needInterest=likes.length&&!ranked.some(r=>r.item.likes.length);
+    if(ranked.length<limit||needInterest){
+      const shelvesInOrder=[],mine=scope==='mine'?new Set():null;
+      if(mine)for(const w of mine32())for(const u of lookup32(w.en).uses)if(u.c)mine.add(u.c);
+      for(const [owner,s] of shelves){
+        const preferred=s.tags.some(t=>likes.includes(t));
+        const local=scope==='all'||s.bank===scope||scope==='core'&&s.bank==='ielts'||mine&&s.items.some(c=>mine.has(c));
+        if(!local&&!preferred)continue;
+        shelvesInOrder.push({s,score:(preferred?4:0)+(local?2:0)+hash(owner.id)});
+      }
+      shelvesInOrder.sort((a,b)=>b.score-a.score);
+      let added=0;
+      for(const {s} of shelvesInOrder){
+        const valid=c=>!byCourse.has(c)&&(mine?mine.has(c):scope!=='core'||courseIn32(c,scope));
+        const c=s.items.find(x=>paused.has(x.id)&&valid(x))||s.items.find(x=>!played.has(x.id)&&valid(x))||s.items.find(valid)
+          ||s.tags.some(k=>likes.includes(k))&&s.items.find(x=>!byCourse.has(x));
+        if(!c)continue;
+        check(put(c),true);
+        if(++added>=limit*2)break;
+      }
+    }
+    // Favour covering another target and alternating themes/roles over near-duplicate scripts.
+    const out=[],covered=new Set(),seen=new Set(),titles=new Set(),kinds=new Set(),seenIds=new Set();
+    let hasLocal=false,hasInterest=false;
+    const hasWeak=ranked.some(r=>r.item.weak),hasTarget=ranked.some(r=>r.hits.length);
+    while(out.length<limit){
+      let best=null,bestScore=-Infinity;
+      // Keep a weak meaning in the lead. Reserve one of the first three for a genuine
+      // interest match, even when it has to be labelled solely as an interest pick.
+      const interestSlot=likes.length&&!hasInterest&&out.length===Math.min(2,limit-1)
+        &&(out.length>0||!hasTarget)&&ranked.some(r=>r.item.likes.length&&!seenIds.has(r.item.id));
+      const withGoal=interestSlot&&ranked.some(r=>r.item.likes.length&&r.hits.length&&!seenIds.has(r.item.id));
+      const localSlot=out.length===1&&limit>=3&&!hasLocal&&ranked.some(r=>r.nearby&&r.hits.length);
+      for(const r of ranked){
+        const {hits,item,owner}=r;
+        if(seenIds.has(item.id)||(!out.length&&hasWeak&&!item.weak))continue;
+        if(interestSlot&&(!item.likes.length||withGoal&&!hits.length))continue;
+        if(localSlot&&(!r.nearby||!hits.length))continue;
+        let score=r.boost+(hits.length?110:0)-(seen.has(owner)?28:0)-(titles.has(item.title)?46:0);
+        if(out.length&&!kinds.has(item.kind))score+=25;
+        if(!hasLocal&&r.nearby)score+=out.length?48:13;
+        if(!hasInterest&&item.likes.length)score+=out.length?28:14;
+        if(!out.length)score+=item.weak*80;
+        let added=0;
+        for(const hit of hits){
+          if(!hit.miss)added++;
+          // Several matching new words in one long scene should not bury a pair of hard meanings.
+          score+=hit.weight*(covered.has(hit.key)?0.13:!hit.miss&&hasWeak&&!out.length?(added<3?0.44:0.08):r.stretch&&!hit.miss?0.62:1);
+        }
+        if(score>bestScore){bestScore=score;best=r}
+      }
+      if(!best)break;
+      out.push(best.item);seenIds.add(best.item.id);titles.add(best.item.title);
+      if(best.nearby)hasLocal=true;
+      if(best.item.likes.length)hasInterest=true;
+      seen.add(best.owner);kinds.add(best.item.kind);
+      for(const hit of best.hits)covered.add(hit.key);
+    }
+    return out;
+  }
+  function storyHome60(id){return Boolean(id&&storyStart60.home===id)}
+  function storyExit60(id){
+    if(!storyHome60(id))return false;
+    storyStart60.home='';
+    renderHome();go('home');return true;
+  }
+  function storyStart60(item){
+    const c=courses30.get(item?.id);if(!c)return;
+    storyStart60.home=c.id;
+    storyStart60.scope=item.core&&courseIn32(c,'core')?'core':c.bank40;
+    ui30.fromRoleSearch='';ui30.returnTo='';
+    // The original entrance retains the role warm-up, checkpoint and progress bookkeeping.
+    start30(c.id);
+  }
+
+  // Personalized sessions always refer to the same canonical word and usage ids as V5.
+  function cleanLikes60(list){
+    const labels=interests60();
+    return Array.isArray(list)?[...new Set(list.filter(x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(labels,x)))]:[];
+  }
+  function readLikes60(fd){return Object.keys(interests60()).filter(k=>fd.has('like-'+k))}
+  function sid60(w){return senseId50(useFor50(w))}
+  function picked60(w,k){
+    const v=chooseUse32(w,k,false),a=useFor50(v);
+    return v.via||!a?v:contextual32(v,a.id);
+  }
+  function restored60(round){
+    return round?round.questions.slice(round.idx+Number(round.phase==='feedback')).map(q=>contextual32(WORD_BY_EN[q.word],q.via)):[];
+  }
+  function recent60(){
+    let a=0,c=0;
+    for(let i=0;i<7;i++){
+      const x=save.history[r14Date(-i)];
+      if(x){a+=x.a;c+=x.c}
+    }
+    return a<8?'start':c/a<.65?'steady':c/a>=.88?'expand':'regular';
+  }
+  function learner60(scope,day){
+    const recent=[],weak=[],known=[],seenToday=[],now=Date.now();
+    let meanings=0;
+    for(const [en,m] of Object.entries(save.words)){
+      const w=WORD_BY_EN[en];if(!w)continue;
+      const rows=Object.values(m.senses||{});
+      if(!rows.length&&m.w&&!m.err?.fixed)weak.push({word:contextual32(w,m.via),score:5,at:m.lastAt||0});
+      let firstCount=0;
+      for(const x of rows){
+        const word=contextual32(w,x.via),b=x.rx?.by?.[x.rx.prev];
+        if(x.rx?.first===day)firstCount++;
+        if(x.at>=now-14*DAY)recent.push({word,at:x.at});
+        const miss=!!x.miss,d=b?.d||0;
+        if(miss||d)weak.push({word,score:12*Number(miss)+Math.min(x.rx?.misses||0,4)*2+d+(x.due<=now?1:0)+2*Number(inBank32(w,scope)),at:x.at});
+      }
+      meanings+=Math.max(0,firstCount-Number(m.firstDay===day));
+      if(m.firstDay===day)seenToday.push(contextual32(w,m.via));
+      if(rows.length&&rows.some(x=>x.level>=1&&!x.miss)&&!rows.some(x=>x.miss)&&inBank32(w,scope))
+        known.push({w,m,at:m.lastAt||0});
+    }
+    known.sort((a,b)=>b.at-a.at);
+    weak.sort((a,b)=>b.score-a.score||b.at-a.at);
+    recent.sort((a,b)=>b.at-a.at);
+    return {meanings,known,seenToday,weak:weak.slice(0,42).map(x=>x.word),recent:recent.slice(0,18).map(x=>x.word)};
+  }
+  // The glossary preserves every source. Avoid offering simple Chinese paraphrases as a different use.
+  function distinct60(a,b){
+    const left=meaning50(a),right=meaning50(b);
+    const group=['收费 费用 扣费 扣款','音乐会 演唱会','发车 出发 离开','签订 签署 签约','抵押贷款 房贷 按揭','谈判 协商 交涉 商议','信用 信贷','定金 订金','灯 灯光 光 光线','客人 客户 客户端','账户 账号 帐户','答复 回复 回答','线 绣线 丝 缝纫线','拍摄条次 一次拍摄','耗时 花费时间','地址 住址','押金 保证金','回家 回到家','上班 工作','课程 学科','取件凭证 凭条','学分 课程学分','照片 相片','词汇 单词','申请 申请办理','收到 接收','学生 学员','节目 节目单','机场 飞机场','价格 价钱','行李 箱包','观众 听众','租金 房租','同意 赞成 认可','结束 完成','检查 核查 核对','座位 位子','文件 文档','图书馆 藏书室','随身行李 手提行李'];
+    const parts=x=>x.split(/[、；，;／/]/).map(t=>t.trim()).filter(Boolean);
+    if(parts(left).some(x=>parts(right).some(y=>x.includes(y)||y.includes(x))))return false;
+    return !group.some(g=>g.split(' ').includes(left)&&g.split(' ').includes(right));
+  }
+  function newMeanings60(learner,scope,likes){
+    const limit=Math.max(0,3-learner.meanings);
+    if(!limit)return [];
+    const choices=[];
+    for(const {w,m} of learner.known.slice(0,320)){
+      const last=Object.values(m.senses).sort((a,b)=>b.at-a.at)[0],seen=new Set(Object.keys(m.senses));
+      const previous=sources32.get(last.via);
+      if(!previous)continue;
+      let best;
+      const preferred=picked60(w,scope);
+      for(const a of lookup32(w.en).uses){
+        const sid=senseId50(a);
+        if(seen.has(sid)||!a.ex||!a.cn||!a.zh||a.id.startsWith('mine/'))continue;
+        const k=a.c?.bank40||a.tags.find(k=>k!=='all'&&k!=='mine'&&k!=='core');
+        if(!k||!SCOPES[k]||/[a-z]{1,4}[:. ]*[\u4e00-\u9fa5]/i.test(meaning50(a)))continue;
+        const meaning=meaning50(a);
+        if(meaning.length>22||!meaning.trim()||Object.values(m.senses).some(x=>!distinct60(sources32.get(x.via),a)))continue;
+        const head=key32(w.en), pair=Object.prototype.hasOwnProperty.call(specials50,head)||['pitch','take','thread','cut','spring','field','plant','board','charge','watch','light','course','present','book','bank','match','fine','note','record','figure'].includes(head);
+        if(!pair&&(!a.c||!a.tags.length||!hasContext32(contextual32(w,a.id))))continue;
+        const liked=!!(a.c&&likes.length&&shelves60().get(a.c.p?.role||a.c.topic)?.tags.some(k=>likes.includes(k)));
+        const score=(pair?35:0)+(a.id.startsWith('meaning/')&&pair?4:0)+(scope!=='all'&&scope!=='mine'&&sid60(preferred)===sid?40:0)+
+          (a.c?5:0)+(liked?12:0)+(a.tags.includes(scope)?8:0)+(k!==previous.c?.bank40?2:0)+Math.min(4,last.level);
+        if(!best||score>best.score)best={word:contextual32(w,a.id),before:meaning50(previous),bank:k,score};
+      }
+      if(best)choices.push(best);
+    }
+    return choices.sort((a,b)=>b.score-a.score).slice(0,limit);
+  }
+  function selectFresh60(scope,learner,likes,target,held,pace){
+    const result=[],used=new Set(),pool=studyPool(scope);
+    const liked=likedWords60(likes),near=relatedWords60(learner.weak.slice(0,9).concat(learner.recent.slice(0,8)),scope);
+    const add=(w,why,via=null)=>{
+      if(!w||used.has(w.en)||save.words[w.en]||!inBank32(w,scope))return false;
+      used.add(w.en);
+      result.push({word:via||picked60(w,scope),why});
+      return true;
+    };
+    for(const w of restored60(held))add(w,'上次未完',w);
+    const primary=[],other=[],fav=[],favHere=[],matched=[],local=[];
+    if(result.length>=target)return result;
+    // Keep the editorial priority order within each pool. Avoid re-sorting the 29k word dictionary.
+    const size=Math.max(target*2,24);
+    for(const w of pool){
+      if(used.has(w.en)||save.words[w.en])continue;
+      if(['life','base','pro','spoken'].includes(scope)&&local.length<5&&lookup32(w.en).uses.some(x=>x.c?.bank40===scope))local.push(w);
+      const isCore=scope==='ielts'?inBank32(w,'core'):examKeys50.includes(scope)?!extensions50[scope]?.has(key32(w.en)):true;
+      const bin=isCore?primary:other;
+      if(bin.length<size)bin.push(w);
+      if(near.has(w.en)&&matched.length<size)matched.push(w);
+      if(liked.has(w.en)&&favHere.length<size){
+        if(fav.length<size)fav.push(w);
+        const a=useFor50(picked60(w,scope));
+        if(a?.c&&shelves60().get(a.c.p?.role||a.c.topic)?.tags.some(k=>likes.includes(k)))favHere.push(w);
+      }
+    }
+    const main=local.length?local.slice(0,2).concat(primary,other):primary.concat(other);
+    const anchored=main.slice(0,Math.max(1,Math.ceil(target*.30))).map(w=>picked60(w,scope));
+    const chain=Array.from(relatedWords60(anchored,scope),en=>WORD_BY_EN[en]);
+    const pct=pace==='steady'?0.2:pace==='expand'?.5:.35;
+    const extraTotal=Math.min(target,Math.round(target*pct)+(likes.length&&target<2?1:0));
+    const interestPool=favHere.concat(fav);
+    const mainWhy=scope==='ielts'?'雅思核心':'目标词库';
+    const first=(arr,why)=>{while(arr.length){const w=arr.shift();if(add(w,why==='雅思核心'&&!inBank32(w,'core')?'目标词库':why))return true}return false};
+    let prev=0;
+    while(result.length<target){
+      const j=result.length,quota=Math.ceil((j+1)*extraTotal/target);
+      const wants=quota>prev;
+      const pickLike=()=>first(interestPool,'兴趣关联');
+      const pickNear=()=>first(matched,'近期同场景');
+      if(wants&&(target<3||j||likes.length)){
+        prev++;
+        if((likes.length&&(prev%2===1||!matched.length)&&pickLike())||pickNear()||pickLike()||first(chain,'同场景拓展'))continue;
+      }
+      if(!first(main,mainWhy))break;
+    }
+    return result;
+  }
+  function plan60(scope=save.preferences.scope){
+    const p=save.preferences,likes=cleanLikes60(p.interests),day=todayStr(),d=dashboard();
+    const held=save.sessions.find(s=>s.mode==='daily'&&s.scope===scope);
+    const more=save.sessions.find(s=>s.mode==='retry'&&s.title==='熟词新义'&&s.scope===scope);
+    const key=JSON.stringify([day,scope,likes,p.goal,save.stats.answered,d.todayNew,d.due,save.sessions.map(s=>[s.sessionKey,s.idx,s.phase]),scope==='mine'?studyPool(scope).map(w=>w.en):studyPool(scope).length,save.progress&&Object.keys(save.progress).length]);
+    if(plan60.last?.save===save&&plan60.last.key===key)return plan60.last.plan;
+    const n=d.todayNew>=p.goal?10:p.goal-d.todayNew;
+    const learner=learner60(scope,day),pace=recent60();
+    const fresh=selectFresh60(scope,learner,likes,n,held,pace);
+    const meanings=more?restored60(more).map(word=>{
+      const a=useFor50(word);
+      const prev=Object.values(save.words[word.en]?.senses||{}).map(x=>sources32.get(x.via)).find(x=>x&&senseId50(x)!==senseId50(a));
+      return {word,before:prev?meaning50(prev):'',bank:a.c?.bank40||a.tags[0]||scope};
+    }):newMeanings60(learner,scope,likes);
+    const due=wordList('due'),review=save.sessions.find(s=>s.mode==='due');
+    const plan={scope,likes,pace,fresh,held,more,meanings,learner,due,review,stories:null,page:0,cover:0};
+    plan60.last={save,key,plan};
+    return plan;
+  }
+  function storiesFor60(plan){
+    if(plan.stories)return plan.stories;
+    const {scope,learner,fresh,likes,due,meanings}=plan;
+    if(scope==='mine'&&!studyPool(scope).length&&!learner.weak.length)return plan.stories=[];
+    const s=fresh.slice(0,24).map(x=>x.word),done=learner.seenToday;
+    const targets=[...meanings.map(x=>x.word),...done.slice(-16),...s,...due.slice(0,12)];
+    return plan.stories=storyRank60(scope,learner.weak,targets,likes,9);
+  }
+
+
+  function interestsHtml60(p=[]){
+    const selected=cleanLikes60(p);
+    return `<div class="p-interests60"><h2>喜欢哪些场景？ <span>可多选</span></h2>
+      <input type="hidden" name="interest-edit" value="1">
+      <div class="p-choices60">${Object.entries(interests60()).map(([k,t])=>`<label><input type="checkbox" name="like-${k}" ${selected.includes(k)?'checked':''}><span>${t}</span></label>`).join('')}</div>
+      <p>新词从每日词库里选，剧情可跨词库推荐。不选兴趣时，优先匹配目标词和薄弱词义。</p></div>`;
+  }
+  function editPlan60(){
+    const p=save.preferences,box=$('edit60');
+    box.innerHTML=`<form id="quick60">
+      <header><h1 id="plan-heading60">调整计划</h1><button type="button" aria-label="关闭" data-act="p60-close">×</button></header>
+      <div class="p-fields60"><label>每日词库<select name="scope">${Object.keys(SCOPES).map(k=>`<option value="${k}" ${p.scope===k?'selected':''}>${SCOPES[k]}</option>`).join('')}</select></label>
+        <label>每天新学<input type="number" required min="1" max="100" name="goal" inputmode="numeric" value="${p.goal}" aria-label="每天新学词数"><small>词</small></label></div>
+      ${interestsHtml60(p.interests)}
+      ${save.sessions.some(x=>x.mode==='daily')?'<small>未完成的练习会保留，新安排从下一轮开始。</small>':''}
+      <footer><button type="button" class="v-soft" data-act="p60-close">取消</button><button type="submit" class="v-main">保存计划</button></footer></form>`;
+    box.showModal();
+  }
+  document.addEventListener('submit',e=>{
+    if(e.target.id!=='quick60')return;
+    e.preventDefault();
+    const f=new FormData(e.target),scope=f.get('scope'),goal=Number(f.get('goal'));
+    if(!Object.prototype.hasOwnProperty.call(SCOPES,scope)||!(Number.isInteger(goal)&&goal>=1&&goal<=100))return;
+    if(scope!==save.preferences.scope){
+      Object.assign(xp20,{scope,group:-1,rg:'全部',search:'',roleSearch:'',filteredRole:''});remember33();resetList32();
+    }
+    Object.assign(save.preferences,{goal,scope,interests:readLikes60(f)});
+    if(save.history[todayStr()])save.history[todayStr()].goal=goal;
+    $('edit60').close();
+    plan60.last=null;persist();renderHome();
+    if(state.page==='plan60')showPlan60();
+    toast('已更新今日安排');
+  });
+  function artFor60(item){
+    const c=courses30.get(item.id);
+    return c.p?.role?roleArt20(c.p.role):c.art||c.topic?.id||'campus';
+  }
+  function storyWhy60(item){
+    const key=item.words.slice(0,item.weak?Math.min(item.weak,2):2).map(w=>w.en).join('、');
+    if(key&&!item.practice.length)return '在对话里遇见 '+key;
+    if(item.weak)return '巩固 '+key+(item.weak>2?' 等词':'');
+    if(key)return '练习 '+key+(item.words.length>2?' 等词':'');
+    return item.likes.length?'兴趣推荐 · '+item.likes[0]:'来自'+SCOPES[item.scope];
+  }
+  function cover60(scope){
+    const plan=plan60(scope),list=storiesFor60(plan);
+    if(!list.length)return '';
+    const item=list[plan.cover%list.length], top=item.paused?'继续学习 · 第 '+item.paused+' 句':'继续学习 · '+(item.kind==='role'?'人生体验馆':'主题学习');
+    const action=coverAction20('p60-play',item.id,item.paused?'继续对话':'开始对话',list.length>1?`<button class="v-glass" data-act="p60-next">${ico20('review',16)}换一段</button>`:'');
+    return hero20(artFor60(item),top,item.title,safe20(item.sub+' · '+storyWhy60(item)),action);
+  }
+  function routeLink60(d){
+    const p=plan60(),n=p.meanings.length,more=n?' · '+n+' 个熟词新义':'';
+    return `<button type="button" class="p-link60" data-act="p60-plan">
+      <span>${ico20('path',19)}今日安排</span><small>${SCOPES[p.scope]}${more}</small>${ico20('right',17)}</button>`;
+  }
+  function reportLink60(){
+    return `<button type="button" class="p-link60 report60" data-act="reports">
+      <span>${ico20('report',19)}能力画像</span><small>查看学习报告</small>${ico20('right',17)}</button>`;
+  }
+  function wordsBtn60(w,why=''){
+    const a=useFor50(w);
+    return `<button class="p-word60" ${tag20('b32-word',a.id)}><b lang="en">${safe20(w.en)}</b><span>${safe20(meaning50(a))}</span>${why?`<small>${safe20(why)}</small>`:''}</button>`;
+  }
+  function lists60(entries,name='查看词单'){
+    return entries.length?`<details class="p-list60"><summary>${name} · ${entries.length} ${ico20('right',15)}</summary><div>${entries.map(e=>wordsBtn60(e.word,e.why)).join('')}</div></details>`:'';
+  }
+  function storyRows60(plan){
+    const stories=storiesFor60(plan),items=stories.slice(plan.page,plan.page+3);
+    if(!stories.length)return '<p>添加或收藏一些单词后，就可以匹配相关的剧情。</p>';
+    return `<div class="p-stories60">${items.map(it=>`<button type="button" class="p-story60" ${tag20('p60-play',it.id)}>
+      ${pic20(artFor60(it),'p-img60')}<span class="p-body60">
+      <small>${safe20(SCOPES[it.scope]+' · '+it.sub)}</small><strong>${safe20(it.title)}</strong>
+      <em class="${it.weak?'p-alert60':''}">${safe20(storyWhy60(it))}</em>
+      <small>${it.paused?'继续第 '+it.paused+' 句':it.lines+' 句'}${it.weak?' · '+it.weak+' 个薄弱词':''}${it.words.length&&it.likes.length?' · '+it.likes[0]:''}</small></span>
+      ${ico20('right',16)}</button>`).join('')}</div>`;
+  }
+  function panel60(symbol,title,info,act,label,html='',tone=''){
+    return `<article class="v-box p-part60 ${tone}"><div class="p-line60"><span class="v-sq">${ico20(symbol,22)}</span>
+      <div><h3>${title}</h3><small>${info}</small></div>${act?`<button class="v-soft" data-act="${act}">${label}</button>`:''}</div>${html}</article>`;
+  }
+  function showPlan60(){
+    const plan=plan60(),d=dashboard(),{scope,likes,fresh,held,due,meanings,more,review,pace}=plan;
+    const reviews=review?restored60(review):due.slice(0,12);
+    const total=Object.create(null);for(const f of fresh)total[f.why]=(total[f.why]||0)+1;
+    const why=Object.keys(total).map(k=>k+' '+total[k]).join(' · ');
+    const completed=d.todayNew>=d.goal;
+    const intro=pace==='start'?'按目标词库选词，随答题记录调整。':pace==='steady'?'最近答题有些吃力，今天优先打牢基础。':pace==='expand'?'近七天答得比较稳，今天多探索一些关联词。':'结合近期学习记录，穿插同场景词汇。';
+    const pending=held?'继续新词':completed?'加练新词':'学新词';
+    const plus=meanings.map(m=>`<button class="p-sense60" ${tag20('b32-word',m.word.via)}><b>${safe20(m.word.en)}</b><span>${m.before?safe20(m.before)+' → ':''}<b>${safe20(meaning50(useFor50(m.word)))}</b></span><small>${safe20(SCOPES[m.bank]||'拓展词义')}</small>${ico20('right',14)}</button>`).join('');
+    const familiar=meanings.length||more?panel60('library','熟词新义','单独记录每个意思，不占新词名额。','p60-meanings',more?'继续学习':'练新义',plus,'p-alt60'):'';
+    const rev=due.length||review?panel60('review','到期复习 · '+due.length+' 词',review?'接着上次的进度练习。':'跨词库复习，优先练薄弱或逾期较久的词义。','daily-review',review?'继续复习':'开始复习',lists60(reviews.map(word=>{const x=save.words[word.en]?.senses?.[sid60(word)];return {word,why:x?.miss?'待巩固':x?.rx?.prev?ERROR_NAMES[x.rx.prev]:''}}),'本轮复习'),'p-recall60'):'';
+    const next=panel60('book',completed?'今日新词已达标':'新词 · 已学 '+d.todayNew+' / '+d.goal,
+      why|| (held?'本轮还有进度待确认。':scope==='mine'&&!studyPool(scope).length?'收藏或添加单词后，即可在这里学习。':'这个词库已经学完了。'),
+      fresh.length||held?'daily-new':scope==='mine'?'p60-custom':'p60-edit',fresh.length||held?pending:scope==='mine'?'去添加':'换词库',
+      lists60(fresh,completed?'可加练':'查看词单'));
+    const stories=storiesFor60(plan);
+    const tags=likes.map(k=>interests60()[k]).join('、');
+    show20('plan60',`${back20('nav-home','首页')}<div class="v-title"><h1>今日安排</h1>${link20('p60-edit','调整计划')}</div>
+      <div class="p-sub60"><b>${SCOPES[scope]} · 每天 ${d.goal} 词</b> ${tags?safe20(tags)+' · ':''}${intro}</div>
+      <div class="p-layout60"><div class="p-work60">${rev}${next}${familiar}
+        <details class="p-logic60"><summary>为什么这样安排？</summary>
+        <p>同一个词第一次作答时计入新词目标。在其他词库学到它的新意思，会单独安排复习。熟词新义每天最多推荐 3 项。</p>
+        <p>近七天答满 8 题后，根据正确率调整关联词比例。优先挑选同一剧情出现过的词和你感兴趣的场景词。关联不足时，从每日词库补足。</p>
+        <p>每轮最多 10 个新词，答完再按最新进度调整。已暂停的练习保留原题。复习按到期时间、错答、提示、用时和跨场景表现调整。</p></details></div>
+        <div class="v-box p-picks60">${head20('推荐剧情',stories.length>3?link20('p60-change','换一组'):'')}<div id="p-rows60">${storyRows60(plan)}</div></div>
+      </div>`);
+  }
+  function action60(act,el){
+    if(act==='p60-custom'){xp20.scope='mine';resetList32();library20('fast');return}
+    if(act==='p60-edit'){editPlan60();return}
+    if(act==='p60-close'){$('edit60').close();return}
+    if(act==='p60-plan'){showPlan60();return}
+    if(act==='p60-sample'&&trial60){switchTrial60();return}
+    const plan=plan60();
+    if(act==='p60-next'){
+      plan.cover=(plan.cover+1)%storiesFor60(plan).length;renderHome();return;
+    }
+    if(act==='p60-play'){
+      const item=storiesFor60(plan).find(x=>x.id===el.dataset.id);
+      if(item)storyStart60(item);else {renderHome();go('home');toast('计划已更新，请重新选择剧情')}
+      return;
+    }
+    if(act==='p60-change'){
+      plan.page=plan.page+3>=storiesFor60(plan).length?0:plan.page+3;
+      $('p-rows60').innerHTML=storyRows60(plan);return;
+    }
+    if(act==='p60-meanings'){
+      if(plan.more)return restoreSession(plan.more);
+      if(plan.meanings.length)startPlay({mode:'retry',scope:plan.scope,words:plan.meanings.map(x=>x.word),title:'熟词新义'});
+    }
+  }
+
 
   // 调试句柄（自动化测试用，不影响游戏逻辑）
   window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg, banks: () => IELTS_BANKS };
