@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 自由对话 · 词游世界 V7.0.11</title>
+<title>AI 自由对话 · 词游世界 V7.1</title>
 <style>
 html,body{padding:0;margin:0;background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:system-ui,sans-serif;color:#252843}
@@ -437,10 +437,20 @@ body{font-family:system-ui,sans-serif;color:#252843}
 
 #ai67 .tools67 #fast711{background:#eeeafe;color:#543ec7;min-height:30px;padding:4px 7px;font-size:13px;border-radius:10px}
 #ai67 .tools67:has(#fast711){flex-wrap:wrap;row-gap:3px}
+#ai67 .who67>div:nth-child(2){min-width:0}
+#ai67 .who67 button.autosay71{flex:none;border-radius:18px;font-size:13px;line-height:1.2;min-height:34px;gap:5px;padding:0 11px;color:#57617d;background:#f3f4fa}
+#ai67 .who67 button.autosay71[aria-pressed=true]{color:#533ac4;background:#eeebff}
+#ai67 .who67 button.autosay71 svg{flex:none}
+#ai67 #streamV71:has(.reply67){width:100%}
+#ai67 #streamV71 .speech67{overflow-wrap:anywhere}
+#ai67 #streamV71 .speech67:after{content:'';display:inline-block;vertical-align:-.08em;width:2px;height:.9em;margin-left:3px;background:#7060d9}
+#ai67 #streamV71 .tools67 small{color:#6557b2}
+@media(max-width:815px){#ai67 .who67 button.autosay71{font-size:12px;gap:4px;min-height:32px;padding:0 8px}#ai67 .who67 .mini67:not(button){display:none}}
+@media(max-width:365px){#ai67 .who67{gap:6px;padding-left:12px;padding-right:12px}#ai67 .who67 button.autosay71{padding:0 6px}}
 </style></head>
 <body>
 <div id="welcome77" style="max-width:630px;margin:0 auto;padding:18px 18px 30px;background:#fff;color:#252843;font:16px/1.58 system-ui,sans-serif">
-  <a href="./?v=7.0.11#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
+  <a href="./?v=7.1#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
   <h1 style="font-size:22px;margin:18px 0 12px">AI 自由对话</h1>
   <div style="background:#5c4ac7;color:white;padding:16px 20px;margin-bottom:20px;border-radius:18px;font-size:19px;font-weight:bold">随便聊聊</div>
   <strong style="color:#5545bc">Mia</strong>
@@ -1777,7 +1787,7 @@ function localSpeaker672(port){
       requestAnimationFrame(fit);setTimeout(fit,340);setTimeout(fit,670)
     }
     function keyboardInfo79(){
-      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.0.11';
+      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.1';
       if(wx710)return popup('keyboard79','微信语音输入',`<div class="keyGuide79">
         <b>点一次，连续说英语</b>
         <p>首次使用请允许微信录音。获得权限后就可以说话，停顿时会继续听。点「发送」会停止录音，等最后几个词确认后再发出。想先改字，再点一次麦克风即可。</p>
@@ -1814,7 +1824,7 @@ function localSpeaker672(port){
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const B=(k,label,cls='',value='',title='')=>`<button type="button" data-chat="${k}" data-v="${esc(value)}" class="${cls}"${title?' title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${label}</button>`;
     const q=s=>dialog.querySelector(s),all=s=>Array.from(dialog.querySelectorAll(s));
-    let cfg=bridge67,verified=false,topic=topics[0],lvl=1,coach=true,auto=false,showZh=false,rows=[],draft='',pending=null,mic=null,voice=null,sheet='',suggest=false,oldBtn,feedback='',demo=false,chosenGroup='日常',scene,dirty=false;
+    let cfg=bridge67,verified=false,topic=topics[0],lvl=1,coach=true,auto=storeGet(KEY_SOUND+'-chat-auto71','0')==='1',showZh=false,rows=[],draft='',pending=null,mic=null,voice=null,sheet='',suggest=false,oldBtn,feedback='',demo=false,chosenGroup='日常',scene,dirty=false;
     const translated=new Set();
     function opening(t){return {en:t.en,zh:t.zh,hint:t.hint,hintZh:t.translation,local:true}}
     const first=()=>opening(topic);
@@ -1854,7 +1864,7 @@ function localSpeaker672(port){
        <div class="panes67"><aside id="topic67">${topicHtml()}</aside>
        <div class="room67">
        <div class="who67"><div class="avatar67">${avatar}</div><div><strong>${esc(t.id==='free'?'Mia':t.role)}</strong><small>${esc(t.id==='free'?t.role:t.goal)}${t.id==='free'?'<span class="mini67">　·　点英文查词</span>':''}</small></div>
-       ${demo?'<span class="pill67">对话示范</span>':B('difficulty78',levels[lvl]+'难度 '+ic('down',13),'pill67 mini67')+'<small class="big67">点英文查词</small>'}</div>
+       ${demo?'<span class="pill67">对话示范</span>':B('autoV71',autoLabelV71(),'autosay71','','自动朗读新回复').replace('<button ','<button aria-pressed="'+String(auto)+'" ')+B('difficulty78',levels[lvl]+'难度 '+ic('down',13),'pill67 mini67')+'<small class="big67">点英文查词</small>'}</div>
        <div id="levels78" role="group" aria-label="选择对话难度" hidden></div>
        <div id="feed67" role="log" aria-label="对话内容" aria-live="polite"></div>
        <div id="bottom67">
@@ -1879,7 +1889,7 @@ function localSpeaker672(port){
           ${x.zh&&zh?'<div class="zh67">'+esc(x.zh)+'</div>':''}
           <div class="tools67">${B('hear',voice?.i===i?ic('stop',15)+voice.label:ic('volume',17)+'朗读','',i)}${B('voicePanel70','精听','',i)}${!x.local&&!demo?B('soundHelp','播放器','',i):''}${x.zh?B('zh',ic('text',16)+(zh?'收起译文':'翻译'),'',i):''}
           <small>${x.local?(topic.id==='scene'&&!demo?'原剧情':'内置开场白'):demo?'示范':'AI 回复'}</small></div></div>`
-      }).join('')+(pending?.kind==='chat'?`<div class="self67">${esc(pending.text)}</div><div class="wait67">正在回复<span>…</span></div>`:'');
+      }).join('')+pendingHtmlV71();
       if(!cfg&&!demo&&!rows.length)list.insertAdjacentHTML('beforeend',`<div class="invite67"><span>接入 AI 后就能自由聊</span>${B('demo',ic('play',13)+'看示范')}</div>`);
       list.scrollTop=end?list.scrollHeight:previous
     }
@@ -1887,10 +1897,10 @@ function localSpeaker672(port){
       if(demo||!$('quick67'))return;
       const last=rows[rows.length-1]||first(),busy=pending?.kind==='chat';
       $('more67').innerHTML=!suggest||!last.hint?'':`<div class="hint67"><div><strong lang="en">${esc(last.hint)}</strong><small>${esc(last.hintZh||'')}</small></div>${B('use',draft?'追加':'填入','secondary67')}</div>`;
-      $('quick67').innerHTML=(last.hint?B('hint',ic('hint',16)+(suggest?'收起提示':'怎么回？'),suggest?'sel67':''):'')+
+      $('quick67').innerHTML=(!busy&&last.hint?B('hint',ic('hint',16)+(suggest?'收起提示':'怎么回？'),suggest?'sel67':''):'')+
         
         B('coach',ic(coach?'check':'plus',15)+'纠错',coach?'sel67':'')+
-        (busy?B('cancel',ic('stop',14)+'停止','warn67'):dirty?B('retry','重试','warn67'):'');
+        (busy?B('cancel',ic('stop',14)+'停止生成','warn67'):dirty?B('retry','重试','warn67'):'');
       const go=q('[data-chat="send"]'),micBtn=q('[data-chat="mic"]');
       $('bottom67').classList.toggle('live710',!!mic?.wx);
       if(wx710){
@@ -1991,7 +2001,7 @@ function localSpeaker672(port){
       $('welcome77').hidden=false;window.report77(code||'C3');
       window.scrollTo(0,0)
     }
-    function hideChat74(){location.href='./?v=7.0.11#studio'}
+    function hideChat74(){location.href='./?v=7.1#studio'}
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
     }
@@ -2102,7 +2112,7 @@ function localSpeaker672(port){
       ${B('micInfo',ic('mic',17)+(mobile78()?'语音输入与麦克风':'测试麦克风与输入说明')+ic('right',16),'wide67')}
       ${field('coach67','表达纠错',coach,'请 AI 指出最值得改进的一处，保留你的原意。')}
       ${field('zh67','默认显示译文',showZh,'随时可以单独展开或收起一句的翻译。')}
-      ${field('auto67','自动朗读新回复',auto,'跟随下方音色和语速，点「停止」可中断。')}
+      ${field('auto67','自动朗读新回复',auto,'收到完整英文句子就开始朗读。点「停止」可打断，开关会保存在本机。')}
       ${B('voicePanel70',ic('tune',17)+'音色与语速 · '+formatRate70(rate70)+ic('right',16),'wide67',-1)}
       ${B('soundHelp',ic('volume',17)+'测试新回复朗读','wide67',-1)}
       ${field('browserVoice67','允许浏览器在线朗读',browserVoice,'默认开启。使用在线音色时，浏览器可能把朗读的英文发给语音服务。关闭后仅用本机音色，设置保存在此设备。')}
@@ -2199,7 +2209,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.11-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.1-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)&&$('preset67')){
@@ -2255,34 +2265,376 @@ function localSpeaker672(port){
       429:'请求过于频繁或额度不足，请稍后再试。',502:'上游服务连接失败或回复格式不兼容。',503:'服务繁忙，请稍后再试。',504:'模型回复超时，请稍后再试。'
     };
     const fail=info=>{throw {info}};
+    // The partial preview is deliberately stricter than the final parser.
+    // Never scan for a key in untrusted prose, code, nested values or reasoning.
+    function peekReplyV71(raw){
+      if(typeof raw!=='string'||raw.length>32768)return null;
+      let s=raw.replace(/^\s+/,'');
+      if(/^<think>/i.test(s)){
+        const tags=/<(\/?)think>/ig;
+        let level=0,t;
+        do{
+          t=tags.exec(s);
+          if(!t)return null;
+          level+=t[1]?-1:1
+        }while(level>0);
+        s=s.slice(tags.lastIndex).replace(/^\s+/,'')
+      }
+      const fence=/^\x60{3}(?:json)?\s*/i.exec(s);
+      if(fence)s=s.slice(fence[0].length);
+      if(s[0]!=='{')return null;
+      const partial={},n=s.length;
+      let i=0,en='',complete=false;
+      const space=()=>{while(i<n&&/[ \t\r\n]/.test(s[i]))i++};
+      function take(c){
+        if(i>=n)throw partial;
+        if(s[i++]!==c)throw Error('token')
+      }
+      // Decode only through the last complete JSON escape, including \u pairs.
+      function string(reply){
+        const start=i;
+        take('"');
+        let safe=i;
+        while(i<n){
+          const c=s[i++];
+          if(c==='"'){
+            const v=JSON.parse(s.slice(start,i));
+            if(reply){en=v;complete=true}
+            return v
+          }
+          if(c<' ')throw Error('control');
+          if(c==='\\'){
+            if(i===n)break;
+            if(!/["\\\/bfnrtu]/.test(s[i]))throw Error('escape');
+            if(s[i++]==='u'){
+              let j=0;
+              while(j<4&&i<n){
+                if(!/[a-f\d]/i.test(s[i++]))throw Error('unicode');
+                j++
+              }
+              if(j<4)break
+            }
+          }
+          safe=i
+        }
+        if(reply)en=JSON.parse(s.slice(start,safe)+'"');
+        throw partial
+      }
+      function value(depth){
+        if(depth>16)throw Error('depth');
+        space();
+        if(i===n)throw partial;
+        const first=s[i];
+        if(first==='"')return string(false);
+        if(first==='{'||first==='['){
+          i++;space();
+          const end=first==='{'?'}':']';
+          if(s[i]===end){i++;return}
+          for(;;){
+            let reply=false;
+            if(first==='{'){
+              const key=string(false);
+              reply=depth===0&&key==='reply';
+              if(reply&&complete)throw Error('duplicate');
+              space();take(':');space()
+            }
+            if(reply)string(true);else value(depth+1);
+            space();
+            if(s[i]===end){i++;return}
+            take(',');space()
+          }
+        }
+        const at=i;
+        while(i<n&&!/[\s,\]}]/.test(s[i]))i++;
+        const token=s.slice(at,i);
+        if(i===n&&/^(?:t|tr|tru|f|fa|fal|fals|n|nu|nul|-|-?\d+\.|-?\d+(?:\.\d+)?[eE][+-]?)$/.test(token))throw partial;
+        if(!/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)$/.test(token))throw Error('value')
+      }
+      try{
+        value(0);space();
+        if(i<n&&(!fence||!/^\x60{1,3}\s*$/.test(s.slice(i))))return null
+      }catch(e){if(e!==partial)return null}
+      if(!complete)en=en.replace(/[\ud800-\udbff]$/,'');
+      if(/[\ud800-\udbff](?![\udc00-\udfff])|(?:^|[^\ud800-\udbff])[\udc00-\udfff]|<\s*\/?\s*think\b/i.test(en))return null;
+      en=en.trim().slice(0,1600).replace(/[\ud800-\udbff]$/,'');
+      return en?{en,complete}:null
+    }
+    function sayableV71(en,complete){
+      if(complete)return en;
+      const marks=/[.?!]+["'’”)\]}）]*(?=\s|$)|[。！？]+["'’”)\]}）]*/g;
+      let m,cut=0;
+      while((m=marks.exec(en))){
+        const before=en.slice(cut,m.index);
+        if(!/[a-z0-9]/i.test(before))continue;
+        if(m[0][0]==='.'&&!/[?!]/.test(m[0])){
+          if(m[0][1]==='.'||/\b(?:mr|mrs|ms|dr|prof|jr|sr|vs|st|no|dept|ave|etc|inc|ltd|fig|e\.g|i\.e|[a-z])$/i.test(before))continue;
+          // A packet ending in "3." may still become "3.14".
+          if(m[0]==='.'&&marks.lastIndex===en.length&&/\d$/.test(before))continue
+        }
+        if(/(?:https?:\/\/|www\.|@)\S*$/i.test(before))continue;
+        if(marks.lastIndex===en.length&&/^[.?!]+$/.test(m[0])&&
+          ((before.match(/"/g)||[]).length%2||before.lastIndexOf('“')>before.lastIndexOf('”')))continue;
+        cut=marks.lastIndex
+      }
+      return en.slice(0,cut)
+    }
+
+
+    // One chat completion per turn. Only retry explicit rejections before
+    // any output, never a broken or partially consumed stream.
+    const legacyV71=new WeakSet();
+    const maxBodyV71=524288;
+    function replyTextV71(value,v){
+      if(typeof value!=='string'||!value.trim())fail('没有收到有效文字回复，请检查模型或换一个聊天模型。');
+      if(value.length>32768||v.key&&value.includes(v.key))fail('这条回复包含异常内容，已隐藏。');
+      return value.trim()
+    }
+    function regularV71(json,v){
+      const choice=json?.choices?.[0];
+      if(choice?.finish_reason==='content_filter')fail('服务未提供这次回复，试试换个话题。');
+      return replyTextV71(choice?.message?.content,v)
+    }
+    async function receiveV71(response,v,job){
+      const type=response.headers?.get?.('content-type')||'';
+      if(!response.body?.getReader||typeof TextDecoder!=='function'){
+        let j;
+        try{j=await response.json()}catch{fail('服务未返回 JSON，请检查是否填入了 API 地址。')}
+        return regularV71(j,v)
+      }
+      const reader=response.body.getReader(),decoder=new TextDecoder('utf-8');
+      const interrupted=()=>fail('回复中途断开，消息已退回输入框。可点「重试」。');
+      let bytes=0,buffer='',data=[],raw='',full=false,ended=false,finish=false,events=0;
+      let streaming=/text\/event-stream/i.test(type)?true:null;
+      function dispatch(){
+        if(!data.length||ended)return;
+        const value=data.join('\n').trim();data=[];
+        if(!value)return;
+        if(value==='[DONE]'){ended=true;return}
+        let part;
+        try{part=JSON.parse(value)}catch{interrupted()}
+        if(!part||part.error||++events>16384)interrupted();
+        const choice=part.choices?.find?.(item=>item&&(item.index===0||item.index==null));
+        if(!choice)return;
+        if(choice.finish_reason==='content_filter')fail('服务未提供这次回复，试试换个话题。');
+        if(choice.finish_reason==='error'||choice.finish_reason==='length'&&!raw)interrupted();
+        const piece=choice.delta?.content??(!raw?choice.message?.content:null);
+        if(typeof piece==='string'&&piece){
+          if(finish)interrupted();
+          raw+=piece;
+          if(raw.length>32768||v.key&&raw.includes(v.key))fail('这条回复包含异常内容，已隐藏。')
+        }
+        if(choice.finish_reason)finish=true
+      }
+      function take(line){
+        if(!line){dispatch();return}
+        if(line.startsWith('data:'))data.push(line.slice(5).replace(/^ /,''));
+        else if(line==='data')data.push('')
+      }
+      function decode(last){
+        if(streaming===null){
+          const match=buffer.match(/\S/);
+          if(!match)return;
+          streaming=!/[\[{]/.test(match[0])
+        }
+        if(!streaming)return;
+        let start=0;
+        for(let i=0;i<buffer.length&&!ended;i++){
+          const c=buffer[i];
+          if(c!=='\n'&&c!=='\r')continue;
+          if(c==='\r'&&i===buffer.length-1&&!last)break;
+          take(buffer.slice(start,i));
+          if(c==='\r'&&buffer[i+1]==='\n')i++;
+          start=i+1
+        }
+        buffer=buffer.slice(start);
+        if(last&&!ended){if(buffer)take(buffer);dispatch()}
+        if(raw&&!full&&job.kind==='chat'&&pending===job){
+          const part=peekReplyV71(raw);
+          if(part){
+            previewV71(job,part,v);
+            full=part.complete
+          }
+        }
+      }
+      try{
+        for(;;){
+          const {done,value}=await reader.read();
+          if(job.ctrl.signal.aborted||job!==pending)interrupted();
+          if(done){
+            buffer+=decoder.decode();decode(true);
+            if(!streaming){
+              let json;
+              try{json=JSON.parse(buffer)}catch{fail('服务未返回 JSON，请检查是否填入了 API 地址。')}
+              return regularV71(json,v)
+            }
+            if(!ended&&!finish)interrupted();
+            break
+          }
+          bytes+=value.byteLength;
+          if(bytes>maxBodyV71)fail('服务返回内容过长，请检查模型设置。');
+          buffer+=decoder.decode(value,{stream:true});decode(false);
+          if(ended)break
+        }
+        return replyTextV71(raw,v)
+      }finally{
+        try{reader.cancel().catch(()=>{})}catch{}
+      }
+    }
     async function call(v,msgs,job,limit){
       const headers={'Content-Type':'application/json','Accept':'application/json'};
       if(bridge67)headers['X-WordQuest']='chat67';
       else if(v.key)headers.Authorization='Bearer '+v.key;
-      const body={model:v.model,messages:msgs,max_tokens:limit,stream:false};
+      const stream=job.kind==='chat'&&!legacyV71.has(v)&&typeof TextDecoder==='function'&&
+        typeof Response==='function'&&'body' in Response.prototype&&typeof ReadableStream==='function';
+      const body={model:v.model,messages:msgs,max_tokens:limit,stream};
       if(!bridge67&&new URL(v.url).hostname==='api.deepseek.com')body.thinking={type:'disabled'};
-      const response=await fetch(v.url,{
-        method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',headers,
-        signal:job.ctrl.signal,referrerPolicy:'no-referrer',
-        body:JSON.stringify(body)
+      const send=()=>fetch(v.url,{
+        method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',
+        headers:{...headers,Accept:body.stream?'text/event-stream, application/json':'application/json'},
+        signal:job.ctrl.signal,referrerPolicy:'no-referrer',body:JSON.stringify(body)
       });
+      let response=await send();
+      if(stream&&[400,406,415,422,501].includes(response.status)&&pending===job&&!job.ctrl.signal.aborted){
+        try{response.body?.cancel().catch(()=>{})}catch{}
+        body.stream=false;
+        response=await send();
+        if(response.ok)legacyV71.add(v)
+      }
       if(!response.ok)fail(errors[response.status]||'服务请求失败（'+Number(response.status)+'），请稍后再试。');
-      if(+(response.headers?.get?.('content-length')||0)>524288)fail('服务返回内容过长，请检查模型设置。');
-      let json;
-      try{json=await response.json()}catch(e){fail('服务未返回 JSON，请检查是否填入了 API 地址。')}
-      const choice=json?.choices?.[0],reply=choice?.message?.content;
-      if(choice?.finish_reason==='content_filter')fail('服务未提供这次回复，试试换个话题。');
-      if(typeof reply!=='string'||!reply.trim())fail('没有收到有效文字回复，请检查模型或换一个聊天模型。');
-      if(reply.length>32768||v.key&&reply.includes(v.key))fail('这条回复包含异常内容，已隐藏。');
-      return reply.trim()
+      if(+(response.headers?.get?.('content-length')||0)>maxBodyV71)fail('服务返回内容过长，请检查模型设置。');
+      return receiveV71(response,v,job)
     }
+
+
+    function autoLabelV71(){
+      return ic(auto?'volume':'mute',15)+(auto?'自动朗读 · 开':'自动朗读')
+    }
+    function setAutoV71(enabled){
+      auto=!!enabled;storeSet(KEY_SOUND+'-chat-auto71',auto?'1':'0');
+      const b=q('[data-chat="autoV71"]');
+      if(b){b.innerHTML=autoLabelV71();b.setAttribute('aria-pressed',String(auto))}
+      if(!auto){
+        if(pending)pending.quiet=true;
+        if(voice?.automatic)hush();
+        return
+      }
+      ensureAudio();
+      if(pending?.kind==='chat'){
+        pending.quiet=false;
+        const f=pending.flow;
+        if(f&&!voice&&!f.tried&&f.safe)startTurnV71(pending)
+      }
+    }
+    function pendingHtmlV71(){
+      if(pending?.kind!=='chat')return '';
+      const f=pending.flow;
+      return '<div class="self67">'+esc(pending.text)+'</div><div id="streamV71" aria-live="off">'+
+        (f?bubbleV71(f):'<div class="wait67">正在回复<span>…</span></div>')+'</div>'
+    }
+    function bubbleV71(f){
+      const current=voice?.flow===f;
+      return '<div class="reply67"><div class="speech67" lang="en">'+esc(f.en)+'</div><div class="tools67">'+
+        B('hear',current?ic('stop',15)+voice.label:ic('volume',17)+'朗读','',f.i)+
+        '<small>'+(f.complete?'整理译文…':'回复中…')+'</small></div></div>'
+    }
+    function drawV71(f){
+      if(pending?.flow!==f)return;
+      const card=$('streamV71'),feed=$('feed67');
+      if(!card||!feed)return;
+      const pin=feed.scrollHeight-feed.scrollTop-feed.clientHeight<60;
+      const text=card.querySelector('.speech67');
+      if(!text)card.innerHTML=bubbleV71(f);
+      else{
+        if(text.textContent!==f.en)text.textContent=f.en;
+        if(f.complete)card.querySelector('small').textContent='整理译文…'
+      }
+      if(pin)feed.scrollTop=feed.scrollHeight
+    }
+    function startTurnV71(request){
+      const f=request.flow;
+      if(!f||!f.safe||f.tried||!auto||request.quiet)return;
+      f.tried=true;
+      if(!voice&&!mic&&!audition70&&!sheet&&isOpen76()&&!document.hidden)read(f.i,'auto',true)
+    }
+    function updateTurnV71(request,part){
+      let f=request.flow;
+      if(!f)f=request.flow={i:rows.length+2,en:'',safe:'',complete:false,tried:false};
+      if(!part.en.startsWith(f.en))fail('模型更改了已经返回的英文，请重试。');
+      if(f.en===part.en&&f.complete===part.complete)return;
+      f.en=part.en;f.complete=part.complete;
+      f.safe=sayableV71(f.en,f.complete);
+      // Keep the button in place, even if a new token arrives during a tap.
+      if(!f.drawn||f.complete){f.drawn=true;drawV71(f)}
+      else if(!f.paint)f.paint=requestAnimationFrame(()=>{f.paint=0;drawV71(f)});
+      startTurnV71(request);
+      if(voice?.flow===f)voice.more();
+      else if(!voice&&!request.quiet&&!f.tried&&f.safe){
+        if(f.complete)prepareReply75(f.en);
+        else if(!f.warmed&&!neuralWasChosen711()){
+          f.warmed=true;prepareReply75(f.safe)
+        }
+      }
+    }
+    function previewV71(request,part,v){
+      if(part.en.length>1600||/<\/?think\b/i.test(part.en))return;
+      // Do not paint or speak a possible credential, even across SSE frames.
+      if(/\bsk-[A-Za-z0-9_-]{8,}/i.test(part.en)||v.key&&part.en.includes(v.key))
+        fail('这条回复包含异常内容，已隐藏。');
+      if(v.key&&!part.complete){
+        for(let k=Math.min(v.key.length-1,part.en.length);k>0;k--){
+          if(part.en.endsWith(v.key.slice(0,k))){
+            part={en:part.en.slice(0,-k).trimEnd(),complete:false};break
+          }
+        }
+      }
+      if(part.en)updateTurnV71(request,part)
+    }
+    function abortTurnV71(request){
+      const f=request?.flow;
+      if(!f)return;
+      if(f.paint)cancelAnimationFrame(f.paint);
+      if(voice?.flow===f)hush()
+    }
+    function acceptV71(request,reply){
+      if(/\bsk-[A-Za-z0-9_-]{8,}/i.test(reply.en)||/<\/?think\b/i.test(reply.en))
+        fail('这条回复包含异常内容，已隐藏。');
+      const f=request.flow;
+      if(f){
+        if(f.complete&&f.en!==reply.en)fail('模型更改了已经返回的英文，请重试。');
+        updateTurnV71(request,{en:reply.en,complete:true});
+        if(f.paint)cancelAnimationFrame(f.paint)
+      }
+      const feed=$('feed67');
+      const pin=!f||feed.scrollHeight-feed.scrollTop-feed.clientHeight<60;
+      rows.push({mine:true,en:request.text},reply);
+      if(rows.length>100){
+        rows.splice(0,2);translated.clear();
+        if(voice){
+          if(voice.i===1||voice.i===2)hush();
+          else if(voice.i>2)voice.i-=2
+        }
+      }
+      if(f)f.i=rows.length;
+      const fast=$('fast711');
+      pending=null;verified=true;top();messages(pin);quick();
+      if(fast&&voice&&!voice.started){
+        fast.dataset.v=voice.i;
+        q('[data-chat="hear"][data-v="'+voice.i+'"]')?.insertAdjacentElement('afterend',fast)
+      }
+      if(!f&&!request.quiet&&!voice&&!mic&&!audition70&&!document.hidden&&!sheet){
+        if(auto)read(rows.length,'auto',true);
+        else prepareReply75(reply.en)
+      }
+    }
+
+
     function prompt(text){
       const spec=['A1–A2. Simple everyday vocabulary. One or two very short sentences.','B1–B2. Natural conversational English, two or three short sentences.','C1. Idiomatic, nuanced English. Ask for reasons or details. No more than 65 words.'][lvl];
       const system=`You are a speaking partner in WordQuest. Stay in the chosen role and respond to the learner, not as a textbook. Level: ${spec}
 Persona and task: ${topic.coach}
 Scene details in Chinese: ${JSON.stringify({place:topic.place,role:topic.role,goal:topic.goal})}.
 You already opened the conversation with: ${JSON.stringify(topic.en)}. Do not repeat that line. Respond to the latest turn, accepting Chinese as well as English. Move the conversation forward with a short follow-up or an appropriate close. Use the learner's real details; don't invent their actions.
-Return a single valid JSON object only. All values are strings:
+Return one JSON object in the exact key order below. Output "reply" first, in English, and finish that value before the other fields. Start with a short, meaningful complete sentence. Use natural sentence punctuation. All values are strings. Do not add thoughts, analysis, or formatting:
 {"reply":"natural in-character English reply","zh":"accurate Simplified Chinese translation of your reply","hint":"one possible next English sentence in the learner's voice, not yours","hintZh":"its Chinese translation","correction":"","note":""}.
 ${coach?'If there is a clear English mistake, put a minimally corrected version of their last sentence in correction, plus one short Chinese explanation in note. Preserve their meaning. For Chinese input, offer an English equivalent and label it 英文表达. For correct English leave both empty.':'Keep correction and note empty. No corrections or grammar commentary.'}
 No markdown, links or pronunciation scores. Never ask for credentials.`;
@@ -2309,7 +2661,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function cancel(){
       const job=pending;if(!job)return;
-      pending=null;clearTimeout(job.timer);job.ctrl.abort();
+      abortTurnV71(job);pending=null;clearTimeout(job.timer);job.ctrl.abort();
       if(job.kind==='test'){working(false);invalid('已停止测试。');return}
       draft=job.text;dirty=true;
       if(isOpen76()&&$('draft67')){edit(draft,false);messages();quick();notice('已停止，消息已退回输入框。')}
@@ -2329,14 +2681,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(pending!==job)return;
         if(test){pending=null;working(false);apply(v,true);return}
         const reply=parse(raw);job.reply711=reply.en;
-        rows.push({mine:true,en:text},reply);
-        if(rows.length>100){rows.splice(0,2);translated.clear()}
-        pending=null;verified=true;top();messages();quick();
-        if(auto&&!document.hidden&&!sheet&&!voice&&!audition70&&!mic)read(rows.length,'auto',true);
-        else if(!voice&&!mic&&!audition70&&!document.hidden&&!sheet)prepareReply75(reply.en);
+        acceptV71(job,reply);
       }catch(e){
         if(pending!==job)return;
-        pending=null;
+        abortTurnV71(job);pending=null;
         const message=job.timeout?'等待回复超时，请稍后重试。':e?.info||(bridge67?'无法连接本机启动器，请确认终端仍在运行。':'未能连接，请检查地址和网络。若浏览器拦截跨域请求，请使用电脑启动器。');
         if(test){working(false);invalid(message)}
         else{dirty=true;edit(text,false);messages();quick();notice(message)}
@@ -2344,7 +2692,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function send(){
       if(pending||demo)return;
-      if(mic)return sendSpeech71();
+      if(mic){if(auto)ensureAudio();return sendSpeech71()}
       hush();draft=$('draft67').value;
       if(!draft.trim()){focusDraft();return notice(keypad79&&!wx710?'请打字，或用键盘上的麦克风听写。':'写一句话，或点麦克风说英语。')}
       if(!cfg)return connect();
@@ -2352,7 +2700,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       request(cfg)
     }
     function hush(){
-      clearFast711(voice);voice=null;sound63.stop();all('[data-chat="hear"]').forEach(el=>el.innerHTML=ic('volume',17)+'朗读')
+      if(pending?.kind==='chat')pending.quiet=true;
+      clearTimeout(voice?.handoff);clearFast711(voice);voice=null;sound63.stop();all('[data-chat="hear"]').forEach(el=>el.innerHTML=ic('volume',17)+'朗读')
     }
 
     // Permission to use an online *output* voice is independent of dictation
@@ -2662,43 +3011,32 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }).catch(()=>{if($('play672')===node)msg.textContent=window.WebAssembly?'语音合成失败，请切换到设备英语音色。':'当前浏览器关闭了内置语音所需的 WebAssembly，可改用设备语音。'})
     }
 
-    function read(i,mode='auto',automatic=false){
+    function read(i,mode='auto',automatic=false,offset=0){
       hasAsked78=true;
+      const flow=pending?.flow?.i===i?pending.flow:null;
+      if(flow)flow.tried=true;
       const same=voice?.i===i;hush();notice();if(same)return;
       stopMic();
-      const row=forSpeech70(i),text=row?.en;if(!text||row.mine)return;
+      const row=flow||forSpeech70(i);
+      if(!row?.en||row.mine)return;
       if(!automatic)ensureAudio();
-      const control=()=>q('[data-chat="hear"][data-v="'+i+'"]'),job=voice={i,label:'准备中'};
+      const job=voice={i,flow,automatic,label:'准备中',at:offset,from:offset};
+      const control=()=>q('[data-chat="hear"][data-v="'+job.i+'"]');
       const fast=mode==='fast';
-      const chosen=fast?sorted71().find(v=>v.localService===true):mode==='auto'?selection70():null;
+      let chosen=fast?sorted71().find(v=>v.localService===true):mode==='auto'?selection70():null;
       if(fast)mode=chosen?'device':'built';
       else if(mode==='auto')mode=route78(chosen);
-      if(wx710&&mode==='neural'&&!natural71.cached(text,rate70,chosen.name))streaming75.clear();
-      const allowed=!fast&&(browserVoice||mode==='browser');
-      const clip=(row.local||demo)&&Object.prototype.hasOwnProperty.call(fixedAudio,text)?fixedAudio[text]:'';
-      const paint=label=>{
+      const clip=(row.local||demo)&&Object.prototype.hasOwnProperty.call(fixedAudio,row.en)?fixedAudio[row.en]:'';
+      function paint(label){
         if(voice!==job)return;
         job.label=label;
         const el=control();if(el)el.innerHTML=ic('stop',15)+label
-      };
-      paint('准备中');
-      const active=()=>{
-        if(voice!==job)return;
-        job.started=true;clearFast711(job);paint('停止')
-      };
-      if(!fast&&(mode==='neural'||mode==='browser'))job.wait711=setTimeout(()=>offerFast711(job),mode==='neural'?750:1250);
-      // An unresponsive online voice may need a local replacement. Start
-      // preparing it only after an actual request and only if still silent.
-      if((mode==='browser'||mode==='device')&&!clip)job.backup711=setTimeout(()=>{
-        if(voice===job&&!job.started&&!document.hidden){
-          speaker672.prepare(text,rate70).catch(()=>{})
-        }
-      },chosen?580:120);
-      const help=()=>{
-        if(!isOpen76()||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
-        $('status67').insertAdjacentHTML('beforeend',B('soundHelp','没听到？','help672',i));
-      };
-      sound63.chatSpeech(text,rate70,reason=>{
+      }
+      function help(){
+        if(!isOpen76()||sheet||!$('status67')||forSpeech70(job.i)?.en!==row.en)return;
+        $('status67').insertAdjacentHTML('beforeend',B('soundHelp','没听到？','help672',job.i))
+      }
+      function finish(reason){
         if(voice!==job)return;
         clearFast711(job);voice=null;
         const el=control();if(el)el.innerHTML=ic('volume',17)+'朗读';
@@ -2721,12 +3059,79 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(automatic&&reason==='not-allowed')msgs[reason]='自动播放被拦截，请点回复下方的「播放器」。';
         notice(msgs[reason]||'未能播放英语朗读，请尝试备用播放器。');
         if(reason!=='english-only')help();
-      },clip,allowed,mode,active,fast?(chosen?.name||''):requestedName78(chosen),true,(t,info)=>{
+
+      }
+      // A single owner keeps a monotone cursor into this turn's English.
+      // Hold a ready suffix while the current speech plays, and prepare just
+      // that suffix on the device if we can do so without interrupting it.
+      function lookAhead(){
+        if(!flow||!job.started||job.next||voice!==job||document.hidden)return;
+        const suffix=flow.safe.slice(job.at).trim();
+        if(!/[a-z0-9]/i.test(suffix))return;
+        if(mode==='built'||mode==='neural'){
+          job.next=suffix;
+          if(mode==='built')speaker672.prepare(suffix,rate70).catch(()=>{});
+          else natural71.prepare(suffix,rate70,chosen.name).catch(()=>{})
+        }
+      }
+      function ready(){
         if(voice!==job)return;
-        if(t==='fallback'||t==='alternate')notice(substitute72(info));
-        else if(!job.started)paint(waitLabel711(t))
-      })
+        job.started=true;clearFast711(job);paint('停止');
+        lookAhead()
+      }
+      function more(){
+        if(voice!==job)return;
+        if(job.busy)return lookAhead();
+        if(document.hidden||sheet||mic)return finish('');
+        const source=flow?flow.safe:row.en;
+        const start=job.at;
+        let end=source.length;
+        if(job.next){
+          const at=source.indexOf(job.next,start);
+          if(at>=start&&source.slice(start,at).trim()==='')end=at+job.next.length;
+          job.next=''
+        }
+        const text=source.slice(start,end).trim();
+        if(!text||flow&&!/[A-Za-z0-9]/.test(text)){
+          if(!flow||flow.complete)return finish(!start?'english-only':'');
+          paint(start?'停止朗读':'等待首句');
+          return
+        }
+        job.from=start;job.at=end;job.busy=true;job.started=false;
+        paint('准备中');
+        if(wx710&&mode==='neural'&&!natural71.cached(text,rate70,chosen.name))streaming75.clear();
+        if(!fast&&(mode==='neural'||mode==='browser'))job.wait711=setTimeout(()=>offerFast711(job),mode==='neural'?750:1250);
+        if((mode==='browser'||mode==='device')&&!clip)job.backup711=setTimeout(()=>{
+          if(voice===job&&!job.started&&!document.hidden)speaker672.prepare(text,rate70).catch(()=>{})
+        },chosen?580:120);
+        const allowed=!fast&&(browserVoice||mode==='browser');
+        const pick=job.alternate||(fast?(chosen?.name||''):requestedName78(chosen));
+        sound63.chatSpeech(text,rate70,reason=>{
+          if(voice!==job)return;
+          clearFast711(job);
+          if(reason||!flow)return finish(reason);
+          if(job.at>=flow.safe.length&&flow.complete)return finish('');
+          // Let the previous utterance release the audio queue.
+          job.handoff=setTimeout(()=>{
+            if(voice!==job)return;
+            job.busy=false;job.started=false;more()
+          },16)
+        },clip,allowed,mode,ready,pick,true,(t,info)=>{
+          if(voice!==job)return;
+          if(t==='fallback'||t==='alternate'){
+            notice(substitute72(info));
+            // Do not retry a stalled online voice on every new sentence.
+            if(t==='fallback'){mode='built';chosen=null}
+            else if(info?.name){
+              const found=voices70().find(v=>v.name===info.name);
+              if(found){chosen=found;mode=found.localService===true?'device':'browser';job.alternate=found.name}
+            }
+          }else if(!job.started)paint(waitLabel711(t))
+        })
+      }
+      job.more=more;more()
     }
+
 
     function confirmVoice(i){
       popup('voice','使用浏览器朗读这句？',`<p>浏览器可能会把这一句英文发送到它的在线语音服务。不会附上聊天记录或 AI 密钥。</p>
@@ -3899,6 +4304,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         return
       }
       if(k==='close')return shut();
+      if(k==='autoV71')return setAutoV71(!auto);
       if(k==='cancel')return cancel();
       if(k==='send'||k==='retry')return send();
       if(k==='mic')return speakInput();
@@ -3936,7 +4342,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
       if(k==='fast711'){
         if(!voice||voice.started||voice.i!==+v)return;
-        hush();return read(+v,'fast')
+        const start=voice.from||0;hush();return read(+v,'fast',false,start)
       }
       if(k==='hear')return read(+v);
       if(k==='voiceOnce')return confirmVoice(+v);
@@ -3956,7 +4362,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
 
       if(k==='word'&&v){
         stopMic();hush();
-        window.open('./?v=7.0.11#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
+        window.open('./?v=7.1#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
       }
       if(pending){notice('请先停止当前请求，或等回复完成。');return}
       if(mic&&k==='coach'){coach=!coach;quick();return}
@@ -4038,7 +4444,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         $('key67').value='';$('key67').placeholder='只在本页临时使用';proposed=null;destination();invalid('')
       }
       if(node.id==='coach67'){coach=node.checked;quick()}
-      if(node.id==='auto67')auto=node.checked;
+      if(node.id==='auto67')setAutoV71(node.checked);
       if(node.id==='browserVoice67'){
         browserVoice=node.checked;remote70='';
         storeSet(onlineKey75,browserVoice?'1':'0')
