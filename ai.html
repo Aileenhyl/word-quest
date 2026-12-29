@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 自由对话 · 词游世界 V7.0.8</title>
+<title>AI 自由对话 · 词游世界 V7.0.9</title>
 <style>
 html,body{padding:0;margin:0;background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:system-ui,sans-serif;color:#252843}
@@ -402,10 +402,21 @@ body{font-family:system-ui,sans-serif;color:#252843}
 
 #ai67 .parts70 .seg70,#ai67 .parts70 .seg70 span[lang]{min-width:0;white-space:normal;overflow-wrap:break-word;overflow-wrap:anywhere;word-break:break-word}
 
+#ai67 #status67.keyboard79{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:42px;padding:5px 2px 7px;font-size:13px;color:#555d80}
+#ai67 #status67.keyboard79 .help672{flex:none;margin:0;padding:4px 5px;color:var(--p)}
+#ai67 #status67.keyboard79 + #quick67{display:none}
+#ai67 .keyGuide79 b{display:block;font-size:17px}
+#ai67 .keyGuide79 p{margin:8px 0 12px;line-height:1.65}
+#ai67 .keyGuide79 button.fill67{display:flex;width:100%;margin:10px 0;min-height:44px}
+#ai67 .keyGuide79 b:not(:first-child){margin-top:24px;padding-top:20px;border-top:1px solid #e6e6f4}
+#ai67 .keyGuide79 #link79{width:100%;min-width:0;user-select:text;-webkit-user-select:text}
+#ai67 .keyGuide79 #copied79{display:block;line-height:1.55;color:#686989}
+@media(max-width:350px){#ai67 #status67.keyboard79,#ai67 #status67.keyboard79 .help672{font-size:12px}}
+
 </style></head>
 <body>
 <div id="welcome77" style="max-width:630px;margin:0 auto;padding:18px 18px 30px;background:#fff;color:#252843;font:16px/1.58 system-ui,sans-serif">
-  <a href="./?v=7.0.8#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
+  <a href="./?v=7.0.9#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
   <h1 style="font-size:22px;margin:18px 0 12px">AI 自由对话</h1>
   <div style="background:#5c4ac7;color:white;padding:16px 20px;margin-bottom:20px;border-radius:18px;font-size:19px;font-weight:bold">随便聊聊</div>
   <strong style="color:#5545bc">Mia</strong>
@@ -1599,6 +1610,57 @@ function localSpeaker672(port){
 <g fill="#ffaca3"><ellipse cx="32" cy="71" rx="7" ry="4"/><ellipse cx="88" cy="71" rx="7" ry="4"/></g>
 <g stroke="#5840a5" stroke-width="4" fill="#9a87fa"><rect x="4" y="48" width="18" height="32" rx="9" transform="rotate(7 13 64)"/><rect x="98" y="48" width="18" height="32" rx="9" transform="rotate(-7 107 64)"/><path d="M107 79Q102 92 82 87" fill="none"/></g>
 <rect x="71" y="81" width="16" height="9" rx="4.5" fill="#52419a"/></svg>`;
+    // Some in-app browsers expose speech and media objects even when the
+    // host blocks access to the native services behind them. Avoid touching
+    // those objects, including during pointerdown, focus and capability tests.
+    const keypad79=embedded77||/(?:wxwork|wechatdevtools|wecom|qqmusic|qq\/|qqlive|qzone|tbs\/|xweb\/|miniprogramenv)/i.test(navigator.userAgent||'');
+    const phone79=keypad79||/Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony/i.test(navigator.userAgent||'')||
+      (navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent||''));
+    function keyboard79(){
+      if(mic||pending||demo||sheet||document.hidden||!isOpen76())return;
+      const field=$('draft67'),status=$('status67');
+      if(!field||!status)return;
+      if(voice)try{hush()}catch{}
+      field.readOnly=false;
+      // Keep the same textarea and focus it synchronously in the tap gesture.
+      notice();
+      status.classList.add('keyboard79');
+      status.innerHTML='<span>点键盘上的麦克风，说完点发送</span>'+B('micInfo',keypad79?'网页录音说明':'输入设置','help672');
+      try{field.focus()}catch{}
+      try{field.setSelectionRange(field.value.length,field.value.length)}catch{}
+      const fit=()=>{
+        if(document.activeElement!==field||!field.isConnected||sheet)return;
+        const box=$('bottom67');
+        if(!box)return;
+        const rect=box.getBoundingClientRect();
+        if(rect.top>=0&&rect.bottom<=window.innerHeight)return;
+        try{box.scrollIntoView({block:'end',inline:'nearest'})}catch{box.scrollIntoView(false)}
+      };
+      requestAnimationFrame(fit);setTimeout(fit,340);setTimeout(fit,670)
+    }
+    function keyboardInfo79(){
+      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.0.9';
+      popup('keyboard79','语音输入',`<div class="keyGuide79"><b>在这里用键盘听写</b>
+        <p>点下方按钮调出手机键盘，再点键盘上的麦克风。识别出的文字可以修改，点发送后才会交给 AI。</p>
+        ${B('dictate',ic('mic',17)+'用键盘听写','primary67 fill67')}
+        <b>想直接用网页录音？</b>
+        <p>点右上角「…」，选择在浏览器打开。也可以复制下方网址，到手机浏览器粘贴。支持录音的浏览器可以直接点对话框旁的麦克风。</p>
+        <input id="link79" aria-label="AI 对话网址" type="text" readonly value="${url}">
+        ${B('copy79','复制对话网址','secondary67 fill67')}
+        <small id="copied79" role="status">网址不含你的密钥、聊天记录或草稿。</small></div>`)
+    }
+    async function copyLink79(){
+      const link=$('link79'),out=$('copied79');
+      if(!link||!out)return;
+      try{
+        await navigator.clipboard.writeText(link.value);
+        out.textContent='已复制，请在手机浏览器的地址栏粘贴。'
+      }catch{
+        try{link.focus();link.select();link.setSelectionRange(0,link.value.length)}catch{}
+        out.textContent='请长按上方网址，选择复制。'
+      }
+    }
+
     const levels=['基础','日常','进阶'],dialog=$('ai67'),ic=mark67;
     const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const B=(k,label,cls='',value='',title='')=>`<button type="button" data-chat="${k}" data-v="${esc(value)}" class="${cls}"${title?' title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${label}</button>`;
@@ -1683,12 +1745,12 @@ function localSpeaker672(port){
       const go=q('[data-chat="send"]'),micBtn=q('[data-chat="mic"]');
       go.disabled=!!(busy||mic?.closing||mic?.device&&!mic.ready);go.innerHTML=ic('send',21);
       micBtn.innerHTML=ic('mic',22);micBtn.setAttribute('aria-pressed',String(!!mic));micBtn.classList.toggle('rec67',!!mic);
-      micBtn.setAttribute('aria-label',mic?(mic.device&&!mic.ready?'取消准备本机听写':'关闭麦克风并保留草稿'):useLocal74()?'本机听写 · 英语':langNames70[lang70]+'语音输入');micBtn.disabled=!!(busy||mic?.closing);
+      micBtn.setAttribute('aria-label',keypad79?'用手机键盘听写':mic?(mic.device&&!mic.ready?'取消准备本机听写':'关闭麦克风并保留草稿'):useLocal74()?'本机听写 · 英语':langNames70[lang70]+'语音输入');micBtn.disabled=!!(busy||mic?.closing);
       micBtn.title=micBtn.getAttribute('aria-label');$('draft67').lang=lang70;
       $('draft67').readOnly=!!(mic||busy);
       $('draft67').placeholder=busy?'等对方回复…':mic?.device&&!mic.ready?'正在准备…':mic?'正在听'+langNames70[lang70]+'…':'想聊点什么？中英文都可以'
     }
-    function notice(s=''){feedback=s;const el=$('status67');if(el)el.textContent=s}
+    function notice(s=''){feedback=s;const el=$('status67');if(el){el.classList.remove('keyboard79');el.textContent=s}}
     function resizeText(){
       const el=$('draft67');if(!el)return;
       el.style.height='auto';el.style.height=Math.min(90,Math.max(40,el.scrollHeight))+'px'
@@ -1770,7 +1832,7 @@ function localSpeaker672(port){
       $('welcome77').hidden=false;window.report77(code||'C3');
       window.scrollTo(0,0)
     }
-    function hideChat74(){location.href='./?v=7.0.8#studio'}
+    function hideChat74(){location.href='./?v=7.0.9#studio'}
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
     }
@@ -1978,7 +2040,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.8-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.9-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)&&$('preset67')){
@@ -2097,7 +2159,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(!v||pending)return;
       if(!window.fetch||!window.AbortController){const t='请用新版浏览器打开，当前环境不支持连接。';return test?invalid(t):notice(t)}
       const text=test?'Reply with the word OK.':draft.trim();
-      if(!test)ensureAudio();
+      if(!test&&(!keypad79||auto))ensureAudio();
       const job=pending={ctrl:new AbortController(),kind:test?'test':'chat',text};
       job.timer=setTimeout(()=>{job.timeout=true;job.ctrl.abort()},80000);
       if(test){working(true);invalid('正在向 '+v.host+' 发送测试短句…')}
@@ -2124,7 +2186,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(pending||demo)return;
       if(mic)return sendSpeech71();
       hush();draft=$('draft67').value;
-      if(!draft.trim()){focusDraft();return notice('写一句话，或点麦克风说英语。')}
+      if(!draft.trim()){focusDraft();return notice(keypad79?'请打字，或用键盘上的麦克风听写。':'写一句话，或点麦克风说英语。')}
       if(!cfg)return connect();
       if((cfg.key&&draft.includes(cfg.key))||/\bsk-[a-z0-9_-]{14,}/i.test(draft))return notice('消息里可能包含密钥，请删除后再发送。');
       request(cfg)
@@ -2920,11 +2982,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     const installing72=new Set();
     let packView72=0;
     async function packChoice72(){
+      if(keypad79)return;
       const box=$('packChoice72'),lang=lang70,Engine=engine65(),revision=++packView72;
       if(!box)return;
       box.hidden=true;
-      if(useLocal74()||!Engine||typeof Engine.available!=='function')return;
+      if(useLocal74()||!Engine)return;
       try{
+        if(typeof Engine.available!=='function')return;
         const state=await Engine.available({langs:[lang],processLocally:true});
         if(!box.isConnected||revision!==packView72||lang70!==lang)return;
         if(state==='available'){
@@ -2939,6 +3003,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }catch{}
     }
     async function installPack72(lang){
+      if(keypad79)return;
       const box=$('packChoice72'),Engine=engine65();
       if(!box||!Engine||!langNames70[lang]||lang!==lang70||installing72.has(lang))return;
       installing72.add(lang);++packView72;
@@ -2972,9 +3037,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     const useLocal74=()=>preferLocal74&&english74();
     const older75=()=>localMode75==='device'||localMode75==='whisper';
     function canListen74(){
+      if(keypad79)return false;
       try{return !!localDictation74.supported()}catch{return false}
     }
     function method74(){
+      if(keypad79)return;
       const el=$('method74');if(!el)return;
       el.innerHTML='';
       const listen=q('.sheet-mic [data-chat="listen"]');
@@ -2986,6 +3053,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         B('local74',ic('mic',16)+'本机听写','help672')+'<span>边说边出字 · 英语</span>'
     }
     function localOffer74(kind='live'){
+      if(keypad79)return keyboardInfo79();
       if(!canListen74()||!english74())return micInfo70();
       // No new model download merely on opening a chat, even for previous users.
       const live=kind==='live';
@@ -3001,6 +3069,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         B('micInfo','输入选项','help672')
     }
     function startDevice74(kind=localMode75){
+      if(keypad79)return keyboard79();
       if(mic||pending||demo||sheet||document.hidden||!isOpen76()||!english74())return;
       if(!canListen74())return micInfo70();
       if(!['live','whisper'].includes(kind))return localOffer74();
@@ -3066,8 +3135,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     // blocking of the user gesture for browsers that require one to start.
     const packs72=new Map();
     function checkPack72(lang){
+      if(keypad79)return;
       const Engine=engine65();
-      if(!Engine||typeof Engine.available!=='function'||packs72.get(lang)?.waiting)return;
+      if(!Engine||packs72.get(lang)?.waiting)return;
+      try{if(typeof Engine.available!=='function')return}catch{return}
       const p={ready:false,waiting:true};packs72.set(lang,p);
       try{
         Promise.resolve(Engine.available({langs:[lang],processLocally:true})).then(state=>{
@@ -3078,6 +3149,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     // start() has an optional argument. Its .length cannot detect support,
     // and older engines can silently ignore the track and open a second mic.
     function trackInput72(){
+      if(phone79)return false;
       if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext||!window.MediaStreamTrack||
           !AudioContext.prototype.createMediaStreamDestination||!AudioContext.prototype.createDynamicsCompressor)return false;
       const ua=navigator.userAgent,data=navigator.userAgentData;
@@ -3115,7 +3187,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function startInput72(m){
       if(!packs72.get(m.lang)?.ready)checkPack72(m.lang);
-      if(!trackInput72())return defaultMic72(m);
+      if(phone79||!trackInput72())return defaultMic72(m);
       meter70(m,$('heard70'),$('beam70'))
     }
     // Only one physical input. Send the processed stream to recognition,
@@ -3213,6 +3285,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(checking70){checking70.unplug?.();clearTimeout(checking70.timeout);checking70=null}
     }
     function check70(){
+      if(keypad79)return keyboardInfo79();
       endCheck70();
       const el=$('probe70');if(!el)return;
       const x=checking70={test:true};
@@ -3225,6 +3298,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
 
     function micInfo70(){
+      if(keypad79)return keyboardInfo79();
       const engine=engine65(),can=canListen74();
       popup('mic','语音输入',`${engine||can||preferLocal74?micChoice70():''}
       <p>${engine||can?'点麦克风连续说话，停顿后也能接着说。说完点「发送」，想先改字就再点一次麦克风。':'当前浏览器无法直接听写。可使用手机键盘的麦克风，或打开系统浏览器再试。'}</p>
@@ -3234,7 +3308,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     function micIssue70(text,m){
       notice(text);
       const el=$('status67');
-      if(el)el.insertAdjacentHTML('beforeend',micActions74(m))
+      if(el)el.insertAdjacentHTML('beforeend',(phone79?B('dictate','键盘听写','help672'):'')+micActions74(m))
     }
 
     function join70(prev,next){
@@ -3287,7 +3361,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
       try{
         r=new m.Engine();
-        const base=draft;
+        const base=draft,launched=Date.now();
         m.r=r;m.live=false;
         const current=()=>mic===m&&m.r===r;
         r.lang=m.lang;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
@@ -3309,7 +3383,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           // session, including interim text. Replace this part, never append it.
           const part=Array.from(e.results).map(x=>(x[0]?.transcript||'').trim()).filter(Boolean).reduce(join70,'');
           if(!part)return;
-          clearTimeout(m.boot);m.lastWord=Date.now();m.waiting=0;
+          clearTimeout(m.boot);m.lastWord=Date.now();m.waiting=0;m.fastEnds=0;
           m.live=m.heard=true;m.errors=0;status72(m);
           const full=join70(base,part);
           edit(full,false);
@@ -3323,6 +3397,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           m.r=null;m.live=false;clearTimeout(m.boot);
           if(m.closing)return finish71(m,'',true);
           if(document.hidden||!isOpen76()||sheet)return finish71(m);
+          // Some hosts end recognition immediately without reporting a failure.
+          // Preserve normal pauses, but stop a tight loop with no transcript.
+          if(Date.now()-launched<900&&!(m.lastWord>=launched)){
+            m.fastEnds=(m.fastEnds||0)+1;
+            if(m.fastEnds>=3)return finish71(m,'语音识别连续中断，已暂停。');
+            delay=Math.max(delay,300*m.fastEnds)
+          }else m.fastEnds=0;
           m.retry=setTimeout(()=>startPart71(m),delay)
         }
         r.onerror=e=>{
@@ -3336,6 +3417,9 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         };
         r.onend=()=>resume();
         if(m.local||m.track)m.boot=setTimeout(()=>{if(current()&&!m.live)fallback()},3600);
+        else if(phone79)m.boot=setTimeout(()=>{
+          if(current()&&!m.live&&!m.closing)finish71(m,'语音服务没有响应，已停止等待。')
+        },12000);
         if(m.track)r.start(m.track);else r.start()
       }catch(e){
         if(r&&m.r===r&&e.name!=='NotAllowedError'&&e.name!=='SecurityError')return fallback();
@@ -3345,16 +3429,18 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     function speakInput(){
       if(mic){if(!mic.closing)mic.device?endDevice74(mic,false):stopMic();return}
       if(pending||demo||sheet||document.hidden)return;
+      if(keypad79)return keyboard79();
       if(useLocal74())return startDevice74();
       const Engine=engine65();
-      if(!Engine)return english74()&&canListen74()?localOffer74():micInfo70();
+      if(!Engine)return english74()&&canListen74()?localOffer74():phone79?keyboard79():micInfo70();
       draft=$('draft67').value;
       if(draft.length>=1200)return notice('输入框已满，请先分段发送。');
-      ensureAudio();hush();dirty=false;
+      if(!phone79)ensureAudio();
+      hush();dirty=false;
       const m=mic={Engine,lang:lang70,heard:false,closing:false,errors:0};
       quick();notice();
       $('status67').innerHTML=bar70();
-      startInput72(m)
+      try{startInput72(m)}catch{finish71(m,'麦克风暂时无法启动，草稿已保留。')}
     }
 
     function closeChat(){
@@ -3385,7 +3471,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         for(const b of all('[data-chat="micLang"]')){b.classList.toggle('sel67',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')}
         quick();return
       }
-      if(k==='dictate'){stopMic();shut();focusDraft();return notice()}
+      if(k==='copy79'&&sheet==='keyboard79')return copyLink79();
+      if(k==='dictate'){stopMic();shut();if(phone79)return keyboard79();focusDraft();return notice()}
       if(k==='local74'){
         stopMic();
         if(v==='live'||v==='whisper'){shut();return startDevice74(v)}
@@ -3426,7 +3513,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
 
       if(k==='word'&&v){
         stopMic();hush();
-        window.open('./?v=7.0.8#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
+        window.open('./?v=7.0.9#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
       }
       if(pending){notice('请先停止当前请求，或等回复完成。');return}
       if(mic&&k==='coach'){coach=!coach;quick();return}
@@ -3469,6 +3556,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
     }
     function prepareInput77(e){
+      if(phone79)return;
       if(e.target?.closest?.('[data-chat="mic"]')&&!mic&&!sheet&&!useLocal74()&&!packs72.get(lang70)?.ready)try{checkPack72(lang70)}catch{}
     }
     dialog.addEventListener('pointerdown',prepareInput77);
@@ -3479,6 +3567,12 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(e.target.id==='shade67')return shut();
       const el=e.target.closest('[data-chat]');if(!el||sheet&&!el.closest('.sheet67'))return;
       act(el.dataset.chat,el.dataset.v,el)
+    });
+    dialog.addEventListener('focusout',e=>{
+      if(e.target.id!=='draft67')return;
+      setTimeout(()=>{
+        if(document.activeElement!==$('draft67')&&$('status67')?.classList.contains('keyboard79'))notice()
+      },350)
     });
     dialog.addEventListener('input',e=>{
       const node=e.target;
