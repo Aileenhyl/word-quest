@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V7.0.5 文学英语</title>
+<title>词游世界 · WordQuest V7.0.6 文学英语</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 
@@ -3043,15 +3043,24 @@
 #studio63 .tabs63{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.34fr)}
 #studio63 .tabs63 button{padding-inline:1px}
 #studio63 .tabs63 .entry67{color:#5a3dc6;background:linear-gradient(105deg,#f7f3ff,#fff1ec)}
-body.in67{overflow:hidden}
-#ai67{--p:#5c49ce;--soft:#eeeaff;--ink:#252843;--mut:#69718e;--line:#e6e8f3;--wash:#f6f7fd;--vh67:100vh;--y67:0px;position:fixed;top:var(--y67);right:0;bottom:auto;left:0;width:100%;max-width:none;height:var(--vh67);max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#f4f5fc;color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei","Segoe UI",Arial,"DejaVu Sans",system-ui,sans-serif;text-align:left;box-shadow:none}
-#ai67:not([open]),#ai67 [hidden]{display:none!important}
-#ai67::backdrop{background:#f4f5fc}
-#ai67[open]{display:block;z-index:1000;overscroll-behavior:contain}
-body.in67 [inert]{visibility:hidden;pointer-events:none}
+body.in67{min-height:0;background:#f4f5fc}
+body.in67>.topbar,body.in67>#nav20,body.in67>#wq-warning,body.in67 #app>.page,body.in67 #studioOverlay63>#studio63{display:none!important}
+body.in67 #app{padding:0;margin:0}
+body.in67 #studioOverlay63[open]{width:100%;margin:0;inset:0;overflow:auto;max-height:100%}
+#retry76{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f1eeff;padding:12px;margin:6px 0;border-radius:13px;font-size:14px}
+#retry76 a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;background:#5946c9;color:white;text-decoration:none;border-radius:12px;font-weight:600}
+#ai67{--p:#5c49ce;--soft:#eeeaff;--ink:#252843;--mut:#69718e;--line:#e6e8f3;--wash:#f6f7fd;--vh67:100vh;--y67:0px;position:relative;top:var(--y67);width:100%;max-width:none;height:100vh;height:var(--vh67);max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#f4f5fc;color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei","Segoe UI",Arial,"DejaVu Sans",system-ui,sans-serif;text-align:left;box-shadow:none}
+#ai67[hidden],#ai67 [hidden]{display:none!important}
+#ai67:not([hidden]){display:block}
+/* Keep an ordinary scrollable document on engines that fail to size the chat panes. */
+#ai67.plain76,#ai67.plain76 .frame67,#ai67.plain76 .panes67,#ai67.plain76 .room67{display:block;height:auto;max-height:none;overflow:visible;top:0}
+#ai67.plain76 #feed67{max-height:50vh;min-height:132px;overflow-y:auto}
+#ai67.plain76 #shade67{position:fixed}
+#ai67.plain76 #topic67{display:none}
+#ai67.plain76 .mini67{display:inline-flex}
 @supports(height:100dvh){#ai67{--vh67:100dvh}}
 #ai67 .room67,#ai67 .frame67,#ai67 .sbody67{min-height:0}
-@media(max-width:815px){#ai67[open] .frame67{padding-top:env(safe-area-inset-top,0px)}}
+@media(max-width:815px){#ai67:not([hidden]) .frame67{padding-top:env(safe-area-inset-top,0px)}}
 #ai67.compact74 #quick67{display:none}
 #ai67.compact74 #draft67{max-height:48px}
 #ai67.compact74 .bar67{height:40px}
@@ -3068,7 +3077,7 @@ body.in67 [inert]{visibility:hidden;pointer-events:none}
 #ai67 button.warn67,#ai67 .rec67{color:#b84762;background:#feeff3}
 #ai67 small{display:block;font-size:13px;font-weight:500;line-height:1.55;color:var(--mut)}
 #ai67 .mini67{display:none}
-#ai67 .frame67{width:min(1120px,100%);margin:0 auto;height:100%;display:flex;flex-direction:column;padding:0 26px 30px}
+#ai67 .frame67{width:100%;max-width:1120px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:0 26px 30px}
 #ai67 .bar67,#ai67 .who67,#ai67 .tools67,#ai67 .type67,#ai67 .quick67,#ai67 .shead67,#ai67 .linked67,#ai67 .toggle67,#ai67 .hint67,#ai67 .item67{display:flex;align-items:center;gap:12px}
 #ai67 .bar67{height:86px;flex:none}
 #ai67 .bar67 h1{font-size:24px;font-weight:800;flex:1}
@@ -3452,16 +3461,21 @@ body.in67 [inert]{visibility:hidden;pointer-events:none}
 #ai67 #packChoice72 small{margin:0;font-size:12px}
 </style></head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.5 词库和对话…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.6 词库和对话…</span></div></div>
 
 <script>
 window.addEventListener('load',function(){
   var screen=document.getElementById('start50');
   if(!screen)return;
   screen.innerHTML='<div style="padding:22px"><strong>暂时无法打开词游世界</strong><p>页面没有完整加载。请检查网络后重试，或用手机自带浏览器打开。</p><button class="btn" type="button">重新加载</button></div>';
-  screen.querySelector('button').onclick=function(){location.reload()}
+  screen.querySelector('button').onclick=function(){location.reload()};
+  if(location.hash==='#ai'){
+    var link=document.createElement('a');link.href='./ai.html?v=7.0.6';link.textContent='打开轻量对话';
+    link.style.cssText='display:block;margin:1em auto;color:#5543c0';screen.firstChild.appendChild(link)
+  }
 });
 </script>
+<section id="ai67" hidden aria-labelledby="title67"></section>
 <header class="topbar">
   <div class="topbar-in">
     <button class="v-brand" data-act="nav-home" aria-label="词游世界首页">
@@ -3482,7 +3496,6 @@ window.addEventListener('load',function(){
   <section class="page v2" id="page-home"></section>
 <section class="page v2" id="page-plan60"></section>
 <section class="page" id="page-studio" aria-labelledby="heading63"><div id="studio63"></div></section>
-<dialog id="ai67" aria-labelledby="title67"></dialog>
 <dialog id="lex64" aria-labelledby="heading64"></dialog>
 <dialog id="studioOverlay63" aria-labelledby="heading63"></dialog>
 <dialog id="edit60" class="v2" aria-labelledby="plan-heading60"></dialog>
@@ -13620,7 +13633,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.5</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.6</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13725,7 +13738,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.5</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.6</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -14539,7 +14552,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.5</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.6</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -21131,7 +21144,9 @@ function localSpeaker672(port){
     draw63();if(k!=='speed')top63();
     if(k==='speed'&&prev==='source')play63()
   }
-  $('studioOverlay63').addEventListener('cancel',e=>{e.preventDefault();if(studio63?.pane){stop63();studio63.pane='';draw63()}else exit63()});
+  $('studioOverlay63').addEventListener('cancel',e=>{e.preventDefault();
+    if(!$('ai67').hidden){$('ai67').querySelector($('shade67')?.hidden?'[data-chat="back"]':'[data-chat="close"]')?.click();return}
+    if(studio63?.pane){stop63();studio63.pane='';draw63()}else exit63()});
   $('studioOverlay63').addEventListener('close',()=>{if(studio63&&state.page!=='studio'&&!$('studioOverlay63').open)exit63()});
   document.addEventListener('keydown',e=>{
     if(!lens64&&e.key==='Escape'&&!e.isComposing&&state.page==='studio'&&studio63){
@@ -22273,7 +22288,7 @@ function localSpeaker672(port){
   });
 
 
-  // V7.0.5. The lesson data and the AI session have separate lifetimes.
+  // V7.0.6. The lesson data and the AI session have separate lifetimes.
   function mark67(key,n=19){
     const paths={
       star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
@@ -22383,7 +22398,7 @@ function localSpeaker672(port){
     function render(){
       const t=demo?topics[0]:topic;
       dialog.innerHTML=`<div class="frame67">
-       <div class="bar67">${B('back',ic('back',22),'icon67','','返回听说训练')}<h1 id="title67" tabindex="-1" autofocus>AI 自由对话</h1>
+       <div class="bar67">${B('back',ic('back',22),'icon67','','返回听说训练')}<h1 id="title67" tabindex="-1">AI 自由对话</h1>
        <div id="connect67"></div>${B('prefs',ic('tune'),'icon67 mini67','','对话设置')}</div>
        <div class="panes67"><aside id="topic67">${topicHtml()}</aside>
        <div class="room67">
@@ -22434,53 +22449,83 @@ function localSpeaker672(port){
       const el=$('draft67');if(!el)return;
       el.style.height='auto';el.style.height=Math.min(90,Math.max(40,el.scrollHeight))+'px'
     }
-    // A zero-size or stale viewport during keyboard/orientation transitions
-    // must never collapse the chat or position it below its own backdrop.
+    // AI is a real page, outside the course layout. Only nest it when the
+    // user came from a lesson already occupying the browser's modal layer.
+    const isOpen76=()=>!dialog.hidden;
+    let origin76=null,scroll76=0,check76=0;
     function viewport(){
-      if(!dialog.open)return;
-      const v=window.visualViewport,layout=window.innerHeight||document.documentElement.clientHeight;
-      const valid=v&&Number.isFinite(v.height)&&v.height>=140;
-      const h=valid?Math.min(v.height,layout||v.height):layout;
-      const top=valid&&Number.isFinite(v.offsetTop)?Math.max(0,Math.min(v.offsetTop,layout-h)):0;
-      if(h>0)dialog.style.setProperty('--vh67',h+'px');
+      if(!isOpen76())return;
+      const v=window.visualViewport,valid=n=>Number.isFinite(n)&&n>=140&&n<16000;
+      const layout=[window.innerHeight,document.documentElement.clientHeight].find(valid);
+      const visible=v&&valid(v.height)&&!(v.scale>1.05)?v.height:0;
+      const h=visible?Math.min(visible,layout||visible):layout;
+      const typing=dialog.contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+      const top=typing&&visible&&layout&&Number.isFinite(v.offsetTop)?Math.max(0,Math.min(v.offsetTop,layout-h)):0;
+      if(h)dialog.style.setProperty('--vh67',h+'px');
       else dialog.style.removeProperty('--vh67');
       dialog.style.setProperty('--y67',top+'px');
       dialog.classList.toggle('low67',h<535);
       dialog.classList.toggle('compact74',h<290)
     }
     function refreshViewport74(){
-      if(!dialog.open)return;
-      viewport();
-      requestAnimationFrame(viewport);
-      setTimeout(viewport,300)
+      if(!isOpen76())return;
+      viewport();requestAnimationFrame(viewport);setTimeout(viewport,300)
     }
-    // Use a single fixed surface on mobile. Keep native desktop focus handling,
-    // with the same page fallback if the WebView lacks dialog.showModal().
-    let inline74=false,origin74=null,muted74=[];
-    if(!('open' in dialog))Object.defineProperty(dialog,'open',{get(){return this.hasAttribute('open')}});
-    function showChat74(){
-      origin74=document.activeElement;
-      const overlay=$('studioOverlay63');
-      if((window.innerWidth>815||overlay.open)&&typeof dialog.showModal==='function'&&typeof dialog.close==='function'){
-        try{dialog.showModal();if(dialog.open)return}catch{}
-      }
-      inline74=true;
-      if(overlay.open)overlay.appendChild(dialog);
-      dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('open','');
-      muted74=Array.from(document.querySelectorAll('.topbar, #nav20, #page-studio, #studioOverlay63[open] #studio63')).filter(node=>!node.hasAttribute('inert'));
-      for(const node of muted74)node.setAttribute('inert','')
+    function readable76(){
+      return [dialog,q('.frame67'),q('.bar67'),q('[data-chat="back"]'),$('feed67'),$('bottom67')].every(node=>{
+        if(!node)return false;
+        const r=node.getBoundingClientRect(),c=getComputedStyle(node);
+        return r.width>=20&&r.height>=12&&c.visibility==='visible'&&c.opacity!=='0'&&c.pointerEvents!=='none'
+      })
     }
     function hideChat74(){
-      if(inline74){
-        inline74=false;
-        dialog.removeAttribute('open');dialog.removeAttribute('aria-modal');dialog.removeAttribute('role');
-        if(dialog.parentNode===$('studioOverlay63'))$('app').insertBefore(dialog,$('lex64'));
-        for(const node of muted74)node.removeAttribute('inert');
-        muted74=[];
-        if(origin74?.isConnected)origin74.focus({preventScroll:true})
-      }else if(dialog.open)dialog.close();
-      origin74=null;
-      dialog.innerHTML='';document.body.classList.remove('in67')
+      clearTimeout(check76);
+      document.body.classList.remove('in67');
+      dialog.hidden=true;dialog.classList.remove('plain76');
+      if(dialog.parentNode===$('studioOverlay63'))document.body.insertBefore(dialog,document.querySelector('.topbar'));
+      dialog.innerHTML='';
+      if(origin76?.isConnected)try{origin76.focus({preventScroll:true})}catch{}
+      origin76=null;
+      if(!$('studioOverlay63').open)window.scrollTo(0,scroll76)
+    }
+    function recover76(){
+      try{closeChat()}catch{hideChat74()}
+      $('retry76')?.remove();
+      const box=document.createElement('div');
+      box.id='retry76';box.setAttribute('role','alert');
+      box.innerHTML='<span>对话页没能正常显示。</span><a href="./ai.html?v=7.0.6">打开轻量对话</a>';
+      const tabs=$('studio63').querySelector('.tabs63');
+      if(tabs)tabs.insertAdjacentElement('afterend',box);
+      else ($('studio63').getClientRects().length?$('studio63'):document.body).prepend(box);
+      box.scrollIntoView({block:'nearest'})
+    }
+    function showChat76(){
+      const overlay=$('studioOverlay63');
+      if(overlay.open)overlay.insertBefore(dialog,overlay.firstChild);
+      dialog.hidden=false;
+      viewport();
+      if(!readable76())dialog.classList.add('plain76');
+      if(!readable76())throw Error('chat layout');
+      document.body.classList.add('in67');
+      if(overlay.open)overlay.scrollTop=0;else window.scrollTo(0,0);
+      $('title67').focus({preventScroll:true});refreshViewport74();resizeText();
+      $('feed67').scrollTop=$('feed67').scrollHeight;
+      // A CSS/viewport fault may not throw a JS error. Recheck after the
+      // first paint, leaving word lookups and an active keyboard alone.
+      check76=setTimeout(()=>{
+        if(!isOpen76()||document.hidden||sheet||$('lex64').open||mic||pending||
+           window.visualViewport?.scale>1.05||document.activeElement===$('draft67'))return;
+        const onScreen=()=>{
+          if(!readable76())return false;
+          const r=q('[data-chat="back"]').getBoundingClientRect();
+          const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+          return el&&dialog.contains(el)
+        };
+        if(onScreen())return;
+        dialog.classList.add('plain76');
+        if(overlay.open)overlay.scrollTop=0;else window.scrollTo(0,0);
+        if(!onScreen())recover76()
+      },430)
     }
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
@@ -22611,7 +22656,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.5-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.6-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)){
@@ -22724,7 +22769,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       pending=null;clearTimeout(job.timer);job.ctrl.abort();
       if(job.kind==='test'){working(false);invalid('已停止测试。');return}
       draft=job.text;dirty=true;
-      if(dialog.open&&$('draft67')){edit(draft,false);messages();quick();notice('已停止，消息已退回输入框。')}
+      if(isOpen76()&&$('draft67')){edit(draft,false);messages();quick();notice('已停止，消息已退回输入框。')}
     }
     async function request(v,test=false){
       if(!v||pending)return;
@@ -22965,7 +23010,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         }
       },1100);
       const help=()=>{
-        if(!dialog.open||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
+        if(!isOpen76()||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
         $('status67').insertAdjacentHTML('beforeend',B('soundHelp','没听到？','help672',i));
       };
       sound63.chatSpeech(text,rate70,reason=>{
@@ -23561,7 +23606,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         B('micInfo','输入选项','help672')
     }
     function startDevice74(kind=localMode75){
-      if(mic||pending||demo||sheet||document.hidden||!dialog.open||!english74())return;
+      if(mic||pending||demo||sheet||document.hidden||!isOpen76()||!english74())return;
       if(!canListen74())return micInfo70();
       if(!['live','whisper'].includes(kind))return localOffer74();
       draft=$('draft67').value;
@@ -23810,7 +23855,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(!$('draft67'))return;
       quick();notice();
       if(issue)return micIssue70((m.heard?'已保留转写。':'')+issue,m);
-      if(deliver&&dialog.open&&!sheet&&!document.hidden){
+      if(deliver&&isOpen76()&&!sheet&&!document.hidden){
         if(!draft.trim()){
           focusDraft();return micIssue70(m.signal?'收到声音，但没有转写结果。':'还没听到内容，消息未发送。',m)
         }
@@ -23832,7 +23877,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function startPart71(m){
       if(mic!==m||m.closing)return;
-      if(!dialog.open||document.hidden||sheet)return finish71(m);
+      if(!isOpen76()||document.hidden||sheet)return finish71(m);
       let r;
       function fallback(){
         if(mic!==m||m.closing||m.r!==r)return;
@@ -23882,7 +23927,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           if(!current())return;
           m.r=null;m.live=false;clearTimeout(m.boot);
           if(m.closing)return finish71(m,'',true);
-          if(document.hidden||!dialog.open||sheet)return finish71(m);
+          if(document.hidden||!isOpen76()||sheet)return finish71(m);
           m.retry=setTimeout(()=>startPart71(m),delay)
         }
         r.onerror=e=>{
@@ -24061,8 +24106,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     });
     dialog.addEventListener('keydown',e=>{
       e.stopPropagation();
-      if(inline74&&e.key==='Escape'&&!e.isComposing){e.preventDefault();return sheet?shut():closeChat()}
-      if(inline74&&e.key==='Tab'&&!sheet){
+      if(e.key==='Escape'&&!e.isComposing){e.preventDefault();return sheet?shut():closeChat()}
+      if(e.key==='Tab'&&!sheet){
         const nodes=all('.frame67 button:not(:disabled),.frame67 textarea').filter(n=>n.getClientRects().length);
         const j=nodes.indexOf(document.activeElement);
         if(j<0||j===0&&e.shiftKey||j===nodes.length-1&&!e.shiftKey){e.preventDefault();nodes[e.shiftKey?nodes.length-1:0]?.focus()}
@@ -24076,9 +24121,9 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
     });
     dialog.addEventListener('cancel',e=>{e.preventDefault();if(sheet)shut();else closeChat()});
-    function pause67(){halt70();endCheck70();if(dialog.open){$('play672')?.pause();stopMic();hush()}}
+    function pause67(){halt70();endCheck70();if(isOpen76()){$('play672')?.pause();stopMic();hush()}}
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause67()});
-    window.addEventListener('pagehide',()=>{pause67();streaming75.clear();natural71.reset();if(dialog.open){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;restoreOnline75();reset(topics[0]);if(dialog.open)render()});
+    window.addEventListener('pagehide',()=>{pause67();streaming75.clear();natural71.reset();if(isOpen76()){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;restoreOnline75();reset(topics[0]);if(isOpen76())render()});
     window.addEventListener('resize',viewport);
     window.visualViewport?.addEventListener?.('resize',viewport);
     window.visualViewport?.addEventListener?.('scroll',viewport);
@@ -24086,15 +24131,14 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     window.addEventListener('pageshow',refreshViewport74);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshViewport74()});
     return function(){
-      if(dialog.open||busy65(studio63))return;
-      stop63();paint63();stopSpeak();sound63.stop();scene=currentScene();
+      if(isOpen76()||busy65(studio63))return;
+      origin76=document.activeElement;scroll76=window.scrollY||0;
+      $('retry76')?.remove();
       try{
-        render();document.body.classList.add('in67');showChat74();
-        $('title67').focus({preventScroll:true});refreshViewport74();resizeText();
-        $('feed67').scrollTop=$('feed67').scrollHeight
-      }catch(error){
-        hideChat74();toast('暂时无法打开 AI 对话，请重试。');return
-      }
+        stop63();paint63();stopSpeak();sound63.stop();
+        try{scene=currentScene()}catch{scene=undefined}
+        render();showChat76()
+      }catch(error){recover76();return}
       try{checkPack72(lang70)}catch{}
       // Request the voice list on entry. Some engines deliver it asynchronously.
       try{sound63.english()}catch{}
