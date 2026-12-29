@@ -1,13 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 自由对话 · 词游世界 V7.0.6</title>
+<title>AI 自由对话 · 词游世界 V7.0.7</title>
 <style>
-html,body{padding:0;margin:0;background:#f4f5fc;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{padding:0;margin:0;background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:system-ui,sans-serif;color:#252843}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-#loading76{padding:16vh 18px 24px;text-align:center}
-#loading76 a{color:#5c49ce;display:inline-block;padding:14px}
+#ai67[hidden],#welcome77[hidden]{display:none!important}
 #ai67{--p:#5c49ce;--soft:#eeeaff;--ink:#252843;--mut:#69718e;--line:#e6e8f3;--wash:#f6f7fd;--vh67:100vh;--y67:0px;position:relative;top:var(--y67);right:0;bottom:auto;left:0;width:100%;max-width:none;height:var(--vh67);max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#f4f5fc;color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei","Segoe UI",Arial,"DejaVu Sans",system-ui,sans-serif;text-align:left;box-shadow:none}
 #ai67 [hidden]{display:none!important}
 #ai67{display:block;overscroll-behavior:contain}
@@ -30,7 +29,7 @@ body{font-family:system-ui,sans-serif;color:#252843}
 #ai67 button.warn67,#ai67 .rec67{color:#b84762;background:#feeff3}
 #ai67 small{display:block;font-size:13px;font-weight:500;line-height:1.55;color:var(--mut)}
 #ai67 .mini67{display:none}
-#ai67 .frame67{width:min(1120px,100%);margin:0 auto;height:100%;display:flex;flex-direction:column;padding:0 26px 30px}
+#ai67 .frame67{width:100%;max-width:1120px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:0 26px 30px}
 #ai67 .bar67,#ai67 .who67,#ai67 .tools67,#ai67 .type67,#ai67 .quick67,#ai67 .shead67,#ai67 .linked67,#ai67 .toggle67,#ai67 .hint67,#ai67 .item67{display:flex;align-items:center;gap:12px}
 #ai67 .bar67{height:86px;flex:none}
 #ai67 .bar67 h1{font-size:24px;font-weight:800;flex:1}
@@ -299,14 +298,80 @@ body{font-family:system-ui,sans-serif;color:#252843}
 #ai67 .sheet-mic .meterBox70{margin-bottom:16px}
 #ai67 #packChoice72 small{margin:0;font-size:12px}
 
+/* A web view may resize or move its visual viewport before the first paint.
+   Keep the room in normal flow. Only the transcript and settings scroll. */
+#ai67.flow77,#ai67.flow77 .frame67,#ai67.flow77 .panes67,#ai67.flow77 .room67{
+  display:block;position:static;overflow:visible;height:auto;max-height:none;top:auto;min-height:0
+}
+#ai67.flow77{width:100%;background:#fff;overscroll-behavior:auto}
+#ai67.flow77 .frame67{max-width:760px;padding:0;margin:0 auto}
+#ai67.flow77 .bar67{height:56px;padding:0 14px;gap:6px}
+#ai67.flow77 .bar67 h1{font-size:18px;white-space:nowrap}
+#ai67.flow77 .bar67 button.icon67{border:0;background:transparent;width:30px}
+#ai67.flow77 #topic67,#ai67.flow77 .room67{border:0;box-shadow:none}
+#ai67.flow77 #topic67{margin:4px 15px 0;overflow:hidden;border-radius:17px}
+#ai67.flow77 .land67{height:100px;min-height:0;isolation:auto}
+#ai67.flow77 .land67>svg{right:0;height:100%;z-index:0}
+#ai67.flow77 .land67:before{z-index:1;background:linear-gradient(90deg,#5947bf 0%,#5947bf77 40%,transparent 62%)}
+#ai67.flow77 .land67>div{z-index:2;padding:6px 0 6px 16px}
+#ai67.flow77 .land67 h2{font-size:19px;line-height:1.32;margin:1px 0 6px;-webkit-line-clamp:1}
+#ai67.flow77 .land67 .swap67{min-height:29px}
+#ai67.flow77 .rail67,#ai67.flow77 .big67{display:none}
+#ai67.flow77 .mini67{display:inline-flex}
+#ai67.flow77 .who67{border:0;gap:9px;padding:14px 17px 7px}
+#ai67.flow77 .avatar67{width:38px;height:38px}
+#ai67.flow77 .who67 strong{font-size:15px}
+#ai67.flow77 .who67 small{font-size:12px}
+#ai67.flow77 #feed67{padding:8px 15px;height:280px;height:calc(100vh - 360px);height:calc(100dvh - 360px);min-height:152px;max-height:680px;overflow-y:auto;overscroll-behavior:auto}
+#ai67.flow77 #bottom67{padding:0 14px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#ai67.flow77 #shade67{position:fixed;top:0;bottom:0;left:0;right:0;z-index:80}
+#ai67.flow77 .tools67 button{font-size:13px}
+#ai67.flow77 .who67 button{padding:0 3px}
+@media(max-width:360px){
+  #ai67.flow77 .bar67{padding:0 9px;gap:4px}
+  #ai67.flow77 .bar67 h1{font-size:16px}
+  #ai67.flow77 #connect67 button{padding:0 8px}
+}
+@media(max-height:560px){
+  #ai67.flow77 #topic67,#ai67.flow77 .who67{display:none}
+  #ai67.flow77 .bar67{height:46px}
+  #ai67.flow77 #feed67{height:calc(100vh - 163px);height:calc(100dvh - 163px);min-height:94px}
+}
+@media(max-height:300px){
+  #ai67.flow77 #quick67{display:none}
+  #ai67.flow77 #feed67{height:calc(100vh - 135px);height:calc(100dvh - 135px);min-height:76px}
+}
+#ai67 .access77{color:#5143b8;font-size:14px;font-weight:600;display:inline-block;padding:10px 0;margin:6px 0;text-decoration:none}
+#ai67 #title67:focus{outline:none}
+.roomLink77{display:block;text-align:right;padding:4px 6px 6px;font-size:13px;font-weight:550;color:#5a49c9;text-decoration:none}
+#retry76 span{flex:1 1 140px}
+#retry76 a{white-space:nowrap}
+
+#retry76 + .roomLink77{display:none}
 </style></head>
 <body>
-<div id="loading76"><h2>AI 自由对话</h2>
-<p id="notice76" role="status">正在打开对话…</p>
-<a href="./ai.html?v=7.0.6">重新打开</a><a href="./?v=7.0.6#studio">返回听说训练</a></div>
-<main id="ai67" aria-labelledby="title67"></main>
+<div id="welcome77" style="max-width:630px;margin:0 auto;padding:18px 18px 30px;background:#fff;color:#252843;font:16px/1.58 system-ui,sans-serif">
+  <a href="./?v=7.0.7#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
+  <h1 style="font-size:22px;margin:18px 0 12px">AI 自由对话</h1>
+  <div style="background:#5c4ac7;color:white;padding:16px 20px;margin-bottom:20px;border-radius:18px;font-size:19px;font-weight:bold">随便聊聊</div>
+  <strong style="color:#5545bc">Mia</strong>
+  <p lang="en" style="border-radius:5px 16px 16px 16px;color:#252843;background:#f3f4fb;padding:15px 16px;margin:6px 0;font:17px/1.55 system-ui,sans-serif">Hey, I'm Mia! I just saw a dog in a yellow raincoat. What's made you smile lately?</p>
+  <p id="status77" role="status" style="color:#59637e;font-size:14px;margin:18px 0">正在准备输入框…</p>
+  <noscript><style>#status77{display:none}</style><p>这里没有启用 JavaScript。请用手机浏览器打开并启用 JavaScript 后再发送消息。</p></noscript>
+  <a href="./talk.html" style="display:inline-block;padding:11px 20px;background:#5946c9;color:white;text-decoration:none;border-radius:12px;font-weight:600">使用文字兼容版</a>
+  <p style="font-size:13px;color:#656e88">如果页面仍未打开，点右上角「…」，选择在浏览器中打开。</p>
+</div>
+<main id="ai67" aria-labelledby="title67" hidden></main>
 <script>
-setTimeout(function(){var msg=document.getElementById('notice76');if(msg)msg.textContent='暂时无法加载，请检查网络或用系统浏览器打开。'},6000);
+(function(){
+  var update=function(code){
+    var m=document.getElementById('status77');
+    if(m&&!window.failed77){window.failed77=true;m.textContent='此浏览器未能显示完整对话（'+code+'）。可以使用下方的文字版。';}
+  };
+  window.report77=update;
+  window.addEventListener('error',function(){if(!window.started77)update('C1')});
+  setTimeout(function(){if(!window.started77)update('C2')},5000);
+}());
 </script>
 <script>(function(){
 'use strict';
@@ -329,7 +394,11 @@ function stopSpeak(){
       if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
     } catch (e) { /* ignore */ }
   }
-  const TTS_OK = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+
+  const embedded77=(()=>{try{return /MicroMessenger|WeChat|Weixin|QQBrowser|MQQBrowser|QQ\/|QQTheme|Qzone|XWEB|;\s*wv\b|BytedanceWebview|AlipayClient|DingTalk|Weibo/i.test(navigator.userAgent||'')}catch{return false}})();
+  function visual77(outsideRoom=false){try{return embedded77&&!outsideRoom?null:window.visualViewport}catch{return null}}
+  const TTS_OK=(()=>{try{return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window}catch{return false}})();
+
   function ico20(name,n=20){
     if(name==='studio')return icon63('ear',n);
     const d={
@@ -362,7 +431,7 @@ function stopSpeak(){
     if(!p[k])return ico20(k,n);
     return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" fill="'+(['play','stop'].includes(k)?'currentColor':'none')+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+p[k]+'"/></svg>'
   }
-  const engine65=()=>window.SpeechRecognition||window.webkitSpeechRecognition||null;
+  const engine65=()=>{try{return window.SpeechRecognition||window.webkitSpeechRecognition||null}catch{return null}};
 // Dedicated local text-to-speech worker. No conversation text leaves this worker except as PCM audio.
 // Runtime and license notices are in voice672/NOTICE.txt.
   function sentences70(input){
@@ -1506,7 +1575,7 @@ function localSpeaker672(port){
     function render(){
       const t=demo?topics[0]:topic;
       dialog.innerHTML=`<div class="frame67">
-       <div class="bar67">${B('back',ic('back',22),'icon67','','返回听说训练')}<h1 id="title67" tabindex="-1" autofocus>AI 自由对话</h1>
+       <div class="bar67">${B('back',ic('back',22),'icon67','','返回听说训练')}<h1 id="title67" tabindex="-1">AI 自由对话</h1>
        <div id="connect67"></div>${B('prefs',ic('tune'),'icon67 mini67','','对话设置')}</div>
        <div class="panes67"><aside id="topic67">${topicHtml()}</aside>
        <div class="room67">
@@ -1557,31 +1626,83 @@ function localSpeaker672(port){
       const el=$('draft67');if(!el)return;
       el.style.height='auto';el.style.height=Math.min(90,Math.max(40,el.scrollHeight))+'px'
     }
-    // A zero-size or stale viewport during keyboard/orientation transitions
-    // must never collapse the chat or position it below its own backdrop.
+    const isOpen76=()=>!dialog.hidden;
     function viewport(){
-      if(!dialog.isConnected)return;
-
-      const v=window.visualViewport;
-      const usable=n=>Number.isFinite(n)&&n>=140;
-      const layout=[window.innerHeight,document.documentElement.clientHeight,v?.height].find(usable)||0;
-      const valid=v&&usable(v.height);
-      const h=valid?Math.min(v.height,layout||v.height):layout;
-      const top=valid&&Number.isFinite(v.offsetTop)?Math.max(0,Math.min(v.offsetTop,layout-h)):0;
-      if(h>0)dialog.style.setProperty('--vh67',h+'px');
+      if(!isOpen76()||dialog.classList.contains('flow77'))return;
+      const v=visual77(),valid=n=>Number.isFinite(n)&&n>=140&&n<16000;
+      const layout=[window.innerHeight,document.documentElement.clientHeight].find(valid);
+      const visible=v&&valid(v.height)&&!(v.scale>1.05)?v.height:0;
+      const typing=dialog.contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+      const h=visible&&(typing||!layout||visible>=layout*.52)?Math.min(visible,layout||visible):layout;
+      const top=typing&&visible&&layout&&Number.isFinite(v.offsetTop)?Math.max(0,Math.min(v.offsetTop,layout-h)):0;
+      if(h)dialog.style.setProperty('--vh67',h+'px');
       else dialog.style.removeProperty('--vh67');
       dialog.style.setProperty('--y67',top+'px');
       dialog.classList.toggle('low67',h<535);
       dialog.classList.toggle('compact74',h<290)
     }
     function refreshViewport74(){
-      if(!dialog.isConnected)return;
-      viewport();
-      requestAnimationFrame(viewport);
-      setTimeout(viewport,300)
+      if(!isOpen76())return;
+      viewport();requestAnimationFrame(viewport);setTimeout(viewport,300);
+      schedule77()
+    }
+    function readable76(){
+      return [dialog,q('.frame67'),q('.bar67'),$('title67'),q('[data-chat="back"]'),$('feed67'),$('bottom67')].every(node=>{
+        if(!node)return false;
+        const r=node.getBoundingClientRect(),c=getComputedStyle(node);
+        return r.width>=16&&r.height>=12&&c.visibility==='visible'&&c.opacity!=='0'&&c.pointerEvents!=='none'
+      })
+    }
+    function useFlow77(){
+      dialog.classList.add('flow77');
+      dialog.classList.remove('compact74','low67','plain76');
+      dialog.style.removeProperty('--vh67');dialog.style.removeProperty('--y67')
+    }
+    let firstCheck77=0,lateCheck77=0,changed77=0,observer77=null;
+    function cleanup77(){
+      clearTimeout(firstCheck77);clearTimeout(lateCheck77);clearTimeout(changed77);
+      observer77?.disconnect();observer77=null
+    }
+    function checkRoom77(){
+      if(!isOpen76()||document.hidden||sheet||$('lex64')?.open||mic||pending||visual77()?.scale>1.05)return;
+      const active=document.activeElement;
+      const usable=()=>{
+        if(!readable76())return false;
+        if(active===$('draft67')||window.scrollY>4||$('studioOverlay63')?.scrollTop>4)return true;
+        const r=q('[data-chat="back"]').getBoundingClientRect();
+        if(r.top<-5||r.left<-5||r.top>Math.max(190,document.documentElement.clientHeight/2))return false;
+        if(!document.elementFromPoint)return true;
+        const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        return !!(el&&dialog.contains(el))
+      };
+      if(usable())return;
+      useFlow77();
+      if($('studioOverlay63')?.open)$('studioOverlay63').scrollTop=0;else window.scrollTo(0,0);
+      if(!usable())recover76('C4')
+    }
+    function schedule77(){
+      clearTimeout(firstCheck77);clearTimeout(lateCheck77);
+      firstCheck77=setTimeout(checkRoom77,420);
+      lateCheck77=setTimeout(checkRoom77,1900);
+      if(!observer77&&typeof ResizeObserver==='function')try{
+        observer77=new ResizeObserver(()=>{
+          clearTimeout(changed77);
+          changed77=setTimeout(checkRoom77,220)
+        });
+        observer77.observe(dialog);
+        if(q('.frame67'))observer77.observe(q('.frame67'))
+      }catch{}
     }
 
-    function hideChat74(){location.href='./?v=7.0.6#studio'}
+    function recover76(code){
+      cleanup77();
+      if(mic)try{stopMic()}catch{}
+      try{hush()}catch{}
+      dialog.hidden=true;
+      $('welcome77').hidden=false;window.report77(code||'C3');
+      window.scrollTo(0,0)
+    }
+    function hideChat74(){location.href='./?v=7.0.7#studio'}
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
     }
@@ -1620,6 +1741,7 @@ function localSpeaker672(port){
       ${B('soundHelp',ic('volume',17)+'测试新回复朗读','wide67',-1)}
       ${field('browserVoice67','允许浏览器在线朗读',browserVoice,'默认开启。使用在线音色时，浏览器可能把朗读的英文发给语音服务。关闭后仅用本机音色，设置保存在此设备。')}
       <p>自动选择会优先使用可用的自然音色。也可以在「音色与语速」指定音色。翻译和纠错取决于模型输出，AI 可能出错。 <a href="voice672/NOTICE.txt" target="_blank" rel="noopener">语音许可</a></p>
+      <a class="access77" href="./talk.html">打开文字兼容版 ›</a>
       ${B('again',ic('new',17)+'重新开始此话题','wide67 warn67')+B('close','完成','primary67 fill67')}`)
     }
     function topicsPane(){
@@ -1824,7 +1946,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       pending=null;clearTimeout(job.timer);job.ctrl.abort();
       if(job.kind==='test'){working(false);invalid('已停止测试。');return}
       draft=job.text;dirty=true;
-      if(dialog.isConnected&&$('draft67')){edit(draft,false);messages();quick();notice('已停止，消息已退回输入框。')}
+      if(isOpen76()&&$('draft67')){edit(draft,false);messages();quick();notice('已停止，消息已退回输入框。')}
     }
     async function request(v,test=false){
       if(!v||pending)return;
@@ -1951,7 +2073,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         <div id="voiceStatus70" role="status"></div>
         <div class="segHead70"><b>${i===-1?'试听例句':'点一句，听一句'}</b><small>${segments70.length} 句</small></div>
         <div class="parts70">${sentenceList||'没有可朗读的英文。'}</div>`);
-      fillVoices70();markSpeed70()
+      watchVoices77();fillVoices70();markSpeed70()
     }
     function markSpeed70(){
       for(const b of all('[data-chat="rate70"]')){
@@ -2003,7 +2125,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       },chosen?.name||'',true,progress,true)
     }
 
-    if(TTS_OK)try{window.speechSynthesis.addEventListener('voiceschanged',()=>{if(sheet==='listen70')fillVoices70()})}catch{}
+    let listening77=false;
+    function watchVoices77(){
+      if(!TTS_OK||listening77)return;
+      try{window.speechSynthesis.addEventListener('voiceschanged',()=>{if(sheet==='listen70')fillVoices70()});listening77=true}catch{}
+    }
 
 
     const fixedAudio={"Hey, I'm Mia! I just saw a dog in a yellow raincoat. What's made you smile lately?":"audio671/line-01.wav","Morning! Our honey latte is back. What can I get you?":"audio671/line-02.wav","I have a class in ten minutes. Can we split the chores tonight?":"audio671/line-03.wav","Dad says he doesn't want a big party. How can we surprise him on his birthday?":"audio671/line-04.wav","We still have a few seats left. Would you prefer a window seat or an aisle seat?":"audio671/line-05.wav","I'm sorry you didn't sleep well. What was the problem with your room?":"audio671/line-06.wav","That map is upside down! Are you trying to get to the night market?":"audio671/line-07.wav","Tell me about a problem you helped your team solve.":"audio671/line-08.wav","The client wants the report a day early. What can we send by noon tomorrow?":"audio671/line-09.wav","My train is running late. Could we reschedule our ten o'clock meeting?":"audio671/line-10.wav","Pepper's hiding in her carrier again, Doctor. Want to hear what she's like at home?":"audio671/line-11.wav","People keep walking past my bakery. How would you make the sign stand out?":"audio671/line-12.wav","Chef, we've got a whole box of fresh tomatoes. What should we put on tonight's menu?":"audio671/line-13.wav","Before we start the tour, can you tell me why there's a tiny boat in the corner of this painting?":"audio671/line-14.wav","Let's talk about your neighborhood. Where do you usually go when you want to relax?":"audio671/line-15.wav","We need to plan a campus event for new students. What do you think of a book swap?":"audio671/line-16.wav","Oh no! Did you get it back, or did your dog hide it somewhere?":"audio671/line-17.wav","Hi! Where should we start?":"audio671/line-18.wav"};
@@ -2065,7 +2191,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         }
       },1100);
       const help=()=>{
-        if(!dialog.isConnected||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
+        if(!isOpen76()||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
         $('status67').insertAdjacentHTML('beforeend',B('soundHelp','没听到？','help672',i));
       };
       sound63.chatSpeech(text,rate70,reason=>{
@@ -2661,7 +2787,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         B('micInfo','输入选项','help672')
     }
     function startDevice74(kind=localMode75){
-      if(mic||pending||demo||sheet||document.hidden||!dialog.isConnected||!english74())return;
+      if(mic||pending||demo||sheet||document.hidden||!isOpen76()||!english74())return;
       if(!canListen74())return micInfo70();
       if(!['live','whisper'].includes(kind))return localOffer74();
       draft=$('draft67').value;
@@ -2910,7 +3036,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(!$('draft67'))return;
       quick();notice();
       if(issue)return micIssue70((m.heard?'已保留转写。':'')+issue,m);
-      if(deliver&&dialog.isConnected&&!sheet&&!document.hidden){
+      if(deliver&&isOpen76()&&!sheet&&!document.hidden){
         if(!draft.trim()){
           focusDraft();return micIssue70(m.signal?'收到声音，但没有转写结果。':'还没听到内容，消息未发送。',m)
         }
@@ -2932,7 +3058,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function startPart71(m){
       if(mic!==m||m.closing)return;
-      if(!dialog.isConnected||document.hidden||sheet)return finish71(m);
+      if(!isOpen76()||document.hidden||sheet)return finish71(m);
       let r;
       function fallback(){
         if(mic!==m||m.closing||m.r!==r)return;
@@ -2982,7 +3108,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           if(!current())return;
           m.r=null;m.live=false;clearTimeout(m.boot);
           if(m.closing)return finish71(m,'',true);
-          if(document.hidden||!dialog.isConnected||sheet)return finish71(m);
+          if(document.hidden||!isOpen76()||sheet)return finish71(m);
           m.retry=setTimeout(()=>startPart71(m),delay)
         }
         r.onerror=e=>{
@@ -3074,7 +3200,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
 
       if(k==='word'&&v){
         stopMic();hush();
-        window.open('./?v=7.0.6#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
+        window.open('./?v=7.0.7#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
       }
       if(pending){notice('请先停止当前请求，或等回复完成。');return}
       if(mic&&k==='coach'){coach=!coach;quick();return}
@@ -3120,6 +3246,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         }
       }
     }
+    function prepareInput77(e){
+      if(e.target?.closest?.('[data-chat="mic"]')&&!mic&&!sheet&&!useLocal74()&&!packs72.get(lang70)?.ready)try{checkPack72(lang70)}catch{}
+    }
+    dialog.addEventListener('pointerdown',prepareInput77);
+    dialog.addEventListener('focusin',prepareInput77);
     dialog.addEventListener('click',e=>{
       e.stopPropagation();
       if(e.target.id==='shade67')return shut();
@@ -3166,25 +3297,35 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         e.preventDefault();send()
       }
     });
-    function pause67(){halt70();endCheck70();if(dialog.isConnected){$('play672')?.pause();stopMic();hush()}}
+    function pause67(){halt70();endCheck70();if(isOpen76()){$('play672')?.pause();stopMic();hush()}}
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause67()});
-    window.addEventListener('pagehide',()=>{pause67();streaming75.clear();natural71.reset();if(dialog.isConnected){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;restoreOnline75();reset(topics[0]);if(dialog.isConnected)render()});
+    window.addEventListener('pagehide',()=>{pause67();streaming75.clear();natural71.reset();if(isOpen76()){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;restoreOnline75();reset(topics[0]);if(isOpen76())render()});
     window.addEventListener('resize',viewport);
-    window.visualViewport?.addEventListener?.('resize',viewport);
-    window.visualViewport?.addEventListener?.('scroll',viewport);
+    visual77()?.addEventListener?.('resize',viewport);
+    visual77()?.addEventListener?.('scroll',viewport);
     window.addEventListener('orientationchange',refreshViewport74);
     window.addEventListener('pageshow',refreshViewport74);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshViewport74()});
     return function(){
 
       scene=null;
-      render();
-      refreshViewport74();resizeText();
-      $('feed67').scrollTop=$('feed67').scrollHeight;
-      $('loading76').remove();
-      try{checkPack72(lang70)}catch{}
-      // Request the voice list on entry. Some engines deliver it asynchronously.
-      try{sound63.english()}catch{}
+      try{
+        if(embedded77)useFlow77();
+        render();
+        dialog.hidden=false;
+        viewport();
+        if(!readable76())useFlow77();
+        if(!readable76())return recover76('C3');
+        $('welcome77').hidden=true;
+        window.scrollTo(0,0);refreshViewport74();resizeText();
+        $('feed67').scrollTop=$('feed67').scrollHeight;
+        window.started77=true
+      }catch{recover76('C3')}
+      // Keep desktop voice discovery off the rendering path. Mobile web
+      // views initialize voice support exclusively after user interaction.
+      if(!embedded77&&window.innerWidth>815&&!navigator.maxTouchPoints){
+        setTimeout(()=>{if(isOpen76()&&!document.hidden&&!voice&&!mic)try{sound63.english()}catch{}},250)
+      }
     }
   })();
 

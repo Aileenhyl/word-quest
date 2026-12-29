@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V7.0.6 文学英语</title>
+<title>词游世界 · WordQuest V7.0.7 文学英语</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 
@@ -3459,9 +3459,59 @@ body.in67 #studioOverlay63[open]{width:100%;margin:0;inset:0;overflow:auto;max-h
 #ai67 #method74 button{padding:0 5px;min-height:36px;background:var(--soft);color:#503eb3;font-size:14px}
 #ai67 .sheet-mic .meterBox70{margin-bottom:16px}
 #ai67 #packChoice72 small{margin:0;font-size:12px}
+/* A web view may resize or move its visual viewport before the first paint.
+   Keep the room in normal flow. Only the transcript and settings scroll. */
+#ai67.flow77,#ai67.flow77 .frame67,#ai67.flow77 .panes67,#ai67.flow77 .room67{
+  display:block;position:static;overflow:visible;height:auto;max-height:none;top:auto;min-height:0
+}
+#ai67.flow77{width:100%;background:#fff;overscroll-behavior:auto}
+#ai67.flow77 .frame67{max-width:760px;padding:0;margin:0 auto}
+#ai67.flow77 .bar67{height:56px;padding:0 14px;gap:6px}
+#ai67.flow77 .bar67 h1{font-size:18px;white-space:nowrap}
+#ai67.flow77 .bar67 button.icon67{border:0;background:transparent;width:30px}
+#ai67.flow77 #topic67,#ai67.flow77 .room67{border:0;box-shadow:none}
+#ai67.flow77 #topic67{margin:4px 15px 0;overflow:hidden;border-radius:17px}
+#ai67.flow77 .land67{height:100px;min-height:0;isolation:auto}
+#ai67.flow77 .land67>svg{right:0;height:100%;z-index:0}
+#ai67.flow77 .land67:before{z-index:1;background:linear-gradient(90deg,#5947bf 0%,#5947bf77 40%,transparent 62%)}
+#ai67.flow77 .land67>div{z-index:2;padding:6px 0 6px 16px}
+#ai67.flow77 .land67 h2{font-size:19px;line-height:1.32;margin:1px 0 6px;-webkit-line-clamp:1}
+#ai67.flow77 .land67 .swap67{min-height:29px}
+#ai67.flow77 .rail67,#ai67.flow77 .big67{display:none}
+#ai67.flow77 .mini67{display:inline-flex}
+#ai67.flow77 .who67{border:0;gap:9px;padding:14px 17px 7px}
+#ai67.flow77 .avatar67{width:38px;height:38px}
+#ai67.flow77 .who67 strong{font-size:15px}
+#ai67.flow77 .who67 small{font-size:12px}
+#ai67.flow77 #feed67{padding:8px 15px;height:280px;height:calc(100vh - 360px);height:calc(100dvh - 360px);min-height:152px;max-height:680px;overflow-y:auto;overscroll-behavior:auto}
+#ai67.flow77 #bottom67{padding:0 14px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#ai67.flow77 #shade67{position:fixed;top:0;bottom:0;left:0;right:0;z-index:80}
+#ai67.flow77 .tools67 button{font-size:13px}
+#ai67.flow77 .who67 button{padding:0 3px}
+@media(max-width:360px){
+  #ai67.flow77 .bar67{padding:0 9px;gap:4px}
+  #ai67.flow77 .bar67 h1{font-size:16px}
+  #ai67.flow77 #connect67 button{padding:0 8px}
+}
+@media(max-height:560px){
+  #ai67.flow77 #topic67,#ai67.flow77 .who67{display:none}
+  #ai67.flow77 .bar67{height:46px}
+  #ai67.flow77 #feed67{height:calc(100vh - 163px);height:calc(100dvh - 163px);min-height:94px}
+}
+@media(max-height:300px){
+  #ai67.flow77 #quick67{display:none}
+  #ai67.flow77 #feed67{height:calc(100vh - 135px);height:calc(100dvh - 135px);min-height:76px}
+}
+#ai67 .access77{color:#5143b8;font-size:14px;font-weight:600;display:inline-block;padding:10px 0;margin:6px 0;text-decoration:none}
+#ai67 #title67:focus{outline:none}
+.roomLink77{display:block;text-align:right;padding:4px 6px 6px;font-size:13px;font-weight:550;color:#5a49c9;text-decoration:none}
+#retry76 span{flex:1 1 140px}
+#retry76 a{white-space:nowrap}
+
+#retry76 + .roomLink77{display:none}
 </style></head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.6 词库和对话…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.7 词库和对话…</span></div></div>
 
 <script>
 window.addEventListener('load',function(){
@@ -3470,7 +3520,7 @@ window.addEventListener('load',function(){
   screen.innerHTML='<div style="padding:22px"><strong>暂时无法打开词游世界</strong><p>页面没有完整加载。请检查网络后重试，或用手机自带浏览器打开。</p><button class="btn" type="button">重新加载</button></div>';
   screen.querySelector('button').onclick=function(){location.reload()};
   if(location.hash==='#ai'){
-    var link=document.createElement('a');link.href='./ai.html?v=7.0.6';link.textContent='打开轻量对话';
+    var link=document.createElement('a');link.href='./talk.html';link.textContent='打开文字兼容版';
     link.style.cssText='display:block;margin:1em auto;color:#5543c0';screen.firstChild.appendChild(link)
   }
 });
@@ -12780,12 +12830,18 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
    *          单词走有道词典发音（全覆盖），整句走欧路朗读接口（全覆盖），两者互相兜底 → 系统语音兜底
    * 这样在国内默认浏览器（没有英文语音甚至没有 speechSynthesis）里也能正常出声。
    */
-  const TTS_OK = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+
+  const embedded77=(()=>{try{return /MicroMessenger|WeChat|Weixin|QQBrowser|MQQBrowser|QQ\/|QQTheme|Qzone|XWEB|;\s*wv\b|BytedanceWebview|AlipayClient|DingTalk|Weibo/i.test(navigator.userAgent||'')}catch{return false}})();
+  function visual77(outsideRoom=false){try{return embedded77&&!outsideRoom?null:window.visualViewport}catch{return null}}
+  const TTS_OK=(()=>{try{return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window}catch{return false}})();
+
   let voices = [];
-  function loadVoices() { try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
-  if (TTS_OK) {
-    loadVoices();
-    try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) { /* ignore */ }
+  function loadVoices() { bindWordVoices77();try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
+  let spoken77=null, bound77=false;
+  function bindWordVoices77(){
+    if(!TTS_OK||bound77)return;
+    bound77=true;
+    try{window.speechSynthesis.onvoiceschanged=loadVoices}catch{}
   }
   function pickLocalEnVoice() {
     if (!voices.length && TTS_OK) loadVoices();
@@ -12981,7 +13037,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     speakSeq++;
     stopStallWatch();
     if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
-    try { if (TTS_OK&&(!skipIdle||window.speechSynthesis.speaking||window.speechSynthesis.pending)) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    if(spoken77){spoken77=null;try{window.speechSynthesis.cancel()}catch{}}
     try {
       if (currentAudio) { currentAudio.onended = null; currentAudio.onerror = null; currentAudio.pause(); }
     } catch (e) { /* ignore */ }
@@ -13047,6 +13103,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       if (voice) u.voice = voice;
       let started = false, done = false, startedAt = 0, silentTicks = 0, watch = null, keep = null;
       const clearAll = () => {
+        if(spoken77===u)spoken77=null;
         if (ttsTimer) { clearTimeout(ttsTimer); ttsTimer = null; }
         if (watch) { clearInterval(watch); watch = null; }
         if (keep) { clearInterval(keep); keep = null; }
@@ -13081,7 +13138,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       u.onend = () => { if (done) return; done = true; clearAll(); };
       u.onerror = fail;
       ttsKeepAlive.push(u); if (ttsKeepAlive.length > 6) ttsKeepAlive.shift();
-      window.speechSynthesis.speak(u);
+      spoken77=u;window.speechSynthesis.speak(u);
       ttsTimer = setTimeout(() => {
         if (!started && !done && seq === speakSeq) {
           done = true; clearAll();
@@ -13633,7 +13690,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.6</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.7</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13738,7 +13795,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.6</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.7</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -14552,7 +14609,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.6</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.7</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -16954,7 +17011,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     if (!bar) return false;
 
     // 键盘收起过程中，保持操作按钮在当前可见区域。正常滚动时不抢位置。
-    const vv = window.visualViewport;
+    const vv = visual77(true);
     const inset = vv && vv.scale === 1 ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
     const prev = parseInt(bar.style.getPropertyValue('--wq-inset'), 10) || 0;
     if (prev !== inset) bar.style.setProperty('--wq-inset', inset + 'px');
@@ -16969,8 +17026,8 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     }
     return true;
   }
-  window.visualViewport?.addEventListener('resize', () => fitMobileFeedback(false));
-  window.visualViewport?.addEventListener('scroll', () => fitMobileFeedback(false));
+  visual77()?.addEventListener('resize', () => fitMobileFeedback(false));
+  visual77()?.addEventListener('scroll', () => fitMobileFeedback(false));
 
   function renderFeedback(q, fb, act, label) {
     const w = q.word;
@@ -17383,7 +17440,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       const dock=document.querySelector('#page-story .dlg-dock');
       const bar=document.querySelector('#page-story .bar35');
       if(!dock||!bar)return;
-      const height=window.visualViewport?.height||window.innerHeight;
+      const height=visual77(true)?.height||window.innerHeight;
       const rect=el.getBoundingClientRect(),zone=bar.getBoundingClientRect().bottom+10;
       const delta=Math.min(rect.top-zone,dock.getBoundingClientRect().bottom-height+14);
       if(rect.top<zone||rect.bottom>height-dock.offsetHeight-21||dock.getBoundingClientRect().bottom>height){
@@ -20162,8 +20219,8 @@ function localSpeaker672(port){
       fromMedia(job,url,1,failure,true);
     }
     function recordable(){
-      return Boolean(typeof navigator!=='undefined' && navigator.mediaDevices?.getUserMedia &&
-        typeof MediaRecorder==='function' && window.isSecureContext!==false);
+      return Boolean(attempt(()=>typeof navigator!=='undefined' && navigator.mediaDevices?.getUserMedia &&
+        typeof MediaRecorder==='function' && window.isSecureContext!==false));
     }
     function release(stream){
       if (stream) for (const t of stream.getTracks()) attempt(() => t.stop());
@@ -20907,6 +20964,7 @@ function localSpeaker672(port){
     ${btn63('catalog','换场景 '+icon63('right',15),'link63')}${btn63('settings',icon63('settings',20),'circle63','',false,'播放设置')}${state.page==='studio'?'':btn63('close',icon63('close',21),'circle63','',false,'关闭听说训练')}</header>
     <div class="grid63"><div class="left63">${hero63(u)}
     <div class="tabs63" role="group" aria-label="训练方式">${modes63.map(([k,t,ico])=>btn63('mode',icon63(ico,17)+t,k===u.mode?'chosen63':'',k)).join('')}${btn63('ai',mark67('star',16)+'AI 对话','entry67','',busy65(u),'AI 自由对话')}</div>
+    ${embedded77&&!busy65(u)&&state.page==='studio'?'<a href="./talk.html" class="roomLink77">文字兼容版 ›</a>':''}
     <div class="lesson63">${sp?area:player63(u)+'<div class="exercise63">'+area+'</div>'}</div>
     ${sp?footer65(u,last):`<footer>${extra}${btn63('advance',next+icon63('arrow',17),u.mode==='ear'&&!answered&&!last?'soft63':'main63','',u.run==='record'||u.run==='pending')}</footer>`}
     </div>${script63(u)}</div></div>`;
@@ -21894,9 +21952,9 @@ function localSpeaker672(port){
   }
 
 
-  const engine65=()=>window.SpeechRecognition||window.webkitSpeechRecognition||null;
+  const engine65=()=>{try{return window.SpeechRecognition||window.webkitSpeechRecognition||null}catch{return null}};
   const asrPref65='wordquest-asr65';
-  let useSpeech65=!!engine65()&&storeGet(asrPref65,'on')!=='off',live65=null;
+  let useSpeech65=storeGet(asrPref65,'on')!=='off',live65=null;
   const busy65=u=>u&&['pending','record','scoring'].includes(u.run);
   const speakMode65=u=>u&&(u.mode==='echo'||u.mode==='role');
   const own65=u=>u.mode==='echo'||u.lines[u.i].who===u.role;
@@ -22288,7 +22346,7 @@ function localSpeaker672(port){
   });
 
 
-  // V7.0.6. The lesson data and the AI session have separate lifetimes.
+  // V7.0.7. The lesson data and the AI session have separate lifetimes.
   function mark67(key,n=19){
     const paths={
       star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
@@ -22452,14 +22510,14 @@ function localSpeaker672(port){
     // AI is a real page, outside the course layout. Only nest it when the
     // user came from a lesson already occupying the browser's modal layer.
     const isOpen76=()=>!dialog.hidden;
-    let origin76=null,scroll76=0,check76=0;
+    let origin76=null,scroll76=0;
     function viewport(){
-      if(!isOpen76())return;
-      const v=window.visualViewport,valid=n=>Number.isFinite(n)&&n>=140&&n<16000;
+      if(!isOpen76()||dialog.classList.contains('flow77'))return;
+      const v=visual77(),valid=n=>Number.isFinite(n)&&n>=140&&n<16000;
       const layout=[window.innerHeight,document.documentElement.clientHeight].find(valid);
       const visible=v&&valid(v.height)&&!(v.scale>1.05)?v.height:0;
-      const h=visible?Math.min(visible,layout||visible):layout;
       const typing=dialog.contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+      const h=visible&&(typing||!layout||visible>=layout*.52)?Math.min(visible,layout||visible):layout;
       const top=typing&&visible&&layout&&Number.isFinite(v.offsetTop)?Math.max(0,Math.min(v.offsetTop,layout-h)):0;
       if(h)dialog.style.setProperty('--vh67',h+'px');
       else dialog.style.removeProperty('--vh67');
@@ -22469,31 +22527,73 @@ function localSpeaker672(port){
     }
     function refreshViewport74(){
       if(!isOpen76())return;
-      viewport();requestAnimationFrame(viewport);setTimeout(viewport,300)
+      viewport();requestAnimationFrame(viewport);setTimeout(viewport,300);
+      schedule77()
     }
     function readable76(){
-      return [dialog,q('.frame67'),q('.bar67'),q('[data-chat="back"]'),$('feed67'),$('bottom67')].every(node=>{
+      return [dialog,q('.frame67'),q('.bar67'),$('title67'),q('[data-chat="back"]'),$('feed67'),$('bottom67')].every(node=>{
         if(!node)return false;
         const r=node.getBoundingClientRect(),c=getComputedStyle(node);
-        return r.width>=20&&r.height>=12&&c.visibility==='visible'&&c.opacity!=='0'&&c.pointerEvents!=='none'
+        return r.width>=16&&r.height>=12&&c.visibility==='visible'&&c.opacity!=='0'&&c.pointerEvents!=='none'
       })
     }
+    function useFlow77(){
+      dialog.classList.add('flow77');
+      dialog.classList.remove('compact74','low67','plain76');
+      dialog.style.removeProperty('--vh67');dialog.style.removeProperty('--y67')
+    }
+    let firstCheck77=0,lateCheck77=0,changed77=0,observer77=null;
+    function cleanup77(){
+      clearTimeout(firstCheck77);clearTimeout(lateCheck77);clearTimeout(changed77);
+      observer77?.disconnect();observer77=null
+    }
+    function checkRoom77(){
+      if(!isOpen76()||document.hidden||sheet||$('lex64')?.open||mic||pending||visual77()?.scale>1.05)return;
+      const active=document.activeElement;
+      const usable=()=>{
+        if(!readable76())return false;
+        if(active===$('draft67')||window.scrollY>4||$('studioOverlay63')?.scrollTop>4)return true;
+        const r=q('[data-chat="back"]').getBoundingClientRect();
+        if(r.top<-5||r.left<-5||r.top>Math.max(190,document.documentElement.clientHeight/2))return false;
+        if(!document.elementFromPoint)return true;
+        const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        return !!(el&&dialog.contains(el))
+      };
+      if(usable())return;
+      useFlow77();
+      if($('studioOverlay63')?.open)$('studioOverlay63').scrollTop=0;else window.scrollTo(0,0);
+      if(!usable())recover76('C4')
+    }
+    function schedule77(){
+      clearTimeout(firstCheck77);clearTimeout(lateCheck77);
+      firstCheck77=setTimeout(checkRoom77,420);
+      lateCheck77=setTimeout(checkRoom77,1900);
+      if(!observer77&&typeof ResizeObserver==='function')try{
+        observer77=new ResizeObserver(()=>{
+          clearTimeout(changed77);
+          changed77=setTimeout(checkRoom77,220)
+        });
+        observer77.observe(dialog);
+        if(q('.frame67'))observer77.observe(q('.frame67'))
+      }catch{}
+    }
+
     function hideChat74(){
-      clearTimeout(check76);
+      cleanup77();
       document.body.classList.remove('in67');
-      dialog.hidden=true;dialog.classList.remove('plain76');
+      dialog.hidden=true;dialog.classList.remove('flow77','plain76','low67','compact74');
       if(dialog.parentNode===$('studioOverlay63'))document.body.insertBefore(dialog,document.querySelector('.topbar'));
       dialog.innerHTML='';
       if(origin76?.isConnected)try{origin76.focus({preventScroll:true})}catch{}
       origin76=null;
       if(!$('studioOverlay63').open)window.scrollTo(0,scroll76)
     }
-    function recover76(){
+    function recover76(code='C3'){
       try{closeChat()}catch{hideChat74()}
       $('retry76')?.remove();
       const box=document.createElement('div');
       box.id='retry76';box.setAttribute('role','alert');
-      box.innerHTML='<span>对话页没能正常显示。</span><a href="./ai.html?v=7.0.6">打开轻量对话</a>';
+      box.innerHTML='<span>此浏览器没能显示完整对话（'+code+'）。</span><a href="./talk.html">打开文字兼容版</a>';
       const tabs=$('studio63').querySelector('.tabs63');
       if(tabs)tabs.insertAdjacentElement('afterend',box);
       else ($('studio63').getClientRects().length?$('studio63'):document.body).prepend(box);
@@ -22504,28 +22604,13 @@ function localSpeaker672(port){
       if(overlay.open)overlay.insertBefore(dialog,overlay.firstChild);
       dialog.hidden=false;
       viewport();
-      if(!readable76())dialog.classList.add('plain76');
+      if(!readable76())useFlow77();
       if(!readable76())throw Error('chat layout');
       document.body.classList.add('in67');
       if(overlay.open)overlay.scrollTop=0;else window.scrollTo(0,0);
-      $('title67').focus({preventScroll:true});refreshViewport74();resizeText();
+      if(!embedded77&&window.innerWidth>815)try{$('title67').focus({preventScroll:true})}catch{}
+      refreshViewport74();resizeText();
       $('feed67').scrollTop=$('feed67').scrollHeight;
-      // A CSS/viewport fault may not throw a JS error. Recheck after the
-      // first paint, leaving word lookups and an active keyboard alone.
-      check76=setTimeout(()=>{
-        if(!isOpen76()||document.hidden||sheet||$('lex64').open||mic||pending||
-           window.visualViewport?.scale>1.05||document.activeElement===$('draft67'))return;
-        const onScreen=()=>{
-          if(!readable76())return false;
-          const r=q('[data-chat="back"]').getBoundingClientRect();
-          const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-          return el&&dialog.contains(el)
-        };
-        if(onScreen())return;
-        dialog.classList.add('plain76');
-        if(overlay.open)overlay.scrollTop=0;else window.scrollTo(0,0);
-        if(!onScreen())recover76()
-      },430)
     }
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
@@ -22565,6 +22650,7 @@ function localSpeaker672(port){
       ${B('soundHelp',ic('volume',17)+'测试新回复朗读','wide67',-1)}
       ${field('browserVoice67','允许浏览器在线朗读',browserVoice,'默认开启。使用在线音色时，浏览器可能把朗读的英文发给语音服务。关闭后仅用本机音色，设置保存在此设备。')}
       <p>自动选择会优先使用可用的自然音色。也可以在「音色与语速」指定音色。翻译和纠错取决于模型输出，AI 可能出错。 <a href="voice672/NOTICE.txt" target="_blank" rel="noopener">语音许可</a></p>
+      <a class="access77" href="./talk.html">打开文字兼容版 ›</a>
       ${B('again',ic('new',17)+'重新开始此话题','wide67 warn67')+B('close','完成','primary67 fill67')}`)
     }
     function topicsPane(){
@@ -22656,7 +22742,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.6-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.7-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)){
@@ -22896,7 +22982,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         <div id="voiceStatus70" role="status"></div>
         <div class="segHead70"><b>${i===-1?'试听例句':'点一句，听一句'}</b><small>${segments70.length} 句</small></div>
         <div class="parts70">${sentenceList||'没有可朗读的英文。'}</div>`);
-      fillVoices70();markSpeed70()
+      watchVoices77();fillVoices70();markSpeed70()
     }
     function markSpeed70(){
       for(const b of all('[data-chat="rate70"]')){
@@ -22948,7 +23034,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       },chosen?.name||'',true,progress,true)
     }
 
-    if(TTS_OK)try{window.speechSynthesis.addEventListener('voiceschanged',()=>{if(sheet==='listen70')fillVoices70()})}catch{}
+    let listening77=false;
+    function watchVoices77(){
+      if(!TTS_OK||listening77)return;
+      try{window.speechSynthesis.addEventListener('voiceschanged',()=>{if(sheet==='listen70')fillVoices70()});listening77=true}catch{}
+    }
 
 
     const fixedAudio={"Hey, I'm Mia! I just saw a dog in a yellow raincoat. What's made you smile lately?":"audio671/line-01.wav","Morning! Our honey latte is back. What can I get you?":"audio671/line-02.wav","I have a class in ten minutes. Can we split the chores tonight?":"audio671/line-03.wav","Dad says he doesn't want a big party. How can we surprise him on his birthday?":"audio671/line-04.wav","We still have a few seats left. Would you prefer a window seat or an aisle seat?":"audio671/line-05.wav","I'm sorry you didn't sleep well. What was the problem with your room?":"audio671/line-06.wav","That map is upside down! Are you trying to get to the night market?":"audio671/line-07.wav","Tell me about a problem you helped your team solve.":"audio671/line-08.wav","The client wants the report a day early. What can we send by noon tomorrow?":"audio671/line-09.wav","My train is running late. Could we reschedule our ten o'clock meeting?":"audio671/line-10.wav","Pepper's hiding in her carrier again, Doctor. Want to hear what she's like at home?":"audio671/line-11.wav","People keep walking past my bakery. How would you make the sign stand out?":"audio671/line-12.wav","Chef, we've got a whole box of fresh tomatoes. What should we put on tonight's menu?":"audio671/line-13.wav","Before we start the tour, can you tell me why there's a tiny boat in the corner of this painting?":"audio671/line-14.wav","Let's talk about your neighborhood. Where do you usually go when you want to relax?":"audio671/line-15.wav","We need to plan a campus event for new students. What do you think of a book swap?":"audio671/line-16.wav","Oh no! Did you get it back, or did your dog hide it somewhere?":"audio671/line-17.wav","Hi! Where should we start?":"audio671/line-18.wav"};
@@ -24069,6 +24159,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         }
       }
     }
+    function prepareInput77(e){
+      if(e.target?.closest?.('[data-chat="mic"]')&&!mic&&!sheet&&!useLocal74()&&!packs72.get(lang70)?.ready)try{checkPack72(lang70)}catch{}
+    }
+    dialog.addEventListener('pointerdown',prepareInput77);
+    dialog.addEventListener('focusin',prepareInput77);
     dialog.addEventListener('click',e=>{
       e.stopPropagation();
       if(e.target.id==='shade67')return shut();
@@ -24125,8 +24220,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause67()});
     window.addEventListener('pagehide',()=>{pause67();streaming75.clear();natural71.reset();if(isOpen76()){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;restoreOnline75();reset(topics[0]);if(isOpen76())render()});
     window.addEventListener('resize',viewport);
-    window.visualViewport?.addEventListener?.('resize',viewport);
-    window.visualViewport?.addEventListener?.('scroll',viewport);
+    visual77()?.addEventListener?.('resize',viewport);
+    visual77()?.addEventListener?.('scroll',viewport);
     window.addEventListener('orientationchange',refreshViewport74);
     window.addEventListener('pageshow',refreshViewport74);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshViewport74()});
@@ -24137,11 +24232,14 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       try{
         stop63();paint63();stopSpeak();sound63.stop();
         try{scene=currentScene()}catch{scene=undefined}
+        if(embedded77)useFlow77();
         render();showChat76()
       }catch(error){recover76();return}
-      try{checkPack72(lang70)}catch{}
-      // Request the voice list on entry. Some engines deliver it asynchronously.
-      try{sound63.english()}catch{}
+      // Keep desktop voice discovery off the rendering path. Mobile web
+      // views initialize voice support exclusively after user interaction.
+      if(!embedded77&&window.innerWidth>815&&!navigator.maxTouchPoints){
+        setTimeout(()=>{if(isOpen76()&&!document.hidden&&!voice&&!mic)try{sound63.english()}catch{}},250)
+      }
     }
   })();
 

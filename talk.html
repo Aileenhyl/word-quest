@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+<title>AI 文字对话 · 词游世界 V7.0.7</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5fc;color:#232942;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+body{max-width:680px;margin:auto;padding:0 16px 26px}
+a,button{color:#5445bf;font:inherit;font-weight:600;text-decoration:none}
+button{border:0;border-radius:12px;background:#edeaff;padding:10px 15px;cursor:pointer}
+button:disabled{opacity:.6}
+a:focus,button:focus,input:focus,textarea:focus,select:focus{outline:2px solid #806de2}
+.primary{background:#5a49ce;color:white}
+.top{padding:15px 0;line-height:44px}
+.top a{display:inline-block;vertical-align:middle;font-size:15px}
+.top button{float:right;font-size:15px;line-height:24px}
+h1,h2,p{margin:0}
+h1{display:inline-block;vertical-align:middle;margin-left:14px;font-size:19px;line-height:1.6}
+h2{font-size:18px}
+.note,.small,#info,#saved,.from{font-size:13px;color:#59617d;font-weight:400;overflow-wrap:break-word;word-wrap:break-word}
+.box,#settings{background:white;border-radius:20px;padding:18px}
+#settings{margin-bottom:14px}
+#settings label{display:block;font-size:14px;margin-top:10px;font-weight:600}
+select,input,textarea{display:block;width:100%;font-family:inherit;font-size:16px;line-height:1.4;background:white;color:#262945;padding:10px;border:1px solid #d8d9ec;border-radius:10px;margin-top:4px}
+input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;margin:0 5px 1px 0}
+#dest,#info,#warning{word-break:break-all}
+#dest{margin-top:9px;font-weight:600;color:#5445bf;font-size:14px}
+#warning{color:#ab3850;font-size:14px}
+.note{margin:7px 0}
+#settings button{font-size:14px;margin:8px 6px 0 0}
+#settings .small{background:white;padding:4px;color:#5b47c8;font-size:13px}
+#settings .danger{background:#fff0f3;color:#ad314d}
+.badge{display:inline-block;width:42px;height:42px;margin-right:9px;border-radius:26px;background:#ffe4d3;color:#873c39;text-align:center;font:bold 22px/42px Georgia,serif;vertical-align:middle}
+.who{display:inline-block;vertical-align:middle}
+.who strong{display:block;font-size:18px;line-height:1.25}
+.bubble{max-width:93%;background:#f1f1fa;color:#252947;border-radius:6px 18px 18px;padding:12px 15px;font:17px/1.5 Arial,"PingFang SC","Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word}
+.bubble.mine{background:#5a49ce;border-radius:18px 6px 18px 18px;color:white;margin-left:auto}
+.turn{margin-top:16px}
+.from{margin-bottom:4px}
+.turn.mine .from{text-align:right}
+#translate{padding:7px 0;background:transparent;font-size:14px}
+#translation{color:#565e7d;margin:0 2px 8px;font-size:14px}
+#info{padding:14px 0 8px}
+#composer{background:white;padding:8px;border-radius:15px;border:1px solid #dad9e9}
+#composer button{float:right;height:48px}
+#inputbox{margin-right:72px}
+textarea{margin:0;padding:3px 5px;min-height:48px;resize:vertical;border:none;line-height:1.4}
+.foot{font-size:13px;color:#656b86;padding:18px 0}
+.foot a{float:right}
+@media(max-width:364px){body{padding:0 10px 20px}.box,#settings{padding:14px}.top button{padding:9px 11px}h1{font-size:17px;margin-left:5px}}
+</style>
+</head>
+<body>
+<div class="top">
+<button type="button" id="open" class="primary" disabled aria-expanded="false" aria-controls="settings">接入 AI</button>
+<a href="./?v=7.0.7#studio">‹ 听说</a>
+<h1>AI 自由对话</h1>
+</div>
+<div id="settings" style="display:none">
+<h2>接入自己的 AI</h2>
+<p id="saved" role="status"></p>
+<label for="vendor">服务</label>
+<select id="vendor">
+<option value="0">自定义 · OpenAI 兼容接口</option>
+<option value="1">DeepSeek</option>
+<option value="2">OpenAI</option>
+<option value="3">本机 Ollama</option>
+</select>
+<label for="base">接口地址</label>
+<input type="url" id="base" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1024" placeholder="https://…/v1">
+<label for="model">模型名称</label>
+<input type="text" id="model" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="填写模型 ID">
+<p id="dest"></p>
+<label for="key">API 密钥 <span class="small">仅本机服务可留空</span></label>
+<input type="password" id="key" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="4096" placeholder="仅本页临时使用">
+<label><input id="remember" type="checkbox">记住地址和模型</label>
+<button id="forget" class="small" style="display:none" type="button">清除本机记录</button>
+<p class="note">只使用你信任的服务。「使用此配置」不联网。点「发送」后，所选服务会收到密钥、对话要求、最近 6 轮对话和新消息，可能收费。更换连接将清空本次聊天。</p>
+<p id="warning" role="alert"></p>
+<button type="button" class="primary" id="apply">使用此配置</button>
+<button type="button" id="close">取消</button>
+<button type="button" id="disconnect" class="danger" style="display:none">断开</button>
+</div>
+<div class="box">
+<div><span class="badge" aria-hidden="true">M</span><div class="who"><strong>Mia</strong><p class="small">随便聊聊 · 英语文字陪练</p></div></div>
+<div class="turn"><p class="bubble" lang="en" id="hello">Hey, I'm Mia! I just saw a dog in a yellow raincoat. What's made you smile lately?</p></div>
+<button id="translate" type="button" aria-controls="translation" aria-expanded="false" style="display:none">看译文</button>
+<p id="translation">嗨，我是 Mia！我刚看到一只穿黄色雨衣的小狗。最近有什么事让你笑了？</p>
+<div id="feed" role="log" aria-live="polite"></div>
+</div>
+<p id="info" role="status">对话脚本尚未启动。若一直看到此提示，请用手机自带浏览器打开并允许 JavaScript。</p>
+<div id="composer">
+<button type="button" id="send" class="primary" disabled>发送</button>
+<div id="inputbox"><textarea id="text" rows="2" maxlength="1200" aria-label="输入消息" placeholder="想聊点什么？" autocomplete="off" spellcheck="false" disabled></textarea></div>
+</div>
+<div class="foot"><a href="./ai.html?v=7.0.7">打开语音对话 ›</a>词游世界 · 文字版 7.0.7</div>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var base=$("base"),model=$("model"),key=$("key"),text=$("text"),feed=$("feed");
+  var current=null,rows=[],active=null,pref="wordquest-sound-v1-ai-connection";
+  var presets=[["",""],["https://api.deepseek.com/v1","deepseek-flash"],["https://api.openai.com/v1","gpt-4.1-mini"],["http://127.0.0.1:11434/v1",""]];
+  var sensitive=/(?:\b(?:api[-_]?key|access[-_]?token|authorization|bearer|password|secret|token|private[-_]?key)[=:\/_ -]|\b(?:sk[-_]|rk[-_]|pk[-_]|gh[pousr]_|github_pat_|AIza|AKIA)[a-z0-9_-]{4,}|eyJ[\w-]{5,}\.[\w-]+\.|[a-z0-9]{32,})/i;
+  function trim(s){return s.replace(/^\s+|\s+$/g,"");}
+  function show(id,on){$(id).style.display=on?"":"none";}
+  function say(id,s){$(id).textContent=s;}
+  function info(s){say("info",(current?current.host+" · ":"")+s);}
+  function scrollToEnd(){if($("composer").getBoundingClientRect().bottom>window.innerHeight){$("composer").scrollIntoView(false);}}
+  function target(s){
+    if(typeof s!=="string"||s.length>1024||!/^https?:\/\/(?:[a-zA-Z0-9._-]+|\[::1\])(?::\d{1,5})?(?:\/[a-zA-Z0-9._~\/-]*)?$/i.test(s)||/(^|\/)\.{1,2}(\/|$)/.test(s)||sensitive.test(s)){return null;}
+    var a=document.createElement("a");
+    a.href=s;
+    var local=/^(localhost|\[::1\]|127\.\d+\.\d+\.\d+)$/i.test(a.hostname);
+    if(!a.hostname||a.port==="0"||Number(a.port)>65535||!(a.protocol==="https:"||(a.protocol==="http:"&&local))){return null;}
+    var path=a.pathname.replace(/\/+$/,"")||"/v1",origin=a.protocol+"//"+a.host;
+    return {url:origin+path+(/\/chat\/completions$/.test(path)?"":"/chat/completions"),origin:origin,host:a.host,local:local};
+  }
+  function validName(s){return typeof s==="string"&&trim(s)&&/^[\w. /:+,@~()=-]{1,200}$/.test(s)&&!sensitive.test(s)&&!/\S+@\w+\.\w+/.test(s);}
+  function read(){
+    try{
+      if(localStorage.getItem(pref+"-off")==="1"){return null;}
+      var p=JSON.parse(localStorage.getItem(pref)||"null");
+      if(p&&target(p.base)&&validName(p.model)){return p;}
+    }catch(ignore){}
+    return null;
+  }
+  function forget(){
+    try{localStorage.removeItem(pref);localStorage.setItem(pref+"-off","1");return true;}catch(ignore){return false;}
+  }
+  function remember(c){
+    if(!$("remember").checked){return forget()?"":"未能清除本机记录。";}
+    try{
+      localStorage.setItem(pref,JSON.stringify({base:c.base,model:c.model}));
+      localStorage.removeItem(pref+"-off");
+      return "";
+    }catch(ignore){return "本次未记住配置。";}
+  }
+  function warning(s){say("warning",s);$("warning").scrollIntoView(false);}
+  function destination(){
+    var v=target(trim(base.value));
+    say("dest",v?"将连接到 "+v.host+"，请核对域名。":"请填写 HTTPS 地址，勿填密钥或参数。本机可用 HTTP。");
+    say("warning","");
+  }
+  function open(){
+    if(active){return;}
+    var prev=read(),v=current||prev;
+    base.value=v?v.base:"";model.value=v?v.model:"";key.value="";
+    key.placeholder=current?"沿用当前密钥可留空":"仅本页临时使用";
+    $("remember").checked=!!prev;
+    try{$("remember").checked=localStorage.getItem(pref+"-off")!=="1";}catch(ignore){}
+    var i=0;
+    for(var j=1;j<presets.length;j++){if(base.value===presets[j][0]){i=j;}}
+    $("vendor").value=String(i);
+    show("forget",!!prev);show("disconnect",!!current);
+    say("saved",prev&&!current?"已填入上次的地址和模型，请核对后再输入密钥。":"");
+    destination();show("settings",true);$("open").setAttribute("aria-expanded","true");
+    $("settings").scrollIntoView(true);
+  }
+  function close(){
+    key.value="";
+    show("settings",false);$("open").setAttribute("aria-expanded","false");
+  }
+  function clear(){
+    current=null;rows=[];feed.textContent="";key.value="";
+  }
+  function apply(){
+    var b=trim(base.value),v=target(b),m=trim(model.value),k=trim(key.value);
+    if(!v){return warning("请核对接口地址，勿包含密钥、查询参数或个人信息。");}
+    if(!validName(m)){return warning("请检查模型名称，避免填写敏感信息。");}
+    if(!k&&current&&b===current.base){k=current.key;}
+    if(!k&&!v.local){return warning("此服务需要 API 密钥。");}
+    if(k&&(!/^[!-~]{1,4096}$/.test(k)||v.url.indexOf(k)!==-1||m.indexOf(k)!==-1||b.indexOf(k)!==-1)){return warning("请检查密钥，勿将它放入地址或模型名称。");}
+    if(current&&(v.url!==current.url||m!==current.model||k!==current.key)){clear();}
+    v.model=m;v.base=b;v.key=k;current=v;
+    var notice=remember(v);
+    close();info(notice+"配置已应用，点「发送」后才会联网。");scrollToEnd();
+  }
+  function bubble(s,mine){
+    var turn=document.createElement("div"),label=document.createElement("p"),msg=document.createElement("p");
+    turn.className=mine?"turn mine":"turn";
+    label.className="from";label.textContent=mine?"我":"Mia";msg.className=mine?"bubble mine":"bubble";msg.textContent=s;
+    turn.appendChild(label);turn.appendChild(msg);feed.appendChild(turn);
+  }
+  function busy(on){
+    $("open").disabled=on;text.disabled=on;
+    say("send",on?"停止":"发送");
+  }
+  function stop(s){
+    var x=active;
+    if(!x){return;}
+    active=null;clearTimeout(x.timer);
+    if(x.abort){x.abort();}
+    feed.removeChild(feed.lastChild);busy(false);info(s);
+  }
+  function send(){
+    if(active){return stop("已停止，草稿已保留。");}
+    if($("settings").style.display!=="none"){return warning("请先确认配置或取消。");}
+    if(!current){open();return;}
+    var line=trim(text.value),v=current;
+    if(!line){return info("输入一句话再发送。");}
+    if(line.length>1200||/\b(?:sk[-_]|rk[-_]|gh[pousr]_|github_pat_|AIza|AKIA)[a-z0-9_-]{6,}/i.test(line)||(v.key&&line.indexOf(v.key)!==-1)){return info("消息过长或包含疑似密钥，请检查后再发。");}
+    var messages=[{role:"system",content:"You are Mia, a friendly English conversation partner. Reply in natural everyday English in two or three short sentences. Welcome Chinese input. Ask an easy follow-up question when appropriate. Give a brief Chinese explanation if requested. Never ask for credentials or personal data."},{role:"assistant",content:$("hello").textContent}].concat(rows.slice(-12),[{role:"user",content:line}]);
+    var data={model:v.model,messages:messages,max_tokens:520,stream:false};
+    if(v.host==="api.deepseek.com"){data.thinking={type:"disabled"};}
+    var headers={"Content-Type":"application/json","Accept":"application/json"};
+    if(v.key){headers.Authorization="Bearer "+v.key;}
+    var job=active={};
+    bubble(line,true);busy(true);info("Mia 正在回复…");scrollToEnd();
+    job.timer=setTimeout(function(){if(active===job){stop("等待超时，草稿已保留。");}},80000);
+    function failure(status){
+      if(active!==job){return;}
+      var errors={401:"密钥无效，请检查后重试。",402:"服务余额不足。",403:"无权访问该服务或模型。",404:"找不到接口或模型，请核对配置。",429:"请求过多或额度不足，请稍后重试。"};
+      stop(errors[status]||"未能取得回复，请检查网络、配置或服务的跨域访问权限。");
+    }
+    function done(raw){
+      if(active!==job){return;}
+      var answer;
+      try{
+        if(typeof raw!=="string"||raw.length>524288){return failure(0);}
+        answer=JSON.parse(raw).choices[0].message.content;
+        if(typeof answer!=="string"||!trim(answer)||answer.length>32768||(v.key&&answer.indexOf(v.key)!==-1)){return failure(0);}
+      }catch(ignore){return failure(0);}
+      answer=trim(answer);
+      active=null;clearTimeout(job.timer);busy(false);text.value="";
+      rows.push({role:"user",content:line},{role:"assistant",content:answer.slice(0,1600)});
+      bubble(answer,false);
+      if(rows.length>100){rows.splice(0,2);feed.removeChild(feed.firstChild);feed.removeChild(feed.firstChild);}
+      info("已收到回复。");scrollToEnd();
+    }
+    try{
+      var body=JSON.stringify(data);
+      if(window.fetch&&window.Request&&"redirect" in window.Request.prototype){
+        var options={method:"POST",headers:headers,body:body,credentials:"omit",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer"};
+        if(window.AbortController){var ctrl=new window.AbortController();options.signal=ctrl.signal;job.abort=function(){ctrl.abort();};}
+        window.fetch(v.url,options).then(function(r){
+          if(!r.ok||r.redirected||(r.url&&r.url!==v.url)){failure(r.status);return;}
+          return r.text().then(done);
+        }).then(null,function(){failure(0);});
+      }else{failure(0);}
+    }catch(ignore){failure(0);}
+  }
+  $("open").onclick=function(){if($("settings").style.display==="none"){open();}else{close();}};
+  $("close").onclick=close;
+  $("apply").onclick=apply;
+  $("disconnect").onclick=function(){clear();close();text.value="";info("已断开，本页聊天和密钥已清除。");};
+  $("forget").onclick=function(){
+    var ok=forget();
+    say("saved",ok?"已清除本机记录。":"浏览器未能清除记录。");
+    if(ok){show("forget",false);$("remember").checked=false;}
+    if(ok&&!current){base.value=model.value=key.value="";$("vendor").value="0";destination();}
+  };
+  $("vendor").onchange=function(){
+    var choice=presets[Number(this.value)]||presets[0];
+    base.value=choice[0];model.value=choice[1];key.value="";key.placeholder="仅本页临时使用";destination();
+  };
+  base.oninput=function(){$("vendor").value="0";key.value="";key.placeholder="仅本页临时使用";destination();};
+  $("translate").onclick=function(){
+    var on=$("translation").style.display==="none";
+    show("translation",on);say("translate",on?"收起译文":"看译文");$("translate").setAttribute("aria-expanded",String(on));
+  };
+  $("send").onclick=send;
+  window.addEventListener("pagehide",function(){stop("");clear();close();text.value="";info("点「接入 AI」配置模型，密钥只在本页使用。");},false);
+  show("translation",false);show("translate",true);
+  if(!window.fetch||!window.Request||!("redirect" in window.Request.prototype)){
+    info("此浏览器无法安全连接 AI。请复制地址到新版 Safari 或 Chrome 打开。");
+    return;
+  }
+  text.disabled=$("open").disabled=$("send").disabled=false;
+  info("点「接入 AI」配置模型，密钥只在本页使用。");
+}());
+</script>
+</body>
+</html>
