@@ -23369,8 +23369,16 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       function result(x,m,final){
         if(s!==x)return;
         x.ack++;
+        // The watchdog detects a stalled worker, not the length of a recording.
+        // Each real acknowledgement proves the decoder is still making progress.
         if(x.ack===x.sent)clearTimeout(x.timer);
-        else if(!x.finishing)limit(x,15000);
+        else{
+          limit(x,x.finishing?18000:15000);
+          if(x.finishing&&x.waiting>3){
+            const pct=Math.max(0,Math.min(99,Math.round(100*(1-(x.sent-x.ack)/x.waiting))));
+            if(pct!==x.pct){x.pct=pct;x.cb.onDrain?.(pct)}
+          }
+        }
         const str=(final?m.result?.text:m.result?.partial)||'';
         const text=str.trim().replace(/\bi\b/g,'I').replace(/^[a-z]/,v=>v.toUpperCase());
         if(final){
@@ -23454,7 +23462,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           try{
             // Each submitted audio buffer yields exactly one worker event. Drain all
             // pending buffers and the explicit final result before allowing Send.
-            flush(x);x.sent++;limit(x,18000);x.rec.retrieveFinalResult()
+            flush(x);x.sent++;x.waiting=x.sent-x.ack;
+            limit(x,18000);x.rec.retrieveFinalResult()
           }catch{broken(x)}
         }
         return x.done
@@ -23566,6 +23575,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         finish71(m,typeof msg==='string'&&msg?msg:'本机听写暂不可用，请重试。')
       };
       const onStatus=msg=>{if(mic===m&&!m.closing)notice(msg)};
+      const onDrain=pct=>{if(mic===m&&m.closing)notice('正在确认剩余语音 · '+pct+'%')};
       // A partial is the replaceable suffix of the current phrase. Only finals
       // move the committed boundary. Never send a preview after an interrupted job.
       let confirmed=draft;
@@ -23591,7 +23601,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(!m.closing)notice('本机听写中 · 说完点发送')
       };
       try{
-        Promise.resolve(worker.start({onStatus,onText,onPartial,onError})).then(ok=>{
+        Promise.resolve(worker.start({onStatus,onText,onPartial,onDrain,onError})).then(ok=>{
           if(mic!==m||m.closing)return;
           if(!ok)return onError();
           preferLocal74=m.ready=true;localMode75=kind;storeSet(localKey74,kind);quick()
