@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V7.0.3 文学英语</title>
+<title>词游世界 · WordQuest V7.0.4 文学英语</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 
@@ -3047,6 +3047,14 @@ body.in67{overflow:hidden}
 #ai67{--p:#5c49ce;--soft:#eeeaff;--ink:#252843;--mut:#69718e;--line:#e6e8f3;--wash:#f6f7fd;--vh67:100vh;--y67:0px;position:fixed;top:var(--y67);right:0;bottom:auto;left:0;width:100%;max-width:none;height:var(--vh67);max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#f4f5fc;color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei","Segoe UI",Arial,"DejaVu Sans",system-ui,sans-serif;text-align:left;box-shadow:none}
 #ai67:not([open]),#ai67 [hidden]{display:none!important}
 #ai67::backdrop{background:#f4f5fc}
+#ai67[open]{display:block;z-index:1000;overscroll-behavior:contain}
+body.in67 [inert]{visibility:hidden;pointer-events:none}
+@supports(height:100dvh){#ai67{--vh67:100dvh}}
+#ai67 .room67,#ai67 .frame67,#ai67 .sbody67{min-height:0}
+@media(max-width:815px){#ai67[open] .frame67{padding-top:env(safe-area-inset-top,0px)}}
+#ai67.compact74 #quick67{display:none}
+#ai67.compact74 #draft67{max-height:48px}
+#ai67.compact74 .bar67{height:40px}
 #ai67 *{box-sizing:border-box;letter-spacing:normal;min-width:0}
 #ai67 h1,#ai67 h2,#ai67 p{margin:0;font-weight:700;color:inherit;line-height:1.4}
 #ai67 svg{flex:none;display:block}
@@ -3438,11 +3446,22 @@ body.in67{overflow:hidden}
 </style><style>
 #ai67 #packChoice72:not([hidden]){font-size:13px;color:#575c79;line-height:1.5;margin:0 0 10px}
 #ai67 #packChoice72 button{display:block;padding:6px 0;color:#5641bc;font-size:14px;font-weight:600}
+#ai67 #method74:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;margin:0 0 9px;color:#676b88;font-size:12px}
+#ai67 #method74 button{padding:0 5px;min-height:36px;background:var(--soft);color:#503eb3;font-size:14px}
+#ai67 .sheet-mic .meterBox70{margin-bottom:16px}
 #ai67 #packChoice72 small{margin:0;font-size:12px}
 </style></head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.3 词库和对话…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.4 词库和对话…</span></div></div>
 
+<script>
+window.addEventListener('load',function(){
+  var screen=document.getElementById('start50');
+  if(!screen)return;
+  screen.innerHTML='<div style="padding:22px"><strong>暂时无法打开词游世界</strong><p>页面没有完整加载。请检查网络后重试，或用手机自带浏览器打开。</p><button class="btn" type="button">重新加载</button></div>';
+  screen.querySelector('button').onclick=function(){location.reload()}
+});
+</script>
 <header class="topbar">
   <div class="topbar-in">
     <button class="v-brand" data-act="nav-home" aria-label="词游世界首页">
@@ -13601,7 +13620,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.3</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.4</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13706,7 +13725,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.3</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.4</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -14520,7 +14539,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.3</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.4</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -19148,7 +19167,7 @@ function localSpeaker672(port){
     return text.slice(0,2000).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[—–]/g,', ').replace(/…/g,'...').replace(/。/g,'. ').replace(/？/g,'? ').replace(/！/g,'! ').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,' ').replace(/[*`#<>_{}\[\]|\\]/g,' ').replace(/\S{64,}/g,w=>w.match(/.{1,35}/g).join(' ')).replace(/\s+/g,' ').trim()
   }
   port=port||self;port.onmessage=async function(evt){
-    const {id,text,bytes,pace}=evt.data;
+    const {id,text,bytes,pace,chat}=evt.data;
     tempo=Math.max(.65,Math.min(1.4,Number(pace)||1));
     try{
       if(bytes)runtime=start(bytes);
@@ -19175,7 +19194,9 @@ function localSpeaker672(port){
             const simple=line.replace(/[^a-zA-Z0-9 .,?!'-]/g,' ').replace(/\s+/g,' ').trim();
             for(const sub of simple.match(/.{1,90}(?:\s|$)|.{1,90}/g)||[])if(/[a-z0-9]/i.test(sub))parts.push(generate(api,sub.trim()))
           }
-          pause=left?1600:tempo<.8?7200:tempo<1?5600:3840;
+          // Generated clips already preserve a short lead and tail.
+          pause=chat?(left?640:tempo<.8?1920:tempo<1?1440:1120)
+                    :(left?1600:tempo<.8?7200:tempo<1?5600:3840);
           if(port!==self)await new Promise(resolve=>setTimeout(resolve,0))
         }
       }
@@ -19220,20 +19241,20 @@ function localSpeaker672(port){
       old.reject(Error(error));invalidate()
     }
     let noWorker70=false,inFlight70,epoch70=0;
-    function prepare(text,pace=1){
-      if(saved?.text===text&&saved.pace===pace)return Promise.resolve(saved.wav);
-      if(inFlight70?.text===text&&inFlight70.pace===pace)return inFlight70.pending;
-      const job={text,pace,epoch:++epoch70};
+    function prepare(text,pace=1,chat=true){
+      if(saved?.text===text&&saved.pace===pace&&saved.chat===chat)return Promise.resolve(saved.wav);
+      if(inFlight70?.text===text&&inFlight70.pace===pace&&inFlight70.chat===chat)return inFlight70.pending;
+      const job={text,pace,chat,epoch:++epoch70};
       const runDirect=async()=>{
         const bytes=await resources();
         if(job.epoch!==epoch70)throw Error('cancelled');
         const port={postMessage:v=>{port.value=v}};
         localSpeaker672(port);
-        await port.onmessage({data:{id:job.epoch,bytes,text,pace}});
+        await port.onmessage({data:{id:job.epoch,bytes,text,pace,chat}});
         if(job.epoch!==epoch70)throw Error('cancelled');
         const {wave,error}=port.value||{};
         if(!wave||wave.byteLength<1000)throw Error(error||'engine');
-        saved={text,pace,wav:wave};
+        saved={text,pace,chat,wav:wave};
         clearTimeout(idle);idle=setTimeout(invalidate,90000);
         return wave
       };
@@ -19241,7 +19262,7 @@ function localSpeaker672(port){
         if(job.epoch!==epoch70)throw Error('cancelled');
         if(!window.WebAssembly)throw Error('engine');
         if(window.Worker&&!noWorker70)try{
-          return await background70(text,pace)
+          return await background70(text,pace,chat)
         }catch(err){
           if(['english-only','cancelled'].includes(err.message)||job.epoch!==epoch70)throw err;
           noWorker70=true
@@ -19252,16 +19273,16 @@ function localSpeaker672(port){
       inFlight70=job;
       return pending
     }
-    function background70(text,pace){
-      if(saved&&saved.text===text&&saved.pace===pace)return Promise.resolve(saved.wav);
-      if(task&&task.text===text&&task.pace===pace)return task.promise;
+    function background70(text,pace,chat){
+      if(saved&&saved.text===text&&saved.pace===pace&&saved.chat===chat)return Promise.resolve(saved.wav);
+      if(task&&task.text===text&&task.pace===pace&&task.chat===chat)return task.promise;
       if(task)stopCurrent('cancelled');
       if(!window.Worker||!window.WebAssembly)return Promise.reject(Error('engine'));
       clearTimeout(idle);
       const id=++ticket;
       let resolve,reject;
       const promise=new Promise((ok,bad)=>{resolve=ok;reject=bad});
-      const job=task={id,promise,text,pace,resolve,reject};
+      const job=task={id,promise,text,pace,chat,resolve,reject};
       job.clock=setTimeout(()=>{if(task===job)stopCurrent('timeout')},30000);
       (async()=>{
         if(!worker){
@@ -19275,15 +19296,15 @@ function localSpeaker672(port){
             if(worker!==w||!active||active.id!==d.id)return;
             if(!d.wave||d.wave.byteLength<1000)return stopCurrent(d.error||'engine');
             clearTimeout(active.clock);task=null;
-            saved={text:active.text,pace:active.pace,wav:d.wave};active.resolve(d.wave);
+            saved={text:active.text,pace:active.pace,chat:active.chat,wav:d.wave};active.resolve(d.wave);
             idle=setTimeout(invalidate,90000)
           };
-          w.postMessage({id,text,bytes,pace},[bytes]);
-        }else worker.postMessage({id,text,pace})
+          w.postMessage({id,text,bytes,pace,chat},[bytes]);
+        }else worker.postMessage({id,text,pace,chat})
       })().catch(()=>{if(task===job)stopCurrent('engine')});
       return promise
     }
-    function cached(text,pace=1){return saved?.text===text&&saved.pace===pace?saved.wav:null}
+    function cached(text,pace=1,chat=true){return saved?.text===text&&saved.pace===pace&&saved.chat===chat?saved.wav:null}
     return {prepare,cached,clear(){epoch70++;inFlight70=null;invalidate()}}
   })();
 
@@ -19306,6 +19327,33 @@ function localSpeaker672(port){
         }
       });
       return model
+    }
+    function speechEdges74(pcm){
+      // 5 ms frames at 24 kHz. Leave internal pauses and quiet consonants intact.
+      const frame=120;
+      function active(a,b){
+        let energy=0,peak=0;
+        for(let i=a;i<b;i++){
+          const sample=pcm[i];
+          energy+=sample*sample;
+          peak=Math.max(peak,Math.abs(sample))
+        }
+        if(!Number.isFinite(energy))throw Error('format');
+        return energy>(b-a)*.00000324||peak>.005
+      }
+      let a=0,b=pcm.length;
+      while(a<b&&!active(a,Math.min(a+frame,b)))a+=frame;
+      if(a>=b)throw Error('empty');
+      while(b>a&&!active(Math.max(a,b-frame),b))b-=frame;
+      a=Math.max(0,a-720);
+      b=Math.min(pcm.length,b+1080);
+      if(!a&&b===pcm.length)return pcm;
+      const out=pcm.slice(a,b);
+      for(let i=0;i<72;i++){
+        if(a)out[i]*=i/72;
+        if(b<pcm.length)out[out.length-1-i]*=i/72
+      }
+      return out
     }
     function pack(parts){
       let n=0;for(const p of parts)n+=p.length;
@@ -19333,8 +19381,11 @@ function localSpeaker672(port){
           send(id,'speak',i+1);
           const raw=await tts.generate(chunks[i],{voice,speed:rate});
           if(!raw?.audio?.length||raw.sampling_rate&&raw.sampling_rate!==24000)throw Error('format');
-          parts.push(raw.audio);
-          if(i+1<chunks.length)parts.push(new Float32Array(rate<.8?6000:3360))
+          parts.push(speechEdges74(raw.audio));
+          if(i+1<chunks.length){
+            const period=/[.?!]["'’”)\]]*$/.test(chunks[i]);
+            parts.push(new Float32Array(period?(rate<.8?2640:rate<1?1920:1440):720))
+          }
         }
         if(id===revision){const wave=pack(parts);self.postMessage({id,stage:'done',wave},[wave])}
       }catch(e){service=null;if(revision===id)send(id,'error')}
@@ -19596,6 +19647,8 @@ function localSpeaker672(port){
         if(remaining>0){timer=setTimeout(check,remaining);return}
         if(engine&&(engine.speaking||engine.pending)){
           if(Date.now()-due>1600)return job.end('audio-busy');
+          // Let a normal onend finish releasing before treating it as stuck.
+          if(minDelay===16&&Date.now()-due<64){timer=setTimeout(check,16);return}
           if(Date.now()-cancelledAt73>290)silence73(engine);
           timer=setTimeout(check,105);
           return
@@ -19701,7 +19754,7 @@ function localSpeaker672(port){
         function advance(abort=false){
           release(abort);pos++;
           if(pos>=chunks.length)job.end('');
-          else schedule()
+          else schedule(16)
         }
         function fail(err,e){
           if(!valid())return;
@@ -19756,7 +19809,13 @@ function localSpeaker672(port){
         }
         const sent=Date.now();
         try{
-          utter=job.line=new SpeechSynthesisUtterance(text);
+          // No SSML or pause control in this path. Use a comma as an
+          // acoustic cue inside a single utterance. Keep actual text/indices
+          // for transcript, language study, error recovery and fallback.
+          const spoken=sentences70(text).map((s,i,a)=>
+            i+1<a.length?s.replace(/([a-z0-9])\.$/i,'$1,'):s
+          ).join(' ');
+          utter=job.line=new SpeechSynthesisUtterance(spoken.length===text.length?spoken:text);
           utter.lang=v.lang||'en-US';utter.voice=v;utter.rate=rate;utter.pitch=1;utter.volume=1;
           utter.onstart=begin;
           utter.onboundary=e=>{if(!valid())return;begin();if(e.charIndex>offset)boundaries++;remember(e);lastProgress=Date.now();silent=0};
@@ -19865,11 +19924,11 @@ function localSpeaker672(port){
       function normal(content=line){
         if(!waited())return;
         if(sample&&content===line)return media(null);
-        const cached=speaker672.cached(content,pace);
+        const cached=speaker672.cached(content,pace,ai70);
         if(cached)return media(cached);
         didSynth=true;
         let cancelled=false;job.free=()=>{cancelled=true};
-        speaker672.prepare(content,pace).then(data=>{
+        speaker672.prepare(content,pace,ai70).then(data=>{
           if(cancelled||!waited())return;
           media(data)
         },err=>{if(!cancelled&&waited())system(err.message==='english-only'?'english-only':'engine')})
@@ -22077,7 +22136,7 @@ function localSpeaker672(port){
   });
 
 
-  // V7.0.3. The lesson data and the AI session have separate lifetimes.
+  // V7.0.4. The lesson data and the AI session have separate lifetimes.
   function mark67(key,n=19){
     const paths={
       star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
@@ -22226,24 +22285,65 @@ function localSpeaker672(port){
         B('coach',ic(coach?'check':'plus',15)+'纠错',coach?'sel67':'')+
         (busy?B('cancel',ic('stop',14)+'停止','warn67'):dirty?B('retry','重试','warn67'):'');
       const go=q('[data-chat="send"]'),micBtn=q('[data-chat="mic"]');
-      go.disabled=!!(busy||mic?.closing);go.innerHTML=ic('send',21);
+      go.disabled=!!(busy||mic?.closing||mic?.device&&!mic.ready);go.innerHTML=ic('send',21);
       micBtn.innerHTML=ic('mic',22);micBtn.setAttribute('aria-pressed',String(!!mic));micBtn.classList.toggle('rec67',!!mic);
-      micBtn.setAttribute('aria-label',mic?'关闭麦克风并保留草稿':langNames70[lang70]+'语音输入');micBtn.disabled=!!(busy||mic?.closing);
+      micBtn.setAttribute('aria-label',mic?(mic.device&&!mic.ready?'取消准备本机听写':'关闭麦克风并保留草稿'):useLocal74()?'本机听写 · 英语':langNames70[lang70]+'语音输入');micBtn.disabled=!!(busy||mic?.closing);
       micBtn.title=micBtn.getAttribute('aria-label');$('draft67').lang=lang70;
       $('draft67').readOnly=!!(mic||busy);
-      $('draft67').placeholder=busy?'等对方回复…':mic?'正在听'+langNames70[lang70]+'…':'想聊点什么？中英文都可以'
+      $('draft67').placeholder=busy?'等对方回复…':mic?.device&&!mic.ready?'正在准备…':mic?'正在听'+langNames70[lang70]+'…':'想聊点什么？中英文都可以'
     }
     function notice(s=''){feedback=s;const el=$('status67');if(el)el.textContent=s}
     function resizeText(){
       const el=$('draft67');if(!el)return;
       el.style.height='auto';el.style.height=Math.min(90,Math.max(40,el.scrollHeight))+'px'
     }
+    // A zero-size or stale viewport during keyboard/orientation transitions
+    // must never collapse the chat or position it below its own backdrop.
     function viewport(){
       if(!dialog.open)return;
-      const v=window.visualViewport;
-      dialog.style.setProperty('--vh67',(v?v.height:window.innerHeight)+'px');
-      dialog.style.setProperty('--y67',(v?v.offsetTop:0)+'px');
-      dialog.classList.toggle('low67',(v?v.height:window.innerHeight)<535)
+      const v=window.visualViewport,layout=window.innerHeight||document.documentElement.clientHeight;
+      const valid=v&&Number.isFinite(v.height)&&v.height>=140;
+      const h=valid?Math.min(v.height,layout||v.height):layout;
+      const top=valid&&Number.isFinite(v.offsetTop)?Math.max(0,Math.min(v.offsetTop,layout-h)):0;
+      if(h>0)dialog.style.setProperty('--vh67',h+'px');
+      else dialog.style.removeProperty('--vh67');
+      dialog.style.setProperty('--y67',top+'px');
+      dialog.classList.toggle('low67',h<535);
+      dialog.classList.toggle('compact74',h<290)
+    }
+    function refreshViewport74(){
+      if(!dialog.open)return;
+      viewport();
+      requestAnimationFrame(viewport);
+      setTimeout(viewport,300)
+    }
+    // Use a single fixed surface on mobile. Keep native desktop focus handling,
+    // with the same page fallback if the WebView lacks dialog.showModal().
+    let inline74=false,origin74=null,muted74=[];
+    if(!('open' in dialog))Object.defineProperty(dialog,'open',{get(){return this.hasAttribute('open')}});
+    function showChat74(){
+      origin74=document.activeElement;
+      const overlay=$('studioOverlay63');
+      if((window.innerWidth>815||overlay.open)&&typeof dialog.showModal==='function'&&typeof dialog.close==='function'){
+        try{dialog.showModal();if(dialog.open)return}catch{}
+      }
+      inline74=true;
+      if(overlay.open)overlay.appendChild(dialog);
+      dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('open','');
+      muted74=Array.from(document.querySelectorAll('.topbar, #nav20, #page-studio, #studioOverlay63[open] #studio63')).filter(node=>!node.hasAttribute('inert'));
+      for(const node of muted74)node.setAttribute('inert','')
+    }
+    function hideChat74(){
+      if(inline74){
+        inline74=false;
+        dialog.removeAttribute('open');dialog.removeAttribute('aria-modal');dialog.removeAttribute('role');
+        if(dialog.parentNode===$('studioOverlay63'))$('app').insertBefore(dialog,$('lex64'));
+        for(const node of muted74)node.removeAttribute('inert');
+        muted74=[];
+        if(origin74?.isConnected)origin74.focus({preventScroll:true})
+      }else if(dialog.open)dialog.close();
+      origin74=null;
+      dialog.innerHTML='';document.body.classList.remove('in67')
     }
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
@@ -22261,7 +22361,7 @@ function localSpeaker672(port){
       const el=$('shade67');el.hidden=false;
       el.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="sub67" class="sheet67 sheet-${k}"><div class="shead67"><h2 id="sub67" tabindex="-1">${title}</h2>${B('close',ic('close',20),'icon67','','关闭')}</div><div class="sbody67">${body}</div></div>`;
       q('.frame67').setAttribute('aria-hidden','true');$('sub67').focus({preventScroll:true});
-      if(k==='mic'||k==='prefs')packChoice72()
+      if(k==='mic'||k==='prefs'){method74();packChoice72()}
     }
     function shut(){
       halt70();endCheck70();if(!sheet)return;
@@ -22374,7 +22474,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.3-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.4-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)){
@@ -22745,6 +22845,225 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       <p>如果希望后续也能使用，可以在对话设置中开启「允许浏览器在线朗读」。</p><div class="pair67">${B('close','取消','secondary67')+B('voiceGo','仅朗读这句','primary67',i)}</div>`)
     }
 
+    // Only start() opens a worker. No page state, API key or chat history goes into it.
+    const localDictation74=(()=>{
+      function englishWorker(){
+        'use strict';
+        let recognize;
+        self.onmessage=async({data})=>{
+          try{
+            if(data.boot){
+              const dist='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/';
+              const {pipeline,env}=await import(dist+'transformers.min.js');
+              env.allowLocalModels=false;
+              env.backends.onnx.wasm.numThreads=1;
+              env.backends.onnx.wasm.wasmPaths=dist;
+              const loaded=new Map();
+              let last=-1;
+              recognize=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{
+                revision:'3a6d57ee9c665610614068e8592d8baee0188181',device:'wasm',dtype:'q8',
+                progress_callback:p=>{
+                  if(p.status!=='progress'||!p.file?.endsWith('.onnx')||!p.loaded)return;
+                  loaded.set(p.file,p.loaded);
+                  const pct=Math.min(100,Math.floor([...loaded.values()].reduce((a,b)=>a+b,0)/40843851*100));
+                  if(last!==pct)self.postMessage({pct:last=pct})
+                }
+              });
+              // Model and runtime are initialized. No more network fetches during inference.
+              self.fetch=()=>Promise.reject(Error('offline'));
+              self.postMessage({ready:true});
+              return
+            }
+            const result=await recognize(data.pcm,{max_new_tokens:88,do_sample:false});
+            self.postMessage({text:String(result.text||'').replace(/\[[^\]]{1,48}\]/g,'').trim()})
+          }catch{self.postMessage({failed:true})}
+        }
+      }
+      let worker,url,idle,current,ready=false;
+      function supported(){
+        return !!(window.isSecureContext!==false&&navigator.mediaDevices?.getUserMedia&&
+          (window.AudioContext||window.webkitAudioContext)?.prototype?.createScriptProcessor&&
+          window.Worker&&window.WebAssembly&&window.URL?.createObjectURL)
+      }
+      function discard(){
+        clearTimeout(idle);
+        worker?.terminate();worker=null;ready=false;
+        if(url)URL.revokeObjectURL(url);
+        url=''
+      }
+      function stopMic(s){
+        clearTimeout(s.silent);
+        if(s.node)s.node.onaudioprocess=null;
+        s.stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});
+        try{s.source?.disconnect();s.node?.disconnect();s.ctx?.close()?.catch(()=>{})}catch{}
+        s.source=s.node=s.stream=s.ctx=null
+      }
+      function done(s,ok,msg){
+        if(s!==current)return;
+        current=null;clearTimeout(s.timer);stopMic(s);
+        if(!ok||!ready)discard();
+        else{
+          worker.onmessage=worker.onerror=worker.onmessageerror=null;
+          idle=setTimeout(discard,90000)
+        }
+        s.queue.length=s.frames.length=0;
+        s.started(false);s.ended(ok);
+        if(msg)s.cb.onError(msg)
+      }
+      function cancel(){if(current)done(current,false)}
+      function status(s,msg){
+        if(s===current&&s.msg!==msg){s.msg=msg;s.cb.onStatus(msg)}
+      }
+      function deadline(s){
+        clearTimeout(s.timer);
+        s.timer=setTimeout(()=>fail(s),ready?35000:120000)
+      }
+      function fail(s){
+        done(s,false,ready?'本机转写未完成，请重试或改用浏览器识别。':'英语听写包加载失败，请检查网络后重试，或改用浏览器识别。')
+      }
+      function pump(s){
+        if(current!==s)return;
+        if(s.busy||s.queue.length){
+          status(s,s.finishing?'正在转写最后一句…':'正在转写，可以接着说');
+          if(!s.busy&&s===current){
+            const pcm=s.queue.shift();
+            s.busy=true;deadline(s);
+            try{worker.postMessage({pcm},[pcm.buffer])}catch{fail(s)}
+          }
+        }else if(s.finishing)done(s,true);
+        else status(s,'本机听写中 · 说完点发送')
+      }
+      // Convert mono PCM to Whisper's 16 kHz; normalize quiet speech and retain consonants.
+      function segment(s){
+        const batch=s.frames;
+        s.frames=[];
+        const use=s.voiced>=.10;
+        s.voiced=s.pause=s.duration=0;
+        if(!use)return;
+        const raw=new Float32Array(batch.reduce((sum,x)=>sum+x.length,0));
+        let index=0;
+        for(const frame of batch){raw.set(frame,index);index+=frame.length}
+        const ratio=s.rate/16000,len=Math.floor(raw.length/ratio),pcm=new Float32Array(960+len+1920);
+        let peak=0;
+        for(let i=0;i<len;i++){
+          const a=i*ratio,b=(i+1)*ratio;
+          let sum=0;
+          for(let j=Math.floor(a);j<b&&j<raw.length;j++)sum+=raw[j]*(Math.min(b,j+1)-Math.max(a,j));
+          const v=sum/ratio;
+          pcm[i+960]=v;peak=Math.max(peak,Math.abs(v))
+        }
+        if(!Number.isFinite(peak)||peak<.0008)return;
+        const gain=Math.min(64,.9/peak);
+        for(let i=960;i<960+len;i++)pcm[i]*=gain;
+        if(s.queue.length>=8)return done(s,false,'这台设备转写较慢，请稍后分短句重试。');
+        s.queue.push(pcm)
+      }
+      function collect(s,e){
+        if(current!==s||s.finishing)return;
+        clearTimeout(s.silent);
+        const samples=e.inputBuffer.getChannelData(0),dt=samples.length/s.rate;
+        let energy=0;
+        for(const x of samples)energy+=x*x;
+        const rms=Math.sqrt(energy/samples.length);
+        // A steady fan or electrical hum must not keep opening 11-second segments.
+        const levels=s.levels;
+        levels.push(rms);
+        while(levels.length*dt>.82)levels.shift();
+        if(rms>.0006&&levels.length*dt>=.70&&Math.max(...levels)<1.38*Math.min(...levels)){
+          s.floor=rms;
+          if(s.voiced&&s.duration<=(levels.length+1)*dt)s.voiced=s.pause=s.duration=0
+        }
+        const voice=rms>Math.max(.0007,s.floor*(s.voiced?1.7:2.5));
+        if(!voice)s.floor=Math.max(.00018,s.floor*.89+rms*.11);
+        s.frames.push(samples.slice());
+        if(!s.voiced&&!voice){
+          while(s.frames.length*dt>.22&&s.frames.length>1)s.frames.shift();
+          return
+        }
+        s.duration+=dt;
+        if(voice){s.voiced+=dt;s.pause=0}
+        else s.pause+=dt;
+        // Keep the short pause responsive; prefer an earlier quiet seam for long utterances.
+        if(s.pause>=.38||(s.duration>=6&&s.pause>=.1)||s.duration>=11){
+          segment(s);pump(s)
+        }
+      }
+      async function openMic(s){
+        clearTimeout(s.timer);
+        status(s,'正在打开麦克风…');
+        try{
+          const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},
+            echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true}}});
+          if(s!==current){stream.getTracks().forEach(t=>t.stop());return}
+          s.stream=stream;
+          const lost=()=>done(s,false,'麦克风已断开，请点击麦克风重试。');
+          for(const t of stream.getAudioTracks())t.onended=lost;
+          const ctx=s.ctx;
+          if(ctx.state!=='running')ctx.resume().catch(lost);
+          s.rate=ctx.sampleRate;
+          s.source=ctx.createMediaStreamSource(stream);
+          s.node=ctx.createScriptProcessor(1024,1,1);
+          s.node.onaudioprocess=e=>collect(s,e);
+          s.source.connect(s.node);
+          // The output buffer is left silent. No microphone monitoring or feedback.
+          s.node.connect(ctx.destination);
+          s.silent=setTimeout(lost,5000);
+          s.started(true);pump(s)
+        }catch(e){
+          done(s,false,['NotAllowedError','SecurityError'].includes(e?.name)?
+            '请允许浏览器使用麦克风后重试。':'无法打开麦克风，请检查设备或换用浏览器识别。')
+        }
+      }
+      function start(cb){
+        cancel();clearTimeout(idle);
+        const s=current={cb,queue:[],frames:[],levels:[],floor:.00028,voiced:0,pause:0,duration:0};
+        const opening=new Promise(resolve=>s.started=resolve);
+        s.closing=new Promise(resolve=>s.ended=resolve);
+        if(!supported()){
+          done(s,false,'这个浏览器不支持本机听写，请用新版 Chrome 或 Edge 打开。');
+          return opening
+        }
+        try{
+          // Resume inside the click gesture, but only request the microphone after model load.
+          s.ctx=new (window.AudioContext||window.webkitAudioContext)();
+          if(s.ctx.state!=='running')s.ctx.resume().catch(()=>{});
+          if(!worker){
+            const code='('+englishWorker.toString()+')()';
+            url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+            worker=new Worker(url,{type:'module',credentials:'omit'})
+          }
+          worker.onerror=worker.onmessageerror=()=>fail(s);
+          worker.onmessage=({data})=>{
+            if(s!==current)return;
+            if(data.failed)return fail(s);
+            if(data.ready){ready=true;return openMic(s)}
+            if(data.pct!=null){
+              deadline(s);
+              return status(s,data.pct>=100?'正在准备英语听写…':'正在加载英语听写包 '+data.pct+'%…')
+            }
+            clearTimeout(s.timer);s.busy=false;
+            if(data.text)s.cb.onText(data.text);
+            pump(s)
+          };
+          if(ready)openMic(s);
+          else{
+            deadline(s);worker.postMessage({boot:true});
+            status(s,'正在加载英语听写包…')
+          }
+        }catch{fail(s)}
+        return opening
+      }
+      function finish(){
+        const s=current;
+        if(!s)return Promise.resolve(true);
+        if(!s.finishing){
+          s.finishing=true;stopMic(s);segment(s);pump(s)
+        }
+        return s.closing
+      }
+      return {supported,start,finish,cancel}
+    })();
+
     const micLanguageKey71=KEY_SOUND+'-dictation-lang';
     let lang70=storeGet(micLanguageKey71,'en-US');
     if(!['en-GB','en-US','zh-CN'].includes(lang70))lang70='en-US';
@@ -22755,8 +23074,9 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     let packView72=0;
     async function packChoice72(){
       const box=$('packChoice72'),lang=lang70,Engine=engine65(),revision=++packView72;
-      if(!box||!Engine||typeof Engine.available!=='function')return;
+      if(!box)return;
       box.hidden=true;
+      if(useLocal74()||!Engine||typeof Engine.available!=='function')return;
       try{
         const state=await Engine.available({langs:[lang],processLocally:true});
         if(!box.isConnected||revision!==packView72||lang70!==lang)return;
@@ -22766,7 +23086,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         }else if(installing72.has(lang)||state==='downloading'){
           box.textContent='正在安装'+langNames70[lang]+'识别包，完成前可照常使用麦克风。'
         }else if(state==='downloadable'&&typeof Engine.install==='function'){
-          box.innerHTML=B('packInstall72','下载'+langNames70[lang]+'本机识别包','help672',lang)+'<small>可减少联网等待。安装由浏览器管理，需使用网络流量。</small>'
+          box.innerHTML=B('packInstall72','下载'+langNames70[lang]+'浏览器识别包','help672',lang)+'<small>由浏览器管理，安装时会消耗流量。</small>'
         }else return;
         box.hidden=false
       }catch{}
@@ -22794,9 +23114,86 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
 
     function micChoice70(){
-      return `<div class="choice67"><small>语音输入语言</small><div>${Object.entries(langNames70).map(([code,name])=>B('micLang',name,code===lang70?'sel67':'',code)).join('')}</div></div><div id="packChoice72" role="status" hidden></div>`
+      return `<div class="choice67"><small>语音输入语言</small><div>${Object.entries(langNames70).map(([code,name])=>B('micLang',name,code===lang70?'sel67':'',code)).join('')}</div></div><div id="packChoice72" role="status" hidden></div><div id="method74"></div>`
     }
-    const dictation70=()=>/Windows/i.test(navigator.userAgent)?'点输入框，按 Win + H 使用系统听写。':'点输入框，使用输入法的听写功能。';
+    // Optional English dictation. The preference is saved only after a successful start.
+    // Browser credentials and conversation history are never passed to this engine.
+    const localKey74=KEY_SOUND+'-english-asr';
+    let preferLocal74=storeGet(localKey74,'')==='device',consent74=false;
+    const english74=()=>lang70==='en-US'||lang70==='en-GB';
+    const useLocal74=()=>preferLocal74&&english74();
+    function canListen74(){
+      try{return !!localDictation74.supported()}catch{return false}
+    }
+    function method74(){
+      const el=$('method74');if(!el)return;
+      el.innerHTML='';
+      const listen=q('.sheet-mic [data-chat="listen"]');
+      if(listen)listen.disabled=!(engine65()||canListen74()&&english74());
+      if(!english74()||!canListen74()&&!preferLocal74)return;
+      el.innerHTML=preferLocal74?
+        (canListen74()?'<span>英语 · 本机听写</span>':'<span>此设备暂不支持本机听写</span>')+B('browser74','切回浏览器','help672'):
+        B('local74',ic('mic',16)+'本机听写','help672')+'<span>英语转写慢时可试用</span>'
+    }
+    function localOffer74(){
+      if(!canListen74()||!english74())return micInfo70();
+      if(preferLocal74||consent74){shut();return startDevice74()}
+      popup('local74','本机听写',`<p>用设备直接识别英语。启用后，点麦克风就可以说，停顿后能继续，点「发送」才会提交文字。</p>
+         <p>首次需从 jsDelivr 和 Hugging Face 加载约 60–70 MB 的语音组件，建议用 Wi-Fi。录音留在本机。浏览器清理缓存后可能重新下载。</p>
+         <p>成功后会记住此选择。可在「对话设置」切回浏览器识别。</p>
+         <div class="pair67">${B('close','暂不开启','secondary67')+B('startLocal74','启用并开始','primary67')}</div>`)
+    }
+    function micActions74(m){
+      return (english74()&&canListen74()?B('local74',m?.device?'重试本机听写':'本机听写','help672'):'')+
+        (m?.device&&preferLocal74&&engine65()?B('browser74','切回浏览器','help672'):'')+
+        B('micInfo','输入选项','help672')
+    }
+    function startDevice74(){
+      if(mic||pending||demo||sheet||document.hidden||!dialog.open||!english74())return;
+      if(!canListen74())return micInfo70();
+      consent74=true;
+      draft=$('draft67').value;
+      if(draft.length>=1200)return notice('输入框已满，请先分段发送。');
+      hush();dirty=false;
+      const m=mic={device:true,lang:lang70,heard:false,closing:false,ready:false};
+      quick();notice('正在准备本机听写…');
+      const onError=msg=>{
+        if(mic!==m)return;
+        consent74=false;
+        finish71(m,typeof msg==='string'&&msg?msg:'本机听写暂不可用，请重试。')
+      };
+      const onStatus=msg=>{if(mic===m&&!m.closing)notice(msg)};
+      const onText=s=>{
+        if(mic!==m||!s?.trim()||!$('draft67'))return;
+        m.heard=true;
+        const full=join70(draft,s);
+        edit(full,false);
+        const el=$('draft67');el.scrollTop=el.scrollHeight;
+        if(full.length>1200)return finish71(m,'已满 1200 字，请检查草稿后分段发送。');
+        if(full.length===1200&&!m.closing)finish71(m,'已满 1200 字，请先发送本段。')
+      };
+      try{
+        Promise.resolve(localDictation74.start({onStatus,onText,onError})).then(ok=>{
+          if(mic!==m||m.closing)return;
+          if(!ok)return onError();
+          preferLocal74=m.ready=true;storeSet(localKey74,'device');quick()
+        },()=>onError())
+      }catch{onError()}
+    }
+    function endDevice74(m,deliver){
+      if(mic!==m||m.closing)return;
+      if(!m.ready){consent74=false;return finish71(m)}
+      m.closing=true;quick();notice('正在转写最后一句…');
+      const fail=()=>finish71(m,'最后一句未能转写，请检查草稿。');
+      try{
+        Promise.resolve(localDictation74.finish()).then(ok=>{
+          if(mic!==m)return;
+          if(!ok)return fail();
+          finish71(m,'',deliver)
+        },fail)
+      }catch{fail()}
+    }
+
     // Query installed languages only. No download, permission prompt, or
     // blocking of the user gesture for browsers that require one to start.
     const packs72=new Map();
@@ -22838,8 +23235,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         m.errors?'正在重连语音服务…':'正在连接语音服务…');
       if(el.textContent!==msg)el.textContent=msg;
       if(!!$('micHelp72')!==!!help){
-        if(help)el.insertAdjacentHTML('afterend','<span id="micHelp72">'+B('micInfo','换语言','help672')+
-          B('dictate',/Windows/i.test(navigator.userAgent)?'系统听写 Win + H':'系统听写','help672')+'</span>');
+        if(help)el.insertAdjacentHTML('afterend','<span id="micHelp72">'+micActions74(m)+'</span>');
         else $('micHelp72')?.remove()
       }
     }
@@ -22907,7 +23303,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
             if(!track||track.kind!=='audio'||track.readyState!=='live')return defaultMic72(job);
             job.track=track;job.releaseInput=()=>stop(stream);
             input.onended=track.onended=()=>{
-              if(!ended&&!job.closing)finish71(job,'麦克风已断开，可重新连接或使用系统听写。')
+              if(!ended&&!job.closing)finish71(job,'麦克风已断开，请重新连接。')
             }
           }
           const precise=!!boost&&typeof analyser.getFloatTimeDomainData==='function';
@@ -22961,15 +23357,18 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
 
     function micInfo70(){
-      const engine=engine65();
-      popup('mic','语音输入',`${engine?micChoice70()+'<p>点麦克风就能连续说，停顿后也能接着说。说完直接点「发送」。想先改字，再点一次麦克风即可保留草稿。</p><small>优先使用已安装的本机识别包。不可用时，浏览器可能把音频发给它的语音服务。词游世界只向你选的 AI 发送你确认后的文字。</small>':'<p>当前浏览器未提供语音识别。可以改用系统听写。</p>'}
-      <div class="meterBox70">${B('checkMic','测试麦克风','secondary67')}<div id="probe70" role="status">只测音量，不保存录音。测试持续 8 秒。</div></div><p>${dictation70()}</p><div class="pair67">${B('dictate','回到输入框','secondary67')+(engine?B('listen','开始说话','primary67'):B('close','关闭','secondary67'))}</div>`)
+      const engine=engine65(),can=canListen74();
+      popup('mic','语音输入',`${engine||can||preferLocal74?micChoice70():''}
+      <p>${engine||can?'点麦克风连续说话，停顿后也能接着说。说完点「发送」，想先改字就再点一次麦克风。':'当前浏览器无法直接听写。可使用手机键盘的麦克风，或打开系统浏览器再试。'}</p>
+      <small>${engine?'浏览器优先用已安装的识别包，也可能把音频发给它的语音服务。':''}${can?'「本机听写」仅支持英语，录音留在设备上。':''}词游世界只向你选的 AI 发送你确认的文字。</small>
+      <div class="meterBox70">${B('checkMic','测试麦克风','secondary67')}<div id="probe70" role="status">只测音量，不保存录音。测试持续 8 秒。</div></div><div class="pair67">${B('dictate','回到输入框','secondary67')+(engine||can?B('listen','开始说话','primary67'):B('close','关闭','secondary67'))}</div>`)
     }
-    function micIssue70(text){
+    function micIssue70(text,m){
       notice(text);
       const el=$('status67');
-      if(el)el.insertAdjacentHTML('beforeend',B('micInfo','输入选项','help672')+B('dictate','系统听写','help672'))
+      if(el)el.insertAdjacentHTML('beforeend',micActions74(m))
     }
+
     function join70(prev,next){
       const a=prev.trimEnd(),b=next.trimStart();
       if(!a||!b)return a||b;
@@ -22977,15 +23376,15 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function finish71(m,issue='',deliver=false){
       if(!m||mic!==m)return;
-      mic=null;clearInterval(m.status);clearTimeout(m.boot);clearTimeout(m.retry);clearTimeout(m.guard);m.unplug?.();
+      mic=null;if(m.device)localDictation74.cancel();clearInterval(m.status);clearTimeout(m.boot);clearTimeout(m.retry);clearTimeout(m.guard);m.unplug?.();
       const active=m.r;m.r=null;
       try{active?.abort()}catch{}
       if(!$('draft67'))return;
       quick();notice();
-      if(issue)return micIssue70((m.heard?'已保留转写。':'')+issue);
+      if(issue)return micIssue70((m.heard?'已保留转写。':'')+issue,m);
       if(deliver&&dialog.open&&!sheet&&!document.hidden){
         if(!draft.trim()){
-          focusDraft();return micIssue70(m.signal?'收到声音，但没有转写结果。':'还没听到内容，消息未发送。')
+          focusDraft();return micIssue70(m.signal?'收到声音，但没有转写结果。':'还没听到内容，消息未发送。',m)
         }
         return send()
       }
@@ -22996,6 +23395,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     function sendSpeech71(){
       const m=mic;
       if(!m||m.closing)return;
+      if(m.device)return endDevice74(m,true);
       m.closing=true;clearTimeout(m.retry);clearTimeout(m.boot);clearInterval(m.status);quick();notice('正在收尾…');
       const done=()=>finish71(m,'',true);
       if(!m.r)return done();
@@ -23015,7 +23415,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           return startPart71(m)
         }
         if(m.track)return defaultMic72(m);
-        finish71(m,'无法启动麦克风，请检查权限或使用系统听写。')
+        finish71(m,'无法启动麦克风，请检查权限。')
       }
       try{
         r=new m.Engine();
@@ -23063,7 +23463,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
           if(e.error==='no-speech')return resume(180);
           if((m.local&&!['not-allowed','aborted'].includes(e.error))||(m.track&&e.error==='audio-capture'))return fallback();
           if(e.error==='network'&&m.errors++<2)return resume(m.errors*850);
-          const issue=({'not-allowed':'未获得麦克风权限。请检查浏览器和系统的麦克风设置。','service-not-allowed':'浏览器未启用语音服务，可改用系统听写。','audio-capture':'请检查麦克风是否可用或被占用。','network':'语音服务暂时不可用，可以用系统听写。','language-not-supported':'当前语音服务不支持所选语言，请切换。'})[e.error]||'语音识别中断，可重新点麦克风。';
+          const issue=({'not-allowed':'未获得麦克风权限。请检查浏览器和系统的麦克风设置。','service-not-allowed':'浏览器未启用语音服务。','audio-capture':'请检查麦克风是否可用或被占用。','network':'浏览器语音服务暂不可用。','language-not-supported':'当前语音服务不支持所选语言，请切换。'})[e.error]||'语音识别中断，可重新点麦克风。';
           finish71(m,issue)
         };
         r.onend=()=>resume();
@@ -23071,14 +23471,15 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(m.track)r.start(m.track);else r.start()
       }catch(e){
         if(r&&m.r===r&&e.name!=='NotAllowedError'&&e.name!=='SecurityError')return fallback();
-        if(mic===m)finish71(m,'无法启动麦克风，请检查权限或使用系统听写。')
+        if(mic===m)finish71(m,'无法启动麦克风，请检查权限。')
       }
     }
     function speakInput(){
-      if(mic){if(!mic.closing)stopMic();return}
+      if(mic){if(!mic.closing)mic.device?endDevice74(mic,false):stopMic();return}
       if(pending||demo||sheet||document.hidden)return;
+      if(useLocal74())return startDevice74();
       const Engine=engine65();
-      if(!Engine)return micInfo70();
+      if(!Engine)return english74()&&canListen74()?localOffer74():micInfo70();
       draft=$('draft67').value;
       if(draft.length>=1200)return notice('输入框已满，请先分段发送。');
       ensureAudio();hush();dirty=false;
@@ -23089,7 +23490,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
 
     function closeChat(){
-      cancel();stopMic();hush();natural71.reset();speaker672.clear();shut();proposed=null;demo=false;dialog.close();dialog.innerHTML='';document.body.classList.remove('in67')
+      cancel();stopMic();hush();natural71.reset();speaker672.clear();shut();proposed=null;demo=false;hideChat74()
     }
     function act(k,v,el){
       if(k==='back')return closeChat();
@@ -23101,11 +23502,18 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(k==='micInfo')return micInfo70();
       if(k==='packInstall72'&&(sheet==='prefs'||sheet==='mic'))return installPack72(v);
       if(k==='micLang'&&Object.prototype.hasOwnProperty.call(langNames70,v)){
-        lang70=v;storeSet(micLanguageKey71,lang70);checkPack72(lang70);packChoice72();
+        lang70=v;storeSet(micLanguageKey71,lang70);checkPack72(lang70);method74();packChoice72();
         for(const b of all('[data-chat="micLang"]')){b.classList.toggle('sel67',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')}
         quick();return
       }
-      if(k==='dictate'){stopMic();shut();focusDraft();return notice(dictation70())}
+      if(k==='dictate'){stopMic();shut();focusDraft();return notice()}
+      if(k==='local74'){stopMic();return localOffer74()}
+      if(k==='startLocal74'&&sheet==='local74'){shut();return startDevice74()}
+      if(k==='browser74'){
+        stopMic();consent74=preferLocal74=false;storeSet(localKey74,'browser');method74();packChoice72();quick();
+        if(!sheet)notice('已切回浏览器识别，点麦克风开始。');
+        return
+      }
       if(k==='listen'){shut();return speakInput()}
       if(k==='test'&&pending?.kind==='test')return cancel();
       if(k==='forget71'&&sheet==='connect'&&!bridge67&&!pending)return clearPref71();
@@ -23129,7 +23537,12 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(k==='device'){shut();return read(+v,k)}
       if(k==='word'){
         if(!lex32.has(v))return;
-        stopMic();hush();return begin64(entries64(v))
+        stopMic();hush();
+        if(typeof lensEl64.showModal!=='function'){
+          const node=lex32.get(v);
+          return popup('word74',esc(node.w.en),Array.from(node.meanings,m=>'<p>'+esc(m)+'</p>').join(''))
+        }
+        return begin64(entries64(v))
       }
       if(pending){notice('请先停止当前请求，或等回复完成。');return}
       if(mic&&k==='coach'){coach=!coach;quick();return}
@@ -23209,6 +23622,12 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     });
     dialog.addEventListener('keydown',e=>{
       e.stopPropagation();
+      if(inline74&&e.key==='Escape'&&!e.isComposing){e.preventDefault();return sheet?shut():closeChat()}
+      if(inline74&&e.key==='Tab'&&!sheet){
+        const nodes=all('.frame67 button:not(:disabled),.frame67 textarea').filter(n=>n.getClientRects().length);
+        const j=nodes.indexOf(document.activeElement);
+        if(j<0||j===0&&e.shiftKey||j===nodes.length-1&&!e.shiftKey){e.preventDefault();nodes[e.shiftKey?nodes.length-1:0]?.focus()}
+      }
       if(e.key==='Tab'&&sheet){
         const nodes=all('.sheet67 button:not(:disabled),.sheet67 input:not(:disabled),.sheet67 textarea,.sheet67 select:not(:disabled),.sheet67 summary');
         const j=nodes.indexOf(document.activeElement);if(j<0||j===0&&e.shiftKey||j===nodes.length-1&&!e.shiftKey){e.preventDefault();nodes[e.shiftKey?nodes.length-1:0]?.focus()}
@@ -23221,11 +23640,23 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     function pause67(){halt70();endCheck70();if(dialog.open){$('play672')?.pause();stopMic();hush()}}
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause67()});
     window.addEventListener('pagehide',()=>{pause67();natural71.reset();if(dialog.open){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;browserVoice=false;preferWeb71=false;remote70='';reset(topics[0]);if(dialog.open)render()});
-    window.addEventListener('resize',viewport);window.visualViewport?.addEventListener('resize',viewport);window.visualViewport?.addEventListener('scroll',viewport);
+    window.addEventListener('resize',viewport);
+    window.visualViewport?.addEventListener?.('resize',viewport);
+    window.visualViewport?.addEventListener?.('scroll',viewport);
+    window.addEventListener('orientationchange',refreshViewport74);
+    window.addEventListener('pageshow',refreshViewport74);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshViewport74()});
     return function(){
       if(dialog.open||busy65(studio63))return;
       stop63();paint63();stopSpeak();sound63.stop();scene=currentScene();
-      document.body.classList.add('in67');render();dialog.showModal();checkPack72(lang70);$('title67').focus({preventScroll:true});viewport();resizeText();messages()
+      try{
+        render();document.body.classList.add('in67');showChat74();
+        $('title67').focus({preventScroll:true});refreshViewport74();resizeText();
+        $('feed67').scrollTop=$('feed67').scrollHeight
+      }catch(error){
+        hideChat74();toast('暂时无法打开 AI 对话，请重试。');return
+      }
+      try{checkPack72(lang70)}catch{}
     }
   })();
 
@@ -23233,16 +23664,17 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
   // 调试句柄（自动化测试用，不影响游戏逻辑）
   window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg, banks: () => IELTS_BANKS };
 
-  document.getElementById('start50')?.remove();
   navBoot20();
   updateSoundBtn();
   updateNav();
   if(save.migrated){ save.migrated=false; persist(); }
-  if (!routeFromHash()) {
+  if(location.hash==='#ai'){
+    tab63();open67()
+  }else if (!routeFromHash()) {
     renderHome(); go('home');
-    if(location.hash==='#ai'){tab63();open67()}
-    else tour41.open(location.hash==='#guide');
+    tour41.open(location.hash==='#guide');
   }
+  document.getElementById('start50')?.remove();
 })();
 </script>
 </body>
