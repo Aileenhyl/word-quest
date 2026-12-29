@@ -4,9 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V6.5</title>
+<title>词游世界 · WordQuest V6.7.1 AI 自由对话</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
+
+
 <style>
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; padding:0; }
@@ -2089,58 +2091,6 @@
   }
 
 </style>
-<link rel="preload" as="script" href="careers-v31.js">
-<link rel="preload" as="script" href="daily1-v31.js">
-<link rel="preload" as="script" href="daily2-v31.js">
-<link rel="preload" as="script" href="dialogues-v3.js">
-<link rel="preload" as="script" href="ielts-data.js">
-<link rel="preload" as="script" href="wordbank-v32.js">
-<link rel="preload" as="script" href="courses40-base-1.js">
-<link rel="preload" as="script" href="courses40-ielts-1.js">
-<link rel="preload" as="script" href="courses40-life-1.js">
-<link rel="preload" as="script" href="courses40-life-2.js">
-<link rel="preload" as="script" href="courses40-pro-1.js">
-<link rel="preload" as="script" href="courses40-pro-2.js">
-<link rel="preload" as="script" href="courses40-pro-3.js">
-<link rel="preload" as="script" href="courses40-pro-4.js">
-<link rel="preload" as="script" href="courses40-spoken-1.js">
-<link rel="preload" as="script" href="v5-vocab-1.js">
-<link rel="preload" as="script" href="v5-vocab-2.js">
-<link rel="preload" as="script" href="v5-vocab-3.js">
-<link rel="preload" as="script" href="v5-cet4-text-1.js">
-<link rel="preload" as="script" href="v5-cet4-index-1.js">
-<link rel="preload" as="script" href="v5-cet6-text-1.js">
-<link rel="preload" as="script" href="v5-cet6-index-1.js">
-<link rel="preload" as="script" href="v5-grad-text-1.js">
-<link rel="preload" as="script" href="v5-grad-text-2.js">
-<link rel="preload" as="script" href="v5-grad-index-1.js">
-<link rel="preload" as="script" href="v5-next-vocab-1.js">
-<link rel="preload" as="script" href="v5-next-vocab-2.js">
-<link rel="preload" as="script" href="v5-next-vocab-3.js">
-<link rel="preload" as="script" href="v5-next-junior-text-1.js">
-<link rel="preload" as="script" href="v5-next-junior-index-1.js">
-<link rel="preload" as="script" href="v5-next-senior-text-1.js">
-<link rel="preload" as="script" href="v5-next-senior-index-1.js">
-<link rel="preload" as="script" href="v5-next-toefl-text-1.js">
-<link rel="preload" as="script" href="v5-next-toefl-text-2.js">
-<link rel="preload" as="script" href="v5-next-toefl-index-1.js">
-<link rel="preload" as="script" href="w52-eng-l1.js">
-<link rel="preload" as="script" href="w52-eng-d1.js">
-<link rel="preload" as="script" href="w52-eng-a1.js">
-<link rel="preload" as="script" href="w52-eng-b1.js">
-<link rel="preload" as="script" href="w52-res-l1.js">
-<link rel="preload" as="script" href="w52-res-d1.js">
-<link rel="preload" as="script" href="w52-res-a1.js">
-<link rel="preload" as="script" href="w52-res-b1.js">
-<link rel="preload" as="script" href="w52-biz-l1.js">
-<link rel="preload" as="script" href="w52-biz-d1.js">
-<link rel="preload" as="script" href="w52-biz-a1.js">
-<link rel="preload" as="script" href="w52-biz-b1.js">
-<link rel="preload" as="script" href="w53-film-lines.js">
-<link rel="preload" as="script" href="w53-film-index.js">
-<link rel="preload" as="script" href="w53-net-lines.js">
-<link rel="preload" as="script" href="w53-net-index.js">
-<link rel="preload" as="script" href="w53-directories.js">
 <style>
 
   /* 今日安排与试用版 */
@@ -3051,9 +3001,353 @@
 
 
 </style>
+<style>
+#lex64 .menu66{display:flex;gap:4px;padding:4px;border-radius:14px;background:#edecf8;margin-bottom:19px}
+#lex64 .menu66 button{flex:1;white-space:nowrap;font-size:14px;font-weight:620;padding:10px 4px;color:#626788}
+#lex64 .menu66 .chosen66{background:white;color:var(--brand64);box-shadow:0 2px 7px #2d2b640b}
+#lex64 .menu66 small{font-size:11px;color:inherit;font-variant-numeric:tabular-nums}
+#lex64 .lead66,#lex64 .example66 header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#lex64 .lead66{margin:0 0 12px}
+#lex64 .lead66 button,#lex64 .example66 .soft64{font-size:13px;min-height:32px;padding:6px 12px}
+#lex64 .example66{border:1px solid #e5e6f2;padding:12px 18px 16px;border-radius:18px;margin:0 0 12px;background:#fff}
+#lex64 .example66 strong,#lex64 .example66 .name66{font-weight:730;color:#5141bb;font-size:19px;line-height:1.24;overflow-wrap:anywhere}
+#lex64 .example66 .name66{text-align:left}
+#lex64 .example66 .orb64{flex:none;width:33px;height:33px}
+#lex64 .example66 .rule66{color:#3c4a6a;font-weight:550;font-size:14px;line-height:1.65}
+#lex64 .example66 p.quote64{font-size:17px;font-weight:570;margin-top:10px}
+#lex64 .example66 .soft64{margin-top:12px}
+#lex64 .focus66{border-color:#c3baf8;background:#f9f8ff}
+#lex64 .gap66{letter-spacing:1px;color:#5943c5}
+#lex64 .track66{display:flex;align-items:center;gap:5px;margin:0 0 15px;color:#6551bd;font-size:14px;font-weight:650}
+#lex64 .track66 i{height:5px;border-radius:8px;background:#e5e2f7;flex:1}
+#lex64 .track66 i.filled66{background:#6856d7}
+#lex64 .track66 span{margin-right:10px}
+#lex64 .quick66{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#lex64 .quick66 button{padding:9px 12px;border-radius:12px;background:#f0edff;color:#5643c2;font-size:14px}
+@media(max-width:740px){#lex64 .menu66{margin:0 0 13px}#lex64 .menu66 button{font-size:13px;padding:8px 3px;gap:4px}#lex64 .example66{padding:11px 14px 13px}#lex64 .example66 p.quote64{font-size:16px}#lex64 .example66 strong{font-size:18px}#lex64 .menu66 small{display:none}#lex64 .desk64 .actions64{flex-wrap:wrap}#lex64 .quick66 button{font-size:12px;padding:8px}#lex64 .lead66{margin-bottom:8px}}
+#lex64 .tipcover64 .gap66{color:#fff;letter-spacing:2px;display:inline-block;min-width:80px}
+#lex64 .tipcover64 h3,#lex64 .opts64 button,#lex64 .cn64,#lex64 .quote64{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+#lex64 .menu66 small{padding-left:4px}
+#lex64 .menu66 button{gap:0}
+#lex64 .name66 strong{margin-right:4px}
+#lex64 .track66{padding:0 1px}
+#lex64 .example66 .orb64{margin-left:5px}
+#lex64 .actions64 h3{overflow-wrap:anywhere}
+#lex64 .example66 .rule66{overflow-wrap:anywhere}
+#lex64 .btns64{flex-wrap:wrap}
+@media(max-width:740px){#lex64 .expand64{padding-left:6px;background:white}#lex64 .senses64{mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);padding:0 7px}#lex64 .senses64.full64{mask-image:none;padding:0}#lex64 .opts64 button{min-height:48px}}
+
+</style>
+<style>
+
+#studio63 .tabs63{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.34fr)}
+#studio63 .tabs63 button{padding-inline:1px}
+#studio63 .tabs63 .entry67{color:#5a3dc6;background:linear-gradient(105deg,#f7f3ff,#fff1ec)}
+body.in67{overflow:hidden}
+#ai67{--p:#5c49ce;--soft:#eeeaff;--ink:#252843;--mut:#69718e;--line:#e6e8f3;--wash:#f6f7fd;--vh67:100vh;--y67:0px;position:fixed;top:var(--y67);right:0;bottom:auto;left:0;width:100%;max-width:none;height:var(--vh67);max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#f4f5fc;color:var(--ink);font:15px/1.5 "PingFang SC","Microsoft YaHei","Segoe UI",Arial,"DejaVu Sans",system-ui,sans-serif;text-align:left;box-shadow:none}
+#ai67:not([open]),#ai67 [hidden]{display:none!important}
+#ai67::backdrop{background:#f4f5fc}
+#ai67 *{box-sizing:border-box;letter-spacing:normal;min-width:0}
+#ai67 h1,#ai67 h2,#ai67 p{margin:0;font-weight:700;color:inherit;line-height:1.4}
+#ai67 svg{flex:none;display:block}
+#ai67 button{appearance:none;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:0 11px;color:var(--p);font-size:14px;line-height:1.3;background:transparent;border:none;box-shadow:none;white-space:nowrap;min-height:36px;border-radius:11px;transition:background .14s,color .14s;transform:none}
+#ai67 button:focus-visible,#ai67 summary:focus-visible{outline:3px solid #aa9be9;outline-offset:1px}
+#ai67 button:disabled{opacity:.45;cursor:default}
+#ai67 button:active{opacity:.72}
+#ai67 button.icon67{width:40px;height:40px;min-height:40px;flex:none;padding:0;border-radius:14px;color:var(--mut);background:var(--wash)}
+#ai67 button.primary67{background:var(--p);color:white}
+#ai67 button.secondary67,#ai67 button.sel67{color:#5945c6;background:var(--soft)}
+#ai67 button.warn67,#ai67 .rec67{color:#b84762;background:#feeff3}
+#ai67 small{display:block;font-size:13px;font-weight:500;line-height:1.55;color:var(--mut)}
+#ai67 .mini67{display:none}
+#ai67 .frame67{width:min(1120px,100%);margin:0 auto;height:100%;display:flex;flex-direction:column;padding:0 26px 30px}
+#ai67 .bar67,#ai67 .who67,#ai67 .tools67,#ai67 .type67,#ai67 .quick67,#ai67 .shead67,#ai67 .linked67,#ai67 .toggle67,#ai67 .hint67,#ai67 .item67{display:flex;align-items:center;gap:12px}
+#ai67 .bar67{height:86px;flex:none}
+#ai67 .bar67 h1{font-size:24px;font-weight:800;flex:1}
+#ai67 .bar67 .icon67{background:white;color:#444c6d;border:1px solid var(--line)}
+#ai67 #connect67 button{min-height:40px;padding:0 16px;border-radius:14px}
+#ai67 #connect67 .on67{background:white;border:1px solid var(--line);color:var(--ink)}
+#ai67 .on67 i{width:8px;height:8px;flex:none;border-radius:10px;background:#2ba783}
+#ai67 .on67 span{max-width:195px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ai67 .panes67{flex:1;min-height:0;display:grid;grid-template-columns:minmax(288px,31%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:22px}
+#ai67 #topic67,#ai67 .room67{background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px #333e7710;border-radius:24px;overflow:hidden}
+#ai67 #topic67{overflow-y:auto;scrollbar-width:thin}
+#ai67 .land67{position:relative;isolation:isolate;display:flex;align-items:center;background:#5947bf;overflow:hidden;color:white;min-height:174px;height:clamp(174px,24vh,230px)}
+#ai67 .land67>svg{position:absolute;right:-7%;width:auto;height:100%;max-width:none;bottom:0;z-index:-2}
+#ai67 .land67:before{position:absolute;top:0;left:0;bottom:0;right:0;content:"";z-index:-1;background:linear-gradient(90deg,#5947bf 0%,#5947bfc9 26%,transparent 65%)}
+#ai67 .land67>div{width:57%;padding:16px 0 16px 21px;position:relative}
+#ai67 .land67 small,#ai67 .land67 h2{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:white}
+#ai67 .land67 small{opacity:.88;font-size:13px}
+#ai67 .land67 h2{margin:3px 0 18px;font-size:25px}
+#ai67 .land67 .swap67{background:#ffffff28;border:1px solid #ffffff59;color:white;min-height:34px;border-radius:18px;font-size:13px}
+#ai67 .rail67{padding:22px}
+#ai67 .goal67 p{font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+#ai67 .chips67{margin-top:23px}
+#ai67 .chips67>div{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#ai67 .chip67{min-height:32px;background:#f5f3ff;color:#6050be;padding:0 10px;font-weight:600}
+#ai67 .rail67 .choice67{margin:24px 0 16px;padding:21px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#ai67 .choice67>div{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;margin-top:9px;background:#f3f4fb;border-radius:14px}
+#ai67 .choice67>div button{color:var(--mut);padding:0 4px;font-size:14px}
+#ai67 .choice67 .sel67{background:white;box-shadow:0 2px 10px #423a7a12;color:var(--p)}
+#ai67 .wide67{display:flex;width:100%;justify-content:flex-start;gap:10px;min-height:44px;padding:0 5px;color:#53607f}
+#ai67 .wide67 svg:nth-of-type(2){margin-left:auto}
+#ai67 .room67{display:flex;flex-direction:column}
+#ai67 .who67{padding:18px 26px;border-bottom:1px solid var(--line)}
+#ai67 .who67>div:nth-child(2){flex:1}
+#ai67 .who67 strong{font-size:18px;line-height:1.45}
+#ai67 .who67 strong,#ai67 .who67 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ai67 .avatar67{width:48px;height:48px;display:grid;align-items:center;border-radius:50%;background:linear-gradient(140deg,#e3dcff,#ffd9cc);flex:none}
+#ai67 .avatar67 svg{width:94%;margin:auto}
+#ai67 .pill67{color:var(--p);font-size:13px;font-weight:600;white-space:nowrap}
+#ai67 #feed67{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin;padding:25px 28px 16px;overflow-wrap:anywhere}
+#ai67 .reply67,#ai67 .self67{width:fit-content;max-width:86%;border-radius:6px 21px 21px 21px;padding:15px 19px 9px;margin:0 0 18px;background:#f3f4fb}
+#ai67 .speech67,#ai67 .self67,#ai67 .fix67>div{font:500 18px/1.55 "Segoe UI",Arial,"DejaVu Sans",system-ui,sans-serif;white-space:pre-wrap}
+#ai67 .self67{padding:12px 18px;background:#6150d3;border-radius:20px 5px 20px 20px;color:white;margin-left:auto}
+#ai67 button.word67{font:inherit;display:inline;white-space:normal;min-height:0;padding:0;margin:0;border-radius:4px;color:inherit;vertical-align:baseline;line-height:inherit;text-align:inherit}
+#ai67 .tools67{gap:15px;margin-top:6px;flex-wrap:wrap}
+#ai67 .tools67 button{padding:0 1px;min-height:31px;font-size:13px}
+#ai67 .tools67 small{margin-left:auto;font-size:12px}
+#ai67 .zh67{line-height:1.6;font-size:15px;color:#515c79;margin-top:8px;padding-top:8px;border-top:1px solid #dee1f2}
+#ai67 .fix67{width:fit-content;max-width:86%;margin:-9px 0 23px auto;background:#edf8f4;color:#206d5e;padding:11px 15px;border-radius:14px;line-height:1.65}
+#ai67 .fix67 b{display:flex;align-items:center;gap:5px;font-size:13px}
+#ai67 .fix67>div{font-size:16px;margin:2px 0}
+#ai67 .fix67 small{color:#417364}
+#ai67 .wait67{font-size:14px;color:var(--mut)}
+#ai67 #bottom67{padding:0 26px 24px}
+#ai67 #quick67{display:flex;align-items:center;gap:7px;margin:8px 0 11px}
+#ai67 #quick67 button{font-size:13px;min-height:33px;gap:5px;padding:0 11px;background:#f5f6fc;color:#5c6684;border-radius:16px}
+#ai67 #quick67 .sel67{background:#eeeafd;color:#5644be}
+#ai67 #quick67 .warn67{color:#ad435e;margin-left:auto;background:#fff0f1}
+#ai67 .type67{background:white;gap:9px;border:1.5px solid #d9daef;box-shadow:0 2px 9px #5c49ce0b;align-items:flex-end;border-radius:19px;padding:8px}
+#ai67 .type67:focus-within{border-color:#9184e6;box-shadow:0 0 0 3px #eceafd}
+#ai67 #draft67{flex:1;resize:none;border:none;outline:none;box-shadow:none;font-family:inherit;font-size:16px;line-height:22px;border-radius:0;color:var(--ink);background:white;height:40px;padding:9px 0;margin:0;min-height:40px;max-height:90px;overflow-y:auto}
+#ai67 #draft67::placeholder{color:#878da7}
+#ai67 .hint67{background:#f5f3ff;border-radius:14px;padding:12px 14px;margin-top:5px;justify-content:space-between}
+#ai67 .hint67 div{max-height:120px;overflow:auto;overflow-wrap:anywhere}
+#ai67 .hint67 button{flex:none;background:white}
+#ai67 .demo67,#ai67 #status67{font-size:13px;color:#606984;line-height:1.5}
+#ai67 #status67:not(:empty){padding:6px 2px} #ai67 #status67 button{margin:4px 0 2px 6px;font-size:13px}
+#ai67 .demo67{text-align:center}
+#ai67 .demo67 button{display:flex;width:100%;margin-top:9px;min-height:43px}
+
+
+#ai67 #shade67{position:absolute;left:0;right:0;top:0;bottom:0;background:#24214160;z-index:10;display:flex;justify-content:center;align-items:center;padding:16px}
+#ai67 .sheet67{display:flex;flex-direction:column;width:455px;max-width:100%;max-height:100%;background:white;border-radius:24px;box-shadow:0 21px 67px #20194627;overflow:hidden}
+#ai67 .shead67{padding:18px 22px 12px;justify-content:space-between}
+#ai67 .shead67 h2{font-size:21px;outline:none}
+#ai67 .shead67 button{min-height:34px;height:34px;width:34px;border-radius:50%}
+#ai67 .sbody67{padding:4px 22px 23px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#ai67 .sbody67 label{display:block;font-size:14px;font-weight:650;margin:0 0 13px}
+#ai67 .sbody67 label small{display:inline;font-size:12px}
+#ai67 .sbody67 input:not([type=checkbox]),#ai67 .sbody67 textarea,#ai67 .sbody67 select{background:var(--wash);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:inherit;font-size:16px;display:block;min-height:42px;width:100%;line-height:1.45;margin-top:5px;resize:vertical;box-shadow:none}
+#ai67 .sbody67 input:focus,#ai67 .sbody67 textarea:focus,#ai67 .sbody67 select:focus{outline:2px solid #cabfff}
+#ai67 .sbody67 p,#ai67 .sbody67 #target67{font-size:13px;font-weight:450;color:#606681;line-height:1.65;margin:9px 0 13px}
+#ai67 .sbody67 #target67{margin-top:-4px;margin-bottom:7px;color:#5c49b1}
+#ai67 .sbody67 .pair67{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#ai67 .sbody67 .pair67 button,#ai67 .fill67{min-height:44px;border-radius:14px}
+#ai67 .fill67{width:100%;margin-top:15px}
+#ai67 .linked67>div,#ai67 .hint67>div{flex:1}
+#ai67 .linked67{background:#f4f4fe;border-radius:15px;margin-bottom:15px;padding:10px}
+#ai67 .linked67 b{font-size:13px}
+#ai67 .linked67 button{flex:none}
+#ai67 #err67:not(:empty){color:#ab3656;background:#fff1f4;margin:12px 0;padding:10px 12px;border-radius:12px;font-size:14px}
+#ai67 details{margin-top:14px}
+#ai67 summary{color:var(--p);cursor:pointer;font-size:13px}
+#ai67 .sbody67 .cap67{margin:19px 0 4px}
+#ai67 .item67{justify-content:space-between;width:100%;text-align:left;min-height:65px;padding:11px 12px;color:var(--ink);border-radius:14px;white-space:normal}
+#ai67 .item67 b{font-size:15px}
+#ai67 .item67 small,#ai67 .toggle67 small{display:block;margin-top:4px}
+#ai67 .item67 svg{color:var(--mut)}
+#ai67 .now67{color:#5642c4;background:#f4f2ff}
+#ai67 .groups67{display:flex;justify-content:space-between;margin:12px 0 5px;padding-top:14px;border-top:1px solid var(--line)}
+#ai67 .groups67 button{padding:0 10px;color:#5e6888}
+#ai67 .sbody67 label.toggle67{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);margin:0}
+#ai67 .toggle67 input{appearance:none;position:relative;background:#d5d7e7;width:42px;height:25px;border-radius:20px;border:none;cursor:pointer;flex:none}
+#ai67 .toggle67 input:checked{background:var(--p)}
+#ai67 .toggle67 input:before{content:"";width:19px;height:19px;border-radius:50%;position:absolute;top:3px;left:3px;background:white}
+#ai67 .toggle67 input:checked:before{left:20px}
+@media(hover:hover){
+ #ai67 button:not(:disabled):hover{background-color:#e8e7fa;color:#5041b7}
+ #ai67 button.primary67:hover{background:#4936b8;color:white}
+ #ai67 button.word67:hover{background-color:#e4dcff;color:#533aba}
+}
+@media(max-width:815px){
+ #ai67{background:#fff}
+ #ai67 .frame67{padding:0}
+ #ai67 .bar67{height:62px;padding:0 15px;gap:8px}
+ #ai67 .bar67 h1{font-size:19px}
+ #ai67 .bar67 .icon67{border:0;background:transparent;width:32px}
+ #ai67 .bar67 button:first-child{margin-left:-6px}
+ #ai67 .bar67 #connect67 button{min-height:35px;font-size:13px;padding:0 12px;border-radius:12px;margin:0}
+ #ai67 .bar67 #connect67 .on67{padding:0 7px;gap:5px}
+ #ai67 .on67 span{max-width:26vw}
+ #ai67 .mini67{display:inline-flex}
+ #ai67 .panes67{display:flex;flex-direction:column;gap:0}
+ #ai67 #topic67,#ai67 .room67{border:none;border-radius:0;box-shadow:none}
+ #ai67 #topic67{margin:4px 16px 0;overflow:hidden;flex:none;border-radius:19px}
+ #ai67 .room67{flex:1}
+ #ai67 .land67{height:clamp(103px,15.5vh,136px);min-height:0}
+ #ai67 .land67>svg{right:0;height:100%}
+ #ai67 .land67:before{top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#5947bf 0%,#5947bf77 40%,transparent 62%)}
+ #ai67 .land67>div{padding:9px 0 10px 18px}
+ #ai67 .land67 h2{font-size:21px;margin:1px 0 8px}
+ #ai67 .land67 .swap67{min-height:30px}
+ #ai67 .rail67,#ai67 .who67 .big67{display:none}
+ #ai67 .who67{border:none;gap:9px;padding:16px 18px 7px}
+ #ai67 .avatar67{width:37px;height:37px}
+ #ai67 .who67 strong{font-size:15px}
+ #ai67 .who67 small{font-size:12px}
+ #ai67 .who67 button{padding:0 3px}
+ #ai67 #feed67{padding:8px 16px 5px}
+ #ai67 .reply67,#ai67 .self67,#ai67 .fix67{max-width:94%}
+ #ai67 .reply67{padding:13px 15px 7px;margin-bottom:16px}
+ #ai67 .speech67,#ai67 .self67{font-size:17px}
+ #ai67 .self67{padding:10px 15px}
+ #ai67 .tools67{gap:13px}
+ #ai67 #bottom67{padding:0 14px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ #ai67 #quick67{margin:6px 0 10px;gap:6px}
+ #ai67 #quick67 button{padding:0 9px}
+ #ai67 .type67{padding:6px;gap:7px}
+ #ai67 #shade67{align-items:flex-end;padding:10px 0 0}
+ #ai67 .sheet67{border-radius:22px 22px 0 0}
+ #ai67 .sbody67{padding:5px 18px 23px;padding-bottom:max(23px,env(safe-area-inset-bottom))}
+ #ai67 .sbody67 .choice67 button{font-size:13px}
+ #ai67 .groups67 button{padding:0 8px}
+}
+@media(max-width:365px){
+ #ai67 .bar67 h1{font-size:17px}
+ #ai67 .bar67{gap:4px;padding:0 11px}
+ #ai67 .land67>svg{right:-6%}
+ #ai67 .land67>div{padding-left:12px}
+ #ai67 .land67 h2{font-size:19px}
+ #ai67 .tools67{gap:9px}
+ #ai67 #quick67 button{font-size:12px;padding:0 7px;gap:3px}
+ #ai67 .type67 #draft67{font-size:16px}
+ #ai67 .groups67 button{padding:0 6px;font-size:13px}
+ #ai67 .sbody67 .choice67 button{font-size:12px}
+}
+#ai67.low67 #topic67,#ai67.low67 .who67{display:none}
+#ai67.low67 .panes67{grid-template-columns:minmax(0,1fr)}
+#ai67.low67 .bar67{height:48px}
+#ai67.low67 .hint67 div{max-height:58px}
+#ai67.low67 #bottom67{padding-bottom:6px}
+#ai67.low67 #quick67{margin:3px 0 5px}
+#ai67.low67 #status67{max-height:45px;overflow-y:auto}
+
+
+#ai67 #title67{outline:none}
+#ai67 .invite67{display:flex;align-items:center;color:#696d8f;font-size:13px;line-height:1.55;margin-top:-5px;padding-left:2px}
+#ai67 .invite67>svg{margin-right:6px}
+#ai67 .invite67 button{font-size:13px;padding:0 4px 0 10px;gap:2px;min-height:32px}
+#ai67 .mini67{flex:none}
+#ai67 .room67,#ai67 .who67,#ai67 .bar67{min-width:0}
+#ai67 .who67,#ai67 #bottom67{flex-shrink:0}
+#ai67 .land67>svg{pointer-events:none}
+#ai67 #draft67{flex:1 1 0;min-width:0}
+#ai67 .type67 button.rec67{color:#ae3050;background:#ffedf2}
+#ai67 .fix67{font-size:14px}
+#ai67 .sheet67 .sbody67 label.toggle67 input{cursor:pointer}
+#ai67 .sbody67 .choice67 button{line-height:1.5}
+#ai67 .low67 .invite67{display:none}
+@media(max-width:360px){
+ #ai67 .invite67,#ai67 .invite67 button{font-size:12px}
+ #ai67 .invite67 button{padding:0 0 0 5px}
+ #ai67 .sheet67 .sbody67{padding-left:12px;padding-right:12px}
+ #ai67 .bar67 #connect67 button.on67{max-width:108px}
+}
+@supports not (selector(:is(a,b))){
+ #ai67 .type67 textarea,#ai67 .type67 button+button,#ai67 .type67 textarea+button,#ai67 .bar67 h1,#ai67 .who67 .avatar67+div,#ai67 #quick67 button+button,#ai67 .chips67 button+button{margin-left:7px}
+ #ai67 .bar67 h1,#ai67 .who67 .avatar67+div{margin-left:9px}
+ #ai67 #draft67{margin-left:8px}
+ #ai67 .tools67 button+button{margin-left:15px}
+ #ai67 button:not(.icon67):not(.invite67)>svg:first-child{margin-right:4px}
+ #ai67 .tools67 button:not(.icon67)>svg:first-child{margin-right:5px}
+ #ai67 .bar67 .icon67:last-child{margin-left:5px}
+ #ai67 .groups67 button{padding-left:7px;padding-right:7px}
+}
+
+
+#ai67 .sbody67 label.toggle67 small{display:block;font-size:13px;line-height:1.55;margin:5px 12px 0 0}
+#ai67 .toggle67 input{-webkit-appearance:none;appearance:none}
+#ai67 .on67 i.idle67{background:#9fa2bc}
+#ai67 .invite67{margin-top:-4px}
+#ai67 .invite67 button{padding:0 11px;margin-left:11px;gap:5px;background:var(--soft);border-radius:18px}
+#ai67 .sbody67 .item67 div{min-width:0}
+#ai67 .bar67 #connect67 .on67 span{padding:0 3px}
+#ai67 .land67 h2{font-size:23px}
+#ai67 .land67 h2{line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:815px){
+ #ai67 .land67 h2{font-size:20px;margin:1px 0 7px;line-height:1.24}
+ #ai67 .land67>div{padding-top:6px;padding-bottom:6px}
+ #ai67 .land67{min-height:116px}
+ #ai67 .who67 .mini67{font-size:12px}
+}
+@media(max-width:360px){
+ #ai67 .land67 h2{font-size:18px}
+ #ai67 .type67 #draft67::placeholder{font-size:14px}
+}
+@media(max-width:460px){
+ #studio63 .tabs63 .entry67 svg{display:none}
+}
+
+
+</style>
+<link rel="preload" as="script" href="careers-v31.js">
+<link rel="preload" as="script" href="daily1-v31.js">
+<link rel="preload" as="script" href="daily2-v31.js">
+<link rel="preload" as="script" href="dialogues-v3.js">
+<link rel="preload" as="script" href="ielts-data.js">
+<link rel="preload" as="script" href="wordbank-v32.js">
+<link rel="preload" as="script" href="courses40-base-1.js">
+<link rel="preload" as="script" href="courses40-ielts-1.js">
+<link rel="preload" as="script" href="courses40-life-1.js">
+<link rel="preload" as="script" href="courses40-life-2.js">
+<link rel="preload" as="script" href="courses40-pro-1.js">
+<link rel="preload" as="script" href="courses40-pro-2.js">
+<link rel="preload" as="script" href="courses40-pro-3.js">
+<link rel="preload" as="script" href="courses40-pro-4.js">
+<link rel="preload" as="script" href="courses40-spoken-1.js">
+<link rel="preload" as="script" href="v5-vocab-1.js">
+<link rel="preload" as="script" href="v5-vocab-2.js">
+<link rel="preload" as="script" href="v5-vocab-3.js">
+<link rel="preload" as="script" href="v5-cet4-text-1.js">
+<link rel="preload" as="script" href="v5-cet4-index-1.js">
+<link rel="preload" as="script" href="v5-cet6-text-1.js">
+<link rel="preload" as="script" href="v5-cet6-index-1.js">
+<link rel="preload" as="script" href="v5-grad-text-1.js">
+<link rel="preload" as="script" href="v5-grad-text-2.js">
+<link rel="preload" as="script" href="v5-grad-index-1.js">
+<link rel="preload" as="script" href="v5-next-vocab-1.js">
+<link rel="preload" as="script" href="v5-next-vocab-2.js">
+<link rel="preload" as="script" href="v5-next-vocab-3.js">
+<link rel="preload" as="script" href="v5-next-junior-text-1.js">
+<link rel="preload" as="script" href="v5-next-junior-index-1.js">
+<link rel="preload" as="script" href="v5-next-senior-text-1.js">
+<link rel="preload" as="script" href="v5-next-senior-index-1.js">
+<link rel="preload" as="script" href="v5-next-toefl-text-1.js">
+<link rel="preload" as="script" href="v5-next-toefl-text-2.js">
+<link rel="preload" as="script" href="v5-next-toefl-index-1.js">
+<link rel="preload" as="script" href="w52-eng-l1.js">
+<link rel="preload" as="script" href="w52-eng-d1.js">
+<link rel="preload" as="script" href="w52-eng-a1.js">
+<link rel="preload" as="script" href="w52-eng-b1.js">
+<link rel="preload" as="script" href="w52-res-l1.js">
+<link rel="preload" as="script" href="w52-res-d1.js">
+<link rel="preload" as="script" href="w52-res-a1.js">
+<link rel="preload" as="script" href="w52-res-b1.js">
+<link rel="preload" as="script" href="w52-biz-l1.js">
+<link rel="preload" as="script" href="w52-biz-d1.js">
+<link rel="preload" as="script" href="w52-biz-a1.js">
+<link rel="preload" as="script" href="w52-biz-b1.js">
+<link rel="preload" as="script" href="w53-film-lines.js">
+<link rel="preload" as="script" href="w53-film-index.js">
+<link rel="preload" as="script" href="w53-net-lines.js">
+<link rel="preload" as="script" href="w53-net-index.js">
+<link rel="preload" as="script" href="w53-directories.js">
+<link rel="preload" as="script" href="wq66-examples.js">
 </head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在打开学习词库…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V6.7.1 词库和对话…</span></div></div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -3075,6 +3369,7 @@
   <section class="page v2" id="page-home"></section>
 <section class="page v2" id="page-plan60"></section>
 <section class="page" id="page-studio" aria-labelledby="heading63"><div id="studio63"></div></section>
+<dialog id="ai67" aria-labelledby="title67"></dialog>
 <dialog id="lex64" aria-labelledby="heading64"></dialog>
 <dialog id="studioOverlay63" aria-labelledby="heading63"></dialog>
 <dialog id="edit60" class="v2" aria-labelledby="plan-heading60"></dialog>
@@ -3182,6 +3477,7 @@
 <script src="w53-net-lines.js"></script>
 <script src="w53-net-index.js"></script>
 <script src="w53-directories.js"></script>
+<script src="wq66-examples.js"></script>
 <script>
 (() => {
   'use strict';
@@ -11464,13 +11760,13 @@
     const count=groups.length;
     if(count<2&&!studied)return '';
     const rows=groups.map(([s,orig])=>{
-      const pref=view51.get(s),a=pref?.a||orig;
+      const pref=view51.get(s),a=pref?.a||orig,extra=example66(a);
       const example=pref&&canTrain?example51(w,s,pref.k):null;
       const p=m?.senses?.[s];
       const level=p?(p.miss?'待巩固':p.due<=Date.now()?'已到期':'Lv.'+p.level):'未练';
-      return `<div class="w50-meaning"><div class="w50-top"><strong>${safe20(meaning50(a))}${pref?`<em class="w51-mini">${labels51[pref.k]}</em>`:''}</strong>
+      return `<div class="w50-meaning"><div class="w50-top"><strong>${safe20(display66(key32(a.node.w.en),meaning50(a)))}${pref?`<em class="w51-mini">${labels51[pref.k]}</em>`:''}</strong>
          <span class="w50-level ${p?(p.miss?'weak':'seen'):''}">${level}</span></div>
-         ${a.ex&&!(a===via&&toneMap53.has(via.id))?`<p lang="en">${safe20(a.ex)}</p>`:''}
+         ${(extra||a.ex)&&!(a===via&&toneMap53.has(via.id))?`<p lang="en">${safe20(extra?.en||a.ex)}</p>${extra?'<p>'+safe20(extra.zh)+'</p>':''}`:''}
          ${example?`<button class="w51-scene" type="button" ${tag20('b32-go',example.id)}>${ico20('chat',16)}<span>${safe20(example.name)}</span>${ico20('right',14)}</button>`:''}
          <div class="w50-foot"><span>${p?'答对 '+p.r+' 次 · 答错 '+p.w+' 次':'尚无单独记录'}</span>
           ${canTrain?`<button type="button" class="v-link" ${tag20('b32-one',a.id)}>练这个意思</button>`:''}
@@ -11623,6 +11919,180 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       strong64.get(g).push([key,gloss,code]);
     }
   }
+  // V6.6 — enrich examples without registering new meanings or changing existing IDs.
+  const [extra66,usage66,index66,labels66,alternatives66]=window.WQ66;
+  delete window.WQ66;
+  const compare66=new Map(),collocate66=new Map(),first66=new Map();
+  for(const family of usage66.groups)for(const row of family){
+    const k=key32(row[0]);
+    if(!compare66.has(k))compare66.set(k,[]);
+    compare66.get(k).push(family)
+  }
+  for(const [k,list] of Object.entries(usage66.chunks)){
+    for(const row of list)collocate66.set(key32(row[0]),[k,row]);
+  }
+  const ref66=new Map();
+  for(const [k,rows] of Object.entries(extra66)){
+    for(const [name,code] of rows)if(typeof code==='number'){
+      const g=Math.floor(code/1000000);
+      if(!ref66.has(g))ref66.set(g,[]);
+      ref66.get(g).push([k,name,code])
+    }
+  }
+  function expanded66(k,rx,x){
+    if(typeof x[1]==='number')return hit64(x[1]);
+    const [,en,zh,tag,pos,len]=x;
+    return {en,zh,caption:tag||'情境补句',...(pos>=0?{pos,len}:locate64(en,rx))}
+  }
+  const display66=(k,name)=>get64(labels66,k+'\n'+name)||name;
+  const label66=g=>display66(key32(g.a.node.w.en),g.name);
+  function alt66(d,g){
+    const alt=get64(alternatives66,d.k+'\n'+g.name);
+    if(!alt||g.rows.length)return '';
+    const [gloss,en,zh]=alt;
+    return '<article class="scene64"><div class="scHead64"><h4>其他用法 · '+safe20(gloss)+'</h4>'+volume64('note66')+'</div><p class="quote64" lang="en">'+paint64({en,...locate64(en,d.rx)})+'</p><p class="cn64">'+safe20(zh)+'</p><small>仅供对照，不计入当前义项的学习记录。</small></article>'
+  }
+  function example66(a){
+    if(!a||!a.node)return;
+    const k=key32(a.node.w.en),rows=get64(extra66,k);
+    if(!rows)return;
+    const name=gloss64(a),id=k+'\n'+name;
+    if(!first66.has(id)){
+      const hit=rows.find(x=>x[0]===name);
+      first66.set(id,hit?expanded66(k,regex64(k),hit):null);
+    }
+    return first66.get(id)
+  }
+  function contextual66(a){
+    const r=example66(a);
+    const title=get64(labels66,key32(a.node.w.en)+'\n'+gloss64(a));
+    return {...a.node.w,cn:title||a.cn,ex:r?.en||a.ex,exCn:r?.zh||a.zh,via:a.id};
+  }
+  function pool66(d){
+    if(d.extra66)return d.extra66;
+    const base=collocate66.get(d.k)?.[0]||d.k;
+    const groups=compare66.get(d.k)||[];
+    const list=(get64(usage66.chunks,base)||[]).slice();
+    for(const term of get64(index66,base)||[])list.push([term]);
+    const ix=list.findIndex(r=>key32(r[0])===d.k);
+    if(ix>0)list.unshift(list.splice(ix,1)[0]);
+    const other=groups.flatMap(a=>[...a.filter(row=>key32(row[0])===d.k),...a.filter(row=>key32(row[0])!==d.k)]);
+    return d.extra66={chunks:list,compare:other,groups}
+  }
+  function menu66(d){
+    const {chunks,compare}=pool66(d);
+    if(!chunks.length&&!compare.length)return '';
+    return '<div class="menu66">'+[['context','语境例句',1],['chunks','常用搭配',chunks.length],['compare','易混辨析',compare.length]].filter(x=>x[2]).map(([id,label,n])=>{
+      const on=id===(d.tab66||'context');
+      return b64('tab66',label+(id==='chunks'?'<small>'+n+'</small>':''),id,on?'chosen66':'','','aria-pressed="'+on+'"')
+    }).join('')+'</div>'
+  }
+  function select66(d,kind){
+    d.tab66=kind;d.rawMode=false;d.flip66=false;d.max66=6;d.q66=null;d.near=-1;
+  }
+  function span66(x){
+    const [word,,en]=x;
+    const phrase=word.replace(/’/g,"'").replace(/someone's/g,'…').replace(/…/g,' … ').trim().split(/\s+/);
+    const re=new RegExp('\\b'+phrase.map(z=>z==='…'?"(?:[a-z'-]+\\s+){0,6}[a-z'-]+":escRx64(z)).join('\\s+')+'\\b','i');
+    let m=re.exec(en.replace(/’/g,"'"));
+    if(m)return {en,pos:m.index,len:m[0].length};
+    const loc=locate64(en,regex64(key32(word)));
+    return {en,...loc}
+  }
+  function panel66(d){
+    const comparison=d.tab66==='compare',list=pool66(d)[d.tab66]||[];
+    d.lines66=list.slice(0,d.max66||6);
+    for(const x of d.lines66){
+      if(x.length>1)continue;
+      const term=x[0],v=entries64(term);
+      let found=false;
+      for(const g of v?.groups||[]){
+        if(g.name.length>19||/[?？A-Z]/.test(g.name))continue;
+        const r=g.rows.find(r=>r.zh&&r.en.length<160&&r.en.split(' ').length>=3&&/[.!?]$/.test(r.en.trim())&&new RegExp('\\b'+escRx64(term)+'\\b','i').test(r.en));
+        if(!r)continue;
+        x.push(g.name,r.en,r.zh,r.c?r:null);found=true;break;
+      }
+      if(!found)x.push('查看词条','','')
+    }
+    const header='<div class="lead66"><h4>'+safe20(comparison?'放在一起看':'最常用的说法')+'</h4>'+b64('flip66',d.flip66?'显示例句':'遮住答案','','soft64')+'</div>';
+    return header+d.lines66.map((x,i)=>{
+      const [term,hint,en,zh]=x,loc=span66(x),key=key32(term),on=key===d.k;
+      const hidden=d.flip66&&!d.flips66?.has(i)&&loc.pos>=0;
+      const line=hidden?safe20(en.slice(0,loc.pos))+'<span class="gap66">______</span>'+safe20(en.slice(loc.pos+loc.len)):paint64(loc);
+      const search=lex32.has(key)&&!on;
+      return '<article class="example66 '+(on?'focus66':'')+'">'+
+        (hidden?'':('<header>'+(search?b64('word','<strong lang="en">'+safe20(term)+'</strong>'+i64('right',14),key,'name66','查看 '+term+' 的原句与释义'):'<strong lang="en">'+safe20(term)+'</strong>')+volume64('more66-'+i,'朗读例句')+'</header>'))+
+        '<div class="rule66">'+safe20(hint)+'</div><p class="quote64" lang="en">'+line+'</p><p class="cn64">'+safe20(zh)+'</p>'+
+        (hidden?b64('reveal66','查看答案',i,'soft64'):x[4]?.c?'<div class="foot64">'+b64('line','句中查词',x[4].g,'txt64')+b64('hear66',i64('ear',16)+'去听说',i,'txt64 violet64')+'</div>':'')+'</article>'
+    }).join('')+(list.length>d.lines66.length?b64('more66','查看更多搭配'+down33,'','more64'):'')
+  }
+  function track66(g){
+    return Object.values(save.words[g.a.node.w.en]?.senses||{}).find(x=>{
+      const a=sources32.get(x.via);return a?.node===g.a.node&&gloss64(a)===g.name
+    })
+  }
+  function schedule66(g,list){
+    if(list.length<2)return list;
+    const x=track66(g),prev=x?.rx?.contexts||[],n=((x?.r||0)+(x?.w||0))%list.length;
+    const rows=list.slice(n).concat(list.slice(0,n)),seen=new Set(),lead=[],rest=[];
+    for(const r of rows){
+      const label=r.c?title63(r.c):r.caption;
+      if(!seen.has(label)&&!(r.c&&prev.includes(r.c.id)))lead.push(r);else rest.push(r);
+      seen.add(label)
+    }
+    return lead.concat(rest)
+  }
+  function rotate66(w,t){
+    if(t!=='context'||!w.via)return w;
+    const a=sources32.get(w.via);if(!a)return w;
+    const row=rowRx60(w);
+    if(!row)return w;
+    const k=key32(w.en),d=entries64(k,w.via,-1,gloss64(a));
+    if(!d)return w;
+    const g=getGroup64(d);
+    if(g.name!==gloss64(a))return w;
+    const r=schedule66(g,g.rows.filter(x=>x.pos>=0&&x.zh&&plain64(x.en)!==plain64(w.ex||'')&&hasContext32({...w,ex:x.en})))[0];
+    return r?{...w,ex:r.en,exCn:r.zh,scene66:r.c?.id}:w
+  }
+  function travel66(d,g,list){
+    if(list.length<2)return list;
+    let rows=schedule66(g,list),selected=rows.slice(0,4);
+    if(d.k==='switch to'&&g.name==='换成、改用'&&!d.filter&&!track66(g)?.r){
+      const seq=[/oat milk/i,/mobile data/i,/online meetings?/i,/career in design/i].map(rx=>list.find(x=>rx.test(x.en)));
+      if(seq.every(Boolean))selected=seq
+    }
+    return selected
+  }
+  function blank66(d,r,i){
+    if(!r?.zh||i%2!==1||r.pos<0||!r.len)return;
+    const word=r.en.slice(r.pos,r.pos+r.len);
+    if(word.toLowerCase()!==d.k)return;
+    const alternatives={'switch to':['stick with','give up','wait for'],'pick up':['turn down','give up','put off'],'take':['sell','break','fix'],'turn down':['pick up','look for','hand in'],'work out':['put away','check in','give up'],'get':['lose','cut','send'],'lend':['keep','hide','sell'],'run':['draw','buy','write']};
+    const mixed=get64(alternatives,d.k)||(!d.k.includes(' ')?['replace','confirm','mention','change','notice','cover']:['turn down','turn up','check in','put off']);
+    if(!get64(alternatives,d.k))return;
+    const words=mixed.filter(w=>w!==d.k&&!r.en.toLowerCase().includes(w)).slice(0,3).map(w=>/^[A-Z]/.test(word)?w[0].toUpperCase()+w.slice(1):w);
+    if(words.length<2)return;
+    const options=shuffle([word,...words]);
+    return {options,answer:options.indexOf(word),gap66:true}
+  }
+  function launch66(k,tab='context',focus){
+    const d=entries64(k);if(!d)return;
+    if(focus){const n=d.groups.findIndex(g=>g.name===focus);if(n>=0)d.pos=n}
+    select66(d,tab);push64(d)
+  }
+  function review66(){
+    const picks=['switch to','pick up','take','get','work out','turn down','run','bank','charge'];
+    for(const [word,m] of Object.entries(save.words).sort((a,b)=>(b[1].lastAt||0)-(a[1].lastAt||0)).slice(0,40)){
+      const a=sources32.get(dueRowsRx60(WORD_BY_EN[word]||{en:word},m,false,Date.now())?.via||m.via);
+      if(!a)continue;
+      const d=entries64(key32(word),a.id,-1,gloss64(a));
+      if(d&&getGroup64(d).rows.filter(r=>r.pos>=0&&r.zh).length>=2){begin64(d);test64(d);return}
+    }
+    const day=Math.floor(Date.now()/86400000);
+    const k=Object.keys(save.words).length?picks[day%picks.length]:picks[0];
+    const d=entries64(k);begin64(d);test64(d)
+  }
+
   function clean64(p,strict=false){
     const ids=p?.pins;
     if(!Array.isArray(ids)||ids.length>10000||Object.keys(p).some(x=>x!=='pins')||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!sources32.has(id))){
@@ -11690,7 +12160,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   function contextual32(w,via){
     const a=sources32.get(via);
     if(!a||a.node.w.en!==w.en)return w;
-    return {...a.node.w,cn:a.cn,ex:a.ex,exCn:a.zh,via:a.id};
+    return contextual66(a);
   }
   function chooseUse32(w,scope,review){
     if(w.via)return w;
@@ -12935,7 +13405,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V6.5</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V6.7.1</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13040,7 +13510,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V6.5</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V6.7.1</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -13845,7 +14315,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     show20('review',`<div class="v-title"><h1>复习</h1>${link20('reports','学习报告')}</div>
     ${hero20('campus','所有词库 · 今天已复习 '+d.reviewed+' 词',d.due?d.due+' 个单词待复习':due?'有一轮复习待完成':d.reviewed?'已完成到期复习':'暂无到期单词',
     due?'先练薄弱或逾期较久的词义，每轮最多 12 词。':pending?'还有 '+pending+' 个错词可以巩固。':'可以重温生词本，或参加一次随机挑战。',due?coverAction20('daily-review','','开始复习'):pending?coverAction20('pending','','巩固错词'):coverAction20('random-start',studyPool().length?save.preferences.scope:'all','随机挑战'),true)}
-    ${head20('我的词表')}<div class="v-links">
+    ${head20('我的词表',link20('x64-review66','换境复习'))}<div class="v-links">
       ${info20('nav-book','','book','生词本',save.books.length+' 本 · 已收藏 '+totalBookWords()+' 条')}
       ${info20('errors','','error','错题本',d.wrong+' 词 · '+pending+' 词待巩固'+(queue65().length?' · 口语 '+queue65().length+' 句':''),1)}
       ${info20('stubborn','','target','顽固生词',d.stubborn+' 词 · 连续错答两次',2)}
@@ -13854,7 +14324,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V6.5</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V6.7.1</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -15834,9 +16304,11 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       t=nextRx60(w,t,focus60);
       if (t === 'spell' && (w.en.length > 10||/[^a-z]/i.test(w.en))) t = 'context';
       if (t === 'listen' && audio.muted) t = 'context';
+      w=rotate66(w,t);
       if(t==='context'&&!hasContext32(w))t='cn2en';
       if(!w.ex&&lookup32(w.en)?.meanings.size>1&&['en2cn','listen'].includes(t))t='cn2en';
       const q = makeQuestion(w, t, pool);
+      if(w.scene66)q.ctx64=w.scene66;
       rqPrepare(q, w.ex.match(rqExample(w))?.[0]);
       if(focus60||quiz.difficulty==='auto'){
         q.kind=t==='write'||t==='dictation'?t:'choice';
@@ -17242,7 +17714,8 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
         ['studio','连听','切换字幕和语速，也可以单句循环。'],
         ['report','精听','听句选义或整句听写，答错的句子可再次练习。'],
         ['volume','跟读','听示范、录音对比，查看逐词反馈。'],
-        ['chat','配音','选择角色和五档难度，从照稿读到听音接话。']
+        ['chat','配音','选择角色和五档难度，从照稿读到听音接话。'],
+        ['lightning','AI 对话','接入自己的 AI，用文字或语音接着聊，也可以先看示范。']
       ]],
       ['review','复习','campus','巩固学过的词',[
         ['review','到期复习','各词库一起复习，优先巩固薄弱词义。'],
@@ -18381,7 +18854,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       } catch (_) { finish(false); }
     }
     function synth(job,text,voice,rate,pitch,fallback){
-      let timer, settled=false, keep;
+      let timer, settled=false, keep,started=false;
       const clear=job.free=() => {
         if (settled) return;
         settled=true;
@@ -18391,10 +18864,10 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
         job.line=null;
         attempt(() => window.speechSynthesis.cancel());
       };
-      function finish(ok){
+      function finish(ok,reason){
         if (job !== active || settled) return;
         clear();
-        if (ok) job.end(''); else fallback();
+        if (ok) job.end(''); else fallback(reason||'synthesis-failed',started);
       }
       try {
         const u=job.line=new SpeechSynthesisUtterance(text);
@@ -18402,24 +18875,79 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
         if (voice) u.voice=voice;
         u.rate=rate;
         u.pitch=pitch;
-        u.onerror=() => finish(false);
+        u.onerror=e => finish(false,e?.error||'synthesis-failed');
         u.onend=() => finish(true);
         u.onstart=() => {
           if (settled || job!==active) return;
+          started=true;
           clearTimeout(timer);
-          timer=setTimeout(() => finish(false), Math.max(12000, text.length*190/rate+5000));
+          timer=setTimeout(() => finish(false,'timeout'), Math.max(12000, text.length*190/rate+5000));
           // Chromium can stop long utterances if they go uninterrupted for 15s.
           keep=setInterval(() => {
             const engine=window.speechSynthesis;
             if (!settled && engine.speaking && !engine.paused) attempt(() => { engine.pause();engine.resume(); });
           },10000);
         };
-        timer=setTimeout(() => finish(false),voice?.localService ? 2600 : 4100);
+        timer=setTimeout(() => finish(false,'timeout'),voice?.localService ? 2600 : 4100);
         const engine=window.speechSynthesis;
         if (engine.paused) engine.resume();
         engine.speak(u);
-      } catch (_) { finish(false); }
+      } catch (e) { finish(false,e?.name==='NotAllowedError'?'not-allowed':'synthesis-failed'); }
     }
+
+    // Never send a dynamic conversation to the lesson URL-based audio fallback.
+    // Prefer an explicit local voice. Browser-managed synthesis needs opt-in.
+    function chatSpeech(text,speed,done,sample,allowCloud){
+      const job=open(done),line=String(text||'').trim(),rate=Math.min(2,Math.max(.5,Number(speed)||1));
+      const engine=TTS_OK&&attempt(()=>window.speechSynthesis);
+      if(!line)return job.end('empty');
+      function backup(reason){
+        if(active!==job)return;
+        if(sample)return fromMedia(job,sample,rate,()=>job.end('media'));
+        job.end(reason||'no-local');
+      }
+      if(!engine||typeof engine.speak!=='function')return backup('unsupported');
+      function choose(){
+        if(job!==active)return;
+        const voices=english(),preferred=overrides.get(1);
+        const sort=v=>Number(v.name!==preferred);
+        const locals=voices.filter(v=>v.localService===true).sort((a,b)=>sort(a)-sort(b)).slice(0,2);
+        const plans=locals.slice();
+        if(allowCloud&&!sample){
+          const remote=voices.find(v=>!v.localService);
+          if(remote)plans.push(remote);
+          else if(!plans.length)plans.push(null);
+        }
+        function advance(last,started){
+          if(job!==active)return;
+          if(last==='not-allowed'||last==='audio-busy'||last==='audio-hardware'||started){
+            if(sample&&!started)return backup(last);
+            return job.end(last||'interrupted');
+          }
+          if(!plans.length)return backup(last||'no-local');
+          const voice=plans.shift();
+          synth(job,line,voice,rate,1,advance);
+        }
+        advance();
+      }
+      const hasLocal=()=>english().some(v=>v.localService===true);
+      if(hasLocal()||allowCloud&&!sample&&english().length)return choose();
+      // Wait for a lazy voice list even when an engine misses voiceschanged.
+      let closed=false,timer,poll;
+      function clear(){
+        closed=true;
+        clearTimeout(timer);clearInterval(poll);
+        attempt(()=>engine.removeEventListener('voiceschanged',check));
+      }
+      function ready(){if(!closed&&job===active){clear();choose()}}
+      function check(){if(!closed&&hasLocal())ready()}
+      job.free=clear;
+      timer=setTimeout(ready,1050);
+      poll=setInterval(check,130);
+      attempt(()=>engine.addEventListener('voiceschanged',check));
+      check();
+    }
+
     function say(text,roleIndex=0,speed=1,done,clip=''){
       const job=open(done);
       const line=String(text || '').trim();
@@ -18562,7 +19090,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
         navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(ready,error);
       } catch (e) { error(e); }
     }
-    return { say, play, stop, record, finish(){ if (active?.finish) active.finish(); },
+    return { say, chatSpeech, play, stop, record, finish(){ if (active?.finish) active.finish(); },
       voices:() => english().map(v=>v.name), configure, recordable };
   })();
 
@@ -19207,7 +19735,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     dlg.innerHTML=`<div class="core63${sp?' active65':''}"><header><h1 id="heading63" tabindex="-1" autofocus>${icon63('ear',23)}听说训练</h1><span></span>
     ${btn63('catalog','换场景 '+icon63('right',15),'link63')}${btn63('settings',icon63('settings',20),'circle63','',false,'播放设置')}${state.page==='studio'?'':btn63('close',icon63('close',21),'circle63','',false,'关闭听说训练')}</header>
     <div class="grid63"><div class="left63">${hero63(u)}
-    <div class="tabs63" role="group" aria-label="训练方式">${modes63.map(([k,t,ico])=>btn63('mode',icon63(ico,17)+t,k===u.mode?'chosen63':'',k)).join('')}</div>
+    <div class="tabs63" role="group" aria-label="训练方式">${modes63.map(([k,t,ico])=>btn63('mode',icon63(ico,17)+t,k===u.mode?'chosen63':'',k)).join('')}${btn63('ai',mark67('star',16)+'AI 对话','entry67','',busy65(u),'AI 自由对话')}</div>
     <div class="lesson63">${sp?area:player63(u)+'<div class="exercise63">'+area+'</div>'}</div>
     ${sp?footer65(u,last):`<footer>${extra}${btn63('advance',next+icon63('arrow',17),u.mode==='ear'&&!answered&&!last?'soft63':'main63','',u.run==='record'||u.run==='pending')}</footer>`}
     </div>${script63(u)}</div></div>`;
@@ -19367,6 +19895,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   function act63(act,el){
     const k=act.slice(4),id=el.dataset.id,u=studio63;
     if(k==='tab')return tab63();
+    if(k==='ai'&&u)return open67();
     if(!u){
       if(k==='open')open63();
       else if(k==='here')open63(id,state.page==='story'?Math.max(0,dlg.revealed-1):0);
@@ -19586,6 +20115,10 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     for(const [name,en,zh,caption] of get64(examples65,k)||[]){
       const g=all.get(name);if(g)keep(g,{en,zh,caption,...locate64(en,rx)})
     }
+    for(const x of get64(extra66,k)||[]){
+      const g=all.get(x[0]);if(!g)continue;
+      const r=expanded66(k,rx,x);keep(g,r)
+    }
     const exMeanings=new Map();
     for(const a of native)if(a.ex){const t=plain64(a.ex);if(!exMeanings.has(t))exMeanings.set(t,new Set());exMeanings.get(t).add(gloss64(a))}
     for(const g of all.values()){
@@ -19639,6 +20172,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       out.set(k,{k,s:gloss,pos,len,via,en:node.w.en,meaning:gloss||(count>1?count+' 个义项':gloss64(node.uses[0]))});
     };
     for(const [k,s,code] of strong64.get(g)||[]){const r=hit64(code);add(k,s,r.pos,r.len)}
+    for(const [k,s,code] of ref66.get(g)||[]){const r=hit64(code);if(!line.ref32||key32(line.ref32.node.w.en)!==k)add(k,s,r.pos,r.len)}
     const a=line.ref32;
     if(a){const k=key32(a.node.w.en),m=locate64(en,regex64(k));if(!out.has(root64(k))&&m.pos>=0)add(k,corrected64.get(plain64(en))||gloss64(a),m.pos,m.len,a.id)}
     const units=Array.from(en.matchAll(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g));
@@ -19692,7 +20226,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     return d.groups.map((g,i)=>{
       const p=status64(g),sel=d.pos===i;
       const level=p.state==='未练'?'':p.state==='待巩固'?'weak64':'ok64';
-      return b64('sense',`<span class="idx64">${String(i+1).padStart(2,'0')}</span><b>${safe20(g.name)}</b>${pinned64(g)?i64('star',14):''}<small class="${level}">${p.state}</small>`,i,'sense64'+(sel?' sel64':''),'','aria-pressed="'+sel+'"')
+      return b64('sense',`<span class="idx64">${String(i+1).padStart(2,'0')}</span><b>${safe20(label66(g))}</b>${pinned64(g)?i64('star',14):''}<small class="${level}">${p.state}</small>`,i,'sense64'+(sel?' sel64':''),'','aria-pressed="'+sel+'"')
     }).join('')
   }
   function sidebar64(d){
@@ -19758,24 +20292,26 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     </div>
     ${d.rawMode?'<p class="headnote64">按原文和词形查到的句子，未归入特定义项。请结合上下文判断。</p>':''}
     ${d.rows.slice(0,d.n).map((r,j)=>sceneUi64(r,j,d)).join('')}
-    ${!total?'<div class="none64">'+(d.rawMode?'没有更多匹配的台词。':'这个意思暂时没有匹配的例句，可以查看其他释义。')+'</div>':''}
+    ${!total?'<div class="none64">'+(d.rawMode?'没有更多匹配的台词。':'这个原义项还需核对，暂不用于换境练习。可切换释义或查找其他原句。')+'</div>':''}
     ${total>d.n?b64('more','再看 '+Math.min(5,total-d.n)+' 句'+down33,'','more64'):''}`
   }
   function wordUi64(d){
     const g=getGroup64(d),p=status64(g),pin=pinned64(g);
+    if(d.tab66&&d.tab66!=='context'&&pool66(d)[d.tab66]?.length)return `<div class="split64">${sidebar64(d)}<section class="desk64" id="desk64">${menu66(d)}${panel66(d)}</section></div>`;
     const tapped=d.anchor>=0&&!g.rows.some(r=>r.g===d.anchor)&&!d.anchorChanged;
     const anchor=tapped?origin64(owners64[d.anchor],d.anchor-owners64[d.anchor].first64):null;
     return `<div class="split64">${sidebar64(d)}
     <section class="desk64" id="desk64">
+      ${d.rawMode?'':menu66(d)}
       ${anchor?`<div class="found64"><small>查词来源 · 请结合上下文选义</small><p lang="en">${paint64({...anchor,...locate64(anchor.en,d.rx)})}</p></div>`:''}
       ${d.rawMode?b64('raw',i64('left')+'返回「'+safe20(g.name)+'」','','txt64 violet64'):`<div class="def64">
-      <div class="actions64"><h3>${safe20(g.name)}</h3>
+      <div class="actions64"><h3>${safe20(label66(g))}</h3>
       ${b64('pin',i64('star',20),'','pin64 '+(pin?'on':''),pin?'取消收藏该义':'收藏该义','aria-pressed="'+!!pin+'"')}
-      ${b64('test','练这个意思'+i64('right',15),'','primary64')}</div>
-      ${g.tip?`<p class="tip64">${safe20(g.tip)}</p>`:''}
+      ${g.rows.length?b64('test',(g.rows.filter(x=>x.pos>=0).length>=2?'换境练习':'练这个意思')+i64('right',15),'','primary64'):''}</div>
+      ${label66(g)!==g.name?'<small class="note64">原词库释义 · '+safe20(g.name)+'</small>':''}${g.tip?`<p class="tip64">${safe20(g.tip)}</p>`:''}
       ${p.r+p.w||pin?`<small class="note64">${[pin?'已收藏该义':'',p.r+p.w?'答对 '+p.r+' 次 · 答错 '+p.w+' 次 · '+p.state:''].filter(Boolean).join('　')}</small>`:''}
       </div>`}
-      ${filter64(d,g)}
+      ${filter64(d,g)}${d.rawMode?'':alt66(d,g)}
       ${!d.rawMode?b64('raw',i64('search',16)+'查找其他含此词的原句',0,'raw64'):''}
       ${related64(d)}
     </section></div>`
@@ -19808,11 +20344,17 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       }
       if(t)items.sort((a,b)=>a.score-b.score||a.k.length-b.k.length)
     }
+    if(t&&(sel==='all'||sel==='phrase')){
+      for(const [label,[k,row]] of collocate66){
+        if((label===t||(!items.length&&label.includes(t)&&t.length>=3))&&lex32.has(k)&&!lex32.has(label))items.unshift({k,focus66:row})
+      }
+    }
     d.items=items.slice(0,d.n);
     return `<div class="tabs64">${['全部','多义词','短语搭配','收藏的义项'].map((s,i)=>{const id=['all','poly','phrase','pinned'][i];return b64('kind',s,id,sel===id?'selected64':'')}).join('')}</div>
-    ${!t&&sel!=='pinned'?'<div class="findlabel64">跨词库查词 · 试试这些表达</div>':''}
+    ${!t&&sel==='all'?'<div class="quick66">'+b64('try66','take · 搭配','take|chunks')+b64('try66','borrow · 辨析','borrow|compare')+b64('try66','switch to · 换境','switch to|context')+'</div>':''}
     ${!items.length?`<div class="none64">${sel==='pinned'?'还没有匹配的收藏。点释义旁的星标，即可收藏这个意思。':'没有匹配的词条，试试更短的表达或切换到「全部」。'}</div>`:''}
-    <div class="results64">${d.items.map(({k,via},j)=>{
+    <div class="results64">${d.items.map(({k,via,focus66},j)=>{
+      if(focus66)return b64('choose','<div><b lang="en">'+safe20(focus66[0])+'</b><span>'+safe20(focus66[1])+'</span></div><small>常用搭配</small>'+i64('right',17),j,'item64');
       const node=lex32.get(k),a=sources32.get(via),s=[...new Set(node.uses.map(gloss64))];
       const priority=(get64(links64,k)||[]).filter(x=>x[1]).map(x=>x[0]);
       const detail=a?gloss64(a):[...new Set([...priority,...s])].slice(0,3).join('、');
@@ -19832,16 +20374,17 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
 
   function test64(d,again=false){
     const g=getGroup64(d),w=d.node.w,list=(d.filter&&!d.rawMode?d.rows:g.rows).filter(r=>r.pos>=0);
+    const seq=again?d.quiz.seq:travel66(d,g,list);
     const i=again?d.quiz.index+1:0;
-    const r=list.length?list[(i+(list.length>1?1:0))%list.length]:null;
-    const prompt=r?g.name:w.en,opts=[prompt];
+    const r=seq.length?seq[i%seq.length]:null;
+    const prompt=r?label66(g):w.en,opts=[prompt];
     const clean=s=>s.replace(/[的地了、；，。……（）]/g,'');
     function put(x){
       if(opts.length>=4||x.length>26||opts.some(y=>clean(y).includes(clean(x))||clean(x).includes(clean(y))))return;
       opts.push(x)
     }
     const same=[['订金','定金','押金','首付'],['收费','费用','扣款'],['换成、改用','切换到'],['地址','住址'],['放下','放置','放在'],['兴趣','关注','引起关注'],['拿住','握住','抓住','抓'],['接受订单','接受支付'],['乘坐','带走'],['课程','学科'],['移除、去掉','脱下、摘下','剪掉'],['得到','收到','去拿、去取']];
-    if(r)for(const y of shuffle(d.groups.filter(x=>x!==g&&x.rows.length).slice())){
+    if(r&&g.tip&&d.k!=='switch to')for(const y of shuffle(d.groups.filter(x=>x!==g&&x.tip&&x.rows.length&&!x.seen.has(plain64(r.en))).slice())){
       if(!same.some(xs=>xs.includes(g.name)&&xs.includes(y.name)))put(y.name)
     }
     for(const k of shuffle(picks64.slice())){
@@ -19849,17 +20392,21 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       put(r?gloss64(n.uses[0]):n.w.en);if(opts.length===4)break
     }
     const order=shuffle(opts),q={type:r?'context':'cn2en',word:contextual32(w,memory64(g.a).id),options:order,answer:order.indexOf(prompt),ctx64:r?.c?.id};
-    d.quiz={index:i,r,chosen:-1,q,started:Date.now(),length:list.length,solved:false};render64();
+    const alt=blank66(d,r,i);if(alt)Object.assign(q,alt);
+    d.quiz={index:i,r,chosen:-1,q,started:Date.now(),length:seq.length,seq,correct:again?d.quiz.correct:0,solved:false};render64();
   }
   function testUi64(d){
     const {q,chosen,r,solved,length}=d.quiz,g=getGroup64(d);
-    return `<div class="find64 drill64"><div class="tipcover64"><small>${r?.c?safe20(title63(r.c)):'词义辨认'}</small>
-      <div class="pairs64"><h3>${r?paint64(r):safe20(g.name)}</h3>${r||solved?volume64('quiz'):''}</div>
-      ${solved&&r?'<p>'+safe20(r.zh)+'</p>':''}</div>
-      <h4>${r?'这句话里的 <b lang="en">'+safe20(q.word.en)+'</b> 是什么意思？':'哪个英文表达符合这个意思？'}</h4>
+    const z=d.quiz,last=z.index+1>=length;
+    return `<div class="find64 drill64">
+      ${length>1?'<div class="track66"><span>换境练习　'+(z.index+1)+' / '+length+'</span>'+z.seq.map((x,i)=>'<i class="'+(i<=z.index?'filled66':'')+'"></i>').join('')+'</div>':''}
+      <div class="tipcover64"><small>${r?.c?safe20(title63(r.c)):safe20(r?.caption||'词义辨认')}</small>
+      <div class="pairs64"><h3>${r?(q.gap66&&!solved?safe20(r.en.slice(0,r.pos))+'<span class="gap66">______</span>'+safe20(r.en.slice(r.pos+r.len)):paint64(r)):safe20(g.name)}</h3>${(!q.gap66&&r)||solved?volume64('quiz'):''}</div>
+      ${(solved||q.gap66)&&r?'<p>'+safe20(r.zh)+'</p>':''}</div>
+      <h4>${q.gap66?'根据中文，补全这句话。':r?'这句话里的 <b lang="en">'+safe20(q.word.en)+'</b> 是什么意思？':'哪个英文表达符合这个意思？'}</h4>
       <div class="opts64">${q.options.map((x,i)=>b64('answer','<span>'+String.fromCharCode(65+i)+'</span>'+safe20(x),i,solved?(i===q.answer?'yes64':i===chosen?'no64':''):'','',solved?'disabled':'')).join('')}</div>
-      ${solved?`<div class="result64"><b>${chosen===q.answer?'答对了':r?'这里表示「'+safe20(g.name)+'」':'正确答案是 '+safe20(q.word.en)}</b><p>${safe20(g.tip||'')}</p><small>${safe20(q.memoryNote||'已记录')}</small>
-      <div class="btns64">${b64('back','返回词卡',0,'soft64')}${length>1?b64('again','换句再练',0,'primary64'):''}${d.groups.length>1?b64('mix','换个意思',0,'primary64'):''}</div></div>`:''}</div>`
+      ${solved?`<div class="result64"><b>${chosen===q.answer?'答对了':r?'这里表示「'+safe20(label66(g))+'」':'正确答案是 '+safe20(q.word.en)}</b><p>${safe20(g.tip||'')}</p><small>${safe20(q.memoryNote||'已记录')}</small>
+      ${last&&length>1?'<p>这一轮答对了 '+z.correct+' / '+length+' 句</p>':''}<div class="btns64">${b64('back','返回词卡',0,'soft64')}${!last?b64('again','下个场景',0,'primary64'):d.groups.filter(x=>x.rows.length).length>1?b64('mix','换个意思',0,'primary64'):''}</div></div>`:''}</div>`
   }
   function begin64(d,resume=''){
     if(!d)return;
@@ -19972,7 +20519,9 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function say64(d,id){
     let r;
-    if(id==='word')r={en:d.node.w.en};
+    if(id==='note66')r={en:get64(alternatives66,d.k+'\n'+getGroup64(d).name)?.[1]};
+    else if(id.startsWith('more66-'))r={en:d.lines66[+id.slice(7)][2]};
+    else if(id==='word')r={en:d.node.w.en};
     else if(id==='alt'){const a=getGroup64(d).forms.find(a=>toneMap53.has(a.id));r={en:toneMap53.get(a.id)[2]}}
     else if(id==='quiz')r=d.quiz.r||{en:d.node.w.en};
     else if(id==='src'){const c=owners64[d.g];r=origin64(c,d.g-c.first64)}
@@ -19983,6 +20532,8 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function act64(act,el){
     const id=el.dataset.id||'',j=+id,d=lens64?.d;
+    if(act==='review66')return review66();
+    if(act==='try66'){const [k,tab]=id.split('|');return launch66(k,tab)}
     if(act==='find'){push64({page:'search',kind:'all',q:'',n:16});return}
     if(act==='line'){if(owners64[j])push64({page:'line',g:j});return}
     if(!d)return;
@@ -19994,9 +20545,15 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     if(act==='word')return push64(entries64(id));
     if(act==='kind'){d.kind=id;d.n=16;$('result64').innerHTML=results64(d);return}
     if(act==='listMore'){d.n+=16;$('result64').innerHTML=results64(d);return}
-    if(act==='choose'){const x=d.items[j];return push64(entries64(x.k,x.via))}
+    if(act==='choose'){const x=d.items[j];if(x.focus66)return launch66(x.k,'chunks');return push64(entries64(x.k,x.via))}
     if(act==='token'){const x=d.units[j];return push64(entries64(x.k,x.via,d.g,x.s))}
+    if(act==='more66'){d.max66=(d.max66||6)+6;render64(true);return}
+    if(act==='hear66')return hear64(d.lines66[j][4]);
+    if(act==='tab66'){select66(d,id);render64();return}
+    if(act==='flip66'){d.flip66=!d.flip66;d.flips66=new Set();render64(true);return}
+    if(act==='reveal66'){d.flips66.add(j);render64(true);return}
     if(act==='sense'){
+      select66(d,'context');
       Object.assign(d,{pos:j,showAll:false,n:3,rawMode:false,filter:'',near:-1,anchorChanged:true});
       render64();return
     }
@@ -20024,10 +20581,10 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       lens64.dirty=true;persist();render64(true);return
     }
     if(act==='test'||act==='again')return test64(d,act==='again');
-    if(act==='mix'){d.filter='';d.pos=(d.pos+1)%d.groups.length;d.anchorChanged=true;d.near=-1;return test64(d)}
+    if(act==='mix'){d.filter='';for(let i=1;i<=d.groups.length;i++){const p=(d.pos+i)%d.groups.length;if(d.groups[p].rows.length){d.pos=p;break}}d.anchorChanged=true;d.near=-1;return test64(d)}
     if(act==='answer'&&d.quiz&&!d.quiz.solved){
       const z=d.quiz;if(!Number.isInteger(j)||!z.q.options[j])return;
-      z.solved=true;z.chosen=j;z.q.ms60=Date.now()-z.started;
+      z.solved=true;z.chosen=j;if(j===z.q.answer)z.correct++;z.q.ms60=Date.now()-z.started;
       recordAttempt(z.q,j===z.q.answer,j);persist();lens64.dirty=true;render64(true)
     }
   }
@@ -20553,6 +21110,577 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   });
 
 
+  // V6.7.1. The lesson data and the AI session have separate lifetimes.
+  function mark67(key,n=19){
+    const paths={
+      star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
+      link:'M10 13a4.7 4.7 0 0 0 7 .3l3-3a4.7 4.7 0 0 0-6.7-6.7l-1.7 1.7m2.4 5.6a4.7 4.7 0 0 0-7-.2l-3 3a4.7 4.7 0 0 0 6.7 6.7l1.7-1.7',
+      swap:'M4 8h16l-4-4m4 12H4l4 4',send:'M12 20V4m-7 7 7-7 7 7',new:'M5 5v6h6M5 11Q7 3 14 4a8 8 0 1 1-8 12',
+      hint:'M9 17h6c0-4 4-4 4-9a7 7 0 1 0-14 0c0 5 4 5 4 9m0 4h6',
+      tune:'M3 7h4m5 0h9M3 17h9m5 0h4M7 4v6h5V4zM12 14v6h5v-6z',
+      text:'M3 5h10M8 2v3M5 8q2 6 7 7M12 5Q9 14 3 17m9 4 5-13 5 13m-8-4h6',pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+      up:'m6 14 6-6 6 6',down:'m6 9 6 6 6-6',back:'m15 5-7 7 7 7',plus:'M12 4v16M4 12h16',more:'M5 12h.3M12 12h.3M19 12h.3'
+    };
+    return paths[key]?`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${key==='more'?3.5:1.85}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`:icon63(key,n)
+  }
+  const open67=(()=>{
+    const bridge67=null;
+    const topics=[{"id":"free","name":"随便聊聊","group":"日常","role":"聊天搭子","place":"窗边咖啡馆","goal":"聊一件最近的小事","en":"Hey, I'm Mia! I just saw a dog in a yellow raincoat. What's made you smile lately?","zh":"嗨，我是 Mia！刚才我看到一只穿着黄色雨衣的小狗。最近有什么事让你笑了？","hint":"My cat fell asleep in my backpack this morning.","translation":"今天早上，我家猫在我的背包里睡着了。","coach":"You're Mia, an easygoing friend with an eye for funny little details. Pick up on something the learner actually said and share a small observation of your own. If their day was hard, listen. Let them change the subject at any time.","words":["raincoat","smile","backpack"]},{"id":"coffee","name":"点杯咖啡","group":"日常","role":"咖啡师","place":"街角咖啡店","goal":"选好饮品，说清口味和是否外带","en":"Morning! Our honey latte is back. What can I get you?","zh":"早上好！蜂蜜拿铁又有了。想喝点什么？","hint":"I'll try the honey latte with oat milk, please. To go.","translation":"我想试试蜂蜜拿铁，麻烦换成燕麦奶。打包带走。","coach":"You're a cheerful barista. Remember customizations and ask about one missing detail, such as size or temperature. If the customer is undecided, offer two drinks based on their taste. Read back the order when it's complete.","words":["latte","oat milk","to go"]},{"id":"roommate","name":"室友分家务","group":"日常","role":"合租室友","place":"公寓厨房","goal":"商量今晚的家务分工","en":"I have a class in ten minutes. Can we split the chores tonight?","zh":"我再过十分钟就要上课了。今晚的家务咱俩能分着做吗？","hint":"Sure, I'll wash the dishes. Can you take out the trash after class?","translation":"好啊，我来洗碗。你下课后能把垃圾带出去吗？","coach":"You're a friendly roommate in a hurry. Respond to the proposed split with a specific time you can help. If the learner is busy too, trade tasks or agree on what can wait until tomorrow.","words":["split","wash","take out the trash"]},{"id":"family","name":"给爸爸过生日","group":"日常","role":"姐姐","place":"家庭视频通话","goal":"一起策划一场生日惊喜","en":"Dad says he doesn't want a big party. How can we surprise him on his birthday?","zh":"爸说他不想大办。生日那天，咱们怎么给他一个惊喜呢？","hint":"Let's make his favorite dinner and bake a cake together.","translation":"咱们做一桌他爱吃的菜，再一起烤个蛋糕吧。","coach":"You're the learner's older sister. Keep the plan low-key and add one affectionate detail about Dad. Build on their idea by volunteering for a task. If they're far away, plan a surprise they can join remotely.","words":["surprise","birthday","cake"]},{"id":"airport","name":"机场值机","group":"旅行","role":"值机员","place":"机场值机柜台","goal":"选座位并说明托运行李的件数","en":"We still have a few seats left. Would you prefer a window seat or an aisle seat?","zh":"还有几个座位可选。您想靠窗坐还是靠过道坐？","hint":"An aisle seat, please. I also have one suitcase to check.","translation":"请给我一个靠过道的座位。我还有一个行李箱要托运。","coach":"You're a courteous check-in agent on a fictional flight. Confirm the seat choice and ask about luggage if needed. For travelers together, offer a pair of seats farther back. Keep all details fictional and skip personal identifiers.","words":["window seat","aisle seat","suitcase"]},{"id":"hotel","name":"酒店换房","group":"旅行","role":"酒店前台","place":"酒店大堂","goal":"解释换房原因并提出具体要求","en":"I'm sorry you didn't sleep well. What was the problem with your room?","zh":"很抱歉您没休息好。请问房间有什么问题？","hint":"I could hear the elevator all night. Could I move to a room facing the garden?","translation":"我一整晚都能听到电梯的声音。能帮我换到朝花园的房间吗？","coach":"You're a considerate hotel receptionist. Acknowledge the specific issue. Offer one room now and a second option later if the guest has a preference. Confirm their choice and help arrange the move.","words":["sleep","elevator","garden"]},{"id":"directions","name":"老城问路","group":"旅行","role":"当地居民","place":"老城车站外","goal":"问清路线并核对转弯的地标","en":"That map is upside down! Are you trying to get to the night market?","zh":"你的地图拿反啦！你是想去夜市吗？","hint":"Yes! Can I walk there from the station? Do I cross the bridge?","translation":"对！从车站能走过去吗？要过桥吗？","coach":"You're a good-humored local. For the market, the footbridge is beside the station and the first left after it leads to the stalls. Give one or two directions at a time. If they name another destination, use the same landmarks to orient them.","words":["map","station","bridge"]},{"id":"interview","name":"求职面试","group":"职场","role":"面试官","place":"线上面试间","goal":"举例说明你怎样解决团队难题","en":"Tell me about a problem you helped your team solve.","zh":"请举个例子，谈谈你帮团队解决过的一个问题。","hint":"We kept missing deadlines, so I made a shared calendar for the whole team.","translation":"我们以前总是赶不上截止日期，所以我给整个团队做了一份共享日历。","coach":"You're a thoughtful hiring manager. Follow up on the candidate's own contribution, then ask what changed as a result. Accept examples from school or volunteer work. If the answer is general, ask for one concrete moment.","words":["problem","team","solve"]},{"id":"deadline","name":"协商交稿时间","group":"职场","role":"项目负责人","place":"项目例会","goal":"说明进度并提出可行的交付时间","en":"The client wants the report a day early. What can we send by noon tomorrow?","zh":"客户想提前一天拿到报告。明天中午前我们能发过去哪些内容？","hint":"I can send a draft by noon, but I need another day to check the numbers.","translation":"中午前我可以发一份初稿，不过核对数据还需要一天。","coach":"You're a pragmatic project lead. Ask which part will be ready first. If time is tight, offer to review one section or get a teammate to help. Agree on what the client will receive and when.","words":["client","report","draft"]},{"id":"meeting","name":"会议改期","group":"职场","role":"合作同事","place":"工作电话","goal":"解释时间冲突并敲定新时间","en":"My train is running late. Could we reschedule our ten o'clock meeting?","zh":"我的火车晚点了。咱们十点的会能改个时间吗？","hint":"Of course. I have a call at eleven, but I'm free after lunch.","translation":"当然可以。我十一点有个电话会，午饭后就有空了。","coach":"You're an apologetic colleague calling from a delayed train. Suggest a specific time within the learner's availability. If today is full, offer tomorrow morning or an email update. Confirm only the arrangement they accept.","words":["reschedule","meeting","call"]},{"id":"vet","name":"当一天兽医","group":"体验馆","role":"猫主人","place":"宠物诊所","goal":"以兽医的身份了解小猫的日常习惯","en":"Pepper's hiding in her carrier again, Doctor. Want to hear what she's like at home?","zh":"医生，我家小猫胡椒又躲进猫包了。您想听听她在家是什么样的吗？","hint":"Yes, please. Does she hide under a blanket when visitors come over?","translation":"好啊。有客人来时，她会躲到毯子下面吗？","coach":"You're Pepper's proud owner and the learner plays the vet. Share small stories about Pepper's favorite hiding places, toys and routines as they ask. Keep this a getting-to-know-you visit. Avoid diagnosis, treatment and medical advice.","words":["carrier","blanket","visitors"]},{"id":"designer","name":"设计面包店招牌","group":"体验馆","role":"面包店老板","place":"设计工作室","goal":"作为设计师提出方案并回应客户意见","en":"People keep walking past my bakery. How would you make the sign stand out?","zh":"路人总是注意不到我的面包店。你会怎么让招牌更醒目？","hint":"I'd use a bright yellow sign with a simple logo shaped like a loaf of bread.","translation":"我会用亮黄色的招牌，配一个简洁的面包造型标志。","coach":"You're a bakery owner asking the learner to design your sign. React to a visual choice they made. Mention that the street is narrow and ask how the design would look from the side. Let them revise or defend their idea.","words":["bakery","sign","logo"]},{"id":"chef","name":"主厨出新菜","group":"体验馆","role":"餐厅经理","place":"餐厅后厨","goal":"当主厨，用当季食材设计一道新菜","en":"Chef, we've got a whole box of fresh tomatoes. What should we put on tonight's menu?","zh":"主厨，咱们有一整箱新鲜番茄。今晚的菜单上加道什么菜好？","hint":"Let's make tomato soup and serve it with warm bread.","translation":"咱们做番茄汤吧，配上热乎乎的面包。","coach":"You're the restaurant manager and the learner is the chef. Ask what diners will taste or how the dish should be described on the menu. If they have several ideas, choose one together and give it a name.","words":["menu","tomato","soup"]},{"id":"guide","name":"博物馆讲解员","group":"体验馆","role":"好奇的游客","place":"美术馆展厅","goal":"带游客看画，讲出画里的故事","en":"Before we start the tour, can you tell me why there's a tiny boat in the corner of this painting?","zh":"导览开始前，能先讲讲这幅画的角落里为什么有一条小船吗？","hint":"Look at the sky. I think the boat is heading home before the storm.","translation":"您看这片天空。我觉得这条小船正赶在暴风雨前回家。","coach":"You're an inquisitive gallery visitor and the learner is your guide. Treat the painting as imaginary. Follow their interpretation and ask about a color or a character they mention. If they move on, let them choose the next exhibit.","words":["tour","painting","storm"]},{"id":"ielts","name":"雅思口语 Part 1","group":"考试","role":"模拟考官","place":"雅思口语考场","goal":"描述常去的地方并说出喜欢它的原因","en":"Let's talk about your neighborhood. Where do you usually go when you want to relax?","zh":"我们来聊聊你住的街区。想放松一下时，你通常去哪儿？","hint":"I often go to the park by the river because it's quiet enough to read there.","translation":"我常去河边的公园，因为那里很安静，适合看书。","coach":"You're a calm IELTS Part 1 practice examiner. Ask one short question at a time. Follow the learner's answer with a question about frequency, company or a change over time. If the topic runs its course, move to another familiar subject. Avoid official score claims.","words":["relax","park","river"]},{"id":"cet","name":"四六级口语讨论","group":"考试","role":"同组考生","place":"校园口语模拟考场","goal":"提议一项校园活动并和同伴达成共识","en":"We need to plan a campus event for new students. What do you think of a book swap?","zh":"我们要为新生策划一场校园活动。你觉得办个换书会怎么样？","hint":"I like the idea. We could hold it outside the library so it's easy to find.","translation":"这个主意不错。我们可以在图书馆外面办，地方好找。","coach":"You're a fellow candidate in a CET-style paired speaking exercise. Offer one practical concern, such as rain or students arriving without books. If the learner prefers another activity, compare the options briefly. Invite them to summarize your joint decision.","words":["campus","event","library"]}],art=`<svg viewBox="0 0 360 252" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="dawn67" x1=".26" y1=".1" x2=".55" y2=".93"><stop stop-color="#8271e4"/><stop offset=".48" stop-color="#eb9ebe"/><stop offset=".96" stop-color="#ffce93"/></linearGradient>
+ <linearGradient id="fade67"><stop stop-color="#5947bf"/><stop offset=".55" stop-color="#5947bf" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M0 0h360v252H0z" fill="url(#dawn67)"/>
+<circle cx="248" cy="121" r="84" fill="#ffc99e" opacity=".26"/><circle cx="248" cy="121" r="62" fill="#ffefbc"/>
+<path fill="#ffe8d2" opacity=".82" d="M78 99h42q5-14 20-11q13-18 26 1q14-4 19 10h32zM280 76h22q7-15 15-9q12-26 31-7q10-4 13 10v6M42 136h15q8-13 22-6q6-9 16 6h53z"/>
+<path fill="#a46fa2" d="M0 124q49-23 98 11t93 2t85 6t84-18v127H0"/>
+<path fill="#6759aa" d="M0 162h43v-52h21v45h12v-14h28v36h19v-29h26v26h16v-12h24v8h59v-19h14v-12h16v40h12v-29h22v-38h6v-11h8v11h8v15h26v119H0"/>
+<path stroke="#ffcf9e" stroke-width="5" stroke-dasharray="4 5" d="M80 152h18m-18 9h16m44-6h-12m0 10h14m173-45h18m-16 8h18m-7 10h22m-6 9h12"/>
+<path stroke="#59449e" stroke-width="8" d="M92 0v212M336 0v204M0 191H360"/>
+<path fill="#4b3b88" d="M0 197H360v55H0z"/>
+<path fill="#9678be" d="M0 211h360v16H0z"/>
+<path fill="#544392" d="M310 209q-37-8-33-29q19-2 30 21q-25-54-8-65q18 14 14 57q4-41 34-46q1 23-28 47q22-20 39-14q-8 22-38 28"/>
+<path fill="#ff9169" d="M294 203h42l-6 33h-31z"/><rect x="291" y="201" width="48" height="7" rx="3" fill="#ffc487"/>
+<path fill="#fff6de" d="M235 196c-36-13-59 8-59 27h99q-1-32-40-27"/>
+<ellipse cx="225" cy="230" fill="#332769" rx="78" ry="9" opacity=".5"/>
+<path d="M176 220v-10q0-32 52-32t48 42z" fill="#f58c6d"/>
+<svg x="145" y="59" width="156" height="148" viewBox="0 0 120 110"><svg viewBox="0 0 120 110" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<path fill="#523685" d="M9 65C9-5 107-11 111 63L101 74C104 3 14 6 20 70Z"/>
+<path d="M13 61C13-5 106-5 107 60" fill="none" stroke="#c7b8ff" stroke-width="7"/>
+<path d="M15 58Q18 8 26 8Q33 8 50 26Q61 23 71 26Q88 6 94 10Q101 16 104 56C126 122-5 121 15 58" fill="#fff7e6"/>
+<path fill="#ffb267" d="M15 58Q18 8 26 8Q33 8 50 26L56 25Q49 62 15 59M75 31Q90 8 94 10Q101 16 104 56Q76 49 75 31"/>
+<path fill="#ff887d" d="M23 38Q24 16 28 19L40 32M82 33L92 19Q96 22 96 39"/>
+<g fill="#382752"><ellipse cx="41" cy="61" rx="3.4" ry="5.4"/><ellipse cx="79" cy="61" rx="3.4" ry="5.4"/><path d="M56 65Q60 62 64 65Q61 72 56 65"/></g>
+<path d="M52 68Q55 75 60 68Q65 75 68 68" stroke="#382752" stroke-linecap="round" stroke-width="2.4" fill="none"/>
+<g fill="#ffaca3"><ellipse cx="32" cy="71" rx="7" ry="4"/><ellipse cx="88" cy="71" rx="7" ry="4"/></g>
+<g stroke="#5840a5" stroke-width="4" fill="#9a87fa"><rect x="4" y="48" width="18" height="32" rx="9" transform="rotate(7 13 64)"/><rect x="98" y="48" width="18" height="32" rx="9" transform="rotate(-7 107 64)"/><path d="M107 79Q102 92 82 87" fill="none"/></g>
+<rect x="71" y="81" width="16" height="9" rx="4.5" fill="#52419a"/></svg></svg>
+<path fill="#ffcc82" d="M150 210h142v10H150z"/><path fill="#fff5da" d="M146 203q36-7 77 8 31-15 75-8l-7 15q-48-4-67 6-37-9-72-5z"/>
+<path d="M224 211v12m-68-12 50 4m34-1 47-4" stroke="#e3b988" stroke-width="1.5"/>
+<g fill="#fff6df"><ellipse cx="181" cy="206" rx="17" ry="12"/><ellipse cx="258" cy="207" rx="17" ry="12"/></g>
+<ellipse cx="93" cy="232" rx="36" ry="6" fill="#312664" opacity=".6"/>
+<circle cx="64" cy="210" r="11" fill="none" stroke="#66b7c4" stroke-width="7"/><path d="M68 190h48v26q-2 17-24 17t-24-17z" fill="#86d8d5"/><ellipse cx="92" cy="190" rx="24" ry="5" fill="#d8fff0"/><ellipse cx="92" cy="191" rx="21" ry="3.3" fill="#864d51"/>
+<path d="M85 178q-8-6 0-15t0-12m15 28q-7-7 0-12" fill="none" stroke="#ffe2c4" stroke-width="3" stroke-linecap="round"/>
+<path d="M122 41q-5-24 28-24h32q32 0 27 24-2 18-25 18l-5 14-12-14h-24q-21 0-21-18" fill="#fff8f1"/>
+<path d="M146 38v2m9-6v10m9-15v19m9-17v15m9-11v7m8-4v1" fill="none" stroke="#8360d9" stroke-width="4.5" stroke-linecap="round"/>
+<path fill="#fff2b7" d="M270 15q1 12 12 13-10 0-12 13-2-12-12-13 10 0 12-13M126 105q2 12 12 13-11 1-12 14-2-13-13-14 10-2 13-13M300 94q1 8 9 9-8 1-9 9-1-8-8-9 8-1 8-9"/>
+<path fill="url(#fade67)" d="M0 0h360v252H0z"/></svg>`,avatar=`<svg viewBox="0 0 120 110" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<path fill="#523685" d="M9 65C9-5 107-11 111 63L101 74C104 3 14 6 20 70Z"/>
+<path d="M13 61C13-5 106-5 107 60" fill="none" stroke="#c7b8ff" stroke-width="7"/>
+<path d="M15 58Q18 8 26 8Q33 8 50 26Q61 23 71 26Q88 6 94 10Q101 16 104 56C126 122-5 121 15 58" fill="#fff7e6"/>
+<path fill="#ffb267" d="M15 58Q18 8 26 8Q33 8 50 26L56 25Q49 62 15 59M75 31Q90 8 94 10Q101 16 104 56Q76 49 75 31"/>
+<path fill="#ff887d" d="M23 38Q24 16 28 19L40 32M82 33L92 19Q96 22 96 39"/>
+<g fill="#382752"><ellipse cx="41" cy="61" rx="3.4" ry="5.4"/><ellipse cx="79" cy="61" rx="3.4" ry="5.4"/><path d="M56 65Q60 62 64 65Q61 72 56 65"/></g>
+<path d="M52 68Q55 75 60 68Q65 75 68 68" stroke="#382752" stroke-linecap="round" stroke-width="2.4" fill="none"/>
+<g fill="#ffaca3"><ellipse cx="32" cy="71" rx="7" ry="4"/><ellipse cx="88" cy="71" rx="7" ry="4"/></g>
+<g stroke="#5840a5" stroke-width="4" fill="#9a87fa"><rect x="4" y="48" width="18" height="32" rx="9" transform="rotate(7 13 64)"/><rect x="98" y="48" width="18" height="32" rx="9" transform="rotate(-7 107 64)"/><path d="M107 79Q102 92 82 87" fill="none"/></g>
+<rect x="71" y="81" width="16" height="9" rx="4.5" fill="#52419a"/></svg>`;
+    const levels=['基础','日常','进阶'],dialog=$('ai67'),ic=mark67;
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const B=(k,label,cls='',value='',title='')=>`<button type="button" data-chat="${k}" data-v="${esc(value)}" class="${cls}"${title?' title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${label}</button>`;
+    const q=s=>dialog.querySelector(s),all=s=>Array.from(dialog.querySelectorAll(s));
+    let cfg=bridge67,verified=false,topic=topics[0],lvl=1,coach=true,auto=false,showZh=false,rows=[],draft='',pending=null,mic=null,voice=null,sheet='',suggest=false,oldBtn,feedback='',demo=false,chosenGroup='日常',scene,dirty=false;
+    const translated=new Set();
+    function opening(t){return {en:t.en,zh:t.zh,hint:t.hint,hintZh:t.translation,local:true}}
+    const first=()=>opening(topic);
+    const contents=()=>demo?[opening(topics[0]),{mine:true,en:'Yesterday my dog steal my sock.'},{en:'Oh no! Did you get it back, or did your dog hide it somewhere?',zh:'哎呀！你把袜子找回来了吗，还是小狗把它藏起来了？',correction:'Yesterday my dog stole my sock.',note:'Yesterday 说的是昨天发生的事，steal 的过去式是 stole。',hint:'I found it under the couch, right next to his ball.',hintZh:'我在沙发底下找到了，就在它的球旁边。'}]:[first(),...rows];
+    const reset=t=>{
+      topic=t;rows=[];translated.clear();suggest=false;draft='';dirty=false;demo=false;feedback=''
+    };
+    function currentScene(){
+      const u=studio63;
+      if(!u)return;
+      const index=u.lines.findIndex((l,i)=>i>=u.i&&l.who>=0&&l.en);
+      const j=index<0?u.i:index,l=u.lines[j],next=u.lines.slice(j+1).find(a=>a.who>=0&&a.who!==l.who);
+      const role=l.label||'对话伙伴';
+      return {id:'scene',group:'听说',name:title63(u.c),role,place:topic63(u.c),goal:'从第 '+(j+1)+' 句接着聊',en:l.en,zh:l.cn,
+        hint:next?.en,translation:next?.cn,coach:'Continue this dialogue naturally as '+role+'. Do not recite a script. Follow what the learner says.',words:[]}
+    }
+    function highlight(text){
+      const re=/[a-z]+(?:['’\-][a-z]+)*/gi;let i=0,out='',m;
+      while((m=re.exec(text))){
+        const w=m[0];out+=esc(text.slice(i,m.index));i=re.lastIndex;
+        const key=w.length<=42?root64(w):'';
+        out+=key&&lex32.has(key)?B('word',esc(w),'word67',key,'查词 '+w):esc(w)
+      }
+      return out+esc(text.slice(i))
+    }
+    function top(){
+      $('connect67').innerHTML=cfg?B('connect',(verified?'<i></i>':'<i class="idle67"></i>')+'<span>'+esc(cfg.model)+'</span>'+ic('down',14),'on67','',cfg.host+' · '+(verified?'已连通':'已配置')+'，管理连接'):B('connect',ic('link',16)+'接入 AI','primary67')
+    }
+    function topicHtml(){
+      const t=demo?topics[0]:topic;
+      return `<div class="land67">${art}<div><small>${esc(t.place)}</small><h2>${esc(t.name)}</h2>
+      ${demo?'<small>示范 · 不调用 AI</small>':B('topics',ic('swap',16)+'换话题','swap67')}</div></div>
+      <div class="rail67"><div class="goal67"><small>这次聊什么</small><p>${esc(t.goal)}</p></div>
+      ${t.words.length?'<div class="chips67"><small>可以用到的词</small><div>'+t.words.map(w=>B('word',esc(w),'chip67',root64(w))).join('')+'</div></div>':''}
+      ${demo?'':`<div class="choice67"><small>对话难度</small><div>${levels.map((l,i)=>B('level',l,i===lvl?'sel67':'',i)).join('')}</div></div>
+      ${B('prefs',ic('tune',17)+'对话设置'+ic('right',16),'wide67')+B('again',ic('new',17)+'重新开始','wide67')}`}</div>`
+    }
+    function render(){
+      const t=demo?topics[0]:topic;
+      dialog.innerHTML=`<div class="frame67">
+       <div class="bar67">${B('back',ic('back',22),'icon67','','返回听说训练')}<h1 id="title67" tabindex="-1" autofocus>AI 自由对话</h1>
+       <div id="connect67"></div>${B('prefs',ic('tune'),'icon67 mini67','','对话设置')}</div>
+       <div class="panes67"><aside id="topic67">${topicHtml()}</aside>
+       <div class="room67">
+       <div class="who67"><div class="avatar67">${avatar}</div><div><strong>${esc(t.id==='free'?'Mia':t.role)}</strong><small>${esc(t.id==='free'?t.role:t.goal)}${t.id==='free'?'<span class="mini67">　·　点英文查词</span>':''}</small></div>
+       ${demo?'<span class="pill67">对话示范</span>':B('prefs',levels[lvl]+'难度 '+ic('down',13),'pill67 mini67')+'<small class="big67">点英文查词</small>'}</div>
+       <div id="feed67" role="log" aria-label="对话内容" aria-live="polite"></div>
+       <div id="bottom67">
+       <div id="more67"></div><div id="status67" role="status"></div>
+       ${demo?`<div class="demo67">以上为内置示范，实际回复取决于你的模型。${B('demo','返回我的对话','primary67')}</div>`:`<div id="quick67"></div>
+        <div class="type67">${B('mic',ic('mic',22),'icon67','','英语语音输入')}
+        <textarea name="chat67" lang="en" id="draft67" rows="1" maxlength="1200" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="想聊点什么？中英文都可以" aria-label="输入消息"></textarea>
+        ${B('send',ic('send',22),'primary67 icon67','','发送')}</div>`}
+       </div></div></div></div><div id="shade67" hidden></div>`;
+      top();messages();if(!demo){$('draft67').value=draft;resizeText()}quick();notice(feedback);viewport()
+    }
+    function messages(end=true){
+      const list=$('feed67'),previous=list.scrollTop,items=contents();
+      list.innerHTML=items.map((x,i)=>{
+        if(x.mine)return `<div class="self67" lang="en">${esc(x.en)}</div>`;
+        const zh=!!(demo||showZh)!==translated.has(i);
+        const fix=(x.correction||x.note)?`<div class="fix67"><b>${ic('pen',14)} 表达建议</b>${x.correction?'<div lang="en">'+highlight(x.correction)+'</div>':''}${x.note?'<small>'+esc(x.note)+'</small>':''}</div>`:'';
+        return fix+`<div class="reply67"><div class="speech67" lang="en">${highlight(x.en)}</div>
+          ${x.zh&&zh?'<div class="zh67">'+esc(x.zh)+'</div>':''}
+          <div class="tools67">${B('hear',ic('volume',17)+'朗读','',i)}${x.zh?B('zh',ic('text',16)+(zh?'收起译文':'翻译'),'',i):''}
+          <small>${x.local?(topic.id==='scene'&&!demo?'原剧情':'内置开场白'):demo?'示范':'AI 回复'}</small></div></div>`
+      }).join('')+(pending?.kind==='chat'?`<div class="self67">${esc(pending.text)}</div><div class="wait67">正在回复<span>…</span></div>`:'');
+      if(!cfg&&!demo&&!rows.length)list.insertAdjacentHTML('beforeend',`<div class="invite67"><span>接入 AI 后就能自由聊</span>${B('demo',ic('play',13)+'看示范')}</div>`);
+      list.scrollTop=end?list.scrollHeight:previous
+    }
+    function quick(){
+      if(demo||!$('quick67'))return;
+      const last=rows[rows.length-1]||first(),busy=pending?.kind==='chat';
+      $('more67').innerHTML=!suggest||!last.hint?'':`<div class="hint67"><div><strong lang="en">${esc(last.hint)}</strong><small>${esc(last.hintZh||'')}</small></div>${B('use',draft?'追加':'填入','secondary67')}</div>`;
+      $('quick67').innerHTML=(last.hint?B('hint',ic('hint',16)+(suggest?'收起提示':'怎么回？'),suggest?'sel67':''):'')+
+        
+        B('coach',ic(coach?'check':'plus',15)+'纠错',coach?'sel67':'')+
+        (busy?B('cancel',ic('stop',14)+'停止','warn67'):dirty?B('retry','重试','warn67'):'');
+      const go=q('[data-chat="send"]'),micBtn=q('[data-chat="mic"]');
+      go.disabled=!!(busy||mic);go.innerHTML=ic('send',21);
+      micBtn.innerHTML=mic?ic('stop',18):ic('mic',22);micBtn.classList.toggle('rec67',!!mic);
+      micBtn.setAttribute('aria-label',mic?'结束识别':'英语语音输入');micBtn.disabled=!!busy;
+      $('draft67').readOnly=!!(mic||busy);
+      $('draft67').placeholder=busy?'等对方回复…':mic?'正在听你说英语…':'想聊点什么？中英文都可以'
+    }
+    function notice(s=''){feedback=s;const el=$('status67');if(el)el.textContent=s}
+    function resizeText(){
+      const el=$('draft67');if(!el)return;
+      el.style.height='auto';el.style.height=Math.min(90,Math.max(40,el.scrollHeight))+'px'
+    }
+    function viewport(){
+      if(!dialog.open)return;
+      const v=window.visualViewport;
+      dialog.style.setProperty('--vh67',(v?v.height:window.innerHeight)+'px');
+      dialog.style.setProperty('--y67',(v?v.offsetTop:0)+'px');
+      dialog.classList.toggle('low67',(v?v.height:window.innerHeight)<535)
+    }
+    function focusDraft(){
+      const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
+    }
+    function edit(s,focus=true){
+      draft=s.slice(0,1200);$('draft67').value=draft;resizeText();if(focus)focusDraft()
+    }
+
+
+    function popup(k,title,body){
+      stopMic();hush();
+      if(!sheet)oldBtn=document.activeElement;sheet=k;
+      const el=$('shade67');el.hidden=false;
+      el.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="sub67" class="sheet67 sheet-${k}"><div class="shead67"><h2 id="sub67" tabindex="-1">${title}</h2>${B('close',ic('close',20),'icon67','','关闭')}</div><div class="sbody67">${body}</div></div>`;
+      q('.frame67').setAttribute('aria-hidden','true');$('sub67').focus({preventScroll:true})
+    }
+    function shut(){
+      if(!sheet)return;
+      nextTopic=null;proposed=null;
+      if(pending?.kind==='test')cancel();
+      sheet='';const el=$('shade67');if(el){el.innerHTML='';el.hidden=true}
+      q('.frame67')?.removeAttribute('aria-hidden');if(oldBtn?.isConnected)oldBtn.focus({preventScroll:true});oldBtn=null
+    }
+    function prefs(){
+      const field=(id,name,v,note)=>`<label class="toggle67"><span><b>${name}</b><small>${note}</small></span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
+      popup('prefs','对话设置',`<div class="choice67"><small>英语难度</small><div>${['基础 · 短句','日常 · 自然','进阶 · 深聊'].map((l,i)=>B('level',l,i===lvl?'sel67':'',i)).join('')}</div></div>
+      ${field('coach67','表达纠错',coach,'请 AI 指出最值得改进的一处，保留你的原意。')}
+      ${field('zh67','默认显示译文',showZh,'随时可以单独展开或收起一句的翻译。')}
+      ${field('auto67','自动朗读新回复',auto,'用设备的英语语音播放，可点朗读按钮停止。')}
+      ${field('browserVoice67','允许浏览器在线朗读',browserVoice,'当本机没有可用的英语音色时，浏览器可能将当前句子发送到语音服务。仅本次打开有效。')}
+      <p>难度和纠错从下一条消息起生效。翻译、纠错和回复提示取决于模型的输出。AI 可能出错，请勿输入敏感信息。</p>
+      ${B('again',ic('new',17)+'重新开始此话题','wide67 warn67')+B('close','完成','primary67 fill67')}`)
+    }
+    function topicsPane(){
+      const row=t=>B('pick',`<div><b>${esc(t.name)}</b><small>${esc(t.goal)}</small></div>${ic(t.id===topic.id?'check':'right',18)}`,'item67'+(t.id===topic.id?' now67':''),t.id);
+      popup('topics','换个话题',`<div class="pair67">${B('custom',ic('pen',16)+'自定场景','secondary67')+B('pick',ic('star',16)+'随便聊聊','secondary67','free')}</div>
+      ${scene?'<small class="cap67">接着听说训练聊</small>'+row(scene):''}
+      <div class="groups67">${Array.from(new Set(topics.map(t=>t.group))).map(g=>B('group',g,g===chosenGroup?'sel67':'',g)).join('')}</div>
+      ${topics.filter(t=>t.group===chosenGroup&&t.id!=='free').map(row).join('')}
+      <p>切换话题将开始新的对话，原来的聊天内容不会带入。</p>`)
+    }
+    function custom(){
+      popup('custom','自定场景',`<label>希望 AI 扮演谁<input id="role67" maxlength="45" placeholder="例如，民宿房东" autocomplete="off"></label>
+      <label>想用英语完成什么<textarea id="goal67" rows="3" maxlength="240" placeholder="例如，房间里的空调坏了，协商更换房间或退费。"></textarea></label>
+      <p>可以用中文设定。角色和目标会随你的第一条消息一起发给模型。</p><div id="err67" role="alert"></div>
+      ${B('applyCustom','开始新对话','primary67 fill67')}`)
+    }
+    function select(t){
+      if(!t)return;
+      if((rows.length||draft)&&!demo){
+        nextTopic=t;popup('reset','开始新对话？',`<p>将清空本次聊天和草稿，重新进入「${esc(t.name)}」。已收藏的词不受影响。</p><div class="pair67">${B('close','取消','secondary67')+B('confirm','清空并开始','primary67')}</div>`);return
+      }
+      shut();reset(t);render()
+    }
+    let nextTopic,proposed;
+    const vendors=[
+      ['自定义 · OpenAI 兼容接口','',''],
+      ['DeepSeek','https://api.deepseek.com/v1','deepseek-flash'],
+      ['OpenAI','https://api.openai.com/v1','gpt-4.1-mini'],
+      ['本机 Ollama','http://127.0.0.1:11434/v1','']
+    ];
+    function connect(){
+      const active=cfg?`<div class="linked67">${ic('link',17)}<div><b>${esc(cfg.model)} · ${verified?'已连通':'已配置'}</b><small>${esc(cfg.host)}</small></div>${B('remove','断开','warn67')}</div>`:'';
+      const fields=bridge67?`<p>当前通过电脑上的启动器连接 <b>${esc(bridge67.host)}</b>。密钥由启动器管理，更换服务请关闭并重新启动。</p>`:`<label>服务<select id="preset67">${vendors.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')}</select></label>
+      <label>接口地址 <small>Base URL</small><input type="url" id="base67" autocomplete="off" maxlength="1024" spellcheck="false" placeholder="https://…/v1"></label>
+      <label>模型名称<input id="model67" maxlength="200" autocomplete="off" spellcheck="false" placeholder="填写服务商提供的模型 ID"></label>
+      <label>API 密钥 <small>仅本机服务可留空</small><input type="password" id="key67" name="wq-private67" autocomplete="new-password" maxlength="4096" spellcheck="false" placeholder="只在本页临时使用"></label>
+      <small id="target67">支持 Chat Completions 格式。仅使用你信任的地址。</small>`;
+      popup('connect',cfg?'管理 AI 连接':'接入自己的 AI',`${active}${fields}
+      <p>${bridge67?'':'云端密钥建议用电脑启动器。网页直连时密钥仅保留在本页内存，刷新即清除。'}测试会发一条短消息，成功后自动使用该连接。测试和聊天可能收费。</p>
+      <div class="pair67 actions67">${B('test','测试连接','secondary67')+B('save',cfg&&bridge67?'完成':'使用此配置','primary67')}</div>
+      <div id="err67" role="status"></div>
+      <details><summary>怎么接入？会发送哪些内容？</summary>
+      <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V6.7.1-LocalAI.zip" download>下载电脑启动器（ZIP，约 11 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
+      if(cfg&&!bridge67){
+        const i=vendors.findIndex(v=>v[1]===cfg.base);
+        $('preset67').value=String(Math.max(i,0));$('base67').value=cfg.base;$('model67').value=cfg.model;
+        $('key67').placeholder='留空沿用当前密钥';proposed=cfg;destination()
+      } else proposed=null
+    }
+    function target(base){
+      if(!/^[\x21-\x7e]{1,1024}$/.test(base)||/[?#@\\]/.test(base)||!/^https?:\/\/[^/]/i.test(base))return;
+      let url;try{url=new URL(base)}catch(e){return}
+      if(!url.hostname||url.username||url.password||url.port==='0'||!/^[A-Za-z0-9._~/-]*$/.test(url.pathname))return;
+      const local=['localhost','[::1]'].includes(url.hostname)||/^127\.\d+\.\d+\.\d+$/.test(url.hostname);
+      if(url.protocol!=='https:'&&!local)return;
+      const path=url.pathname.replace(/\/+$/,'')||'/v1';
+      return {url:url.origin+path+(path.endsWith('/chat/completions')?'':'/chat/completions'),host:url.host,local}
+    }
+    function destination(){
+      const v=target($('base67').value.trim());
+      $('target67').textContent=v?'将连接到 '+v.host+' · 请核对域名':'请输入 HTTPS 地址，不含密钥或参数。本机支持 HTTP。'
+    }
+    function invalid(s){
+      const el=$('err67');if(!el)return;el.textContent=s;el.classList.remove('good67');if(s)el.scrollIntoView({block:'nearest'})
+    }
+    function settings(){
+      if(bridge67)return bridge67;
+      const base=$('base67').value.trim(),v=target(base),model=$('model67').value.trim();
+      const key=$('key67').value.trim()||(proposed&&base===proposed.base?proposed.key:'');
+      if(!v)return invalid('请填写有效的 HTTPS 接口地址，不要附带密钥或查询参数。本机允许 HTTP。');
+      if(!model||!/^[\w. /:+,@~()=-]{1,200}$/.test(model))return invalid('请填写正确的模型名称，例如本机已安装的模型 ID。');
+      if(!key&&!v.local)return invalid('此地址需要 API 密钥。请从服务商控制台获取，切勿输入登录密码。');
+      if(key&&(!/^[!-~]{1,4096}$/.test(key)||key===model||base.includes(key)))return invalid('请检查密钥，不要将它放在网址或模型名称中。');
+      return {...v,base,model,key}
+    }
+    function apply(v,ok){
+      const change=cfg&&(cfg.url!==v.url||cfg.model!==v.model||cfg.key!==v.key);
+      if(change&&rows.length){rows=[];translated.clear();suggest=false}
+      verified=!!(ok||(!change&&cfg&&verified));cfg=v;proposed=null;shut();demo=false;
+      feedback=(ok?'连接成功。':'已应用配置。')+(change?'已清除旧对话。':'')+(draft?'确认草稿后点发送。':'');dirty=false;render()
+    }
+    function removeConnection(){
+      cfg=null;verified=false;browserVoice=false;proposed=null;shut();reset(topic);render();notice(bridge67?'已断开。请关闭终端以结束本机服务。':'已断开，密钥和本次聊天已清除。')
+    }
+
+
+    const errors={
+      400:'模型不接受这组参数。请检查是否支持 Chat Completions 和 max_tokens。',
+      401:'密钥无效或已过期，请重新填写。',402:'余额不足，请检查服务商账户。',403:'请求被拒绝，请检查来源限制和模型权限。',404:'找不到接口或模型，请核对地址、版本路径和模型名。',
+      408:'请求超时，请稍后再试。',413:'对话内容过长，请缩短或重新开始。',422:'模型不接受当前请求格式，请换用兼容的聊天模型。',
+      429:'请求过于频繁或额度不足，请稍后再试。',502:'上游服务连接失败或回复格式不兼容。',503:'服务繁忙，请稍后再试。',504:'模型回复超时，请稍后再试。'
+    };
+    const fail=info=>{throw {info}};
+    async function call(v,msgs,job,limit){
+      const headers={'Content-Type':'application/json','Accept':'application/json'};
+      if(bridge67)headers['X-WordQuest']='chat67';
+      else if(v.key)headers.Authorization='Bearer '+v.key;
+      const body={model:v.model,messages:msgs,max_tokens:limit,stream:false};
+      if(!bridge67&&new URL(v.url).hostname==='api.deepseek.com')body.thinking={type:'disabled'};
+      const response=await fetch(v.url,{
+        method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',headers,
+        signal:job.ctrl.signal,referrerPolicy:'no-referrer',
+        body:JSON.stringify(body)
+      });
+      if(!response.ok)fail(errors[response.status]||'服务请求失败（'+Number(response.status)+'），请稍后再试。');
+      if(+(response.headers?.get?.('content-length')||0)>524288)fail('服务返回内容过长，请检查模型设置。');
+      let json;
+      try{json=await response.json()}catch(e){fail('服务未返回 JSON，请检查是否填入了 API 地址。')}
+      const choice=json?.choices?.[0],reply=choice?.message?.content;
+      if(choice?.finish_reason==='content_filter')fail('服务未提供这次回复，试试换个话题。');
+      if(typeof reply!=='string'||!reply.trim())fail('没有收到有效文字回复，请检查模型或换一个聊天模型。');
+      if(reply.length>32768||v.key&&reply.includes(v.key))fail('这条回复包含异常内容，已隐藏。');
+      return reply.trim()
+    }
+    function prompt(text){
+      const spec=['A1–A2. Simple everyday vocabulary. One or two very short sentences.','B1–B2. Natural conversational English, two or three short sentences.','C1. Idiomatic, nuanced English. Ask for reasons or details. No more than 65 words.'][lvl];
+      const system=`You are a speaking partner in WordQuest. Stay in the chosen role and respond to the learner, not as a textbook. Level: ${spec}
+Persona and task: ${topic.coach}
+Scene details in Chinese: ${JSON.stringify({place:topic.place,role:topic.role,goal:topic.goal})}.
+You already opened the conversation with: ${JSON.stringify(topic.en)}. Do not repeat that line. Respond to the latest turn, accepting Chinese as well as English. Move the conversation forward with a short follow-up or an appropriate close. Use the learner's real details; don't invent their actions.
+Return a single valid JSON object only. All values are strings:
+{"reply":"natural in-character English reply","zh":"accurate Simplified Chinese translation of your reply","hint":"one possible next English sentence in the learner's voice, not yours","hintZh":"its Chinese translation","correction":"","note":""}.
+${coach?'If there is a clear English mistake, put a minimally corrected version of their last sentence in correction, plus one short Chinese explanation in note. Preserve their meaning. For Chinese input, offer an English equivalent and label it 英文表达. For correct English leave both empty.':'Keep correction and note empty. No corrections or grammar commentary.'}
+No markdown, links or pronunciation scores. Never ask for credentials.`;
+      return [{role:'system',content:system},...rows.slice(-12).map(r=>({role:r.mine?'user':'assistant',content:r.en.slice(0,1600)})),{role:'user',content:text}]
+    }
+    function parse(raw){
+      let s=raw.replace(/^<think>[\s\S]*?<\/think>\s*/i,'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim(),x=null;
+      if(!s)fail('模型没有提供正文。请换一个聊天模型。');
+      if(s.includes('{')&&s.includes('}'))try{x=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1))}catch(e){}
+      const clean=(a,n=520)=>typeof a==='string'?a.trim().slice(0,n):'';
+      const reply=clean(x?.reply||x?.en||x?.response||x?.answer||x?.message,1600);
+      if(!reply){
+        if(/^\s*[\{\[]/.test(s)||/^<think>/i.test(s))fail('这次回复不完整或格式不兼容，请重试或更换模型。');
+        return {en:clean(s,1800)}
+      }
+      const result={en:reply,zh:clean(x.zh||x.translation||x.cn,880),hint:clean(x.hint||x.suggestion),hintZh:clean(x.hintZh||x.hint_zh),correction:coach?clean(x.correction):'',note:coach?clean(x.note):''};
+      if(cfg?.key&&JSON.stringify(result).includes(cfg.key))fail('异常回复已隐藏。');
+      return result
+    }
+    function working(v){
+      if(sheet!=='connect')return;
+      all('.sheet67 input,.sheet67 select,.sheet67 [data-chat="save"],.sheet67 [data-chat="remove"]').forEach(e=>e.disabled=v);
+      q('[data-chat="test"]').textContent=v?'停止测试':'测试连接'
+    }
+    function cancel(){
+      const job=pending;if(!job)return;
+      pending=null;clearTimeout(job.timer);job.ctrl.abort();
+      if(job.kind==='test'){working(false);invalid('已停止测试。');return}
+      draft=job.text;dirty=true;
+      if(dialog.open&&$('draft67')){edit(draft,false);messages();quick();notice('已停止，消息已退回输入框。')}
+    }
+    async function request(v,test=false){
+      if(!v||pending)return;
+      if(!window.fetch||!window.AbortController){const t='请用新版浏览器打开，当前环境不支持连接。';return test?invalid(t):notice(t)}
+      const text=test?'Reply with the word OK.':draft.trim();
+      const job=pending={ctrl:new AbortController(),kind:test?'test':'chat',text};
+      job.timer=setTimeout(()=>{job.timeout=true;job.ctrl.abort()},80000);
+      if(test){working(true);invalid('正在向 '+v.host+' 发送测试短句…')}
+      else{dirty=false;suggest=false;notice();edit('',false);messages();quick()}
+      try{
+        const raw=await call(v,test?[{role:'user',content:text}]:prompt(text),job,test?24:500);
+        if(pending!==job)return;
+        if(test){pending=null;working(false);apply(v,true);return}
+        const reply=parse(raw);
+        rows.push({mine:true,en:text},reply);
+        if(rows.length>100){rows.splice(0,2);translated.clear()}
+        pending=null;verified=true;top();messages();quick();
+        if(auto&&!document.hidden&&!sheet&&!lens64)read(rows.length);
+      }catch(e){
+        if(pending!==job)return;
+        pending=null;
+        const message=job.timeout?'等待回复超时，请稍后重试。':e?.info||(bridge67?'无法连接本机启动器，请确认终端仍在运行。':'未能连接，请检查地址和网络。若浏览器拦截跨域请求，请使用电脑启动器。');
+        if(test){working(false);invalid(message)}
+        else{dirty=true;edit(text,false);messages();quick();notice(message)}
+      }finally{clearTimeout(job.timer)}
+    }
+    function send(){
+      if(pending||mic||demo)return;
+      hush();draft=$('draft67').value;
+      if(!draft.trim()){focusDraft();return notice('写一句话，或点麦克风说英语。')}
+      if(!cfg)return connect();
+      if((cfg.key&&draft.includes(cfg.key))||/\bsk-[a-z0-9_-]{14,}/i.test(draft))return notice('消息里可能包含密钥，请删除后再发送。');
+      request(cfg)
+    }
+    function hush(){
+      voice=null;sound63.stop();all('[data-chat="hear"]').forEach(el=>el.innerHTML=ic('volume',17)+'朗读')
+    }
+
+    let browserVoice=false;
+    const fixedAudio={"Hey, I'm Mia! I just saw a dog in a yellow raincoat. What's made you smile lately?":"audio671/line-01.wav","Morning! Our honey latte is back. What can I get you?":"audio671/line-02.wav","I have a class in ten minutes. Can we split the chores tonight?":"audio671/line-03.wav","Dad says he doesn't want a big party. How can we surprise him on his birthday?":"audio671/line-04.wav","We still have a few seats left. Would you prefer a window seat or an aisle seat?":"audio671/line-05.wav","I'm sorry you didn't sleep well. What was the problem with your room?":"audio671/line-06.wav","That map is upside down! Are you trying to get to the night market?":"audio671/line-07.wav","Tell me about a problem you helped your team solve.":"audio671/line-08.wav","The client wants the report a day early. What can we send by noon tomorrow?":"audio671/line-09.wav","My train is running late. Could we reschedule our ten o'clock meeting?":"audio671/line-10.wav","Pepper's hiding in her carrier again, Doctor. Want to hear what she's like at home?":"audio671/line-11.wav","People keep walking past my bakery. How would you make the sign stand out?":"audio671/line-12.wav","Chef, we've got a whole box of fresh tomatoes. What should we put on tonight's menu?":"audio671/line-13.wav","Before we start the tour, can you tell me why there's a tiny boat in the corner of this painting?":"audio671/line-14.wav","Let's talk about your neighborhood. Where do you usually go when you want to relax?":"audio671/line-15.wav","We need to plan a campus event for new students. What do you think of a book swap?":"audio671/line-16.wav","Oh no! Did you get it back, or did your dog hide it somewhere?":"audio671/line-17.wav","Hi! Where should we start?":"audio671/line-18.wav"};
+    function read(i,once=false){
+      const same=voice?.i===i;hush();if(same)return;stopMic();notice();
+      const row=contents()[i],text=row?.en;if(!text||row.mine)return;
+      const el=q('[data-chat="hear"][data-v="'+i+'"]'),job=voice={i};
+      if(el)el.innerHTML=ic('stop',15)+'停止';
+      const allowed=browserVoice||once;
+      const clip=(row.local||demo)&&Object.prototype.hasOwnProperty.call(fixedAudio,text)?fixedAudio[text]:'';
+      sound63.chatSpeech(text,save.oral63?.rate||1,reason=>{
+        if(voice!==job)return;voice=null;
+        if(el)el.innerHTML=ic('volume',17)+'朗读';
+        if(!reason)return;
+        const msgs={
+          'unsupported':'当前窗口不支持语音合成。请下载文件，在系统浏览器中打开后重试。',
+          'no-local':'暂未找到本机英语音色。可以启用设备的英语朗读，或允许浏览器为这句配音。',
+          'not-allowed':'浏览器拦截了播放。请手动点「朗读」，或在浏览器里允许此页面播放声音。',
+          'network':'语音服务连接失败。请检查网络后重试。',
+          'language-unavailable':'当前语音服务不支持英语，请检查设备的英语朗读设置。',
+          'voice-unavailable':'所选英语音色暂不可用，请重试或在听说训练里更换角色声音。',
+          'audio-busy':'声音设备被占用，请先关闭其他正在播放的应用。',
+          'audio-hardware':'没有可用的声音输出设备，请检查扬声器或耳机。',
+          'timeout':'语音服务响应超时。请再点一次「朗读」。',
+          'interrupted':'朗读已中断，可重新点「朗读」。',
+          'canceled':'朗读已取消。',
+          'text-too-long':'这次回复太长，当前语音服务无法完整朗读。',
+          'media':'当前窗口未能播放内置音频。请允许页面播放声音，或下载后用系统浏览器打开。'
+        };
+        notice(msgs[reason]||'英语朗读服务暂不可用。请重试，或换用系统浏览器。');
+        if(!allowed&&!clip&&['no-local','voice-unavailable','language-unavailable','timeout','synthesis-failed','synthesis-unavailable'].includes(reason)){
+          $('status67').insertAdjacentHTML('beforeend',B('voiceOnce','试用浏览器朗读','secondary67',i));
+        }
+      },clip,allowed)
+    }
+    function confirmVoice(i){
+      popup('voice','使用浏览器朗读这句？',`<p>浏览器可能会把这一句英文发送到它的在线语音服务。不会附上聊天记录或 AI 密钥。</p>
+      <p>如果希望后续也能使用，可以在对话设置中开启「允许浏览器在线朗读」。</p><div class="pair67">${B('close','取消','secondary67')+B('voiceGo','仅朗读这句','primary67',i)}</div>`)
+    }
+
+    let micConfirmed=false;
+    function stopMic(finish=false){
+      if(!mic)return;const m=mic;mic=null;clearTimeout(m.timer);
+      try{m.r.abort()}catch(e){}
+      if(finish&&m.preview)edit((m.base+' '+m.preview).trim(),false);
+      else if($('draft67'))edit(m.base,false);
+      quick();notice(finish&&m.preview?'已转为文字，确认无误后点发送。':'已停止语音输入。')
+    }
+    function speakInput(){
+      if(mic)return stopMic(true);
+      const Engine=engine65();
+      if(!Engine)return notice('当前浏览器不支持语音识别。可用键盘听写或打字输入。');
+      if(!micConfirmed)return popup('mic','用英语说一句',`<p>浏览器负责把英语转为文字，音频可能发送到浏览器的语音服务。词游世界仅将你确认发送的文字交给所选模型。</p>
+      <p>允许麦克风后，说完停一下即可。识别结果可修改，不会自动发送。</p><div class="pair67">${B('close','先打字','secondary67')+B('listen','开始说话','primary67')}</div>`);
+      hush();let m;
+      try{
+        const r=new Engine();m=mic={r,base:draft,preview:''};r.lang='en-US';r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+        r.onresult=e=>{
+          if(mic!==m)return;
+          const parts=Array.from(e.results);m.preview=parts.map(p=>p[0].transcript).join(' ').trim();
+          edit((m.base+' '+m.preview).trim(),false);
+          if(parts.every(p=>p.isFinal))stopMic(true)
+        };
+        r.onerror=e=>{
+          if(mic!==m)return;stopMic();
+          notice(({'not-allowed':'麦克风权限未开启。请在浏览器中允许麦克风，或使用键盘输入。','service-not-allowed':'浏览器未启用语音服务，可改用键盘听写。','audio-capture':'找不到可用麦克风。','network':'语音识别服务无法连接，请检查网络或打字。','no-speech':'没听清，再试着说一句英语。'})[e.error]||'识别中断，你可以继续打字。')
+        };
+        r.onend=()=>{if(mic===m)stopMic(true)};
+        m.timer=setTimeout(()=>{if(mic===m)stopMic(true)},30000);
+        quick();notice('正在听英语… 点麦克风停止，文字可修改。');r.start()
+      }catch(e){stopMic();notice('当前无法开启麦克风，请检查权限或使用键盘。')}
+    }
+
+
+    function closeChat(){
+      cancel();stopMic();hush();shut();proposed=null;demo=false;dialog.close();dialog.innerHTML='';document.body.classList.remove('in67')
+    }
+    function act(k,v,el){
+      if(k==='back')return closeChat();
+      if(k==='close')return shut();
+      if(k==='cancel')return cancel();
+      if(k==='send'||k==='retry')return send();
+      if(k==='mic')return speakInput();
+      if(k==='listen'){shut();micConfirmed=true;return speakInput()}
+      if(k==='test'&&pending?.kind==='test')return cancel();
+      if(k==='zh'){
+        const i=+v;if(translated.has(i))translated.delete(i);else translated.add(i);
+        hush();messages(false);return
+      }
+      if(k==='hear')return read(+v);
+      if(k==='voiceOnce')return confirmVoice(+v);
+      if(k==='voiceGo'){shut();return read(+v,true)}
+      if(k==='word'){
+        if(!lex32.has(v))return;
+        stopMic();hush();return begin64(entries64(v))
+      }
+      if(pending){notice('请先停止当前请求，或等回复完成。');return}
+      if(mic)stopMic(true);
+      notice();
+      switch(k){
+        case 'connect':return connect();
+        case 'remove':return popup('remove','断开当前连接？',`<p>将清空本次聊天、草稿和网页里的连接设置。${bridge67?'如需彻底关闭本机服务，还请结束启动器。':''}</p><div class="pair67">${B('close','取消','secondary67')+B('disconnect','断开并清空','primary67')}</div>`);
+        case 'disconnect':return removeConnection();
+        case 'test':case 'save':{
+          const v=settings();if(!v)return;
+          if(cfg&&rows.length&&(cfg.url!==v.url||cfg.model!==v.model||cfg.key!==v.key)&&!$('agree67')?.checked){
+            $('err67').innerHTML='<label class="toggle67"><span>换连接会清空聊天记录。确认切换？</span><input type="checkbox" id="agree67"></label>';
+            $('err67').scrollIntoView({block:'nearest'});return
+          }
+          if(k==='test')return request(v,true);return apply(v,false)
+        }
+        case 'prefs':return prefs();
+        case 'topics':return topicsPane();
+        case 'pick':return select(v==='scene'?scene:topics.find(t=>t.id===v));
+        case 'group':chosenGroup=v;return topicsPane();
+        case 'custom':return custom();
+        case 'applyCustom':{
+          const role=$('role67').value.trim(),goal=$('goal67').value.trim();
+          if(!role||!goal)return invalid('请先写下角色和对话目标。');
+          if((cfg?.key&&(role+goal).includes(cfg.key))||/\bsk-[a-z0-9_-]{14,}/i.test(role+goal))return invalid('请删除场景中的密钥。');
+          return select({id:'custom',group:'定制',name:role,place:'自定场景',role,goal,words:[],en:'Hi! Where should we start?',zh:'嗨，我们从哪里开始聊？',coach:'Act as the specified role. Focus on the learner’s goal.'})
+        }
+        case 'confirm':{const t=nextTopic;shut();if(t)reset(t);return render()}
+        case 'again':return select(topic);
+        case 'level':lvl=+v;
+          all('[data-chat="level"]').forEach(node=>node.classList.toggle('sel67',node.dataset.v===v));
+          if(q('.who67 button'))q('.who67 button').innerHTML=levels[lvl]+'难度 '+ic('down',13);
+          return;
+        case 'coach':coach=!coach;quick();return notice(coach?'下次回复将请求一句表达建议。':'已关闭表达纠错。');
+        case 'demo':hush();demo=!demo;translated.clear();return render();
+        case 'hint':suggest=!suggest;quick();if(suggest)$('feed67').scrollTop=$('feed67').scrollHeight;return;
+        case 'use':{
+          const t=(rows[rows.length-1]||first()).hint||'',s=(draft.trim()+' '+t).trim();
+          if(s.length>1200)return notice('添加这句会超出 1,200 字，请先缩短草稿。');
+          suggest=false;dirty=false;quick();return edit(s)
+        }
+      }
+    }
+    dialog.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(e.target.id==='shade67')return shut();
+      const el=e.target.closest('[data-chat]');if(!el||sheet&&!el.closest('.sheet67'))return;
+      act(el.dataset.chat,el.dataset.v,el)
+    });
+    dialog.addEventListener('input',e=>{
+      const node=e.target;
+      if(node.id==='draft67'){draft=node.value;dirty=false;notice();quick();resizeText()}
+      if(node.id==='base67'){proposed=null;$('key67').value='';$('key67').placeholder='只在本页临时使用';destination()}
+      if(sheet==='connect'&&node.id!=='agree67')invalid('')
+    });
+    dialog.addEventListener('change',e=>{
+      const node=e.target;
+      if(node.id==='preset67'){
+        const [,base,model]=vendors[+node.value];$('base67').value=base;$('model67').value=model;
+        $('key67').value='';$('key67').placeholder='只在本页临时使用';proposed=null;destination();invalid('')
+      }
+      if(node.id==='coach67'){coach=node.checked;quick()}
+      if(node.id==='auto67')auto=node.checked;
+      if(node.id==='browserVoice67')browserVoice=node.checked;
+      if(node.id==='zh67'){showZh=node.checked;translated.clear();messages(false)}
+    });
+    dialog.addEventListener('keydown',e=>{
+      e.stopPropagation();
+      if(e.key==='Tab'&&sheet){
+        const nodes=all('.sheet67 button:not(:disabled),.sheet67 input:not(:disabled),.sheet67 textarea,.sheet67 select:not(:disabled),.sheet67 summary');
+        const j=nodes.indexOf(document.activeElement);if(j<0||j===0&&e.shiftKey||j===nodes.length-1&&!e.shiftKey){e.preventDefault();nodes[e.shiftKey?nodes.length-1:0]?.focus()}
+      }
+      if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&e.target.id==='draft67'&&!sheet){
+        e.preventDefault();send()
+      }
+    });
+    dialog.addEventListener('cancel',e=>{e.preventDefault();if(sheet)shut();else closeChat()});
+    function pause67(){if(dialog.open){stopMic();hush()}}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause67()});
+    window.addEventListener('pagehide',()=>{pause67();if(dialog.open){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;browserVoice=false;reset(topics[0]);if(dialog.open)render()});
+    window.addEventListener('resize',viewport);window.visualViewport?.addEventListener('resize',viewport);window.visualViewport?.addEventListener('scroll',viewport);
+    return function(){
+      if(dialog.open||busy65(studio63))return;
+      stop63();paint63();stopSpeak();sound63.stop();scene=currentScene();
+      document.body.classList.add('in67');render();dialog.showModal();$('title67').focus({preventScroll:true});viewport();resizeText();messages()
+    }
+  })();
+
+
   // 调试句柄（自动化测试用，不影响游戏逻辑）
   window.__WQ = { quiz: () => quiz, save: () => save, state: () => state, dlg: () => dlg, banks: () => IELTS_BANKS };
 
@@ -20563,7 +21691,8 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   if(save.migrated){ save.migrated=false; persist(); }
   if (!routeFromHash()) {
     renderHome(); go('home');
-    tour41.open(location.hash==='#guide');
+    if(location.hash==='#ai'){tab63();open67()}
+    else tour41.open(location.hash==='#guide');
   }
 })();
 </script>
