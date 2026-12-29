@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI 自由对话 · 词游世界 V7.0.9</title>
+<title>AI 自由对话 · 词游世界 V7.0.10</title>
 <style>
 html,body{padding:0;margin:0;background:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:system-ui,sans-serif;color:#252843}
@@ -413,10 +413,32 @@ body{font-family:system-ui,sans-serif;color:#252843}
 #ai67 .keyGuide79 #copied79{display:block;line-height:1.55;color:#686989}
 @media(max-width:350px){#ai67 #status67.keyboard79,#ai67 #status67.keyboard79 .help672{font-size:12px}}
 
+#ai67 #quick67 .size710{margin-left:auto;font-size:12px;font-weight:400;color:#727898;line-height:1.35;background:none;padding:0 1px;text-align:right}
+#ai67 #bottom67.live710 #quick67{display:none}
+#ai67 #bottom67.live710 #status67{display:flex;align-items:center;gap:8px;color:#484e72;min-height:42px;line-height:1.5;padding:5px 3px}
+#ai67 #bottom67.live710 #status67:before{content:"";display:block;flex:none;width:7px;height:7px;border-radius:50%;background:#e15270;box-shadow:0 0 0 3px #ffebf0;margin:0 2px}
+#ai67 #bottom67.live710 .type67{border-color:#b7afe5}
+#ai67.issue710 #bottom67 #quick67,#ai67.speech710 #bottom67 #more67{display:none}
+#ai67.flow77.speech710 #feed67,#ai67.flow77.issue710 #feed67{height:calc(100vh - 409px);height:calc(100dvh - 409px - env(safe-area-inset-bottom,0px));min-height:98px}
+#ai67.flow77.issue710 #feed67{height:calc(100vh - 450px);height:calc(100dvh - 450px - env(safe-area-inset-bottom,0px))}
+@media(max-height:560px){
+  #ai67.flow77.speech710 #feed67,#ai67.flow77.issue710 #feed67{height:calc(100vh - 230px);height:calc(100dvh - 230px);min-height:72px}
+}
+#ai67 #bottom67.live710 .type67 #draft67{max-height:90px}
+#ai67 #bottom67.live710.receiving710 #status67:before{
+  width:18px;height:19px;border-radius:0;margin:0;box-shadow:none;
+  background:linear-gradient(#db4e6b,#db4e6b) left center/3px 50% no-repeat,
+    linear-gradient(#db4e6b,#db4e6b) 5px center/3px 100% no-repeat,
+    linear-gradient(#db4e6b,#db4e6b) 10px center/3px 70% no-repeat,
+    linear-gradient(#db4e6b,#db4e6b) 15px center/3px 40% no-repeat;
+  transform:scaleY(var(--volume710,.18));transition:transform 85ms linear
+}
+@media(prefers-reduced-motion:reduce){#ai67 #bottom67.live710.receiving710 #status67:before{transform:none;transition:none}}
+
 </style></head>
 <body>
 <div id="welcome77" style="max-width:630px;margin:0 auto;padding:18px 18px 30px;background:#fff;color:#252843;font:16px/1.58 system-ui,sans-serif">
-  <a href="./?v=7.0.9#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
+  <a href="./?v=7.0.10#studio" style="color:#5545bc;text-decoration:none;padding:9px 0">‹ 返回听说</a>
   <h1 style="font-size:22px;margin:18px 0 12px">AI 自由对话</h1>
   <div style="background:#5c4ac7;color:white;padding:16px 20px;margin-bottom:20px;border-radius:18px;font-size:19px;font-weight:bold">随便聊聊</div>
   <strong style="color:#5545bc">Mia</strong>
@@ -1610,9 +1632,8 @@ function localSpeaker672(port){
 <g fill="#ffaca3"><ellipse cx="32" cy="71" rx="7" ry="4"/><ellipse cx="88" cy="71" rx="7" ry="4"/></g>
 <g stroke="#5840a5" stroke-width="4" fill="#9a87fa"><rect x="4" y="48" width="18" height="32" rx="9" transform="rotate(7 13 64)"/><rect x="98" y="48" width="18" height="32" rx="9" transform="rotate(-7 107 64)"/><path d="M107 79Q102 92 82 87" fill="none"/></g>
 <rect x="71" y="81" width="16" height="9" rx="4.5" fill="#52419a"/></svg>`;
-    // Some in-app browsers expose speech and media objects even when the
-    // host blocks access to the native services behind them. Avoid touching
-    // those objects, including during pointerdown, focus and capability tests.
+    // In-app browsers skip Web Speech. WeChat can use one MediaStream on an explicit tap.
+    const wx710=/(?:MicroMessenger|Weixin|WeChat|wxwork|wecom|miniprogramenv)/i.test(navigator.userAgent||'');
     const keypad79=embedded77||/(?:wxwork|wechatdevtools|wecom|qqmusic|qq\/|qqlive|qzone|tbs\/|xweb\/|miniprogramenv)/i.test(navigator.userAgent||'');
     const phone79=keypad79||/Android|iPhone|iPad|iPod|Mobile|HarmonyOS|OpenHarmony/i.test(navigator.userAgent||'')||
       (navigator.maxTouchPoints>1&&/Macintosh/i.test(navigator.userAgent||''));
@@ -1639,7 +1660,18 @@ function localSpeaker672(port){
       requestAnimationFrame(fit);setTimeout(fit,340);setTimeout(fit,670)
     }
     function keyboardInfo79(){
-      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.0.9';
+      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.0.10';
+      if(wx710)return popup('keyboard79','微信语音输入',`<div class="keyGuide79">
+        <b>点一次，连续说英语</b>
+        <p>首次使用请允许微信录音。获得权限后就可以说话，停顿时会继续听。点「发送」会停止录音，等最后几个词确认后再发出。想先改字，再点一次麦克风即可。</p>
+        <p>首次加载英语听写包约 47 MB，建议用 Wi-Fi。加载时语音会暂存在内存中，文字可能稍后才出现。录音在本机处理，只把你发送的文字交给 AI。</p>
+        ${B('listen',ic('mic',17)+'开始英语听写','primary67 fill67')}
+        <b>没有录音权限？</b>
+        <p>请允许微信使用手机麦克风。如果微信没有开放网页录音，可用右上角「…」在浏览器打开，或使用键盘听写。</p>
+        <input id="link79" aria-label="AI 对话网址" type="text" readonly value="${url}">
+        ${B('copy79','复制对话网址','secondary67 fill67')}
+        <small id="copied79" role="status">网址不含密钥、聊天记录或草稿。</small>
+        ${B('dictate','用键盘听写','secondary67 fill67')}</div>`);
       popup('keyboard79','语音输入',`<div class="keyGuide79"><b>在这里用键盘听写</b>
         <p>点下方按钮调出手机键盘，再点键盘上的麦克风。识别出的文字可以修改，点发送后才会交给 AI。</p>
         ${B('dictate',ic('mic',17)+'用键盘听写','primary67 fill67')}
@@ -1743,14 +1775,24 @@ function localSpeaker672(port){
         B('coach',ic(coach?'check':'plus',15)+'纠错',coach?'sel67':'')+
         (busy?B('cancel',ic('stop',14)+'停止','warn67'):dirty?B('retry','重试','warn67'):'');
       const go=q('[data-chat="send"]'),micBtn=q('[data-chat="mic"]');
+      $('bottom67').classList.toggle('live710',!!mic?.wx);
+      if(wx710){
+        const feed=$('feed67'),stick=feed.scrollTop+feed.clientHeight>=feed.scrollHeight-5;
+        dialog.classList.toggle('speech710',!!mic);
+        $('bottom67').classList.toggle('receiving710',!!mic?.ready&&!mic.closing);
+        if(!mic?.ready)$('status67').style.removeProperty('--volume710');
+        if(stick)feed.scrollTop=feed.scrollHeight
+      }
+      if(wx710&&!mic&&!busy&&!dirty&&storeGet('wordquest-wx-english-ready','')!=='1')
+        $('quick67').insertAdjacentHTML('beforeend',B('micInfo','首次听写约 47 MB','size710'));
       go.disabled=!!(busy||mic?.closing||mic?.device&&!mic.ready);go.innerHTML=ic('send',21);
       micBtn.innerHTML=ic('mic',22);micBtn.setAttribute('aria-pressed',String(!!mic));micBtn.classList.toggle('rec67',!!mic);
-      micBtn.setAttribute('aria-label',keypad79?'用手机键盘听写':mic?(mic.device&&!mic.ready?'取消准备本机听写':'关闭麦克风并保留草稿'):useLocal74()?'本机听写 · 英语':langNames70[lang70]+'语音输入');micBtn.disabled=!!(busy||mic?.closing);
-      micBtn.title=micBtn.getAttribute('aria-label');$('draft67').lang=lang70;
+      micBtn.setAttribute('aria-label',wx710?(mic?(mic.closing?'取消发送并保留文字':mic.ready?'停止听写并保留文字':'取消麦克风授权等待'):'开始英语实时听写'):keypad79?'用手机键盘听写':mic?(mic.device&&!mic.ready?'取消准备本机听写':'关闭麦克风并保留草稿'):useLocal74()?'本机听写 · 英语':langNames70[lang70]+'语音输入');micBtn.disabled=!!(busy||mic?.closing&&!mic.wx);
+      micBtn.title=micBtn.getAttribute('aria-label');$('draft67').lang=wx710?'en-US':lang70;
       $('draft67').readOnly=!!(mic||busy);
-      $('draft67').placeholder=busy?'等对方回复…':mic?.device&&!mic.ready?'正在准备…':mic?'正在听'+langNames70[lang70]+'…':'想聊点什么？中英文都可以'
+      $('draft67').placeholder=busy?'等对方回复…':mic?.device&&!mic.ready?'正在准备…':mic?.wx?'请说英语…':mic?'正在听'+langNames70[lang70]+'…':'想聊点什么？中英文都可以'
     }
-    function notice(s=''){feedback=s;const el=$('status67');if(el){el.classList.remove('keyboard79');el.textContent=s}}
+    function notice(s=''){feedback=s;const el=$('status67');if(el){if(wx710)dialog.classList.remove('issue710');el.classList.remove('keyboard79');el.textContent=s}}
     function resizeText(){
       const el=$('draft67');if(!el)return;
       el.style.height='auto';el.style.height=Math.min(90,Math.max(40,el.scrollHeight))+'px'
@@ -1832,7 +1874,7 @@ function localSpeaker672(port){
       $('welcome77').hidden=false;window.report77(code||'C3');
       window.scrollTo(0,0)
     }
-    function hideChat74(){location.href='./?v=7.0.9#studio'}
+    function hideChat74(){location.href='./?v=7.0.10#studio'}
     function focusDraft(){
       const el=$('draft67');el?.focus({preventScroll:true});if(el)el.selectionStart=el.selectionEnd=el.value.length
     }
@@ -2040,7 +2082,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.9-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.10-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)&&$('preset67')){
@@ -2186,7 +2228,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(pending||demo)return;
       if(mic)return sendSpeech71();
       hush();draft=$('draft67').value;
-      if(!draft.trim()){focusDraft();return notice(keypad79?'请打字，或用键盘上的麦克风听写。':'写一句话，或点麦克风说英语。')}
+      if(!draft.trim()){focusDraft();return notice(keypad79&&!wx710?'请打字，或用键盘上的麦克风听写。':'写一句话，或点麦克风说英语。')}
       if(!cfg)return connect();
       if((cfg.key&&draft.includes(cfg.key))||/\bsk-[a-z0-9_-]{14,}/i.test(draft))return notice('消息里可能包含密钥，请删除后再发送。');
       request(cfg)
@@ -2241,6 +2283,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(mobile78()&&!hasAsked78&&!natural71.ready)return;
       try{
         const selected=selection70();
+        if(wx710&&selected?.neural&&natural71.ready&&!mic)streaming75.clear();
         if(!selected&&route78(null)==='built')speaker672.prepare(text,rate70).catch(()=>{});
         else if(selected?.neural&&natural71.ready)natural71.prepare(text,rate70,selected.name).catch(()=>{})
       }catch{}
@@ -2373,6 +2416,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       const words=trial71?"How was your day?":index<0?segments70.join(' '):segments70[index];
       if(!words){out.textContent='没有可朗读的英语内容。';return}
       const chosen=trial71?neuralChoice71(trial71):selection70(),mode=route78(chosen);
+      if(wx710&&mode==='neural')streaming75.clear();
       const job=audition70={index};
       const trigger=index<0?q('[data-chat="try70"]'):q('[data-chat="segment70"][data-v="'+index+'"]');
       if(index<0)trigger.innerHTML=ic('stop',16)+'准备中';
@@ -2450,6 +2494,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       const control=()=>q('[data-chat="hear"][data-v="'+i+'"]'),job=voice={i,label:'准备中'};
       const chosen=mode==='auto'?selection70():null;
       if(mode==='auto')mode=route78(chosen);
+      if(wx710&&mode==='neural')streaming75.clear();
       const allowed=browserVoice||mode==='browser';
       const clip=(row.local||demo)&&Object.prototype.hasOwnProperty.call(fixedAudio,text)?fixedAudio[text]:'';
       const paint=label=>{
@@ -2827,10 +2872,194 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         const old=model;model=null;
         try{if(old?.worker)old.worker.terminate();else old?.terminate()}catch{}
       }
+      // A worklet keeps receiving microphone frames while the page parses
+      // the decoder. Never put samples in the output (no microphone echo).
+      function worklet710(){
+        class Input710 extends AudioWorkletProcessor{
+          constructor(){
+            super();this.n=0;this.closed=false;
+            this.size=sampleRate>32000?2048:1024;
+            this.block=new Float32Array(this.size);
+            this.port.onmessage=()=>{
+              if(this.closed)return;
+              this.closed=true;
+              if(this.n)this.port.postMessage(this.block.slice(0,this.n));
+              this.port.postMessage('end')
+            }
+          }
+          process(inputs){
+            if(this.closed)return false;
+            const data=inputs[0]&&inputs[0][0];
+            if(data){
+              for(let pos=0;pos<data.length;){
+                const part=Math.min(data.length-pos,this.size-this.n);
+                this.block.set(data.subarray(pos,pos+part),this.n);pos+=part;this.n+=part;
+                if(this.n===this.size){
+                  this.port.postMessage(this.block,[this.block.buffer]);
+                  this.n=0;this.block=new Float32Array(this.size)
+                }
+              }
+            }
+            return true
+          }
+        }
+        registerProcessor('input710',Input710)
+      }
+      function module710(ctx){
+        try{
+          if(!ctx.audioWorklet||!window.AudioWorkletNode)return false;
+          const url=URL.createObjectURL(new Blob(['('+worklet710.toString()+')()'],{type:'text/javascript'}));
+          return new Promise(resolve=>{
+            let timer;
+            const end=v=>{clearTimeout(timer);try{URL.revokeObjectURL(url)}catch{}resolve(v)};
+            timer=setTimeout(()=>end(false),450);
+            try{ctx.audioWorklet.addModule(url).then(()=>end(true),()=>end(false))}catch{end(false)}
+          })
+        }catch{return false}
+      }
+      function closeInput710(x){
+        if(s!==x||x.sealed)return;
+        x.sealed=true;
+        stopAudio(x);
+        try{
+          flush(x);
+          if(x===s){x.waiting=x.chunks.length+x.sent-x.ack;pump710(x)}
+        }catch{broken(x)}
+      }
+      function seal710(x){
+        if(!x.port)return closeInput710(x);
+        clearTimeout(x.check);
+        closeTracks710(x.stream);x.stream=null;
+        try{x.node?.disconnect()}catch{}
+        // The worklet transfers its last short block and then the end marker.
+        // Do not ask Vosk for its final result until that marker arrives.
+        x.check=setTimeout(()=>closeInput710(x),650);
+        try{x.port.postMessage('end')}catch{closeInput710(x)}
+      }
+      // A separate capture path for WeChat. Only the tap may request audio.
+      // No Web Speech lookup, second stream or cloud transcription.
+      function closeTracks710(stream){
+        if(!stream)return;
+        let tracks;
+        try{tracks=stream.getTracks()}catch{try{tracks=stream.getAudioTracks()}catch{return}}
+        for(const t of tracks||[]){
+          try{t.onended=null}catch{}
+          try{t.stop()}catch{}
+        }
+      }
+      function denied710(x,e){
+        if(s!==x)return;
+        const blocked=['NotAllowedError','SecurityError','PermissionDeniedError'].includes(e?.name);
+        const busy=['AbortError','NotReadableError','TrackStartError'].includes(e?.name);
+        done(x,false,blocked?'微信未允许录音。请检查手机和微信的麦克风权限。':busy?'麦克风正被占用，请结束其他录音后再试。':'当前微信页面无法使用麦克风，可在手机浏览器打开。')
+      }
+      function open710(x){
+        try{
+          const media=navigator.mediaDevices,AC=window.AudioContext||window.webkitAudioContext;
+          if(window.isSecureContext===false||!media||typeof media.getUserMedia!=='function'||!AC||!window.Worker||!window.WebAssembly||!window.URL?.createObjectURL)
+            return denied710(x);
+          // Activate Web Audio on this same user gesture. Use the native input
+          // sample rate on iOS. The recognizer resamples mono float frames.
+          const ctx=x.ctx=new AC();
+          if(!ctx.createMediaStreamSource)return denied710(x);
+          const factory=module710(ctx);
+          if(ctx.state!=='running')try{ctx.resume()?.catch(()=>{})}catch{}
+          x.cb.onStatus('等待微信允许使用麦克风…');
+          x.check=setTimeout(()=>done(x,false,'等待录音权限超时，请允许微信使用麦克风后重试。'),22000);
+          Promise.resolve(media.getUserMedia({audio:true})).then(async stream=>{
+            if(s!==x){closeTracks710(stream);return}
+            x.stream=stream;clearTimeout(x.check);
+            try{
+              const tracks=stream.getAudioTracks();
+              if(!tracks.length||tracks.every(t=>t.readyState==='ended'))return denied710(x);
+              const lost=()=>{if(s===x&&!x.finishing)done(x,false,'麦克风已断开。已保留文字，请重新点麦克风。')};
+              tracks.forEach(t=>t.onended=lost);
+              if(ctx.state!=='running')try{ctx.resume()?.catch(()=>{})}catch{}
+              const size=ctx.sampleRate>32000?2048:1024;
+              x.rate=ctx.sampleRate;x.buffer=new Float32Array(size*6);x.count=0;
+              const src=x.node=ctx.createMediaStreamSource(stream);
+              let node;
+              function watch(){
+                clearTimeout(x.check);
+                x.check=setTimeout(()=>{
+                  if(s===x&&!x.finishing)done(x,false,'微信未传入声音，请检查录音权限或在手机浏览器打开。')
+                },10000)
+              }
+              function append(a){
+                if(s!==x||x.sealed)return;
+                if(!x.finishing)watch();
+                try{
+                  if(x.count+a.length>x.buffer.length)flush(x);
+                  if(s!==x)return;
+                  x.buffer.set(a,x.count);x.count+=a.length;
+                  if(x.count>=x.rate*(x.sent-x.ack>3?.20:.09)||x.count+size>x.buffer.length)flush(x)
+                }catch{broken(x)}
+              };
+              if(await factory){
+                if(s!==x)return;
+                try{
+                  node=new AudioWorkletNode(ctx,'input710',{numberOfInputs:1,numberOfOutputs:1,channelCount:1,channelCountMode:'explicit',outputChannelCount:[1]});
+                  x.port=node.port;
+                  x.port.onmessage=event=>{
+                    if(s!==x||x.sealed)return;
+                    if(event.data==='end'){if(x.finishing)closeInput710(x);return}
+                    append(event.data)
+                  };
+                  node.onprocessorerror=lost
+                }catch{node=null;x.port=null}
+              }
+              if(s!==x)return;
+              if(!node){
+                node=ctx.createScriptProcessor(size,1,1);
+                node.onaudioprocess=e=>{try{append(e.inputBuffer.getChannelData(0))}catch{broken(x)}}
+              }
+              x.proc=node;src.connect(node);node.connect(ctx.destination);
+              watch();x.start(true);
+              x.cb.onStatus(model?.ready?'正在听英语 · 说完点发送':'录音中 · 听写包加载后出字');
+              // Don't fetch a model if microphone permission was denied.
+              limit(x,125000);
+              loadLib().then(V=>boot(x,V)).catch(()=>broken(x))
+            }catch(e){denied710(x,e)}
+          },e=>denied710(x,e))
+        }catch(e){denied710(x,e)}
+      }
+      function ready710(x){
+        if(s!==x)return;
+        try{
+          const rec=x.rec=new model.KaldiRecognizer(x.rate);
+          rec.on('partialresult',m=>result(x,m,false));
+          rec.on('result',m=>result(x,m,true));
+          rec.on('error',()=>broken(x));
+          storeSet('wordquest-wx-english-ready','1');
+          x.cb.onStatus('正在听英语 · 说完点发送');
+          pump710(x)
+        }catch{broken(x)}
+      }
+      // Buffer short mono frames only in memory during first load. Keep at
+      // most four outstanding messages, even after a long download.
+      function pump710(x){
+        if(x!==s||!x.rec||x.pumping)return;
+        x.pumping=true;
+        try{
+          while(s===x&&x.chunks.length&&x.sent-x.ack<4){
+            const part=x.chunks.shift();
+            x.held-=part.length;
+            if(x.sent===x.ack)limit(x,x.finishing?18000:15000);
+            x.sent++;x.rec.acceptWaveformFloat(part,x.rate)
+          }
+          if(s===x&&x.sealed&&!x.chunks.length&&x.ack===x.sent&&!x.tailSent){
+            x.tailSent=true;x.sent++;limit(x,18000);
+            x.rec.retrieveFinalResult()
+          }
+        }catch{broken(x)}
+        finally{x.pumping=false}
+      }
+
       function stopAudio(x){
         clearTimeout(x.check);
-        if(x.proc)x.proc.onaudioprocess=null;
-        if(x.stream)for(const t of x.stream.getTracks()){t.onended=null;t.stop()}
+        if(x.port){try{x.port.onmessage=null;x.port.close()}catch{}x.port=null}
+        else try{if(x.proc)x.proc.onaudioprocess=null}catch{}
+        closeTracks710(x.stream);
         for(const el of [x.node,x.proc])try{el?.disconnect()}catch{}
         try{x.ctx?.close()?.catch(()=>{})}catch{}
         x.ctx=x.proc=x.stream=x.node=null
@@ -2838,6 +3067,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       function done(x,ok,msg){
         if(s!==x)return;
         s=null;stopAudio(x);clearTimeout(x.timer);
+        x.chunks=null;x.buffer=null;
         try{x.rec?.remove()}catch{}
         x.rec=null;x.start(false);x.end(ok);
         if(!model?.ready||x.sent!==x.ack||x.broken)release();
@@ -2856,7 +3086,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       function boot(x,V){
         if(x!==s)return;
         if(model?.ready)return listen(x);
-        x.cb.onStatus('正在加载实时听写包，首次使用请稍候…');
+        x.cb.onStatus(x.wx?'录音中 · 听写包加载后出字':'正在加载实时听写包，首次使用请稍候…');
         const m=model=new V.Model(url,-1);
         const fault=()=>{if(model===m){if(s)broken(s);else release()}};
         m.worker?.addEventListener('error',fault);
@@ -2877,7 +3107,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         else{
           limit(x,x.finishing?18000:15000);
           if(x.finishing&&x.waiting>3){
-            const pct=Math.max(0,Math.min(99,Math.round(100*(1-(x.sent-x.ack)/x.waiting))));
+            const pct=Math.max(0,Math.min(99,Math.round(100*(1-((x.wx?x.chunks.length:0)+x.sent-x.ack)/x.waiting))));
             if(pct!==x.pct){x.pct=pct;x.cb.onDrain?.(pct)}
           }
         }
@@ -2885,12 +3115,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         const text=str.trim().replace(/\bi\b/g,'I').replace(/^[a-z]/,v=>v.toUpperCase());
         if(final){
           if(text)x.cb.onText(text);
-          else if(x.last)x.cb.onPartial('');
+          else if(x.last&&!(x.wx&&x.tailSent))x.cb.onPartial('');
           x.last='';
-          if(x.finishing&&x.ack===x.sent)done(x,true)
+          if(x.finishing&&x.ack===x.sent&&(!x.wx||x.tailSent))done(x,true)
         }else if(text!==x.last){
           x.last=text;x.cb.onPartial(text)
         }
+        if(x.wx)pump710(x)
       }
       // Capture short frames for a fast stop. Send small batches to the decoder
       // and adapt their size when it is busy instead of queueing every frame.
@@ -2899,9 +3130,17 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         const samples=x.buffer.subarray(0,x.count);
         let peak=0;
         for(let i=0;i<samples.length;i++)peak=Math.max(peak,Math.abs(samples[i]));
+        if(x.wx&&!x.finishing)x.cb.onLevel(peak);
         const target=peak>.001?Math.min(9,.38/peak):1;
         x.gain=Math.min(Math.max(1,target),x.gain*1.4);
         if(x.gain>1)for(let i=0;i<samples.length;i++)samples[i]*=x.gain;
+        if(x.wx){
+          x.count=0;x.held+=samples.length;
+          if(x.held>Math.min(5*1024*1024,x.rate*125)){
+            x.broken=true;return done(x,false,'听写加载太慢，已停止录音。请换用稳定网络后重试。')
+          }
+          x.chunks.push(samples.slice());pump710(x);return
+        }
         if(x.sent===x.ack)limit(x,15000);
         x.sent++;
         x.rec.acceptWaveformFloat(samples,x.rate);
@@ -2909,6 +3148,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
       async function listen(x){
         clearTimeout(x.timer);
+        if(x.wx){x.cb.onLoad();return ready710(x)}
         try{
           x.cb.onStatus('正在打开麦克风…');
           const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},
@@ -2948,6 +3188,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         const x=s={cb,sent:0,ack:0,last:'',gain:1};
         const p=new Promise(resolve=>x.start=resolve);
         x.done=new Promise(resolve=>x.end=resolve);
+        if(cb.wx){x.wx=true;x.chunks=[];x.held=0;open710(x);return p}
         try{
           const AC=window.AudioContext||window.webkitAudioContext;
           try{x.ctx=new AC({sampleRate:16000})}catch{x.ctx=new AC()}
@@ -2960,7 +3201,9 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       function finish(){
         const x=s;if(!x)return Promise.resolve(false);
         if(!x.finishing){
-          x.finishing=true;stopAudio(x);
+          x.finishing=true;
+          if(x.wx){seal710(x);return x.done}
+          stopAudio(x);
           try{
             // Each submitted audio buffer yields exactly one worker event. Drain all
             // pending buffers and the explicit final result before allowing Send.
@@ -3068,16 +3311,17 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         (available&&m?.device?B('localSwitch75',m.kind==='whisper'?'实时听写':'原听写包','help672',m.kind==='whisper'?'live':'whisper'):'')+
         B('micInfo','输入选项','help672')
     }
-    function startDevice74(kind=localMode75){
-      if(keypad79)return keyboard79();
-      if(mic||pending||demo||sheet||document.hidden||!isOpen76()||!english74())return;
-      if(!canListen74())return micInfo70();
+    function startDevice74(kind=localMode75,wx=false){
+      if(keypad79&&!wx)return keyboard79();
+      if(mic||pending||demo||sheet||document.hidden||!isOpen76()||!wx&&!english74())return;
+      if(!wx&&!canListen74())return micInfo70();
       if(!['live','whisper'].includes(kind))return localOffer74();
       draft=$('draft67').value;
       if(draft.length>=1200)return notice('输入框已满，请先分段发送。');
       hush();dirty=false;
+      if(wx){try{natural71.reset();speaker672.clear()}catch{}}
       const worker=kind==='live'?streaming75:localDictation74;
-      const m=mic={device:true,lang:lang70,heard:false,closing:false,ready:false,kind,worker};
+      const m=mic={wx,device:true,lang:wx?'en-US':lang70,heard:false,closing:false,ready:false,kind,worker};
       quick();notice('正在准备本机听写…');
       const onError=msg=>{
         if(mic!==m)return;
@@ -3110,9 +3354,14 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(!m.closing)notice('本机听写中 · 说完点发送')
       };
       try{
-        Promise.resolve(worker.start({onStatus,onText,onPartial,onDrain,onError})).then(ok=>{
+        Promise.resolve(worker.start({wx,onStatus,onText,onPartial,onDrain,onError,onLevel:peak=>{
+          if(mic!==m||m.closing||!$('status67'))return;
+          const level=Math.min(1,.18+Math.sqrt(peak*4));
+          $('status67').style.setProperty('--volume710',level.toFixed(2))
+        },onLoad:()=>{m.loaded=true;if(m.closing&&mic===m)notice('正在转写 · 完成后发送')}})).then(ok=>{
           if(mic!==m||m.closing)return;
           if(!ok)return onError();
+          if(wx){m.ready=true;quick();return}
           preferLocal74=m.ready=true;localMode75=kind;storeSet(localKey74,kind);quick()
         },()=>onError())
       }catch{onError()}
@@ -3120,12 +3369,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     function endDevice74(m,deliver){
       if(mic!==m||m.closing)return;
       if(!m.ready)return finish71(m);
-      m.closing=true;quick();notice('正在确认最后几个词…');
+      m.closing=true;quick();notice(m.wx&&!m.loaded?'录音已停止 · 听写包就绪后识别并发送':'正在确认最后几个词…');
       const fail=()=>finish71(m,'最后一句未能确认，请检查草稿。');
       try{
         Promise.resolve(m.worker.finish()).then(ok=>{
           if(mic!==m)return;
           if(!ok||m.partial)return fail();
+          if(m.wx&&deliver&&!m.heard)return finish71(m,'没有听清，消息未发送。请靠近麦克风再试。');
           finish71(m,'',deliver)
         },fail)
       }catch{fail()}
@@ -3307,6 +3557,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function micIssue70(text,m){
       notice(text);
+      if(wx710)dialog.classList.add('issue710');
       const el=$('status67');
       if(el)el.insertAdjacentHTML('beforeend',(phone79?B('dictate','键盘听写','help672'):'')+micActions74(m))
     }
@@ -3427,8 +3678,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
     }
     function speakInput(){
-      if(mic){if(!mic.closing)mic.device?endDevice74(mic,false):stopMic();return}
+      if(mic){
+        if(mic.wx&&(mic.closing||!mic.ready||!mic.loaded))return stopMic();
+        if(!mic.closing)mic.device?endDevice74(mic,false):stopMic();
+        return
+      }
       if(pending||demo||sheet||document.hidden)return;
+      if(wx710)return startDevice74('live',true);
       if(keypad79)return keyboard79();
       if(useLocal74())return startDevice74();
       const Engine=engine65();
@@ -3513,7 +3769,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
 
       if(k==='word'&&v){
         stopMic();hush();
-        window.open('./?v=7.0.9#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
+        window.open('./?v=7.0.10#lexicon='+encodeURIComponent(v),'_blank','noopener,noreferrer');return
       }
       if(pending){notice('请先停止当前请求，或等回复完成。');return}
       if(mic&&k==='coach'){coach=!coach;quick();return}
