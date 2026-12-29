@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V7.0.2 文学英语</title>
+<title>词游世界 · WordQuest V7.0.3 文学英语</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 
@@ -3441,7 +3441,7 @@ body.in67{overflow:hidden}
 #ai67 #packChoice72 small{margin:0;font-size:12px}
 </style></head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.2 词库和对话…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.3 词库和对话…</span></div></div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -13601,7 +13601,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.2</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.3</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13706,7 +13706,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.2</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.3</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -14520,7 +14520,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.2</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.3</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -19466,51 +19466,72 @@ function localSpeaker672(port){
       }
       return false;
     }
-    function fromMedia(job,url,speed,failed,temporary=false,shift=false,chat=false){
-      let settled=false, timer;
-      const audio = player || (player = attempt(() => new Audio()));
-      const clear = job.free = () => {
-        if (settled) return;
-        settled=true;
-        clearTimeout(timer);
-        if (audio) {
-          audio.onended=audio.onerror=audio.ontimeupdate=audio.onplaying=null;
-          attempt(() => audio.pause());
-          attempt(() => { audio.removeAttribute('src'); audio.load(); });
+    function fromMedia(job,url,speed,failed,temporary=false,shift=false,chat=false,started=null,knownDuration=0){
+      let settled=false,timer,reported=false,position=0,duration=knownDuration;
+      // Events already queued on a shared Audio object can be delivered
+      // to the following request. Chat playback owns a fresh element.
+      const audio=chat?attempt(()=>new Audio()):player||(player=attempt(()=>new Audio()));
+      const clear=job.free=()=>{
+        if(settled)return;
+        settled=true;clearTimeout(timer);
+        if(audio){
+          audio.onended=audio.onerror=audio.ontimeupdate=audio.onplaying=audio.onloadedmetadata=null;
+          attempt(()=>audio.pause());
+          attempt(()=>{audio.removeAttribute('src');audio.load()})
         }
-        if (temporary) attempt(() => URL.revokeObjectURL(url));
+        if(temporary)attempt(()=>URL.revokeObjectURL(url))
       };
-      const finish = (ok,reason) => {
-        if (job !== active || settled) return;
+      const valid=()=>!settled&&job===active;
+      const capture=()=>{
+        if(Number.isFinite(audio?.currentTime))position=Math.max(position,audio.currentTime);
+        if(!knownDuration&&Number.isFinite(audio?.duration)&&audio.duration>0)duration=Math.max(duration,audio.duration)
+      };
+      function finish(ok,reason){
+        if(!valid())return;
+        capture();
+        const tail=duration>0&&position>0&&position+.09>=duration;
+        if(chat&&duration>0)ok=tail;
         clear();
-        if (ok) job.end(''); else failed(reason);
-      };
-      if (!audio) return finish(false);
-      let last=-1;
-      const progress = () => {
-        if (settled || job !== active || audio.currentTime === last) return;
-        last=audio.currentTime;
-        clearTimeout(timer);
-        timer=setTimeout(() => finish(false),6500);
-      };
-      try {
-        audio.onended=() => finish(true);
-        audio.onerror=() => finish(false);
-        audio.ontimeupdate=audio.onplaying=progress;
-        timer=setTimeout(() => finish(false),7000);
+        if(ok)job.end('');else failed(reason||'media',position)
+      }
+      if(!audio)return finish(false,'media');
+      function monitor(){
+        if(!valid())return;
+        const previous=position;
+        capture();
+        if(position<=previous+.015)return finish(false,'timeout');
+        timer=setTimeout(monitor,3900)
+      }
+      function moving(onset=false){
+        if(!valid())return;
+        const previous=position;
+        capture();
+        if(!reported&&(onset||position>.01)){reported=true;if(started)started()}
+        if(onset||position>previous){
+          clearTimeout(timer);timer=setTimeout(monitor,3900)
+        }
+      }
+      try{
+        audio.onended=()=>finish(true);
+        audio.onerror=()=>finish(false,'media');
+        audio.onloadedmetadata=capture;
+        audio.ontimeupdate=()=>moving();
+        audio.onplaying=()=>moving(true);
+        timer=setTimeout(monitor,7000);
         audio.referrerPolicy='no-referrer';
         if(chat){
           audio.muted=false;attempt(()=>{audio.volume=1});audio.playsInline=true;
-          audio.setAttribute('playsinline','');
+          audio.setAttribute('playsinline','')
         }
         audio.src=url;
         audio.defaultPlaybackRate=audio.playbackRate=speed;
-        if ('preservesPitch' in audio) audio.preservesPitch=!shift;
-        if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch=!shift;
+        if('preservesPitch' in audio)audio.preservesPitch=!shift;
+        if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=!shift;
         const p=audio.play();
-        if (p && p.catch) p.catch(e => finish(false,e?.name==='NotAllowedError'?'not-allowed':'media'));
-      } catch (_) { finish(false); }
+        if(p&&p.catch)p.catch(e=>finish(false,e?.name==='NotAllowedError'?'not-allowed':'media'))
+      }catch(_){finish(false,'media')}
     }
+
     function synth(job,text,voice,rate,pitch,fallback,chat=false){
       let began=Date.now();
       let timer, settled=false, keep,started=false;
@@ -19559,16 +19580,38 @@ function localSpeaker672(port){
 
     // A manual tap starts a real recording synchronously, even if a broken
     // device voice claims to be available. No online speech without opt-in.
-    // AI replies are user-visible text, so never select a network voice for a
-    // device-only request. Only the selected online mode may try another online voice.
-    let cancelledAt72=0;
-    function parts72(lines,limit=132){
+    // Keep browser utterances short, with one owner across voice changes.
+    let cancelledAt73=0;
+    function silence73(engine){
+      cancelledAt73=Date.now();
+      attempt(()=>engine.cancel())
+    }
+    function afterSilence73(job,engine,fn,minDelay=0){
+      const now=Date.now(),due=Math.max(now+minDelay,cancelledAt73+145);
+      let timer,closed=false;
+      job.free=()=>{closed=true;clearTimeout(timer)};
+      function check(){
+        if(closed||job!==active)return;
+        const remaining=due-Date.now();
+        if(remaining>0){timer=setTimeout(check,remaining);return}
+        if(engine&&(engine.speaking||engine.pending)){
+          if(Date.now()-due>1600)return job.end('audio-busy');
+          if(Date.now()-cancelledAt73>290)silence73(engine);
+          timer=setTimeout(check,105);
+          return
+        }
+        closed=true;
+        fn()
+      }
+      check()
+    }
+    function parts73(lines,limit=92){
       const out=[];
       for(let line of lines){
         while(line.length>limit){
           const head=line.slice(0,limit);
           let cut=Math.max(head.lastIndexOf(', '),head.lastIndexOf('; '),head.lastIndexOf(': '));
-          if(cut<limit*.45)cut=head.lastIndexOf(' ');
+          if(cut<limit*.48)cut=head.lastIndexOf(' ');
           if(cut<=0)cut=limit-1;
           out.push(line.slice(0,cut+1).trim());
           line=line.slice(cut+1).trim()
@@ -19579,27 +19622,22 @@ function localSpeaker672(port){
       }
       return out
     }
-    function browserSpeech72(job,engine,words,rate,pick,web,ready,progress,onFallback){
+    function browserSpeech73(job,engine,words,rate,pick,web,ready,progress,onFallback){
       const current=()=>job===active;
-      const chunks=parts72(sentences70(words));
+      const chunks=parts73(sentences70(words));
       if(!chunks.length)return job.end('english-only');
       const notify=(stage,detail)=>{if(current()&&progress)progress(stage,detail)};
       let pos=0,preferred=pick,reason='',usedRetry=false,asked=false;
       const unusable=new Set();
-      function nextLater(task,delay){
-        const alarm=setTimeout(()=>{if(current())task()},delay);
-        job.free=()=>clearTimeout(alarm)
-      }
+      const schedule=(delay=80)=>afterSilence73(job,engine,run,delay);
       function fallback(err){
         if(!current())return;
-        return onFallback(chunks.slice(pos).join(' '),reason||err||'voice-unavailable',pos)
+        afterSilence73(job,engine,()=>onFallback(chunks.slice(pos).join(' '),reason||err||'voice-unavailable',pos))
       }
       function run(){
         if(!current())return;
-        if(!engine||typeof engine.speak!=='function')return fallback('unsupported');
         if(pos===chunks.length)return job.end('');
-        // A voice object from an earlier getVoices() call can already have
-        // disappeared after voiceschanged, e.g. when Edge refreshes its list.
+        if(!engine||typeof engine.speak!=='function')return fallback('unsupported');
         const all=english().filter(v=>!unusable.has(v.name)&&(v.localService===true||web));
         const rank=v=>(/natural|neural|enhanced|premium|自然|神经/i.test(v.name)?4:0)+(/^en[-_]US/i.test(v.lang)?2:0);
         all.sort((a,b)=>rank(b)-rank(a));
@@ -19607,9 +19645,9 @@ function localSpeaker672(port){
         const exact=preferred&&all.find(v=>v.name===preferred);
         if(!asked&&(!all.length||preferred&&!exact)){
           asked=true;
-          let timeout;
-          const clean=job.free=()=>{clearTimeout(timeout);attempt(()=>engine.removeEventListener('voiceschanged',resume))};
-          function resume(){clean();if(current())run()}
+          let timeout,closed=false;
+          const clean=job.free=()=>{closed=true;clearTimeout(timeout);attempt(()=>engine.removeEventListener('voiceschanged',resume))};
+          function resume(){if(closed)return;clean();if(current())schedule(0)}
           timeout=setTimeout(resume,650);
           attempt(()=>engine.addEventListener('voiceschanged',resume));
           return
@@ -19620,73 +19658,116 @@ function localSpeaker672(port){
         const v=exact||(web&&!skipRemote?online||local:local||(web&&unusable.size<2?online:null));
         if(!v||unusable.size>=3)return fallback(reason);
         preferred=v.name;
-        const text=chunks[pos];
-        let utter,start=0,offset=0,alarm,settled=false;
+        const text=chunks[pos],tokens=Array.from(text.matchAll(/\S+/g));
+        const durationFloor=Math.max(60,Math.max(tokens.length*177,text.length*33)/rate);
+        const expected=Math.max(800,Math.max(tokens.length*338,text.length*61)/rate);
+        let utter,start=0,offset=0,alarm,watch,settled=false,silent=0,lastProgress=0,boundaries=0;
+        const valid=()=>current()&&!settled;
         function release(abort){
           if(settled)return;
-          settled=true;clearTimeout(alarm);
+          settled=true;clearTimeout(alarm);clearInterval(watch);
           if(utter)utter.onstart=utter.onend=utter.onboundary=utter.onerror=null;
           job.line=null;
-          if(abort){
-            cancelledAt72=Date.now();
-            attempt(()=>engine.cancel())
-          }
+          if(abort)silence73(engine)
         }
         job.free=()=>release(true);
-        const fail=(err,abort=false)=>{
-          if(!current()||settled)return;
-          release(abort);
-          // Keep all completed sentences, and resume mid-sentence at the
-          // last confirmed word if the browser provided word boundaries.
-          if(offset>0&&offset<text.length)chunks[pos]=text.slice(offset).trimStart();
-          if(err==='text-too-long'&&text.length>42){
-            chunks.splice(pos,1,...parts72([chunks[pos]],Math.ceil(text.length/2)));
-            return nextLater(run,45)
+        function spent(e){
+          const wall=start?Date.now()-start:0;
+          const reported=Number(e?.elapsedTime)*1000;
+          return Math.max(wall,reported>0&&reported<Math.max(45000,expected*4)?reported:0)
+        }
+        function remember(e){
+          const at=e?.charIndex;
+          if(Number.isInteger(at)&&at>offset&&at<text.length)offset=at
+        }
+        function remaining(e,ms,err){
+          remember(e);
+          if(offset>0){
+            let at=offset;
+            if(!/\s/.test(text[at])){
+              while(at>0&&!/\s/.test(text[at-1]))at--;
+            }
+            if(at>0&&/[a-z0-9]/i.test(text.slice(at)))return text.slice(at).trimStart()
           }
-          if(!usedRetry&&(!start||err==='too-short')&&['canceled','cancelled','interrupted','synthesis-failed','audio-busy','too-short'].includes(err)){
-            usedRetry=true;
-            notify('正在重新连接所选音色…');
-            return nextLater(run,190)
+          // A few engines report no word boundaries. Estimate only within
+          // this short utterance and never rewind a completed utterance.
+          if(!offset&&start&&ms>=480&&tokens.length>1&&err!=='text-too-long'){
+            const fraction=Math.min(.82,ms/expected*.88);
+            const index=Math.min(tokens.length-1,Math.max(1,Math.floor(tokens.length*fraction)));
+            return text.slice(tokens[index].index)
+          }
+          return text
+        }
+        function advance(abort=false){
+          release(abort);pos++;
+          if(pos>=chunks.length)job.end('');
+          else schedule()
+        }
+        function fail(err,e){
+          if(!valid())return;
+          const ms=spent(e);
+          const rest=remaining(e,ms,err);
+          // Detach and drain the old speech queue even for an error event.
+          // Some providers continue output after signalling cancellation.
+          release(true);
+          chunks[pos]=rest;
+          if(err==='text-too-long'&&rest.length>42){
+            chunks.splice(pos,1,...parts73([rest],Math.ceil(rest.length/2)));
+            return schedule()
+          }
+          if(!usedRetry&&rest===text&&(!start||ms<230)&&['canceled','cancelled','interrupted','synthesis-failed','audio-busy','too-short'].includes(err)){
+            usedRetry=true;notify('正在重新连接所选音色…');return schedule(190)
           }
           reason=reason||err;
           if(err==='not-allowed'||err==='audio-hardware')return fallback(err);
-          unusable.add(v.name);
-          preferred='';
-          notify('正在尝试其他英语音色…');
-          nextLater(run,abort?120:55)
-        };
-        const begin=()=>{
-          if(!current()||settled||start)return;
-          start=Date.now();
+          unusable.add(v.name);preferred='';
+          notify(rest!==text?'正在接着朗读…':'正在尝试其他英语音色…');
+          schedule()
+        }
+        function ended(e){
+          if(!valid())return;
+          const wall=Date.now()-(start||sent),ms=Math.max(wall,spent(e));
+          const explicit=e?.charIndex;
+          const incomplete=Number.isInteger(explicit)&&explicit>0&&explicit<tokens[tokens.length-1].index&&/\s+[a-z0-9]/i.test(text.slice(explicit-1));
+          const tail=offset>0&&tokens[tokens.length-1].index<=offset;
+          const finalIndex=Number.isInteger(explicit)&&explicit>0&&explicit>=tokens[tokens.length-1].index;
+          const midway=offset>0&&offset<text.length*.88&&ms<expected*.78&&!finalIndex&&
+            (boundaries>1||Date.now()-lastProgress<1150);
+          if(incomplete||(!tail&&!finalIndex&&(midway||ms<durationFloor)))return fail('too-short',e);
+          advance()
+        }
+        function begin(){
+          if(!valid()||start)return;
+          lastProgress=start=Date.now();
           clearTimeout(alarm);
-          alarm=setTimeout(()=>fail('timeout',true),Math.max(12000,text.length*180/rate+5000));
+          alarm=setTimeout(()=>fail('timeout'),Math.max(10500,expected*2.1+3500));
+          // A missing end event must not leave a reply stuck for half a minute.
+          watch=setInterval(()=>{
+            if(!valid())return;
+            const now=Date.now();
+            if(engine.paused){attempt(()=>engine.resume());silent=0;return}
+            if(engine.speaking===false&&!engine.pending&&now-lastProgress>=320){
+              if(++silent>=3)return ended()
+            }else silent=0;
+            if(boundaries>=2&&now-lastProgress>Math.max(5300,expected*1.1)&&text.length-offset>10)fail('timeout')
+          },190);
           if(reason)notify('alternate',{name:v.name,reason});
           ready()
-        };
+        }
+        const sent=Date.now();
         try{
           utter=job.line=new SpeechSynthesisUtterance(text);
           utter.lang=v.lang||'en-US';utter.voice=v;utter.rate=rate;utter.pitch=1;utter.volume=1;
           utter.onstart=begin;
-          utter.onboundary=e=>{if(!current()||settled)return;begin();if(e.charIndex>offset&&e.charIndex<text.length)offset=e.charIndex};
-          utter.onerror=e=>fail(e.error||'synthesis-failed');
-          const sent=Date.now();
-          utter.onend=e=>{
-            if(!current()||settled)return;
-            const duration=Date.now()-(start||sent);
-            const minimum=Math.min(550,Math.max(45,text.length*9/rate));
-            if(!offset&&duration<minimum&&!(e?.elapsedTime*1000>=minimum))return fail('too-short');
-            release(false);pos++;
-            if(pos>=chunks.length)job.end('');
-            else nextLater(run,55)
-          };
-          const wait=v.localService===true?3800:skipRemote?2900:8500;
-          alarm=setTimeout(()=>fail('timeout',true),wait);
+          utter.onboundary=e=>{if(!valid())return;begin();if(e.charIndex>offset)boundaries++;remember(e);lastProgress=Date.now();silent=0};
+          utter.onerror=e=>fail(e.error||'synthesis-failed',e);
+          utter.onend=ended;
+          alarm=setTimeout(()=>fail('timeout'),v.localService===true?3800:skipRemote?2900:8500);
           if(engine.paused)attempt(()=>engine.resume());
           engine.speak(utter)
         }catch(e){fail(e?.name==='NotAllowedError'?'not-allowed':'synthesis-failed')}
       }
-      const delay=100-(Date.now()-cancelledAt72);
-      if(delay>0)nextLater(run,delay);else run()
+      schedule(0)
     }
 
     function chatSpeech(text,speed,done,sample,allowCloud,mode='built',onReady,pick70='',ai70=false,progress71=null,manual71=false){
@@ -19728,18 +19809,20 @@ function localSpeaker672(port){
         }
         next()
       }
-      function webAudio(bytes,err){
+      function webAudio(bytes,err,offset=0){
         if(!waited())return;
-        if(didBuffer)return system(err);
+        let started=false;
+        const unavailable=reason=>offset>0||started?finished(reason||'media'):system(reason);
+        if(didBuffer)return unavailable(err);
         didBuffer=true;
         const ctx=audio.ctx;
-        if(!ctx||ctx.state!=='running')return system(err||'not-allowed');
+        if(!ctx||ctx.state!=='running')return unavailable(err||'not-allowed');
         let stopped=false,src,timer;
         const cleanup=job.free=()=>{
           stopped=true;clearTimeout(timer);
           if(src){src.onended=null;attempt(()=>src.stop());attempt(()=>src.disconnect())}
         };
-        const failed=()=>{if(!stopped&&waited()){cleanup();system(err||'media')}};
+        const failed=()=>{if(!stopped&&waited()){cleanup();unavailable(err||'media')}};
         timer=setTimeout(failed,9000);
         const start=buffer=>{
           if(stopped||!waited())return;
@@ -19748,8 +19831,10 @@ function localSpeaker672(port){
             src.connect(ctx.destination);
             src.onended=()=>{if(!stopped&&waited())job.end('')};
             clearTimeout(timer);
-            timer=setTimeout(failed,5000+1000*buffer.duration/(bytes?synthesizedSpeed:rate));
-            src.start();ready()
+            const from=Math.max(0,offset||0);
+            if(from>=buffer.duration-.035){cleanup();return job.end('')}
+            timer=setTimeout(failed,5000+1000*(buffer.duration-from)/(bytes?synthesizedSpeed:rate));
+            src.start(0,from);started=true;ready()
           }catch(_){failed()}
         };
         try{
@@ -19767,10 +19852,15 @@ function localSpeaker672(port){
       function media(bytes){
         if(!waited())return;
         didMedia=true;
-        const url=bytes?attempt(()=>URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))):sample;
-        if(!url)return webAudio(bytes,'media');
-        ready();
-        fromMedia(job,url,bytes?synthesizedSpeed:rate,cause=>webAudio(bytes,cause||'media'),!!bytes,false,true)
+        const play=()=>{
+          if(!waited())return;
+          const url=bytes?attempt(()=>URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))):sample;
+          if(!url)return webAudio(bytes,'media');
+          const duration=bytes&&bytes.byteLength>44?(bytes.byteLength-44)/(2*new DataView(bytes).getUint32(24,true)):0;
+          fromMedia(job,url,bytes?synthesizedSpeed:rate,(cause,offset)=>webAudio(bytes,cause||'media',offset),!!bytes,false,true,ready,duration)
+        };
+        if(ai70)return afterSilence73(job,engine,play);
+        play()
       }
       function normal(content=line){
         if(!waited())return;
@@ -19797,7 +19887,7 @@ function localSpeaker672(port){
           if(neuralError&&progress71)progress71('alternate',{reason:neuralError,name:'设备英语'});
           ready()
         };
-        return browserSpeech72(job,engine,line,rate,selected,!neuralError&&mode==='browser'&&allowCloud,started,update,(content,reason,pos)=>{
+        return browserSpeech73(job,engine,line,rate,selected,!neuralError&&mode==='browser'&&allowCloud,started,update,(content,reason,pos)=>{
           if(!waited())return;
           replacement={reason:neuralError||reason,name:sample&&content===line?'内置录音':'轻量朗读',pos};
           normal(content)
@@ -21987,7 +22077,7 @@ function localSpeaker672(port){
   });
 
 
-  // V7.0.2. The lesson data and the AI session have separate lifetimes.
+  // V7.0.3. The lesson data and the AI session have separate lifetimes.
   function mark67(key,n=19){
     const paths={
       star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
@@ -22121,7 +22211,7 @@ function localSpeaker672(port){
         const fix=(x.correction||x.note)?`<div class="fix67"><b>${ic('pen',14)} 表达建议</b>${x.correction?'<div lang="en">'+highlight(x.correction)+'</div>':''}${x.note?'<small>'+esc(x.note)+'</small>':''}</div>`:'';
         return fix+`<div class="reply67"><div class="speech67" lang="en">${highlight(x.en)}</div>
           ${x.zh&&zh?'<div class="zh67">'+esc(x.zh)+'</div>':''}
-          <div class="tools67">${B('hear',ic('volume',17)+'朗读','',i)}${B('voicePanel70','精听','',i)}${!x.local&&!demo?B('soundHelp','播放器','',i):''}${x.zh?B('zh',ic('text',16)+(zh?'收起译文':'翻译'),'',i):''}
+          <div class="tools67">${B('hear',voice?.i===i?ic('stop',15)+voice.label:ic('volume',17)+'朗读','',i)}${B('voicePanel70','精听','',i)}${!x.local&&!demo?B('soundHelp','播放器','',i):''}${x.zh?B('zh',ic('text',16)+(zh?'收起译文':'翻译'),'',i):''}
           <small>${x.local?(topic.id==='scene'&&!demo?'原剧情':'内置开场白'):demo?'示范':'AI 回复'}</small></div></div>`
       }).join('')+(pending?.kind==='chat'?`<div class="self67">${esc(pending.text)}</div><div class="wait67">正在回复<span>…</span></div>`:'');
       if(!cfg&&!demo&&!rows.length)list.insertAdjacentHTML('beforeend',`<div class="invite67"><span>接入 AI 后就能自由聊</span>${B('demo',ic('play',13)+'看示范')}</div>`);
@@ -22284,7 +22374,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.2-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.3-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)){
@@ -22416,8 +22506,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         rows.push({mine:true,en:text},reply);
         if(rows.length>100){rows.splice(0,2);translated.clear()}
         pending=null;verified=true;top();messages();quick();
-        if(auto&&!document.hidden&&!sheet&&!lens64)read(rows.length,'auto',true);
-        else if(!document.hidden&&!selection70())speaker672.prepare(reply.en,rate70).catch(()=>{});
+        if(auto&&!document.hidden&&!sheet&&!lens64&&!voice&&!audition70&&!mic)read(rows.length,'auto',true);
+        else if(!document.hidden&&!voice&&!sheet&&!selection70())speaker672.prepare(reply.en,rate70).catch(()=>{});
       }catch(e){
         if(pending!==job)return;
         pending=null;
@@ -22495,7 +22585,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
 
     function substitute72(info){
-      const why=({'voice-unavailable':'所选音色未就绪','language-unavailable':'英语音色未就绪','network':'在线朗读网络异常','not-allowed':'浏览器限制朗读','audio-busy':'音频设备忙','audio-hardware':'声音设备不可用','too-short':'朗读过早结束','timeout':'音色响应超时','model':'自然语音未能加载','model-timeout':'自然语音合成超时','text-too-long':'单句太长','unsupported':'浏览器未提供语音'})[info?.reason]||'所选音色未能启动';
+      const why=({'voice-unavailable':'所选音色未就绪','language-unavailable':'英语音色未就绪','network':'在线朗读网络异常','not-allowed':'浏览器限制朗读','audio-busy':'音频设备忙','audio-hardware':'声音设备不可用','too-short':'朗读提前中断','timeout':'音色响应超时','model':'自然语音未能加载','model-timeout':'自然语音合成超时','text-too-long':'单句太长','unsupported':'浏览器未提供语音'})[info?.reason]||'所选音色未能启动';
       const name=(info?.name||'轻量朗读').replace(/\s*(?:Online\s*)?\(Natural\).*$/i,'').replace(/^Microsoft /,'');
       return why+'，本次改用'+(/^[a-z]/i.test(name)?' ':'')+name+'。'
     }
@@ -22604,14 +22694,18 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       stopMic();
       const row=forSpeech70(i),text=row?.en;if(!text||row.mine)return;
       if(!automatic)ensureAudio();
-      const el=q('[data-chat="hear"][data-v="'+i+'"]'),job=voice={i};
+      const control=()=>q('[data-chat="hear"][data-v="'+i+'"]'),job=voice={i,label:'准备中'};
       const chosen=mode==='auto'?selection70():null;
       if(mode==='auto')mode=chosen?.neural?'neural':chosen?(chosen.localService===true?'device':'browser'):'built';
       const allowed=browserVoice||mode==='browser';
       const clip=(row.local||demo)&&Object.prototype.hasOwnProperty.call(fixedAudio,text)?fixedAudio[text]:'';
-      const visible=()=>voice===job&&el&&el.isConnected;
-      if(visible())el.innerHTML=ic('stop',15)+'准备中';
-      const active=()=>{if(visible())el.innerHTML=ic('stop',15)+'停止'};
+      const paint=label=>{
+        if(voice!==job)return;
+        job.label=label;
+        const el=control();if(el)el.innerHTML=ic('stop',15)+label
+      };
+      paint('准备中');
+      const active=()=>paint('停止');
       const help=()=>{
         if(!dialog.open||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
         $('status67').insertAdjacentHTML('beforeend',B('soundHelp','没听到？','help672',i));
@@ -22619,7 +22713,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       sound63.chatSpeech(text,rate70,reason=>{
         if(voice!==job)return;
         voice=null;
-        if(el)el.innerHTML=ic('volume',17)+'朗读';
+        const el=control();if(el)el.innerHTML=ic('volume',17)+'朗读';
         if(!reason){if(!automatic&&!feedback&&(row.local||demo))help();return}
         const msgs={
           'engine':'内置英语语音加载失败。请检查网络，或改用设备朗读。',
@@ -22642,7 +22736,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       },clip,allowed,mode,active,chosen?.name||'',true,(t,info)=>{
         if(voice!==job)return;
         if(t==='fallback'||t==='alternate')notice(substitute72(info));
-        else if(visible())el.innerHTML=ic('stop',15)+(t.match(/[0-9]+%/)?.[0]||'准备中')
+        else paint(t.match(/[0-9]+%/)?.[0]||'准备中')
       })
     }
 
@@ -23017,7 +23111,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(k==='forget71'&&sheet==='connect'&&!bridge67&&!pending)return clearPref71();
       if(k==='zh'){
         const i=+v;if(translated.has(i))translated.delete(i);else translated.add(i);
-        hush();messages(false);return
+        messages(false);return
       }
       if(k==='hear')return read(+v);
       if(k==='voiceOnce')return confirmVoice(+v);
