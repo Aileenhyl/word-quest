@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V7.0.4 文学英语</title>
+<title>词游世界 · WordQuest V7.0.5 文学英语</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 
@@ -3452,7 +3452,7 @@ body.in67 [inert]{visibility:hidden;pointer-events:none}
 #ai67 #packChoice72 small{margin:0;font-size:12px}
 </style></head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.4 词库和对话…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.0.5 词库和对话…</span></div></div>
 
 <script>
 window.addEventListener('load',function(){
@@ -13620,7 +13620,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.4</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.0.5</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13725,7 +13725,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.4</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.0.5</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -14539,7 +14539,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.4</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.0.5</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -19104,7 +19104,35 @@ function localSpeaker672(port){
     }
     return list
   }
-  let runtime,tempo=1;
+  function trimLongGaps75(wave,hz,speed){
+      // Inside a generated utterance only. Keep the two edges of a long
+      // near-silent interval; never shorten the spoken phonemes or prosody.
+      const window=hz/100,limit=hz===24000?.002:48;
+      const keep=(speed<.8?11:speed<1?9:8)*window;
+      let quiet=0,out=0,cursor=0;
+      for(let start=0;start<wave.length;start+=window){
+        const end=Math.min(start+window,wave.length);
+        let i=start;
+        for(;i<end;i++)if(Math.abs(wave[i])>=limit)break;
+        if(i===end)continue;
+        if(quiet>0&&start-quiet>=Math.max(26*window,keep*2+5*window)){
+          const left=quiet+keep,right=start-keep;
+          wave.copyWithin(out,cursor,left);out+=left-cursor;
+          cursor=right
+        }
+        quiet=end
+      }
+      if(!cursor)return wave;
+      wave.copyWithin(out,cursor);
+      return wave.subarray(0,out+wave.length-cursor)
+    }
+    function speechLines75(text){
+      return sentences70(String(text||'').slice(0,2000)
+        .replace(/^([ \t]*\d{1,2})[.)][ \t]+(?=[A-Za-z])/gm,'$1, ')
+        .replace(/([a-z0-9])[ \t]*(?:\.{3,}|…)[ \t]*(?=[a-z])/gi,'$1, ')
+        .replace(/([a-z0-9,])\r?\n[ \t]*(?=[a-z])/g,'$1 '))
+    }
+    let runtime,tempo=1;
   const utf8 = new TextEncoder();
   async function start(bytes){
     let api;
@@ -19172,9 +19200,9 @@ function localSpeaker672(port){
     try{
       if(bytes)runtime=start(bytes);
       const api=await runtime;
-      const sentences=sentences70(text).map(normalize).filter(s=>/[0-9a-z]/i.test(s));
+      const sentences=(chat?speechLines75(text):sentences70(text)).map(normalize).filter(s=>/[0-9a-z]/i.test(s));
       if(!sentences.length)return port.postMessage({id,error:'english-only'});
-      const parts=[new Int16Array(1440)];
+      const parts=[new Int16Array(chat?480:1440)];
       let pause=0;
       for(let left of sentences){
         while(left){
@@ -19201,6 +19229,7 @@ function localSpeaker672(port){
         }
       }
       parts.push(new Int16Array(1600));
+      if(chat)for(let i=0;i<parts.length;i++)parts[i]=trimLongGaps75(parts[i],16000,tempo);
       const wave=toWave(parts);
       port.postMessage({id,wave},[wave])
     }catch(_){port.postMessage({id,error:'engine'})}
@@ -19208,9 +19237,30 @@ function localSpeaker672(port){
 }
   // Local, in-memory audio only. The static model is fetched from this site,
   // and the dedicated worker has no URL input, API key or conversation history.
+  function replyCache75(){
+    const items=new Map();
+    let size=0;
+    return {
+      read(key){
+        const wave=items.get(key);
+        if(wave){items.delete(key);items.set(key,wave)}
+        return wave
+      },
+      add(key,wave){
+        if(items.has(key)){size-=items.get(key).byteLength;items.delete(key)}
+        items.set(key,wave);size+=wave.byteLength;
+        while(items.size>1&&(items.size>3||size>6*1024*1024)){
+          const oldest=items.keys().next().value;
+          size-=items.get(oldest).byteLength;items.delete(oldest)
+        }
+      },
+      clear(){items.clear();size=0}
+    }
+  }
   const speaker672=(()=>{
     const source='./voice672/speech.wasm';
-    let worker=null,ticket=0,model=null,task=null,saved=null,idle=null,objectUrl='';
+    const recent75=replyCache75();
+    let worker=null,ticket=0,model=null,task=null,idle=null,objectUrl='';
     function invalidate(){
       clearTimeout(idle);
       if(worker)worker.terminate();
@@ -19218,7 +19268,7 @@ function localSpeaker672(port){
       if(objectUrl)URL.revokeObjectURL(objectUrl);
       objectUrl='';
       if(task){clearTimeout(task.clock);task.reject(Error('cancelled'));task=null}
-      saved=null
+      recent75.clear()
     }
     function resources(){
       if(!model)model=(async()=>{
@@ -19242,7 +19292,8 @@ function localSpeaker672(port){
     }
     let noWorker70=false,inFlight70,epoch70=0;
     function prepare(text,pace=1,chat=true){
-      if(saved?.text===text&&saved.pace===pace&&saved.chat===chat)return Promise.resolve(saved.wav);
+      const cachedWave=cached(text,pace,chat);
+      if(cachedWave)return Promise.resolve(cachedWave);
       if(inFlight70?.text===text&&inFlight70.pace===pace&&inFlight70.chat===chat)return inFlight70.pending;
       const job={text,pace,chat,epoch:++epoch70};
       const runDirect=async()=>{
@@ -19254,7 +19305,7 @@ function localSpeaker672(port){
         if(job.epoch!==epoch70)throw Error('cancelled');
         const {wave,error}=port.value||{};
         if(!wave||wave.byteLength<1000)throw Error(error||'engine');
-        saved={text,pace,chat,wav:wave};
+        recent75.add(JSON.stringify([pace,chat,text]),wave);
         clearTimeout(idle);idle=setTimeout(invalidate,90000);
         return wave
       };
@@ -19274,7 +19325,7 @@ function localSpeaker672(port){
       return pending
     }
     function background70(text,pace,chat){
-      if(saved&&saved.text===text&&saved.pace===pace&&saved.chat===chat)return Promise.resolve(saved.wav);
+      const cachedWave=cached(text,pace,chat);if(cachedWave)return Promise.resolve(cachedWave);
       if(task&&task.text===text&&task.pace===pace&&task.chat===chat)return task.promise;
       if(task)stopCurrent('cancelled');
       if(!window.Worker||!window.WebAssembly)return Promise.reject(Error('engine'));
@@ -19296,7 +19347,7 @@ function localSpeaker672(port){
             if(worker!==w||!active||active.id!==d.id)return;
             if(!d.wave||d.wave.byteLength<1000)return stopCurrent(d.error||'engine');
             clearTimeout(active.clock);task=null;
-            saved={text:active.text,pace:active.pace,chat:active.chat,wav:d.wave};active.resolve(d.wave);
+            recent75.add(JSON.stringify([active.pace,active.chat,active.text]),d.wave);active.resolve(d.wave);
             idle=setTimeout(invalidate,90000)
           };
           w.postMessage({id,text,bytes,pace,chat},[bytes]);
@@ -19304,7 +19355,11 @@ function localSpeaker672(port){
       })().catch(()=>{if(task===job)stopCurrent('engine')});
       return promise
     }
-    function cached(text,pace=1,chat=true){return saved?.text===text&&saved.pace===pace&&saved.chat===chat?saved.wav:null}
+    function cached(text,pace=1,chat=true){
+      const wave=recent75.read(JSON.stringify([pace,chat,text]));
+      if(wave&&!task){clearTimeout(idle);idle=setTimeout(invalidate,90000)}
+      return wave||null
+    }
     return {prepare,cached,clear(){epoch70++;inFlight70=null;invalidate()}}
   })();
 
@@ -19318,15 +19373,41 @@ function localSpeaker672(port){
       send(id,'engine');
       const mod=await import(engine);
       send(id,'model');
+      let progress=-1;
       const model=await mod.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{
         dtype:'q8',device:'wasm',
         progress_callback:r=>{
           if(!r||!String(r.file||'').endsWith('.onnx'))return;
-          if(r.status==='progress'&&r.total)send(id,'model',Math.min(100,Math.floor(100*r.loaded/r.total)));
+          if(r.status==='progress'&&r.total){
+            const pct=Math.min(100,Math.floor(100*r.loaded/r.total));
+            if(pct!==progress){progress=pct;send(id,'model',pct)}
+          }
           if(r.status==='done')send(id,'load');
         }
       });
       return model
+    }
+    function trimLongGaps75(wave,hz,speed){
+      // Inside a generated utterance only. Keep the two edges of a long
+      // near-silent interval; never shorten the spoken phonemes or prosody.
+      const window=hz/100,limit=hz===24000?.002:48;
+      const keep=(speed<.8?11:speed<1?9:8)*window;
+      let quiet=0,out=0,cursor=0;
+      for(let start=0;start<wave.length;start+=window){
+        const end=Math.min(start+window,wave.length);
+        let i=start;
+        for(;i<end;i++)if(Math.abs(wave[i])>=limit)break;
+        if(i===end)continue;
+        if(quiet>0&&start-quiet>=Math.max(26*window,keep*2+5*window)){
+          const left=quiet+keep,right=start-keep;
+          wave.copyWithin(out,cursor,left);out+=left-cursor;
+          cursor=right
+        }
+        quiet=end
+      }
+      if(!cursor)return wave;
+      wave.copyWithin(out,cursor);
+      return wave.subarray(0,out+wave.length-cursor)
     }
     function speechEdges74(pcm){
       // 5 ms frames at 24 kHz. Leave internal pauses and quiet consonants intact.
@@ -19381,7 +19462,7 @@ function localSpeaker672(port){
           send(id,'speak',i+1);
           const raw=await tts.generate(chunks[i],{voice,speed:rate});
           if(!raw?.audio?.length||raw.sampling_rate&&raw.sampling_rate!==24000)throw Error('format');
-          parts.push(speechEdges74(raw.audio));
+          parts.push(trimLongGaps75(speechEdges74(raw.audio),24000,rate));
           if(i+1<chunks.length){
             const period=/[.?!]["'’”)\]]*$/.test(chunks[i]);
             parts.push(new Float32Array(period?(rate<.8?2640:rate<1?1920:1440):720))
@@ -19396,11 +19477,12 @@ function localSpeaker672(port){
     }
   }
   const natural71=(()=>{
-    let worker=null,uri='',serial=0,job=null,ready=false,idle,cache,failUntil=0;
+    let worker=null,uri='',serial=0,job=null,ready=false,idle,failUntil=0;
+    const cache=replyCache75();
     function clear(){
       if(worker)worker.terminate();worker=null;ready=false;
       if(uri)URL.revokeObjectURL(uri);uri='';
-      clearTimeout(idle);cache=null
+      clearTimeout(idle);cache.clear()
     }
     function finish(x,error,wave){
       if(x!==job)return;
@@ -19411,17 +19493,29 @@ function localSpeaker672(port){
         else{worker.postMessage({cancel:true,id:++serial});idle=setTimeout(clear,180000)}
         x.reject(Error(error));return
       }
-      ready=true;cache={key:x.key,wave};idle=setTimeout(clear,180000);x.resolve(wave)
+      ready=true;cache.add(x.key,wave);idle=setTimeout(clear,180000);x.resolve(wave)
     }
     function cancel(){if(job)finish(job,'cancelled')}
+    function speechLines75(text){
+      return sentences70(String(text||'').slice(0,2000)
+        .replace(/^([ \t]*\d{1,2})[.)][ \t]+(?=[A-Za-z])/gm,'$1, ')
+        .replace(/([a-z0-9])[ \t]*(?:\.{3,}|…)[ \t]*(?=[a-z])/gi,'$1, ')
+        .replace(/([a-z0-9,])\r?\n[ \t]*(?=[a-z])/g,'$1 '))
+    }
     function generate(text,rate,voice,update,manual=false){
+      const key=JSON.stringify([voice,rate,text]);
+      if(job?.key===key){
+        // Tapping a reply already being prepared must not restart the model.
+        if(update)job.update=update;
+        return job.pending
+      }
       cancel();
       if(!manual&&Date.now()<failUntil)return Promise.reject(Error('cooldown'));
       failUntil=0;
-      const key=JSON.stringify([voice,rate,text]);
-      if(cache?.key===key)return Promise.resolve(cache.wave);
+      const cached=cache.read(key);
+      if(cached){clearTimeout(idle);idle=setTimeout(clear,180000);return Promise.resolve(cached)}
       let chunks=[];
-      for(let s of sentences70(text)){
+      for(let s of speechLines75(text)){
         while(s.length>240){
           const h=s.slice(0,240);
           let split=h.lastIndexOf(', ');
@@ -19433,8 +19527,9 @@ function localSpeaker672(port){
       }
       if(!chunks.length)return Promise.reject(Error('english-only'));
       clearTimeout(idle);
-      return new Promise((resolve,reject)=>{
-        const id=++serial,x=job={id,resolve,reject,key};
+      const x=job={id:++serial,key,update},id=x.id;
+      x.pending=new Promise((resolve,reject)=>{
+        x.resolve=resolve;x.reject=reject;
         const arm=ms=>{clearTimeout(x.timer);x.timer=setTimeout(()=>finish(x,'timeout'),ms)};
         arm(manual?90000:ready?35000:19000);
         try{
@@ -19450,14 +19545,20 @@ function localSpeaker672(port){
             if(d.stage==='error')return finish(x,'failed');
             arm(d.stage==='speak'?45000:manual?90000:22000);
             const label=({engine:'正在载入语音组件…',model:d.pct?'正在下载模型 · '+d.pct+'%':'正在读取语音模型…',load:'正在初始化音色…',speak:chunks.length>1?'正在合成 · '+d.pct+' / '+chunks.length:'正在合成自然语音…'})[d.stage];
-            if(label&&update)update(label)
+            if(label&&x.update)x.update(label)
           };
           src.onerror=e=>{e.preventDefault();if(src===worker)finish(x,'failed')};
           src.postMessage({id,chunks,voice,rate})
         }catch{finish(x,'failed')}
-      })
+      });
+      return x.pending
     }
-    return {generate,cancel,reset(){cancel();clear()},forget(){cancel();cache=null},get ready(){return ready}}
+    function prepare(text,rate,voice){
+      // No cold start on a background hint, and no interruption of foreground audio.
+      if(!ready||job||!text||!voice)return Promise.resolve(null);
+      return generate(String(text).trim(),rate,voice)
+    }
+    return {generate,prepare,cancel,reset(){cancel();clear()},forget(){cancel();cache.clear()},get ready(){return ready}}
   })();
 
 
@@ -19630,7 +19731,7 @@ function localSpeaker672(port){
     }
 
     // A manual tap starts a real recording synchronously, even if a broken
-    // device voice claims to be available. No online speech without opt-in.
+    // device voice claims to be available. Honor the AI chat output setting.
     // Keep browser utterances short, with one owner across voice changes.
     let cancelledAt73=0;
     function silence73(engine){
@@ -19658,26 +19759,55 @@ function localSpeaker672(port){
       }
       check()
     }
-    function parts73(lines,limit=92){
+    // Every extra utterance may cost a second trip to a voice service.
+    // Fit complete sentences into roughly 12 s (14 s for Natural voices).
+    function parts73(lines,rate=1,cap=230,natural=false){
       const out=[];
-      for(let line of lines){
-        while(line.length>limit){
-          const head=line.slice(0,limit);
-          let cut=Math.max(head.lastIndexOf(', '),head.lastIndexOf('; '),head.lastIndexOf(': '));
-          if(cut<limit*.48)cut=head.lastIndexOf(' ');
-          if(cut<=0)cut=limit-1;
-          out.push(line.slice(0,cut+1).trim());
-          line=line.slice(cut+1).trim()
-        }
+      const limit=Math.min(cap,Math.floor((natural?232:202)*rate));
+      const maxWords=Math.min(42,Math.floor((natural?42:36)*rate));
+      const count=s=>(s.match(/\S+/g)||[]).length;
+      for(const line of lines){
         if(!line)continue;
-        if(out.length&&out[out.length-1].length+line.length+1<=limit)out[out.length-1]+=' '+line;
-        else out.push(line)
+        const words=Array.from(line.matchAll(/\S+/g));
+        if(!words.length)continue;
+        const last=out[out.length-1];
+        if(last&&last.length+1+line.length<=limit&&count(last)+words.length<=maxWords){
+          out[out.length-1]=last+' '+line;
+          continue
+        }
+        // Split only a sentence that cannot fit on its own. Prefer phrases
+        // over arbitrary word counts; keep contractions and URLs indivisible.
+        for(let i=0;i<words.length;){
+          const from=words[i].index;
+          let top=i+1;
+          while(top<words.length&&top-i<maxWords&&words[top].index+words[top][0].length-from<=limit)top++;
+          let cut=top;
+          if(top<words.length){
+            let best=-Infinity;
+            const min=i+Math.max(1,Math.round((top-i)*.44));
+            for(let j=i+1;j<=top;j++){
+              const left=words[j-1][0],right=words[j][0];
+              const pause=/[,;:—–]["'’”)\]]*$/.test(left);
+              // An early clause is preferable to splitting a noun phrase
+              // when everything after that comma fits in the next request.
+              if(j<min&&(!pause||line.length-words[j].index>limit||words.length-j>maxWords))continue;
+              const score=(pause?40:
+                /^(?:and|but|so|yet|or|while|when|if|unless|because|although|since|until|before|after|which|where|who|then|though)$/i.test(right)?17:
+                /^(?:a|an|the|to|of|in|on|my|your|his|her|our|its|their|these|those|is|are|will|would|can't|could|can)$/i.test(left)?-8:0)
+                -(top-j)-Math.max(0,5-(words.length-j))*6;
+              if(score>best){best=score;cut=j}
+            }
+          }
+          out.push(line.slice(from,cut<words.length?words[cut].index:line.length).trim());
+          i=cut
+        }
       }
       return out
     }
     function browserSpeech73(job,engine,words,rate,pick,web,ready,progress,onFallback){
       const current=()=>job===active;
-      const chunks=parts73(sentences70(words));
+      const natural=web&&(!pick||/natural|neural|自然|神经/i.test(pick));
+      const chunks=parts73(sentences70(words),rate,230,natural);
       if(!chunks.length)return job.end('english-only');
       const notify=(stage,detail)=>{if(current()&&progress)progress(stage,detail)};
       let pos=0,preferred=pick,reason='',usedRetry=false,asked=false;
@@ -19701,7 +19831,7 @@ function localSpeaker672(port){
           let timeout,closed=false;
           const clean=job.free=()=>{closed=true;clearTimeout(timeout);attempt(()=>engine.removeEventListener('voiceschanged',resume))};
           function resume(){if(closed)return;clean();if(current())schedule(0)}
-          timeout=setTimeout(resume,650);
+          timeout=setTimeout(resume,340);
           attempt(()=>engine.addEventListener('voiceschanged',resume));
           return
         }
@@ -19765,8 +19895,12 @@ function localSpeaker672(port){
           release(true);
           chunks[pos]=rest;
           if(err==='text-too-long'&&rest.length>42){
-            chunks.splice(pos,1,...parts73([rest],Math.ceil(rest.length/2)));
-            return schedule()
+            const shorter=parts73([rest],rate,Math.ceil(rest.length/2));
+            // A single long token cannot be divided without changing it.
+            if(shorter.length>1){
+              chunks.splice(pos,1,...shorter);
+              return schedule()
+            }
           }
           if(!usedRetry&&rest===text&&(!start||ms<230)&&['canceled','cancelled','interrupted','synthesis-failed','audio-busy','too-short'].includes(err)){
             usedRetry=true;notify('正在重新连接所选音色…');return schedule(190)
@@ -19813,7 +19947,7 @@ function localSpeaker672(port){
           // acoustic cue inside a single utterance. Keep actual text/indices
           // for transcript, language study, error recovery and fallback.
           const spoken=sentences70(text).map((s,i,a)=>
-            i+1<a.length?s.replace(/([a-z0-9])\.$/i,'$1,'):s
+            i+1<a.length&&(!natural||s.split(/\s+/).length<=4)?s.replace(/([a-z0-9])\.$/i,'$1,'):s
           ).join(' ');
           utter=job.line=new SpeechSynthesisUtterance(spoken.length===text.length?spoken:text);
           utter.lang=v.lang||'en-US';utter.voice=v;utter.rate=rate;utter.pitch=1;utter.volume=1;
@@ -19821,7 +19955,10 @@ function localSpeaker672(port){
           utter.onboundary=e=>{if(!valid())return;begin();if(e.charIndex>offset)boundaries++;remember(e);lastProgress=Date.now();silent=0};
           utter.onerror=e=>fail(e.error||'synthesis-failed',e);
           utter.onend=ended;
-          alarm=setTimeout(()=>fail('timeout'),v.localService===true?3800:skipRemote?2900:8500);
+          // Bound the initial silent wait. The first speech event replaces
+          // this with a duration-aware playback watchdog, even for long text.
+          const startup=v.localService===true?2300:skipRemote?2100:4600;
+          alarm=setTimeout(()=>fail('timeout'),startup);
           if(engine.paused)attempt(()=>engine.resume());
           engine.speak(utter)
         }catch(e){fail(e?.name==='NotAllowedError'?'not-allowed':'synthesis-failed')}
@@ -22136,7 +22273,7 @@ function localSpeaker672(port){
   });
 
 
-  // V7.0.4. The lesson data and the AI session have separate lifetimes.
+  // V7.0.5. The lesson data and the AI session have separate lifetimes.
   function mark67(key,n=19){
     const paths={
       star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
@@ -22381,8 +22518,8 @@ function localSpeaker672(port){
       ${field('auto67','自动朗读新回复',auto,'跟随下方音色和语速，点「停止」可中断。')}
       ${B('voicePanel70',ic('tune',17)+'音色与语速 · '+formatRate70(rate70)+ic('right',16),'wide67',-1)}
       ${B('soundHelp',ic('volume',17)+'测试新回复朗读','wide67',-1)}
-      ${field('browserVoice67','允许浏览器在线朗读',browserVoice,'开启后优先选用浏览器提供的自然音色。选择在线音色或本机朗读失败时，浏览器可将英文交给语音服务。仅本次有效。')}
-      <p>默认使用设备英语，无可用音色时使用轻量内置语音。想听更自然的声音，可在「音色与语速」选 Kokoro。翻译和纠错取决于模型输出，AI 可能出错。 <a href="voice672/NOTICE.txt" target="_blank" rel="noopener">语音许可</a></p>
+      ${field('browserVoice67','允许浏览器在线朗读',browserVoice,'默认开启。使用在线音色时，浏览器可能把朗读的英文发给语音服务。关闭后仅用本机音色，设置保存在此设备。')}
+      <p>自动选择会优先使用可用的自然音色。也可以在「音色与语速」指定音色。翻译和纠错取决于模型输出，AI 可能出错。 <a href="voice672/NOTICE.txt" target="_blank" rel="noopener">语音许可</a></p>
       ${B('again',ic('new',17)+'重新开始此话题','wide67 warn67')+B('close','完成','primary67 fill67')}`)
     }
     function topicsPane(){
@@ -22474,7 +22611,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.4-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.0.5-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)){
@@ -22519,7 +22656,7 @@ function localSpeaker672(port){
       feedback=(ok?'连接成功。':'已应用配置。')+(change?'已清除旧对话。':'')+(draft?'确认草稿后点发送。':'')+info71;dirty=false;render()
     }
     function removeConnection(){
-      cfg=null;verified=false;browserVoice=false;preferWeb71=false;remote70='';proposed=null;shut();reset(topic);render();notice(bridge67?'已断开。请关闭终端以结束本机服务。':'已断开，密钥和本次聊天已清除。')
+      cfg=null;verified=false;restoreOnline75();proposed=null;shut();reset(topic);render();notice(bridge67?'已断开。请关闭终端以结束本机服务。':'已断开，密钥和本次聊天已清除。')
     }
 
 
@@ -22607,7 +22744,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(rows.length>100){rows.splice(0,2);translated.clear()}
         pending=null;verified=true;top();messages();quick();
         if(auto&&!document.hidden&&!sheet&&!lens64&&!voice&&!audition70&&!mic)read(rows.length,'auto',true);
-        else if(!document.hidden&&!voice&&!sheet&&!selection70())speaker672.prepare(reply.en,rate70).catch(()=>{});
+        else if(!voice&&!mic&&!audition70&&!document.hidden&&!sheet)prepareReply75(reply.en);
       }catch(e){
         if(pending!==job)return;
         pending=null;
@@ -22629,7 +22766,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       voice=null;sound63.stop();all('[data-chat="hear"]').forEach(el=>el.innerHTML=ic('volume',17)+'朗读')
     }
 
-    let browserVoice=false;
+    // Permission to use an online *output* voice is independent of dictation
+    // and the optional autoplay toggle. A local opt-out survives reloads.
+    const onlineKey75=KEY_SOUND+'-chat-online';
+    const onlineSetting75=()=>storeGet(onlineKey75,'1')!=='0';
+    let browserVoice=onlineSetting75();
     // Preference keys only. The text and audio stay in the current chat.
     const rateKey70=KEY_SOUND+'-chat-pace',voiceKey70=KEY_SOUND+'-chat-local';
     const speeds70=[.75,.85,1],formatRate70=x=>x===1?'1.0×':x+'×';
@@ -22637,7 +22778,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     if(!speeds70.includes(rate70))rate70=.85;
     let timbre70=storeGet(voiceKey70,''),remote70='',panelIndex70=-1,segments70=[],audition70=null;
     const naturalVoices71={af_heart:'Heart · 美式女声',bf_emma:'Emma · 英式女声',am_michael:'Michael · 美式男声'};
-    let trial71='',preferWeb71=false;
+    let trial71='',preferWeb71=browserVoice&&!timbre70;
+    function restoreOnline75(){
+      browserVoice=onlineSetting75();preferWeb71=browserVoice&&!timbre70;remote70=''
+    }
     const rank71=v=>(/natural|neural|premium|enhanced|自然|神经/i.test(v.name)?100:0)+(/(aria|jenny|sonia|ava|samantha|zira)/i.test(v.name)?7:0)+(/^en[-_]US/i.test(v.lang)?4:/^en[-_]GB/i.test(v.lang)?2:0);
     const sorted71=()=>sound63.english().slice().sort((a,b)=>rank71(b)-rank71(a));
     const voices70=()=>sorted71().filter(v=>v.localService===true||browserVoice);
@@ -22653,6 +22797,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       const local=list.filter(v=>v.localService===true);
       return local.find(v=>v.name===timbre70)||local[0]||null
     }
+    function prepareReply75(text){
+      try{
+        const selected=selection70();
+        if(!selected)speaker672.prepare(text,rate70).catch(()=>{});
+        else if(selected.neural&&natural71.ready)natural71.prepare(text,rate70,selected.name).catch(()=>{})
+      }catch{}
+    }
     function pickVoice71(value){
       halt70();
       if($('voiceStatus70'))$('voiceStatus70').textContent='';
@@ -22663,7 +22814,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }else if(v&&v.localService!==true&&browserVoice){
         preferWeb71=false;remote70=v.name
       }else{
-        preferWeb71=false;remote70='';timbre70=v?.name||(value==='built'?'built':'');storeSet(voiceKey70,timbre70)
+        preferWeb71=value==='auto'&&browserVoice;remote70='';timbre70=v?.name||(value==='built'?'built':'');storeSet(voiceKey70,timbre70)
       }
       fillVoices70()
     }
@@ -22674,10 +22825,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       const group=(arr,title)=>arr.length?'<optgroup label="'+title+'">'+arr.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+' · '+esc(v.lang)+'</option>').join('')+'</optgroup>':'';
       const offline=voices.filter(v=>v.localService===true),cloud=voices.filter(v=>v.localService!==true);
       const neural='<optgroup label="Kokoro · 本机自然语音">'+Object.entries(naturalVoices71).map(([id,label])=>'<option value="kokoro:'+id+'">Kokoro '+label+'</option>').join('')+'</optgroup>';
-      el.innerHTML='<option value="auto">自动选择 · 本机英语</option>'+neural+group(cloud,'浏览器在线英语')+group(offline,'设备英语')+'<option value="built">轻量内置英语</option>';
-      el.value=trial71?'kokoro:'+trial71:selected?.neural?timbre70:selected&&(selected.localService!==true||timbre70===selected.name)?selected.name:timbre70==='built'?'built':'auto';
+      el.innerHTML='<option value="auto">自动选择 · '+(browserVoice?'自然音色优先':'本机英语')+'</option>'+neural+group(cloud,'浏览器在线英语')+group(offline,'设备英语')+'<option value="built">轻量内置英语</option>';
+      el.value=trial71?'kokoro:'+trial71:selected?.neural?timbre70:selected&&(remote70||timbre70===selected.name)?selected.name:timbre70==='built'?'built':'auto';
       const info=$('source70');
-      if(info)info.textContent=trial71?(natural71.ready?'试听成功后用于所有 AI 回复。':'首次需从 jsDelivr 和 Hugging Face 下载约 110 MB，在本机合成。试听成功后记住音色。'):selected?.neural?'Kokoro 在本机朗读，浏览器缓存失效后需重新下载。':selected&&selected.localService!==true?'浏览器会将本次朗读的英文交给在线语音服务，仅本次有效。':(selected?'当前使用 '+selected.name+'。':'当前使用轻量内置英语。')+'想听更自然的声音，可选 Kokoro。';
+      if(info)info.textContent=trial71?(natural71.ready?'试听成功后用于所有 AI 回复。':'首次需从 jsDelivr 和 Hugging Face 下载约 110 MB，在本机合成。试听成功后记住音色。'):selected?.neural?'Kokoro 在本机朗读，浏览器缓存失效后需重新下载。':selected&&selected.localService!==true?'当前使用 '+selected.name+'。浏览器可能把朗读的英文交给在线语音服务。':(selected?'当前使用 '+selected.name+'。':'当前使用轻量内置英语。')+'想听更自然的声音，可选 Kokoro。';
       const online=$('online71');
       if(online)online.hidden=!!(browserVoice||trial71||!sorted71().some(v=>v.localService!==true));
       const btn=q('[data-chat="try70"]');
@@ -22806,6 +22957,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       };
       paint('准备中');
       const active=()=>paint('停止');
+      // An unresponsive online voice may need a local replacement. Start
+      // preparing it only after an actual request and only if still silent.
+      if(mode==='browser'&&!clip)setTimeout(()=>{
+        if(voice===job&&job.label==='准备中'&&!document.hidden){
+          speaker672.prepare(text,rate70).catch(()=>{})
+        }
+      },1100);
       const help=()=>{
         if(!dialog.open||sheet||!$('status67')||forSpeech70(i)?.en!==text)return;
         $('status67').insertAdjacentHTML('beforeend',B('soundHelp','没听到？','help672',i));
@@ -22849,12 +23007,13 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     const localDictation74=(()=>{
       function englishWorker(){
         'use strict';
-        let recognize;
+        let recognize,Stream;
         self.onmessage=async({data})=>{
           try{
             if(data.boot){
               const dist='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/';
-              const {pipeline,env}=await import(dist+'transformers.min.js');
+              const {pipeline,env,WhisperTextStreamer}=await import(dist+'transformers.min.js');
+              Stream=WhisperTextStreamer;
               env.allowLocalModels=false;
               env.backends.onnx.wasm.numThreads=1;
               env.backends.onnx.wasm.wasmPaths=dist;
@@ -22874,8 +23033,15 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
               self.postMessage({ready:true});
               return
             }
-            const result=await recognize(data.pcm,{max_new_tokens:88,do_sample:false});
-            self.postMessage({text:String(result.text||'').replace(/\[[^\]]{1,48}\]/g,'').trim()})
+            // The stream can also expose the first words while a longer pass decodes.
+            const clean=t=>String(t||'').replace(/\[[^\]]{1,48}\]/g,'').trim();
+            let prefix='';
+            const streamer=new Stream(recognize.tokenizer,{skip_prompt:true,callback_function:piece=>{
+              prefix+=piece;
+              if(piece.trim())self.postMessage({partial:clean(prefix)})
+            }});
+            const result=await recognize(data.pcm,{streamer,max_new_tokens:Math.min(114,12+Math.ceil(data.pcm.length/16000*7)),do_sample:false});
+            self.postMessage({text:clean(result.text)})
           }catch{self.postMessage({failed:true})}
         }
       }
@@ -22921,25 +23087,59 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       function fail(s){
         done(s,false,ready?'本机转写未完成，请重试或改用浏览器识别。':'英语听写包加载失败，请检查网络后重试，或改用浏览器识别。')
       }
-      function pump(s){
+      function preview(s,text){
+        if(s.preview===text||current!==s)return;
+        s.preview=text;s.cb.onPartial?.(text)
+      }
+      function confirm(s,text){
         if(current!==s)return;
-        if(s.busy||s.queue.length){
-          status(s,s.finishing?'正在转写最后一句…':'正在转写，可以接着说');
-          if(!s.busy&&s===current){
-            const pcm=s.queue.shift();
-            s.busy=true;deadline(s);
-            try{worker.postMessage({pcm},[pcm.buffer])}catch{fail(s)}
+        if(!text)return preview(s,'');
+        s.preview='';s.cb.onText(text)
+      }
+      function pump(s){
+        if(current!==s||s.busy)return;
+        // Only completed segments enter the queue. No obsolete preview can
+        // block another preview, another utterance, or a tap on Send.
+        let task=s.queue.shift();
+        // On a slow CPU, drain adjacent short phrases in one pass. Preserve the
+        // recorded silence and the original phrase order. There is only one
+        // visible draft region, so a combined final never replays earlier text.
+        if(task&&s.cost>1250&&s.queue.length){
+          let count=0,size=task.pcm.length;
+          for(const part of s.queue){
+            if(size+part.pcm.length>16000*15)break;
+            count++;size+=part.pcm.length
           }
-        }else if(s.finishing)done(s,true);
-        else status(s,'本机听写中 · 说完点发送')
+          if(count){
+            const group=new Float32Array(size);
+            group.set(task.pcm);
+            let at=task.pcm.length;
+            for(const part of s.queue.splice(0,count)){
+              group.set(part.pcm,at);at+=part.pcm.length
+            }
+            task.pcm=group
+          }
+        }
+        if(!task){
+          if(s.finishing)return done(s,true);
+          if(!s.cb.onPartial||s.voiced<.14||s.duration<s.next||s.pause>.10){
+            return status(s,'本机听写中 · 说完点发送')
+          }
+          const pcm=encode(s);
+          if(!pcm)return;
+          task={pcm,turn:s.turn,voiced:s.voiced};
+          s.next=s.duration+Math.max(.76,Math.min(1.4,s.duration*.30))
+        }
+        const pcm=task.pcm;
+        task.started=Date.now();s.busy=task;deadline(s);
+        if(s.finishing)status(s,'正在转写最后一句…');
+        else status(s,'本机听写中 · 说完点发送');
+        if(s!==current)return;
+        try{worker.postMessage({pcm},[pcm.buffer])}catch{fail(s)}
       }
       // Convert mono PCM to Whisper's 16 kHz; normalize quiet speech and retain consonants.
-      function segment(s){
+      function encode(s){
         const batch=s.frames;
-        s.frames=[];
-        const use=s.voiced>=.10;
-        s.voiced=s.pause=s.duration=0;
-        if(!use)return;
         const raw=new Float32Array(batch.reduce((sum,x)=>sum+x.length,0));
         let index=0;
         for(const frame of batch){raw.set(frame,index);index+=frame.length}
@@ -22955,8 +23155,24 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         if(!Number.isFinite(peak)||peak<.0008)return;
         const gain=Math.min(64,.9/peak);
         for(let i=960;i<960+len;i++)pcm[i]*=gain;
-        if(s.queue.length>=8)return done(s,false,'这台设备转写较慢，请稍后分短句重试。');
-        s.queue.push(pcm)
+        return pcm
+      }
+      function segment(s){
+        // If no further speech was added, promote the exact snapshot already
+        // decoded (or in progress) rather than transcribing the same audio twice.
+        const active=s.busy?.turn===s.turn;
+        if(s.voiced>=.10){
+          if(active&&s.busy.voiced===s.voiced)s.busy.final=true;
+          else if(!active&&s.last?.voiced===s.voiced&&s.last.text)confirm(s,s.last.text);
+          else{
+            const pcm=encode(s);
+            if(pcm){
+              if(s.queue.length>=8)return done(s,false,'这台设备转写较慢，请稍后分短句重试。');
+              s.queue.push({pcm,turn:s.turn,final:true})
+            }
+          }
+        }
+        s.turn++;s.frames=[];s.last=null;s.voiced=s.pause=s.duration=0;s.next=.84
       }
       function collect(s,e){
         if(current!==s||s.finishing)return;
@@ -22983,10 +23199,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         s.duration+=dt;
         if(voice){s.voiced+=dt;s.pause=0}
         else s.pause+=dt;
-        // Keep the short pause responsive; prefer an earlier quiet seam for long utterances.
-        if(s.pause>=.38||(s.duration>=6&&s.pause>=.1)||s.duration>=11){
+        const slow=s.busy&&Date.now()-s.busy.started>1250;
+        if(s.pause>=(slow ? .52 : .32)||(s.duration>=4.5&&s.pause>=.15&&!s.busy)||(s.duration>=7&&s.pause>=.10&&!s.busy)||s.duration>=11){
           segment(s);pump(s)
-        }
+        }else if(!s.busy&&s.duration>=s.next&&voice)pump(s)
       }
       async function openMic(s){
         clearTimeout(s.timer);
@@ -23016,7 +23232,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
       function start(cb){
         cancel();clearTimeout(idle);
-        const s=current={cb,queue:[],frames:[],levels:[],floor:.00028,voiced:0,pause:0,duration:0};
+        const s=current={cb,queue:[],frames:[],levels:[],turn:1,next:.84,preview:'',floor:.00028,voiced:0,pause:0,duration:0};
         const opening=new Promise(resolve=>s.started=resolve);
         s.closing=new Promise(resolve=>s.ended=resolve);
         if(!supported()){
@@ -23041,8 +23257,27 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
               deadline(s);
               return status(s,data.pct>=100?'正在准备英语听写…':'正在加载英语听写包 '+data.pct+'%…')
             }
-            clearTimeout(s.timer);s.busy=false;
-            if(data.text)s.cb.onText(data.text);
+            const task=s.busy;
+            if(!task)return;
+            if(data.partial!==undefined){
+              deadline(s);
+              // Keep the preview stable as the decoder revisits the beginning.
+              if(data.partial.length>s.preview.length)preview(s,data.partial);
+              return
+            }
+            clearTimeout(s.timer);s.busy=null;
+            s.cost=Math.max(0,Date.now()-task.started);
+            const text=data.text||'';
+            if(task.final)confirm(s,text);
+            else{
+              if(text)preview(s,text);
+              if(task.turn===s.turn){
+                s.last={voiced:task.voiced,text};
+                // When inference itself is slower than the preview cadence,
+                // leave room for a stop or a natural pause before the next pass.
+                if(s.cost>850)s.next=Math.max(s.next,s.duration+Math.min(4,s.cost/2000))
+              }
+            }
             pump(s)
           };
           if(ready)openMic(s);
@@ -23062,6 +23297,169 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         return s.closing
       }
       return {supported,start,finish,cancel}
+    })();
+
+    // Streaming English transcription is opt-in. Pinned script, local audio, one decoder.
+    const streaming75=(()=>{
+      let s,model,lib,idle;
+      const url='https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-en-us-0.15.tar.gz';
+      function loadLib(){
+        if(lib)return lib;
+        lib=new Promise((resolve,reject)=>{
+          const script=document.createElement('script');
+          script.src='https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js';
+          script.integrity='sha384-nqyY8clHf93uBYFkgkACShMTuvE3U57yXSJaf0Ws+XgzcoUe6OB/1BiOfHqKOWeg';
+          script.referrerPolicy='no-referrer';script.crossOrigin='anonymous';
+          const finish=ok=>{
+            clearTimeout(timer);script.onload=script.onerror=null;script.remove();
+            if(ok&&window.Vosk?.Model)resolve(window.Vosk);
+            else{lib=null;reject(Error('load'))}
+          };
+          const timer=setTimeout(()=>finish(false),40000);
+          script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.appendChild(script)
+        });
+        return lib
+      }
+      function release(){
+        clearTimeout(idle);
+        const old=model;model=null;
+        try{if(old?.worker)old.worker.terminate();else old?.terminate()}catch{}
+      }
+      function stopAudio(x){
+        clearTimeout(x.check);
+        if(x.proc)x.proc.onaudioprocess=null;
+        if(x.stream)for(const t of x.stream.getTracks()){t.onended=null;t.stop()}
+        for(const el of [x.node,x.proc])try{el?.disconnect()}catch{}
+        try{x.ctx?.close()?.catch(()=>{})}catch{}
+        x.ctx=x.proc=x.stream=x.node=null
+      }
+      function done(x,ok,msg){
+        if(s!==x)return;
+        s=null;stopAudio(x);clearTimeout(x.timer);
+        try{x.rec?.remove()}catch{}
+        x.rec=null;x.start(false);x.end(ok);
+        if(!model?.ready||x.sent!==x.ack||x.broken)release();
+        else idle=setTimeout(release,120000);
+        if(msg)x.cb.onError(msg)
+      }
+      function cancel(){if(s)done(s,false)}
+      function broken(x){
+        if(x!==s)return;
+        x.broken=true;
+        done(x,false,x.rec?'实时听写中断，已保留草稿。':'实时听写包未能加载，请检查网络和浏览器存储权限。')
+      }
+      function limit(x,ms){
+        clearTimeout(x.timer);x.timer=setTimeout(()=>broken(x),ms)
+      }
+      function boot(x,V){
+        if(x!==s)return;
+        if(model?.ready)return listen(x);
+        x.cb.onStatus('正在加载实时听写包，首次使用请稍候…');
+        const m=model=new V.Model(url,-1);
+        const fault=()=>{if(model===m){if(s)broken(s);else release()}};
+        m.worker?.addEventListener('error',fault);
+        m.worker?.addEventListener('messageerror',fault);
+        m.on('error',fault);
+        m.on('load',event=>{
+          if(m!==model||s!==x)return;
+          if(!event?.result)return broken(x);
+          listen(x)
+        })
+      }
+      function result(x,m,final){
+        if(s!==x)return;
+        x.ack++;
+        if(x.ack===x.sent)clearTimeout(x.timer);
+        else if(!x.finishing)limit(x,15000);
+        const str=(final?m.result?.text:m.result?.partial)||'';
+        const text=str.trim().replace(/\bi\b/g,'I').replace(/^[a-z]/,v=>v.toUpperCase());
+        if(final){
+          if(text)x.cb.onText(text);
+          else if(x.last)x.cb.onPartial('');
+          x.last='';
+          if(x.finishing&&x.ack===x.sent)done(x,true)
+        }else if(text!==x.last){
+          x.last=text;x.cb.onPartial(text)
+        }
+      }
+      // Capture short frames for a fast stop. Send small batches to the decoder
+      // and adapt their size when it is busy instead of queueing every frame.
+      function flush(x){
+        if(!x.count)return;
+        const samples=x.buffer.subarray(0,x.count);
+        let peak=0;
+        for(let i=0;i<samples.length;i++)peak=Math.max(peak,Math.abs(samples[i]));
+        const target=peak>.001?Math.min(9,.38/peak):1;
+        x.gain=Math.min(Math.max(1,target),x.gain*1.4);
+        if(x.gain>1)for(let i=0;i<samples.length;i++)samples[i]*=x.gain;
+        if(x.sent===x.ack)limit(x,15000);
+        x.sent++;
+        x.rec.acceptWaveformFloat(samples,x.rate);
+        x.count=0
+      }
+      async function listen(x){
+        clearTimeout(x.timer);
+        try{
+          x.cb.onStatus('正在打开麦克风…');
+          const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},
+            autoGainControl:{ideal:true},echoCancellation:{ideal:true},noiseSuppression:{ideal:true}}});
+          if(x!==s){stream.getTracks().forEach(t=>t.stop());return}
+          x.stream=stream;
+          const lost=()=>done(x,false,'麦克风已断开，请重新开启。');
+          stream.getAudioTracks().forEach(t=>t.onended=lost);
+          const ctx=x.ctx;
+          if(ctx.state!=='running')ctx.resume().catch(lost);
+          const r=x.rec=new model.KaldiRecognizer(ctx.sampleRate);
+          r.on('partialresult',m=>result(x,m,false));
+          r.on('result',m=>result(x,m,true));
+          r.on('error',()=>broken(x));
+          const size=ctx.sampleRate>32000?2048:1024;
+          x.rate=ctx.sampleRate;x.buffer=new Float32Array(size*6);x.count=0;
+          const src=x.node=ctx.createMediaStreamSource(stream),n=x.proc=ctx.createScriptProcessor(size,1,1);
+          n.onaudioprocess=e=>{
+            if(x!==s||x.finishing)return;
+            clearTimeout(x.check);
+            try{
+              const samples=e.inputBuffer.getChannelData(0);
+              x.buffer.set(samples,x.count);x.count+=samples.length;
+              if(x.sent-x.ack>65)return broken(x);
+              if(x.count>=x.rate*(x.sent-x.ack>3?.21:.105)||x.count+size>x.buffer.length)flush(x)
+            }catch{broken(x)}
+          };
+          src.connect(n);n.connect(ctx.destination);
+          x.check=setTimeout(lost,5200);x.start(true);x.cb.onStatus('本机听写中 · 说完点发送')
+        }catch(e){
+          done(x,false,['NotAllowedError','SecurityError'].includes(e?.name)?
+            '请允许浏览器使用麦克风后重试。':'无法启动实时听写，请检查麦克风或换用原听写包。')
+        }
+      }
+      function start(cb){
+        cancel();clearTimeout(idle);
+        const x=s={cb,sent:0,ack:0,last:'',gain:1};
+        const p=new Promise(resolve=>x.start=resolve);
+        x.done=new Promise(resolve=>x.end=resolve);
+        try{
+          const AC=window.AudioContext||window.webkitAudioContext;
+          try{x.ctx=new AC({sampleRate:16000})}catch{x.ctx=new AC()}
+          if(x.ctx.state!=='running')x.ctx.resume().catch(()=>{});
+          limit(x,125000);cb.onStatus('正在准备实时听写…');
+          loadLib().then(V=>boot(x,V)).catch(()=>broken(x))
+        }catch{broken(x)}
+        return p
+      }
+      function finish(){
+        const x=s;if(!x)return Promise.resolve(false);
+        if(!x.finishing){
+          x.finishing=true;stopAudio(x);
+          try{
+            // Each submitted audio buffer yields exactly one worker event. Drain all
+            // pending buffers and the explicit final result before allowing Send.
+            flush(x);x.sent++;limit(x,18000);x.rec.retrieveFinalResult()
+          }catch{broken(x)}
+        }
+        return x.done
+      }
+      return {start,cancel,finish,clear(){cancel();release()}}
     })();
 
     const micLanguageKey71=KEY_SOUND+'-dictation-lang';
@@ -23119,9 +23517,11 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     // Optional English dictation. The preference is saved only after a successful start.
     // Browser credentials and conversation history are never passed to this engine.
     const localKey74=KEY_SOUND+'-english-asr';
-    let preferLocal74=storeGet(localKey74,'')==='device',consent74=false;
+    let localMode75=storeGet(localKey74,'');
+    let preferLocal74=['device','live','whisper'].includes(localMode75);
     const english74=()=>lang70==='en-US'||lang70==='en-GB';
     const useLocal74=()=>preferLocal74&&english74();
+    const older75=()=>localMode75==='device'||localMode75==='whisper';
     function canListen74(){
       try{return !!localDictation74.supported()}catch{return false}
     }
@@ -23132,63 +23532,81 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(listen)listen.disabled=!(engine65()||canListen74()&&english74());
       if(!english74()||!canListen74()&&!preferLocal74)return;
       el.innerHTML=preferLocal74?
-        (canListen74()?'<span>英语 · 本机听写</span>':'<span>此设备暂不支持本机听写</span>')+B('browser74','切回浏览器','help672'):
-        B('local74',ic('mic',16)+'本机听写','help672')+'<span>英语转写慢时可试用</span>'
+        (canListen74()?'<span>本机听写 · '+(older75()?'原版':'实时')+'</span>'+B('localSwitch75',older75()?'启用实时听写':'换回原版','help672'):'<span>此设备暂不支持本机听写</span>')+
+        (engine65()?B('browser74','切回浏览器','help672'):''):
+        B('local74',ic('mic',16)+'本机听写','help672')+'<span>边说边出字 · 英语</span>'
     }
-    function localOffer74(){
+    function localOffer74(kind='live'){
       if(!canListen74()||!english74())return micInfo70();
-      if(preferLocal74||consent74){shut();return startDevice74()}
-      popup('local74','本机听写',`<p>用设备直接识别英语。启用后，点麦克风就可以说，停顿后能继续，点「发送」才会提交文字。</p>
-         <p>首次需从 jsDelivr 和 Hugging Face 加载约 60–70 MB 的语音组件，建议用 Wi-Fi。录音留在本机。浏览器清理缓存后可能重新下载。</p>
-         <p>成功后会记住此选择。可在「对话设置」切回浏览器识别。</p>
-         <div class="pair67">${B('close','暂不开启','secondary67')+B('startLocal74','启用并开始','primary67')}</div>`)
+      // No new model download merely on opening a chat, even for previous users.
+      const live=kind==='live';
+      const alt=live&&older75();
+      popup('local74',live?'本机实时听写':'原版英语听写',`<p>${live?'说英语时，输入框会先显示初步识别的文字，随后自动修正。':'原版使用 Whisper，长句会分段识别，出字速度取决于设备。'}停顿后可以接着说，点「发送」会等最后几个词转写完。</p>
+        <p>${live?'首次使用需从 jsDelivr 和 GitHub Pages 加载约 47 MB 的实时听写包。':'首次使用需从 jsDelivr 和 Hugging Face 加载约 66 MB 的听写包。'}建议使用 Wi-Fi。录音留在本机，浏览器清理缓存后可能需要重新下载。</p>
+        <div class="pair67">${(alt?B('startLocal74','沿用原版','secondary67','whisper'):B('close','暂不开启','secondary67'))+B('startLocal74',live?'启用实时听写':'启用原版','primary67',kind)}</div>`)
     }
     function micActions74(m){
-      return (english74()&&canListen74()?B('local74',m?.device?'重试本机听写':'本机听写','help672'):'')+
-        (m?.device&&preferLocal74&&engine65()?B('browser74','切回浏览器','help672'):'')+
+      const available=english74()&&canListen74();
+      return (available?B('local74',m?.device?'重试本机听写':'本机听写','help672',m?.kind||''):'')+
+        (available&&m?.device?B('localSwitch75',m.kind==='whisper'?'实时听写':'原听写包','help672',m.kind==='whisper'?'live':'whisper'):'')+
         B('micInfo','输入选项','help672')
     }
-    function startDevice74(){
+    function startDevice74(kind=localMode75){
       if(mic||pending||demo||sheet||document.hidden||!dialog.open||!english74())return;
       if(!canListen74())return micInfo70();
-      consent74=true;
+      if(!['live','whisper'].includes(kind))return localOffer74();
       draft=$('draft67').value;
       if(draft.length>=1200)return notice('输入框已满，请先分段发送。');
       hush();dirty=false;
-      const m=mic={device:true,lang:lang70,heard:false,closing:false,ready:false};
+      const worker=kind==='live'?streaming75:localDictation74;
+      const m=mic={device:true,lang:lang70,heard:false,closing:false,ready:false,kind,worker};
       quick();notice('正在准备本机听写…');
       const onError=msg=>{
         if(mic!==m)return;
-        consent74=false;
         finish71(m,typeof msg==='string'&&msg?msg:'本机听写暂不可用，请重试。')
       };
       const onStatus=msg=>{if(mic===m&&!m.closing)notice(msg)};
+      // A partial is the replaceable suffix of the current phrase. Only finals
+      // move the committed boundary. Never send a preview after an interrupted job.
+      let confirmed=draft;
+      const paint=value=>{
+        if($('draft67').value!==value)edit(value,false);
+        const el=$('draft67');el.scrollTop=el.scrollHeight
+      };
+      const onPartial=part=>{
+        if(mic!==m||!$('draft67'))return;
+        const text=String(part||'').trim();
+        if(text===m.partial)return;
+        m.partial=text;
+        paint(text?join70(confirmed,text):confirmed);
+        if(!m.closing)notice(text?'正在听 · 文字会自动修正':'本机听写中 · 说完点发送')
+      };
       const onText=s=>{
         if(mic!==m||!s?.trim()||!$('draft67'))return;
-        m.heard=true;
-        const full=join70(draft,s);
-        edit(full,false);
-        const el=$('draft67');el.scrollTop=el.scrollHeight;
-        if(full.length>1200)return finish71(m,'已满 1200 字，请检查草稿后分段发送。');
-        if(full.length===1200&&!m.closing)finish71(m,'已满 1200 字，请先发送本段。')
+        m.heard=true;m.partial='';
+        confirmed=join70(confirmed,s);
+        paint(confirmed);
+        if(confirmed.length>1200)return finish71(m,'已满 1200 字，请检查草稿后分段发送。');
+        if(confirmed.length===1200&&!m.closing)return finish71(m,'已满 1200 字，请先发送本段。');
+        if(!m.closing)notice('本机听写中 · 说完点发送')
       };
       try{
-        Promise.resolve(localDictation74.start({onStatus,onText,onError})).then(ok=>{
+        Promise.resolve(worker.start({onStatus,onText,onPartial,onError})).then(ok=>{
           if(mic!==m||m.closing)return;
           if(!ok)return onError();
-          preferLocal74=m.ready=true;storeSet(localKey74,'device');quick()
+          preferLocal74=m.ready=true;localMode75=kind;storeSet(localKey74,kind);quick()
         },()=>onError())
       }catch{onError()}
     }
     function endDevice74(m,deliver){
       if(mic!==m||m.closing)return;
-      if(!m.ready){consent74=false;return finish71(m)}
-      m.closing=true;quick();notice('正在转写最后一句…');
-      const fail=()=>finish71(m,'最后一句未能转写，请检查草稿。');
+      if(!m.ready)return finish71(m);
+      m.closing=true;quick();notice('正在确认最后几个词…');
+      const fail=()=>finish71(m,'最后一句未能确认，请检查草稿。');
       try{
-        Promise.resolve(localDictation74.finish()).then(ok=>{
+        Promise.resolve(m.worker.finish()).then(ok=>{
           if(mic!==m)return;
-          if(!ok)return fail();
+          if(!ok||m.partial)return fail();
           finish71(m,'',deliver)
         },fail)
       }catch{fail()}
@@ -23376,7 +23794,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function finish71(m,issue='',deliver=false){
       if(!m||mic!==m)return;
-      mic=null;if(m.device)localDictation74.cancel();clearInterval(m.status);clearTimeout(m.boot);clearTimeout(m.retry);clearTimeout(m.guard);m.unplug?.();
+      mic=null;if(m.device)m.worker.cancel();clearInterval(m.status);clearTimeout(m.boot);clearTimeout(m.retry);clearTimeout(m.guard);m.unplug?.();
       const active=m.r;m.r=null;
       try{active?.abort()}catch{}
       if(!$('draft67'))return;
@@ -23490,7 +23908,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
 
     function closeChat(){
-      cancel();stopMic();hush();natural71.reset();speaker672.clear();shut();proposed=null;demo=false;hideChat74()
+      cancel();stopMic();hush();natural71.forget();speaker672.clear();shut();proposed=null;demo=false;hideChat74()
     }
     function act(k,v,el){
       if(k==='back')return closeChat();
@@ -23507,10 +23925,18 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         quick();return
       }
       if(k==='dictate'){stopMic();shut();focusDraft();return notice()}
-      if(k==='local74'){stopMic();return localOffer74()}
-      if(k==='startLocal74'&&sheet==='local74'){shut();return startDevice74()}
+      if(k==='local74'){
+        stopMic();
+        if(v==='live'||v==='whisper'){shut();return startDevice74(v)}
+        return localOffer74()
+      }
+      if(k==='localSwitch75'){
+        stopMic();
+        return localOffer74(v==='whisper'||!v&&!older75()?'whisper':'live')
+      }
+      if(k==='startLocal74'&&sheet==='local74'){shut();return startDevice74(v)}
       if(k==='browser74'){
-        stopMic();consent74=preferLocal74=false;storeSet(localKey74,'browser');method74();packChoice72();quick();
+        stopMic();preferLocal74=false;localMode75='browser';storeSet(localKey74,localMode75);method74();packChoice72();quick();
         if(!sheet)notice('已切回浏览器识别，点麦克风开始。');
         return
       }
@@ -23616,7 +24042,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       }
       if(node.id==='coach67'){coach=node.checked;quick()}
       if(node.id==='auto67')auto=node.checked;
-      if(node.id==='browserVoice67'){browserVoice=node.checked;preferWeb71=browserVoice;remote70=''}
+      if(node.id==='browserVoice67'){
+        browserVoice=node.checked;preferWeb71=browserVoice;remote70='';
+        storeSet(onlineKey75,browserVoice?'1':'0')
+      }
       if(node.id==='timbre70')pickVoice71(node.value);
       if(node.id==='zh67'){showZh=node.checked;translated.clear();messages(false)}
     });
@@ -23639,7 +24068,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     dialog.addEventListener('cancel',e=>{e.preventDefault();if(sheet)shut();else closeChat()});
     function pause67(){halt70();endCheck70();if(dialog.open){$('play672')?.pause();stopMic();hush()}}
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause67()});
-    window.addEventListener('pagehide',()=>{pause67();natural71.reset();if(dialog.open){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;browserVoice=false;preferWeb71=false;remote70='';reset(topics[0]);if(dialog.open)render()});
+    window.addEventListener('pagehide',()=>{pause67();streaming75.clear();natural71.reset();if(dialog.open){cancel();shut()}cfg=bridge67;proposed=null;nextTopic=null;verified=false;restoreOnline75();reset(topics[0]);if(dialog.open)render()});
     window.addEventListener('resize',viewport);
     window.visualViewport?.addEventListener?.('resize',viewport);
     window.visualViewport?.addEventListener?.('scroll',viewport);
@@ -23657,6 +24086,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         hideChat74();toast('暂时无法打开 AI 对话，请重试。');return
       }
       try{checkPack72(lang70)}catch{}
+      // Request the voice list on entry. Some engines deliver it asynchronously.
+      try{sound63.english()}catch{}
     }
   })();
 
