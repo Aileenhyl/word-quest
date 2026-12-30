@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>词游世界 · WordQuest V7.2 文学英语</title>
+<title>词游世界 · WordQuest V7.2.1 文学英语</title>
 <link rel="preconnect" href="https://api.frdic.com" />
 <link rel="preconnect" href="https://dict.youdao.com" />
 
@@ -3626,9 +3626,36 @@ body.in67 #studioOverlay63[open]{width:100%;margin:0;inset:0;overflow:auto;max-h
 #ai67 .sheet-cloud72 .sbody67{padding-top:12px}
 #ai67 .cloudForm72{width:100%;min-width:0}
 
+
+#ai67 #packChoice72 .packLinks721{display:flex;gap:0 16px;flex-wrap:wrap}
+#ai67 #packChoice72 small{display:block;line-height:1.55}
+#ai67 .cloudForm72 .how721{margin:10px 0 0;border-radius:12px;background:#f5f4ff;color:#44486b;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#ai67 .how721 summary{padding:11px 13px;font-weight:650;cursor:pointer;color:#5341b6}
+#ai67 .how721 ol{margin:0;padding:0 14px 11px 34px;list-style:decimal}
+#ai67 .how721 li+li{margin-top:7px}
+#ai67 .how721 li::marker{color:#5749ba;font-weight:700}
+#ai67 .how721 a{color:#4937ad;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Keep the existing quiz action outside animated feedback, including on large screens. */
+#page-play.active,#page-play .has-feedback .fb{animation:none}
+#page-play .has-feedback .fb{overflow-wrap:anywhere}
+#page-play .fb-word>*{max-width:100%}
+#page-play .has-feedback+.kbd-hint,#page-play .fb-note:empty{display:none}
+#page-play .q-card.has-feedback{margin-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+#page-play.active>.wq-forward{
+  position:fixed;z-index:45;bottom:var(--wq-inset,0px);left:0;right:0;
+  display:block;max-width:688px;margin:auto;padding:10px 14px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));
+  background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(35,41,70,.11)
+}
+#page-play .wq-forward .btn{margin:0;min-height:48px;touch-action:manipulation}
+body:has(#page-play.active>.wq-forward) .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-width:94vw;white-space:normal}
+
 </style></head>
 <body>
-<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.2 词库和对话…</span></div></div>
+<div id="start50" role="status"><div><strong>词游世界</strong><div><i></i></div><span>正在载入 V7.2.1 词库和对话…</span></div></div>
 
 <script>
 window.addEventListener('load',function(){
@@ -13807,7 +13834,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       ${learningNav14("backup")}
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.2</span></div>
+        <div class="wq-heading"><div><h1>数据备份</h1><p>数据保存在本机浏览器中，不会自动同步。换设备或清理浏览器前，请先导出备份。</p></div><span class="wq-version">V7.2.1</span></div>
         <section class="wq-panel">
           <h2>本机学习进度</h2>
           <p>${backupSummary(save)}</p>
@@ -13912,7 +13939,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
     $('page-settings').innerHTML=`
       <button class="back-btn" data-act="v-mine">← 返回我的</button>
       <div class="wq-shell">
-        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.2</span></div>
+        <div class="wq-heading"><div><h1>学习设置</h1><p>新设置从下一轮开始，未完成的练习会保留原来的难度。</p></div><span class="wq-version">V7.2.1</span></div>
         <form id="wq-plan">
           <section class="wq-panel">
             <div class="wq-goal"><div><h2>每日新词目标</h2><p>按首次作答统计，每轮最多 10 个新词。</p></div>
@@ -14726,7 +14753,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
   function mine20(){
     const d=dashboard(),lv=levelInfo(d.mastered),j=save.journey,medals=Array.from(rs20.values()).filter(r=>earnedMedal31(r)).length;
-    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.2</small></div>
+    show20('mine',`<div class="v-title"><h1>我的</h1><small>WordQuest V7.2.1</small></div>
     <div class="v-box v-profile"><div class="v-inline"><div class="v-avatar">${lv.name.split(' ')[0]}</div><div><h2>${lv.name.split(' ').pop()}</h2><p>${lv.next?'再掌握 '+lv.remain+' 个词升级':'已达到最高称号'} · 连续学习 ${d.streak} 天</p></div></div>
     <div class="v-stats">${[[d.learned,'已学单词'],[d.mastered,'已掌握'],[save.stats.answered?d.accuracy+'%':'—','正确率'],[j.done.length,'完成任务']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div></div>
     ${head20('学习记录')}<div class="v-links">
@@ -17024,7 +17051,7 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   /* ---------- 题目渲染 ---------- */
   function renderQuestion() {
     stopSpeak();
-    if (mobileAnswerLayout()) window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     quiz.phase = 'asking';
     quiz.fb = null;
     const q = quiz.questions[quiz.idx];
@@ -17122,10 +17149,11 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
   }
 
   function fitMobileFeedback(reveal) {
-    if (!mobileAnswerLayout()) return false;
+    const play = document.querySelector('#page-play.active');
+    if (!play && !mobileAnswerLayout()) return false;
     const fb = document.querySelector('.page.active .has-feedback .fb');
-    const bar = fb?.querySelector('.wq-forward');
-    if (!bar) return false;
+    const bar = (play || fb)?.querySelector('.wq-forward');
+    if (!fb || !bar) return false;
 
     // 键盘收起过程中，保持操作按钮在当前可见区域。正常滚动时不抢位置。
     const vv = visual77(true);
@@ -17221,7 +17249,11 @@ const corpus64=[{"take":[["个人看法","问别人怎么看，用 What’s your
       <div class="kbd-hint">${hint}</div>
     `;
     if (!fb) updateTimerUI();
-    else requestAnimationFrame(() => fitMobileFeedback(true));
+    else {
+      const page = $('page-play'), bar = page.querySelector('.wq-forward');
+      if (bar) page.appendChild(bar);
+      requestAnimationFrame(() => fitMobileFeedback(true));
+    }
   }
 
   /* ---------- 拼写题 ---------- */
@@ -22061,7 +22093,9 @@ function localSpeaker672(port){
     if(act==='answer'&&d.quiz&&!d.quiz.solved){
       const z=d.quiz;if(!Number.isInteger(j)||!z.q.options[j])return;
       z.solved=true;z.chosen=j;if(j===z.q.answer)z.correct++;z.q.ms60=Date.now()-z.started;
-      recordAttempt(z.q,j===z.q.answer,j);persist();lens64.dirty=true;render64(true)
+      recordAttempt(z.q,j===z.q.answer,j);persist();lens64.dirty=true;render64(true);
+      const area = lensEl64.querySelector('.body64');
+      if (area?.querySelector('.result64')) area.scrollTop = area.scrollHeight;
     }
   }
   lensEl64.addEventListener('cancel',e=>{e.preventDefault();if(lens64)pop64()});
@@ -22586,7 +22620,7 @@ function localSpeaker672(port){
   });
 
 
-  // V7.2. The lesson data and the AI session have separate lifetimes.
+  // V7.2.1. The lesson data and the AI session have separate lifetimes.
   function mark67(key,n=19){
     const paths={
       star:'M10 3c1 6 2 7 8 9-6 1-7 3-8 9-2-6-3-8-8-9 5-2 7-3 8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
@@ -22679,7 +22713,7 @@ function localSpeaker672(port){
       requestAnimationFrame(fit);setTimeout(fit,340);setTimeout(fit,670)
     }
     function keyboardInfo79(){
-      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.2';
+      const url='https://aileenhyl.github.io/word-quest/ai.html?v=7.2.1';
       if(wx710)return popup('keyboard79','微信语音输入',`<div class="keyGuide79">
         <b>点一次，连续说英语</b>
         <p>首次使用请允许微信录音。获得权限后就可以说话，停顿时会继续听。点「发送」会停止录音，等最后几个词确认后再发出。想先改字，再点一次麦克风即可。</p>
@@ -23137,7 +23171,7 @@ function localSpeaker672(port){
       <div id="err67" role="status"></div>
       <details><summary>怎么接入？会发送哪些内容？</summary>
       <p>使用服务商控制台提供的 API 密钥和模型名称。普通聊天账号密码不能用作密钥。地址可填带版本的根地址或完整的 /chat/completions 地址。</p>
-      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.2-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
+      <p>本机模型可选 Ollama 并填已安装的模型名。若浏览器拦截跨域请求，可在电脑上使用启动器，密钥留在本机终端。</p><p><a href="WordQuest-V7.2.1-LocalAI.zip" download>下载电脑启动器（ZIP，约 12 MB）</a> · 需 Python 3.8 或以上版本，学习记录与网站分开。</p>
       <p>测试只发一句简短英文。发送时，指定服务会收到对话要求、角色、场景目标、开场白、最近最多 6 轮文字及本条消息。页面最多保留 50 轮，刷新或更换连接后清除。聊天和密钥不写入存档或备份。服务商可能留存消息。</p></details>`);
       proposed=null;
       if(!bridge67&&(cfg||last)&&$('preset67')){
@@ -23730,6 +23764,19 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       const intl=id==='qwen'&&$('region72').value==='intl';
       return 'https://'+(space?space+'.'+(intl?'ap-southeast-1':'cn-beijing')+'.maas':intl?'dashscope-intl':'dashscope')+'.aliyuncs.com'+(id==='cosy'?'/api/v1/services/audio/tts/SpeechSynthesizer':'/api/v1/services/aigc/multimodal-generation/generation')
     }
+    function voiceSteps721(id){
+      const ali=id==='qwen'||id==='cosy',intl=id==='qwen'&&$('region72').value==='intl';
+      const a=ali?(intl?
+        '在<a href="https://help.aliyun.com/zh/model-studio/get-api-key" target="_blank" rel="noopener noreferrer">阿里云百炼</a>切到新加坡，开通模型服务并创建该地域的 API Key。':
+        '登录<a href="https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key" target="_blank" rel="noopener noreferrer">阿里云百炼 · 北京</a>，按提示开通模型服务，创建并复制北京地域的 API Key。'):
+        id==='custom'?'向语音服务商确认支持 /audio/speech 的地址、模型、音色 ID 和语音密钥。':'在所选服务商的平台创建有语音合成权限的 API Key。';
+      const b=ali?'选好英语音色。使用公共地址时，业务空间 ID 留空。将同一地域的密钥粘贴到「语音 API 密钥」。':
+        id==='custom'?'填写服务商提供的参数，核对下方连接地址后再填密钥。聊天接口地址不能直接用来合成语音。':'选择英语音色，核对服务地址后粘贴语音密钥。';
+      const instructions='<li>'+a+'</li><li>'+b+'</li><li>点「试听」，确认能听见后点「'+(cloudConfig72?'应用更改':'启用自然语音')+'」。回到对话点「朗读」，或打开「自动朗读」听新回复。</li><li>聊天模型需另点「接入 AI」配置。语音密钥仅本页有效，刷新后需重填。试听和朗读可能收费。</li>';
+      const el=$('steps721');
+      if(el&&el.dataset.guide!==id+intl){el.innerHTML=instructions;el.dataset.guide=id+intl}
+    }
+
     function refresh72(reset=false){
       stopTest72();
       const id=$('provider72').value,a=id==='qwen'||id==='cosy',custom=id==='custom';
@@ -23744,6 +23791,7 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
         $('customVoice72').value=custom&&last.provider===id?last.voice||'':'';
         $('key72').value=''
       }
+      voiceSteps721(id);
       $('regionBox72').hidden=id!=='qwen';
       $('spaceBox72').hidden=!a;$('customBox72').hidden=!custom;$('voiceBox72').hidden=custom;
       const u=endpoint72(id);
@@ -23758,7 +23806,8 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     }
     function configure72(){
       popup('cloud72','AI 自然语音',`<div class="cloudForm72">
-        <p class="lead72">使用自己的语音服务朗读英文。聊天模型和语音服务可分别选择。</p>
+        <p class="lead72">默认朗读无需密钥。要换用 AI 合成音色，请单独接入语音服务。麦克风听写包不影响朗读。</p>
+        <details class="how721"><summary>如何接入 AI 语音？</summary><ol id="steps721"></ol></details>
         <label>语音服务<select id="provider72">${options72(Object.fromEntries(Object.entries(catalog72).map(([k,v])=>[k,v[0]])))}</select></label>
         <div class="grid72">
           <label id="regionBox72">地域<select id="region72"><option value="cn">北京</option><option value="intl">新加坡</option></select></label>
@@ -25211,53 +25260,97 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
     let lang70=storeGet(micLanguageKey71,'en-US');
     if(!['en-GB','en-US','zh-CN'].includes(lang70))lang70='en-US';
     const langNames70={'en-US':'美式英语','en-GB':'英式英语','zh-CN':'普通话'};
-    // The browser manages its own recognition language packs. We only
-    // request a download from the install button under the language picker.
-    const installing72=new Set();
-    let packView72=0;
-    async function packChoice72(){
+    // Input only. The browser owns its speech packs, not the TTS engine.
+    const installing72=new Map(),packAttempts721=new Map();
+    let packView72=0,packTimer721;
+    function packReason721(error){
+      const name=error?.name;
+      if(name==='NotAllowedError'||name==='SecurityError')return '浏览器未允许这次安装。请在独立标签页打开本站，点击重试并确认浏览器提示。';
+      if(name==='InvalidStateError')return '页面未处于活动状态。请回到当前标签页再试。';
+      if(name==='AbortError')return '安装被中断，可重新尝试。';
+      if(name==='NetworkError'||navigator.onLine===false)return '下载时网络不可用。请联网后重试。';
+      if(name==='NotSupportedError')return '当前浏览器不支持这个语言包。';
+      return ''
+    }
+    async function packChoice72(turn=0){
+      const revision=++packView72;
+      clearTimeout(packTimer721);
       if(keypad79)return;
-      const box=$('packChoice72'),lang=lang70,Engine=engine65(),revision=++packView72;
+      const box=$('packChoice72'),lang=lang70,Engine=engine65();
       if(!box)return;
-      box.hidden=true;
-      if(useLocal74()||!Engine)return;
+      if(useLocal74()||!Engine){box.hidden=true;return}
+      const label=langNames70[lang]+'听写包';
+      const valid=()=>revision===packView72&&box.isConnected&&$('packChoice72')===box&&lang70===lang&&!useLocal74()&&!keypad79;
+      const check=B('packCheck721','重新检查','help672',lang);
+      const button=title=>B('packInstall72',title,'help672',lang);
+      const fallback=english74()&&canListen74()?'可直接用浏览器听写，或选下方「本机听写」。':'仍可尝试浏览器默认识别。';
+      function paint(message,actions='',note=''){
+        if(!valid())return;
+        box.hidden=false;
+        box.innerHTML='<span>'+esc(message)+'</span>'+(actions?'<div class="packLinks721">'+actions+'</div>':'')+(note?'<small>'+esc(note)+'</small>':'')
+      }
+      function later(){
+        if(turn>=12||!valid())return;
+        packTimer721=setTimeout(()=>{if(valid()&&!document.hidden)packChoice72(turn+1)},turn<2?1000:turn<6?2600:5000)
+      }
+      let state,issue='';
+      if(!turn&&!installing72.has(lang))paint('正在检查'+label+'…');
       try{
-        if(typeof Engine.available!=='function')return;
-        const state=await Engine.available({langs:[lang],processLocally:true});
-        if(!box.isConnected||revision!==packView72||lang70!==lang)return;
-        if(state==='available'){
-          packs72.set(lang,{ready:true,waiting:false});
-          box.textContent='已安装'+langNames70[lang]+'识别包，将优先在本机转写。';
-        }else if(installing72.has(lang)||state==='downloading'){
-          box.textContent='正在安装'+langNames70[lang]+'识别包，完成前可照常使用麦克风。'
-        }else if(state==='downloadable'&&typeof Engine.install==='function'){
-          box.innerHTML=B('packInstall72','下载'+langNames70[lang]+'浏览器识别包','help672',lang)+'<small>由浏览器管理，安装时会消耗流量。</small>'
-        }else return;
-        box.hidden=false
-      }catch{}
+        if(typeof Engine.available!=='function'){
+          paint('此浏览器不提供独立听写包。','',fallback);return
+        }
+        state=await Engine.available({langs:[lang],processLocally:true})
+      }catch(e){issue=packReason721(e)}
+      if(!valid())return;
+      const attempt=packAttempts721.get(lang),running=installing72.has(lang);
+      if(state==='available'){
+        packs72.set(lang,{ready:true,waiting:false});packAttempts721.delete(lang);
+        paint(label+'已就绪，将优先在本机识别。');return
+      }
+      if(state)packs72.delete(lang);
+      if(state==='downloading'||running){
+        paint('浏览器正在准备'+label+'。',B('packCheck721','检查进度','help672',lang),'可先用默认识别。安装好后，下次点麦克风会优先用本机识别。');
+        later();return
+      }
+      if(state==='unavailable'){
+        paint('当前浏览器或页面不支持'+label+'。',check,fallback);return
+      }
+      if(!state||state!=='downloadable'||typeof Engine.install!=='function'){
+        paint(issue||attempt?.reason||'浏览器暂时无法确认听写包状态。',check,fallback);return
+      }
+      if(!attempt){
+        paint('可选下载，仅用于麦克风输入。',button('下载'+label),'由浏览器管理，不影响 AI 朗读。');return
+      }
+      if(attempt.accepted&&turn<3&&Date.now()-attempt.when<8000){
+        paint('浏览器正在确认'+label+'是否可用…',check,fallback);later();return
+      }
+      const reason=attempt.reason||(attempt.accepted?'浏览器还未确认安装完成。':'浏览器没有完成安装，可能是下载失败或未确认安装。');
+      paint(reason,button('重试安装')+check,fallback)
     }
     async function installPack72(lang){
-      if(keypad79)return;
+      if(keypad79||useLocal74()||lang70!==lang||installing72.has(lang))return;
       const box=$('packChoice72'),Engine=engine65();
-      if(!box||!Engine||!langNames70[lang]||lang!==lang70||installing72.has(lang))return;
-      installing72.add(lang);++packView72;
-      box.textContent='正在安装'+langNames70[lang]+'识别包，完成前可照常使用麦克风。';
-      let success=false;
+      if(!box||!Engine||!langNames70[lang]||typeof Engine.install!=='function')return;
+      ++packView72;clearTimeout(packTimer721);
+      const pending={when:Date.now()};
+      installing72.set(lang,pending);packAttempts721.delete(lang);
+      box.hidden=false;box.textContent='正在请求浏览器安装'+langNames70[lang]+'听写包…';
+      const watch=setTimeout(()=>{
+        if(installing72.get(lang)===pending&&lang70===lang&&!useLocal74())packChoice72()
+      },1800);
+      let accepted=false,reason='';
       try{
-        const options={langs:[lang],processLocally:true};
-        const installed=await Engine.install(options);
-        success=!!installed&&await Engine.available(options)==='available'
-      }catch{}
+        // Keep the installation call in the button's activation handler.
+        accepted=!!await Engine.install({langs:[lang],processLocally:true})
+      }catch(e){reason=packReason721(e)}
+      clearTimeout(watch);
+      if(installing72.get(lang)!==pending)return;
       installing72.delete(lang);
-      if(success)packs72.set(lang,{ready:true,waiting:false});
-      if(lang!==lang70)return;
-      if(success)packChoice72();
-      else if($('packChoice72')){
-        ++packView72;
-        const n=$('packChoice72');n.hidden=false;
-        n.textContent='本次未安装，仍可使用浏览器默认识别。'
-      }
+      packAttempts721.set(lang,{accepted,reason,when:Date.now()});
+      if(lang70===lang&&!useLocal74()&&$('packChoice72'))packChoice72();
+      else checkPack72(lang)
     }
+
 
     function micChoice70(){
       return `<div class="choice67"><small>语音输入语言</small><div>${Object.entries(langNames70).map(([code,name])=>B('micLang',name,code===lang70?'sel67':'',code)).join('')}</div></div><div id="packChoice72" role="status" hidden></div><div id="method74"></div>`
@@ -25719,9 +25812,10 @@ No markdown, links or pronunciation scores. Never ask for credentials.`;
       if(k==='mic')return speakInput();
       if(k==='checkMic')return check70();
       if(k==='micInfo')return micInfo70();
+      if(k==='packCheck721'&&(sheet==='prefs'||sheet==='mic')&&v===lang70)return packChoice72();
       if(k==='packInstall72'&&(sheet==='prefs'||sheet==='mic'))return installPack72(v);
       if(k==='micLang'&&Object.prototype.hasOwnProperty.call(langNames70,v)){
-        lang70=v;storeSet(micLanguageKey71,lang70);checkPack72(lang70);method74();packChoice72();
+        lang70=v;storeSet(micLanguageKey71,lang70);method74();packChoice72();
         for(const b of all('[data-chat="micLang"]')){b.classList.toggle('sel67',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')}
         quick();return
       }
